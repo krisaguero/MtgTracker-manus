@@ -1,44 +1,151 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-11-26T18:16:13.114Z",
-  "pricingDate": "2026-11-26",
-  "dataWindow": "2026-11-06 through 2026-11-26",
+  "generatedAt": "2026-11-30T21:00:08.254Z",
+  "pricingDate": "2026-11-30",
+  "dataWindow": "2026-11-07 through 2026-11-30",
   "marketStatus": [
+    "Reprint-heavy",
     "Commander-driven"
   ],
   "signalCount": 12511,
-  "positiveSignals": 0,
-  "negativeSignals": 0,
+  "positiveSignals": 3391,
+  "negativeSignals": 5633,
   "sourceCoverage": {
     "declaredSources": [
       "MTGJSON set data",
       "MTGJSON paper price data",
       "Scryfall image endpoint"
     ],
-    "singleSourceSignals": 156,
-    "multiSourceSignals": 12355,
+    "singleSourceSignals": 154,
+    "multiSourceSignals": 12357,
     "limitation": "Price snapshots are not completed-sale or broad-market volume evidence; single-source and thin-listing moves remain unverified."
   },
   "categoryStats": [
     {
-      "category": "commander-picks",
-      "cards": 12511,
-      "positiveSignals": 0,
+      "category": "penny-risers",
+      "cards": 363,
+      "positiveSignals": 363,
       "negativeSignals": 0,
-      "averagePctChange": 0
+      "averagePctChange": 36.15
+    },
+    {
+      "category": "commander-picks",
+      "cards": 11507,
+      "positiveSignals": 3028,
+      "negativeSignals": 4992,
+      "averagePctChange": -0.93
+    },
+    {
+      "category": "reprint-squashes",
+      "cards": 641,
+      "positiveSignals": 0,
+      "negativeSignals": 641,
+      "averagePctChange": -23.82
     }
   ],
   "executiveSummary": [
-    "12511 exact-printing price observations were screened for 2026-11-26; 0 rose and 0 fell in the latest snapshot.",
-    "commander-picks has the strongest latest average movement at +0% across 12511 cards.",
-    "156 signals have fewer than two price sources; treat large percentage changes as a research queue, not confirmed demand.",
-    "No reprint-floor observations were present in the latest snapshot.",
+    "12511 exact-printing price observations were screened for 2026-11-30; 3391 rose and 5633 fell in the latest snapshot.",
+    "penny-risers has the strongest latest average movement at +36.15% across 363 cards.",
+    "154 signals have fewer than two price sources; treat large percentage changes as a research queue, not confirmed demand.",
+    "641 reprint-floor observations require supply and reprint-risk review before buying.",
     "Live catalyst, policy, tournament, EDHREC, completed-sale, and retailer evidence must be reviewed separately before a signal is promoted to Confirmed."
   ],
   "whatChangedSinceYesterday": {
     "newSignals": [],
-    "topGainers": [],
-    "topDecliners": [],
+    "topGainers": [
+      {
+        "name": "Piper Wright, Publick Reporter",
+        "setCode": "pip",
+        "collectorNumber": "36",
+        "currentUsd": 1.69,
+        "percentChange": 302.38,
+        "sourceCount": 2,
+        "category": "penny-risers"
+      },
+      {
+        "name": "Lethal Scheme",
+        "setCode": "pip",
+        "collectorNumber": "185",
+        "currentUsd": 1.12,
+        "percentChange": 273.33,
+        "sourceCount": 2,
+        "category": "penny-risers"
+      },
+      {
+        "name": "Stoneshock Giant",
+        "setCode": "cm2",
+        "collectorNumber": "120",
+        "currentUsd": 0.35,
+        "percentChange": 169.23,
+        "sourceCount": 1,
+        "category": "penny-risers"
+      },
+      {
+        "name": "Mind Stone",
+        "setCode": "dsc",
+        "collectorNumber": "248",
+        "currentUsd": 1.01,
+        "percentChange": 165.79,
+        "sourceCount": 2,
+        "category": "penny-risers"
+      },
+      {
+        "name": "Darksteel Reactor",
+        "setCode": "eoc",
+        "collectorNumber": "134",
+        "currentUsd": 0.74,
+        "percentChange": 155.17,
+        "sourceCount": 2,
+        "category": "penny-risers"
+      }
+    ],
+    "topDecliners": [
+      {
+        "name": "Clifftop Retreat",
+        "setCode": "pip",
+        "collectorNumber": "258",
+        "currentUsd": 0.22,
+        "percentChange": -81.2,
+        "sourceCount": 2,
+        "category": "reprint-squashes"
+      },
+      {
+        "name": "Sanctum Gargoyle",
+        "setCode": "c16",
+        "collectorNumber": "76",
+        "currentUsd": 0.05,
+        "percentChange": -78.26,
+        "sourceCount": 2,
+        "category": "reprint-squashes"
+      },
+      {
+        "name": "Relic Crush",
+        "setCode": "cmd",
+        "collectorNumber": "168",
+        "currentUsd": 0.1,
+        "percentChange": -77.78,
+        "sourceCount": 2,
+        "category": "reprint-squashes"
+      },
+      {
+        "name": "Irrigated Farmland",
+        "setCode": "pip",
+        "collectorNumber": "268",
+        "currentUsd": 0.25,
+        "percentChange": -76.64,
+        "sourceCount": 2,
+        "category": "reprint-squashes"
+      },
+      {
+        "name": "James, Wandering Dad // Follow Him",
+        "setCode": "pip",
+        "collectorNumber": "31",
+        "currentUsd": 0.33,
+        "percentChange": -71.55,
+        "sourceCount": 1,
+        "category": "reprint-squashes"
+      }
+    ],
     "snapshotWarnings": []
   },
   "historicalSignalCheck": {
@@ -46,25 +153,25 @@
     "snapshotsReviewed": 21,
     "repeatedMovers": [
       {
-        "name": "Irrigated Farmland",
+        "name": "Piper Wright, Publick Reporter",
         "setCode": "pip",
-        "collectorNumber": "268",
+        "collectorNumber": "36",
         "observations": 21,
-        "firstDate": "2026-11-06",
-        "lastDate": "2026-11-26",
-        "totalPctChange": 345.83,
-        "positiveDays": 8,
+        "firstDate": "2026-11-07",
+        "lastDate": "2026-11-30",
+        "totalPctChange": 369.44,
+        "positiveDays": 6,
         "negativeDays": 4
       },
       {
-        "name": "Temple of Triumph",
-        "setCode": "pip",
-        "collectorNumber": "312",
+        "name": "Organic Extinction",
+        "setCode": "nec",
+        "collectorNumber": "8",
         "observations": 21,
-        "firstDate": "2026-11-06",
-        "lastDate": "2026-11-26",
-        "totalPctChange": 323.08,
-        "positiveDays": 6,
+        "firstDate": "2026-11-07",
+        "lastDate": "2026-11-30",
+        "totalPctChange": 369.35,
+        "positiveDays": 10,
         "negativeDays": 4
       },
       {
@@ -72,95 +179,95 @@
         "setCode": "cma",
         "collectorNumber": "193",
         "observations": 21,
-        "firstDate": "2026-11-06",
-        "lastDate": "2026-11-26",
+        "firstDate": "2026-11-07",
+        "lastDate": "2026-11-30",
         "totalPctChange": 300,
         "positiveDays": 1,
         "negativeDays": 0
       },
       {
-        "name": "Clifftop Retreat",
+        "name": "Temple of Malice",
         "setCode": "pip",
-        "collectorNumber": "258",
+        "collectorNumber": "307",
         "observations": 21,
-        "firstDate": "2026-11-06",
-        "lastDate": "2026-11-26",
-        "totalPctChange": 290,
-        "positiveDays": 7,
-        "negativeDays": 4
+        "firstDate": "2026-11-07",
+        "lastDate": "2026-11-30",
+        "totalPctChange": 260.61,
+        "positiveDays": 5,
+        "negativeDays": 1
       },
       {
-        "name": "Almost Perfect",
+        "name": "Lethal Scheme",
         "setCode": "pip",
-        "collectorNumber": "90",
+        "collectorNumber": "185",
         "observations": 21,
-        "firstDate": "2026-11-06",
-        "lastDate": "2026-11-26",
-        "totalPctChange": 287.1,
-        "positiveDays": 8,
-        "negativeDays": 3
+        "firstDate": "2026-11-07",
+        "lastDate": "2026-11-30",
+        "totalPctChange": 250,
+        "positiveDays": 5,
+        "negativeDays": 5
       }
     ],
     "predictionsDue": [
       {
-        "name": "Nomad Outpost",
+        "name": "Ecstatic Beauty",
+        "setCode": "who",
+        "collectorNumber": "83",
+        "evaluationDate": "2026-11-30"
+      },
+      {
+        "name": "Grave Peril",
+        "setCode": "c15",
+        "collectorNumber": "128",
+        "evaluationDate": "2026-11-30"
+      },
+      {
+        "name": "Plains",
+        "setCode": "cm2",
+        "collectorNumber": "285",
+        "evaluationDate": "2026-11-30"
+      },
+      {
+        "name": "Island",
+        "setCode": "cm2",
+        "collectorNumber": "291",
+        "evaluationDate": "2026-11-30"
+      },
+      {
+        "name": "Island",
+        "setCode": "cm2",
+        "collectorNumber": "290",
+        "evaluationDate": "2026-11-30"
+      },
+      {
+        "name": "Boros Guildmage",
+        "setCode": "cma",
+        "collectorNumber": "199",
+        "evaluationDate": "2026-11-30"
+      },
+      {
+        "name": "Dawnglare Invoker",
+        "setCode": "c15",
+        "collectorNumber": "67",
+        "evaluationDate": "2026-11-30"
+      },
+      {
+        "name": "Hour of Reckoning",
         "setCode": "pip",
-        "collectorNumber": "277",
-        "evaluationDate": "2026-11-26"
+        "collectorNumber": "161",
+        "evaluationDate": "2026-11-30"
       },
       {
-        "name": "Endurance Bobblehead",
+        "name": "Treasure Vault",
         "setCode": "pip",
-        "collectorNumber": "132",
-        "evaluationDate": "2026-11-26"
+        "collectorNumber": "314",
+        "evaluationDate": "2026-11-30"
       },
       {
-        "name": "Simic Growth Chamber",
-        "setCode": "dsc",
-        "collectorNumber": "298",
-        "evaluationDate": "2026-11-26"
-      },
-      {
-        "name": "Dispatch",
-        "setCode": "pip",
-        "collectorNumber": "159",
-        "evaluationDate": "2026-11-26"
-      },
-      {
-        "name": "Mangara, the Diplomat",
-        "setCode": "tdc",
-        "collectorNumber": "124",
-        "evaluationDate": "2026-11-26"
-      },
-      {
-        "name": "Grenzo, Havoc Raiser",
-        "setCode": "tdc",
-        "collectorNumber": "216",
-        "evaluationDate": "2026-11-26"
-      },
-      {
-        "name": "Slurrk, All-Ingesting",
-        "setCode": "moc",
-        "collectorNumber": "312",
-        "evaluationDate": "2026-11-26"
-      },
-      {
-        "name": "Bottle-Cap Blast",
-        "setCode": "pip",
-        "collectorNumber": "55",
-        "evaluationDate": "2026-11-26"
-      },
-      {
-        "name": "Krark, the Thumbless",
-        "setCode": "plst",
-        "collectorNumber": "CMR-189",
-        "evaluationDate": "2026-11-26"
-      },
-      {
-        "name": "Temple of Abandon",
-        "setCode": "blc",
-        "collectorNumber": "338",
-        "evaluationDate": "2026-11-26"
+        "name": "Woe Strider",
+        "setCode": "soc",
+        "collectorNumber": "231",
+        "evaluationDate": "2026-11-30"
       }
     ],
     "predictionsResolved": [],
