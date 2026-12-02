@@ -22,8 +22,8 @@ const navigation: SiteItem[] = [
   },
   {
     type: 'group',
-    id: 'build',
-    label: 'Build',
+    id: 'upgrade',
+    label: 'Upgrade',
     links: [
       { href: '/precon-studio', label: 'Precon Studio' },
       { href: '/deck-workshop', label: 'Build & check a deck' },
@@ -44,8 +44,8 @@ const navigation: SiteItem[] = [
   },
   {
     type: 'group',
-    id: 'markets',
-    label: 'Research',
+    id: 'market',
+    label: 'Market',
     links: [
       { href: '/market-desk', label: 'Market Desk index' },
 	      { href: '/movers', label: 'Current movers' },

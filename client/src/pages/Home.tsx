@@ -519,6 +519,17 @@ export default function Home() {
       </header>
 
       <main className="container py-6 sm:py-10">
+        <section className="mb-8 border-2 border-border bg-card" aria-labelledby="active-missions-heading">
+          <div className="flex flex-wrap items-center justify-between gap-3 border-b border-border bg-primary/5 px-4 py-3 sm:px-5">
+            <div><p className="font-mono text-[10px] font-black uppercase tracking-[0.18em] text-primary">Start here</p><h2 id="active-missions-heading" className="mt-1 text-lg font-black uppercase tracking-tight">Active missions</h2></div>
+            <a href="/precon-studio" className="inline-flex min-h-9 items-center border border-primary bg-primary px-3 py-2 font-mono text-[10px] font-black uppercase tracking-wider text-primary-foreground hover:opacity-90">Open Studio <ArrowRight className="ml-1 h-3 w-3" /></a>
+          </div>
+          <div className="grid gap-px bg-border sm:grid-cols-3">
+            <a href="/precon-portfolio" className="bg-card p-4 hover:bg-primary/5"><p className="font-mono text-[9px] font-black uppercase tracking-wider text-emerald-700 dark:text-emerald-300">Collect · in progress</p><h3 className="mt-2 font-black">Finish the next precon transfer</h3><p className="mt-1 text-xs text-muted-foreground">See reservations, missing cards, and the next physical move in one place.</p></a>
+            <a href="/precon-studio" className="bg-card p-4 hover:bg-primary/5"><p className="font-mono text-[9px] font-black uppercase tracking-wider text-primary">Upgrade · ready</p><h3 className="mt-2 font-black">Tune a deck from owned cards</h3><p className="mt-1 text-xs text-muted-foreground">Start from an exact precon list before considering new purchases.</p></a>
+            <a href="/market-desk" className="bg-card p-4 hover:bg-primary/5"><p className="font-mono text-[9px] font-black uppercase tracking-wider text-amber-700 dark:text-amber-300">Market · review</p><h3 className="mt-2 font-black">Review confirmed signals</h3><p className="mt-1 text-xs text-muted-foreground">Keep observed, speculative, and actionable evidence visibly separate.</p></a>
+          </div>
+        </section>
         <div className="mb-6 flex flex-wrap items-center justify-between gap-3 border-b-2 border-border pb-4">
           <div>
             <p className="font-mono text-[10px] font-black uppercase tracking-[0.18em] text-primary">

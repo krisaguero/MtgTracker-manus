@@ -3,6 +3,7 @@ import { TooltipProvider } from '@/components/ui/tooltip';
 import { Route, Switch, useLocation } from 'wouter';
 import ErrorBoundary from './components/ErrorBoundary';
 import { InternalPageNav } from './components/InternalPageNav';
+import { WorkspaceContextBar } from './components/WorkspaceContextBar';
 import { SiteFooter } from './components/SiteFooter';
 import { ThemeProvider } from './contexts/ThemeContext';
 import { PwaInstallBanner } from '@/components/PwaInstallBanner';
@@ -215,6 +216,7 @@ function App() {
         <TooltipProvider>
           <Toaster />
           <InternalPageNav />
+          <WorkspaceContextBar />
           <RouteScrollReset />
           <Router />
           <SiteFooter />

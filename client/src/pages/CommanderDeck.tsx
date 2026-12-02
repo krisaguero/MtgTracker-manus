@@ -49,6 +49,7 @@ import {
 } from "@/lib/localSavedDecks";
 import { LOCAL_WORKSPACE_CHANGED_EVENT } from "@/lib/localWorkspace";
 import { toggleOwnedPrecon } from "@/lib/preconInventory";
+import { DeckWorkflowStrip } from "@/components/DeckWorkflowStrip";
 
 const GROUPS = [
   {
@@ -307,6 +308,7 @@ export default function CommanderDeck() {
 
   return (
     <div className="min-h-screen bg-background text-foreground pb-20">
+      <DeckWorkflowStrip deckName={data.name} marketNote={marketContext.totalHighlightedCards > 0 ? "Market context linked" : undefined} />
       <div className="border-b border-border bg-card">
         <div className="container py-6 sm:py-8">
           <div className="flex flex-wrap items-center justify-between gap-4">
