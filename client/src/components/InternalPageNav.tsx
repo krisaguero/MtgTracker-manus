@@ -61,6 +61,8 @@ const navigation: SiteItem[] = [
     label: 'More',
     links: [
       { href: '/battle-box', label: 'Battle Box' },
+		{ type: 'link', href: '/blog/star-trek-mtg-zero-cut-battle-box-commander-guide', label: 'Star Trek Battle Box Guide' },
+		{ type: 'link', href: '/star-trek-campaign-box', label: 'Star Trek Campaign Box' },
       { href: '/brawl-box', label: 'Brawlternatives' },
       { href: '/deck-gallery/wip', label: 'WIP & offbeat decks' },
       { href: '/deck-gallery/robogles', label: 'Robert “Robogles” showcase' },
