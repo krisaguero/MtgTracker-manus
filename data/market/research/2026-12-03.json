@@ -1,0 +1,1055 @@
+{
+  "id": "2026-12-03-constructed-format-watch",
+  "dateKey": "2026-12-03",
+  "slug": "constructed-format-watch",
+  "title": "Constructed Format Watch · 2026-12-03",
+  "label": "Constructed Format Watch",
+  "kind": "topic-expansion",
+  "dataWindow": "Most recent verified daily snapshot; compare against the prior saved observation.",
+  "selectionMode": "fallback-top-movers",
+  "selectionNote": "Topic filter returned zero cards; populated from the strongest non-zero movers in the full snapshot.",
+  "generatedAt": "2026-12-03T08:00:00.000Z",
+  "summary": "Constructed Format Watch · 2026-12-03. The generated screen contains 12511 priced signals, with 4870 positive moves in the current snapshot. Today’s lens is tournament adoption, format legality, archetype repetition, and rotation or metagame risk. The topic filter returned no cards, so this post falls back to the strongest non-zero movers across the full snapshot. The leading screened name is Stoneshock Giant (C15) at $0.25 and +2400.0%. This is a research queue, not confirmed transaction demand; source coverage, completed sales, format adoption, and reprint risk still require review.",
+  "body": [
+    "Constructed Format Watch · 2026-12-03. The generated screen contains 12511 priced signals, with 4870 positive moves in the current snapshot. Today’s lens is tournament adoption, format legality, archetype repetition, and rotation or metagame risk. The topic filter returned no cards, so this post falls back to the strongest non-zero movers across the full snapshot. The leading screened name is Stoneshock Giant (C15) at $0.25 and +2400.0%. This is a research queue, not confirmed transaction demand; source coverage, completed sales, format adoption, and reprint risk still require review.",
+    "Historical context: the local mover ledger currently retains 21 daily observations. Repeated movement should be checked against exact printing identity and liquidity before being called a streak. The feed labels snapshot-derived ideas as Developing or Unverified rather than financial advice.",
+    "Purchase discipline: compare targeted singles or a verified sealed precon opportunity against random booster or gift-box spending. If a dip, sale volume, or catalyst cannot be verified, the correct action is to watch rather than chase."
+  ],
+  "cards": [
+    {
+      "rank": 1,
+      "name": "Stoneshock Giant",
+      "setCode": "c15",
+      "setName": "C15",
+      "collectorNumber": "165",
+      "currentUsd": 0.25,
+      "previousUsd": 0.01,
+      "percentChange": 2400,
+      "category": "penny-risers",
+      "sourceCount": 2,
+      "confidence": "Developing",
+      "action": "MONITOR",
+      "thesis": "Commander decklist; rose 2400.0% since the prior saved observation across 2 available price sources.",
+      "risk": "Thin-listing or reversal risk; do not treat velocity alone as durable demand.",
+      "verifiedAt": "2026-12-03T03:12:15.482Z",
+      "prediction": {
+        "horizonDays": 14,
+        "expectedDirection": "UP",
+        "projectedPctRange": [
+          8,
+          24
+        ],
+        "model": "granular-v2 momentum bands; not a verified AI forecast",
+        "rangeFormula": "14-day range selected by direction and absolute observed momentum: <1%, 1–3%, 3–5%, 5–8%, 8–12%, 12–20%, 20–30%, or ≥30%",
+        "confidence": "Developing",
+        "openedAt": "2026-12-03",
+        "evaluationDate": "2026-12-17"
+      }
+    },
+    {
+      "rank": 2,
+      "name": "Piper Wright, Publick Reporter",
+      "setCode": "pip",
+      "setName": "PIP",
+      "collectorNumber": "36",
+      "currentUsd": 1.6,
+      "previousUsd": 0.36,
+      "percentChange": 344.44,
+      "category": "penny-risers",
+      "sourceCount": 2,
+      "confidence": "Developing",
+      "action": "MONITOR",
+      "thesis": "Commander decklist; rose 344.4% since the prior saved observation across 2 available price sources.",
+      "risk": "Thin-listing or reversal risk; do not treat velocity alone as durable demand.",
+      "verifiedAt": "2026-12-03T03:12:15.482Z",
+      "prediction": {
+        "horizonDays": 14,
+        "expectedDirection": "UP",
+        "projectedPctRange": [
+          8,
+          24
+        ],
+        "model": "granular-v2 momentum bands; not a verified AI forecast",
+        "rangeFormula": "14-day range selected by direction and absolute observed momentum: <1%, 1–3%, 3–5%, 5–8%, 8–12%, 12–20%, 20–30%, or ≥30%",
+        "confidence": "Developing",
+        "openedAt": "2026-12-03",
+        "evaluationDate": "2026-12-17"
+      }
+    },
+    {
+      "rank": 3,
+      "name": "Skyward Eye Prophets",
+      "setCode": "cma",
+      "setName": "CMA",
+      "collectorNumber": "193",
+      "currentUsd": 0.28,
+      "previousUsd": 0.07,
+      "percentChange": 300,
+      "category": "penny-risers",
+      "sourceCount": 2,
+      "confidence": "Developing",
+      "action": "MONITOR",
+      "thesis": "Commander decklist; rose 300.0% since the prior saved observation across 2 available price sources.",
+      "risk": "Thin-listing or reversal risk; do not treat velocity alone as durable demand.",
+      "verifiedAt": "2026-12-03T03:12:15.482Z",
+      "prediction": {
+        "horizonDays": 14,
+        "expectedDirection": "UP",
+        "projectedPctRange": [
+          8,
+          24
+        ],
+        "model": "granular-v2 momentum bands; not a verified AI forecast",
+        "rangeFormula": "14-day range selected by direction and absolute observed momentum: <1%, 1–3%, 3–5%, 5–8%, 8–12%, 12–20%, 20–30%, or ≥30%",
+        "confidence": "Developing",
+        "openedAt": "2026-12-03",
+        "evaluationDate": "2026-12-17"
+      }
+    },
+    {
+      "rank": 4,
+      "name": "Organic Extinction",
+      "setCode": "nec",
+      "setName": "NEC",
+      "collectorNumber": "8",
+      "currentUsd": 2.33,
+      "previousUsd": 0.62,
+      "percentChange": 275.81,
+      "category": "commander-picks",
+      "sourceCount": 2,
+      "confidence": "Developing",
+      "action": "DO_NOT_CHASE",
+      "thesis": "Commander decklist; rose 275.8% since the prior saved observation across 2 available price sources.",
+      "risk": "Thin-listing or reversal risk; do not treat velocity alone as durable demand.",
+      "verifiedAt": "2026-12-03T03:12:15.482Z",
+      "prediction": {
+        "horizonDays": 14,
+        "expectedDirection": "UP",
+        "projectedPctRange": [
+          8,
+          24
+        ],
+        "model": "granular-v2 momentum bands; not a verified AI forecast",
+        "rangeFormula": "14-day range selected by direction and absolute observed momentum: <1%, 1–3%, 3–5%, 5–8%, 8–12%, 12–20%, 20–30%, or ≥30%",
+        "confidence": "Developing",
+        "openedAt": "2026-12-03",
+        "evaluationDate": "2026-12-17"
+      }
+    },
+    {
+      "rank": 5,
+      "name": "Temple of Malice",
+      "setCode": "pip",
+      "setName": "PIP",
+      "collectorNumber": "307",
+      "currentUsd": 1.23,
+      "previousUsd": 0.33,
+      "percentChange": 272.73,
+      "category": "penny-risers",
+      "sourceCount": 2,
+      "confidence": "Developing",
+      "action": "MONITOR",
+      "thesis": "Commander decklist; rose 272.7% since the prior saved observation across 2 available price sources.",
+      "risk": "Thin-listing or reversal risk; do not treat velocity alone as durable demand.",
+      "verifiedAt": "2026-12-03T03:12:15.482Z",
+      "prediction": {
+        "horizonDays": 14,
+        "expectedDirection": "UP",
+        "projectedPctRange": [
+          8,
+          24
+        ],
+        "model": "granular-v2 momentum bands; not a verified AI forecast",
+        "rangeFormula": "14-day range selected by direction and absolute observed momentum: <1%, 1–3%, 3–5%, 5–8%, 8–12%, 12–20%, 20–30%, or ≥30%",
+        "confidence": "Developing",
+        "openedAt": "2026-12-03",
+        "evaluationDate": "2026-12-17"
+      }
+    },
+    {
+      "rank": 6,
+      "name": "Verdant Force",
+      "setCode": "scd",
+      "setName": "SCD",
+      "collectorNumber": "214",
+      "currentUsd": 0.73,
+      "previousUsd": 0.23,
+      "percentChange": 217.39,
+      "category": "penny-risers",
+      "sourceCount": 2,
+      "confidence": "Developing",
+      "action": "MONITOR",
+      "thesis": "Commander decklist; rose 217.4% since the prior saved observation across 2 available price sources.",
+      "risk": "Thin-listing or reversal risk; do not treat velocity alone as durable demand.",
+      "verifiedAt": "2026-12-03T03:12:15.482Z",
+      "prediction": {
+        "horizonDays": 14,
+        "expectedDirection": "UP",
+        "projectedPctRange": [
+          8,
+          24
+        ],
+        "model": "granular-v2 momentum bands; not a verified AI forecast",
+        "rangeFormula": "14-day range selected by direction and absolute observed momentum: <1%, 1–3%, 3–5%, 5–8%, 8–12%, 12–20%, 20–30%, or ≥30%",
+        "confidence": "Developing",
+        "openedAt": "2026-12-03",
+        "evaluationDate": "2026-12-17"
+      }
+    },
+    {
+      "rank": 7,
+      "name": "Evolving Wilds",
+      "setCode": "afr",
+      "setName": "AFR",
+      "collectorNumber": "256",
+      "currentUsd": 0.25,
+      "previousUsd": 0.08,
+      "percentChange": 212.5,
+      "category": "penny-risers",
+      "sourceCount": 2,
+      "confidence": "Developing",
+      "action": "MONITOR",
+      "thesis": "Commander decklist; rose 212.5% since the prior saved observation across 2 available price sources.",
+      "risk": "Thin-listing or reversal risk; do not treat velocity alone as durable demand.",
+      "verifiedAt": "2026-12-03T03:12:15.482Z",
+      "prediction": {
+        "horizonDays": 14,
+        "expectedDirection": "UP",
+        "projectedPctRange": [
+          8,
+          24
+        ],
+        "model": "granular-v2 momentum bands; not a verified AI forecast",
+        "rangeFormula": "14-day range selected by direction and absolute observed momentum: <1%, 1–3%, 3–5%, 5–8%, 8–12%, 12–20%, 20–30%, or ≥30%",
+        "confidence": "Developing",
+        "openedAt": "2026-12-03",
+        "evaluationDate": "2026-12-17"
+      }
+    },
+    {
+      "rank": 8,
+      "name": "Roiling Regrowth",
+      "setCode": "eoc",
+      "setName": "EOC",
+      "collectorNumber": "105",
+      "currentUsd": 0.96,
+      "previousUsd": 0.31,
+      "percentChange": 209.68,
+      "category": "penny-risers",
+      "sourceCount": 2,
+      "confidence": "Developing",
+      "action": "MONITOR",
+      "thesis": "Commander decklist; rose 209.7% since the prior saved observation across 2 available price sources.",
+      "risk": "Thin-listing or reversal risk; do not treat velocity alone as durable demand.",
+      "verifiedAt": "2026-12-03T03:12:15.482Z",
+      "prediction": {
+        "horizonDays": 14,
+        "expectedDirection": "UP",
+        "projectedPctRange": [
+          8,
+          24
+        ],
+        "model": "granular-v2 momentum bands; not a verified AI forecast",
+        "rangeFormula": "14-day range selected by direction and absolute observed momentum: <1%, 1–3%, 3–5%, 5–8%, 8–12%, 12–20%, 20–30%, or ≥30%",
+        "confidence": "Developing",
+        "openedAt": "2026-12-03",
+        "evaluationDate": "2026-12-17"
+      }
+    },
+    {
+      "rank": 9,
+      "name": "Mind Stone",
+      "setCode": "dsc",
+      "setName": "DSC",
+      "collectorNumber": "248",
+      "currentUsd": 1.02,
+      "previousUsd": 0.34,
+      "percentChange": 200,
+      "category": "penny-risers",
+      "sourceCount": 2,
+      "confidence": "Developing",
+      "action": "MONITOR",
+      "thesis": "Commander decklist; rose 200.0% since the prior saved observation across 2 available price sources.",
+      "risk": "Thin-listing or reversal risk; do not treat velocity alone as durable demand.",
+      "verifiedAt": "2026-12-03T03:12:15.482Z",
+      "prediction": {
+        "horizonDays": 14,
+        "expectedDirection": "UP",
+        "projectedPctRange": [
+          8,
+          24
+        ],
+        "model": "granular-v2 momentum bands; not a verified AI forecast",
+        "rangeFormula": "14-day range selected by direction and absolute observed momentum: <1%, 1–3%, 3–5%, 5–8%, 8–12%, 12–20%, 20–30%, or ≥30%",
+        "confidence": "Developing",
+        "openedAt": "2026-12-03",
+        "evaluationDate": "2026-12-17"
+      }
+    },
+    {
+      "rank": 10,
+      "name": "Rakdos Charm",
+      "setCode": "scd",
+      "setName": "SCD",
+      "collectorNumber": "239",
+      "currentUsd": 1.82,
+      "previousUsd": 0.62,
+      "percentChange": 193.55,
+      "category": "penny-risers",
+      "sourceCount": 2,
+      "confidence": "Developing",
+      "action": "MONITOR",
+      "thesis": "Commander decklist; rose 193.6% since the prior saved observation across 2 available price sources.",
+      "risk": "Thin-listing or reversal risk; do not treat velocity alone as durable demand.",
+      "verifiedAt": "2026-12-03T03:12:15.482Z",
+      "prediction": {
+        "horizonDays": 14,
+        "expectedDirection": "UP",
+        "projectedPctRange": [
+          8,
+          24
+        ],
+        "model": "granular-v2 momentum bands; not a verified AI forecast",
+        "rangeFormula": "14-day range selected by direction and absolute observed momentum: <1%, 1–3%, 3–5%, 5–8%, 8–12%, 12–20%, 20–30%, or ≥30%",
+        "confidence": "Developing",
+        "openedAt": "2026-12-03",
+        "evaluationDate": "2026-12-17"
+      }
+    },
+    {
+      "rank": 11,
+      "name": "ED-E, Lonesome Eyebot",
+      "setCode": "pip",
+      "setName": "PIP",
+      "collectorNumber": "131",
+      "currentUsd": 1.09,
+      "previousUsd": 0.38,
+      "percentChange": 186.84,
+      "category": "penny-risers",
+      "sourceCount": 2,
+      "confidence": "Developing",
+      "action": "MONITOR",
+      "thesis": "Commander decklist; rose 186.8% since the prior saved observation across 2 available price sources.",
+      "risk": "Thin-listing or reversal risk; do not treat velocity alone as durable demand.",
+      "verifiedAt": "2026-12-03T03:12:15.482Z",
+      "prediction": {
+        "horizonDays": 14,
+        "expectedDirection": "UP",
+        "projectedPctRange": [
+          8,
+          24
+        ],
+        "model": "granular-v2 momentum bands; not a verified AI forecast",
+        "rangeFormula": "14-day range selected by direction and absolute observed momentum: <1%, 1–3%, 3–5%, 5–8%, 8–12%, 12–20%, 20–30%, or ≥30%",
+        "confidence": "Developing",
+        "openedAt": "2026-12-03",
+        "evaluationDate": "2026-12-17"
+      }
+    },
+    {
+      "rank": 12,
+      "name": "Exotic Orchard",
+      "setCode": "dsc",
+      "setName": "DSC",
+      "collectorNumber": "275",
+      "currentUsd": 0.6,
+      "previousUsd": 0.21,
+      "percentChange": 185.71,
+      "category": "penny-risers",
+      "sourceCount": 2,
+      "confidence": "Developing",
+      "action": "MONITOR",
+      "thesis": "Commander decklist; rose 185.7% since the prior saved observation across 2 available price sources.",
+      "risk": "Thin-listing or reversal risk; do not treat velocity alone as durable demand.",
+      "verifiedAt": "2026-12-03T03:12:15.482Z",
+      "prediction": {
+        "horizonDays": 14,
+        "expectedDirection": "UP",
+        "projectedPctRange": [
+          8,
+          24
+        ],
+        "model": "granular-v2 momentum bands; not a verified AI forecast",
+        "rangeFormula": "14-day range selected by direction and absolute observed momentum: <1%, 1–3%, 3–5%, 5–8%, 8–12%, 12–20%, 20–30%, or ≥30%",
+        "confidence": "Developing",
+        "openedAt": "2026-12-03",
+        "evaluationDate": "2026-12-17"
+      }
+    },
+    {
+      "rank": 13,
+      "name": "Holdout Settlement",
+      "setCode": "scd",
+      "setName": "SCD",
+      "collectorNumber": "305",
+      "currentUsd": 0.68,
+      "previousUsd": 0.24,
+      "percentChange": 183.33,
+      "category": "penny-risers",
+      "sourceCount": 2,
+      "confidence": "Developing",
+      "action": "MONITOR",
+      "thesis": "Commander decklist; rose 183.3% since the prior saved observation across 2 available price sources.",
+      "risk": "Thin-listing or reversal risk; do not treat velocity alone as durable demand.",
+      "verifiedAt": "2026-12-03T03:12:15.482Z",
+      "prediction": {
+        "horizonDays": 14,
+        "expectedDirection": "UP",
+        "projectedPctRange": [
+          8,
+          24
+        ],
+        "model": "granular-v2 momentum bands; not a verified AI forecast",
+        "rangeFormula": "14-day range selected by direction and absolute observed momentum: <1%, 1–3%, 3–5%, 5–8%, 8–12%, 12–20%, 20–30%, or ≥30%",
+        "confidence": "Developing",
+        "openedAt": "2026-12-03",
+        "evaluationDate": "2026-12-17"
+      }
+    },
+    {
+      "rank": 14,
+      "name": "Abomination of Llanowar",
+      "setCode": "khc",
+      "setName": "KHC",
+      "collectorNumber": "81",
+      "currentUsd": 2.01,
+      "previousUsd": 0.74,
+      "percentChange": 171.62,
+      "category": "commander-picks",
+      "sourceCount": 2,
+      "confidence": "Developing",
+      "action": "DO_NOT_CHASE",
+      "thesis": "Commander decklist; rose 171.6% since the prior saved observation across 2 available price sources.",
+      "risk": "Thin-listing or reversal risk; do not treat velocity alone as durable demand.",
+      "verifiedAt": "2026-12-03T03:12:15.482Z",
+      "prediction": {
+        "horizonDays": 14,
+        "expectedDirection": "UP",
+        "projectedPctRange": [
+          8,
+          24
+        ],
+        "model": "granular-v2 momentum bands; not a verified AI forecast",
+        "rangeFormula": "14-day range selected by direction and absolute observed momentum: <1%, 1–3%, 3–5%, 5–8%, 8–12%, 12–20%, 20–30%, or ≥30%",
+        "confidence": "Developing",
+        "openedAt": "2026-12-03",
+        "evaluationDate": "2026-12-17"
+      }
+    },
+    {
+      "rank": 15,
+      "name": "Stoneshock Giant",
+      "setCode": "cm2",
+      "setName": "CM2",
+      "collectorNumber": "120",
+      "currentUsd": 0.35,
+      "previousUsd": 0.13,
+      "percentChange": 169.23,
+      "category": "penny-risers",
+      "sourceCount": 1,
+      "confidence": "Unverified",
+      "action": "MONITOR",
+      "thesis": "Commander decklist; rose 169.2% since the prior saved observation across 1 available price source.",
+      "risk": "Thin-listing or reversal risk; do not treat velocity alone as durable demand.",
+      "verifiedAt": "2026-12-03T03:12:15.482Z",
+      "prediction": {
+        "horizonDays": 14,
+        "expectedDirection": "UP",
+        "projectedPctRange": [
+          8,
+          24
+        ],
+        "model": "granular-v2 momentum bands; not a verified AI forecast",
+        "rangeFormula": "14-day range selected by direction and absolute observed momentum: <1%, 1–3%, 3–5%, 5–8%, 8–12%, 12–20%, 20–30%, or ≥30%",
+        "confidence": "Unverified",
+        "openedAt": "2026-12-03",
+        "evaluationDate": "2026-12-17"
+      }
+    },
+    {
+      "rank": 16,
+      "name": "Skycat Sovereign",
+      "setCode": "scd",
+      "setName": "SCD",
+      "collectorNumber": "243",
+      "currentUsd": 0.65,
+      "previousUsd": 0.25,
+      "percentChange": 160,
+      "category": "penny-risers",
+      "sourceCount": 2,
+      "confidence": "Developing",
+      "action": "MONITOR",
+      "thesis": "Commander decklist; rose 160.0% since the prior saved observation across 2 available price sources.",
+      "risk": "Thin-listing or reversal risk; do not treat velocity alone as durable demand.",
+      "verifiedAt": "2026-12-03T03:12:15.482Z",
+      "prediction": {
+        "horizonDays": 14,
+        "expectedDirection": "UP",
+        "projectedPctRange": [
+          8,
+          24
+        ],
+        "model": "granular-v2 momentum bands; not a verified AI forecast",
+        "rangeFormula": "14-day range selected by direction and absolute observed momentum: <1%, 1–3%, 3–5%, 5–8%, 8–12%, 12–20%, 20–30%, or ≥30%",
+        "confidence": "Developing",
+        "openedAt": "2026-12-03",
+        "evaluationDate": "2026-12-17"
+      }
+    },
+    {
+      "rank": 17,
+      "name": "Arcane Signet",
+      "setCode": "msc",
+      "setName": "MSC",
+      "collectorNumber": "193",
+      "currentUsd": 1.09,
+      "previousUsd": 0.42,
+      "percentChange": 159.52,
+      "category": "penny-risers",
+      "sourceCount": 2,
+      "confidence": "Developing",
+      "action": "MONITOR",
+      "thesis": "Commander decklist; rose 159.5% since the prior saved observation across 2 available price sources.",
+      "risk": "Thin-listing or reversal risk; do not treat velocity alone as durable demand.",
+      "verifiedAt": "2026-12-03T03:12:15.482Z",
+      "prediction": {
+        "horizonDays": 14,
+        "expectedDirection": "UP",
+        "projectedPctRange": [
+          8,
+          24
+        ],
+        "model": "granular-v2 momentum bands; not a verified AI forecast",
+        "rangeFormula": "14-day range selected by direction and absolute observed momentum: <1%, 1–3%, 3–5%, 5–8%, 8–12%, 12–20%, 20–30%, or ≥30%",
+        "confidence": "Developing",
+        "openedAt": "2026-12-03",
+        "evaluationDate": "2026-12-17"
+      }
+    },
+    {
+      "rank": 18,
+      "name": "Plaguecrafter",
+      "setCode": "c19",
+      "setName": "C19",
+      "collectorNumber": "126",
+      "currentUsd": 1.38,
+      "previousUsd": 0.54,
+      "percentChange": 155.56,
+      "category": "penny-risers",
+      "sourceCount": 2,
+      "confidence": "Developing",
+      "action": "MONITOR",
+      "thesis": "Commander decklist; rose 155.6% since the prior saved observation across 2 available price sources.",
+      "risk": "Thin-listing or reversal risk; do not treat velocity alone as durable demand.",
+      "verifiedAt": "2026-12-03T03:12:15.482Z",
+      "prediction": {
+        "horizonDays": 14,
+        "expectedDirection": "UP",
+        "projectedPctRange": [
+          8,
+          24
+        ],
+        "model": "granular-v2 momentum bands; not a verified AI forecast",
+        "rangeFormula": "14-day range selected by direction and absolute observed momentum: <1%, 1–3%, 3–5%, 5–8%, 8–12%, 12–20%, 20–30%, or ≥30%",
+        "confidence": "Developing",
+        "openedAt": "2026-12-03",
+        "evaluationDate": "2026-12-17"
+      }
+    },
+    {
+      "rank": 19,
+      "name": "Arcane Signet",
+      "setCode": "msc",
+      "setName": "MSC",
+      "collectorNumber": "191",
+      "currentUsd": 1.04,
+      "previousUsd": 0.41,
+      "percentChange": 153.66,
+      "category": "penny-risers",
+      "sourceCount": 2,
+      "confidence": "Developing",
+      "action": "MONITOR",
+      "thesis": "Commander decklist; rose 153.7% since the prior saved observation across 2 available price sources.",
+      "risk": "Thin-listing or reversal risk; do not treat velocity alone as durable demand.",
+      "verifiedAt": "2026-12-03T03:12:15.482Z",
+      "prediction": {
+        "horizonDays": 14,
+        "expectedDirection": "UP",
+        "projectedPctRange": [
+          8,
+          24
+        ],
+        "model": "granular-v2 momentum bands; not a verified AI forecast",
+        "rangeFormula": "14-day range selected by direction and absolute observed momentum: <1%, 1–3%, 3–5%, 5–8%, 8–12%, 12–20%, 20–30%, or ≥30%",
+        "confidence": "Developing",
+        "openedAt": "2026-12-03",
+        "evaluationDate": "2026-12-17"
+      }
+    },
+    {
+      "rank": 20,
+      "name": "Swamp",
+      "setCode": "eoe",
+      "setName": "EOE",
+      "collectorNumber": "271",
+      "currentUsd": 0.38,
+      "previousUsd": 0.15,
+      "percentChange": 153.33,
+      "category": "penny-risers",
+      "sourceCount": 2,
+      "confidence": "Developing",
+      "action": "MONITOR",
+      "thesis": "Commander decklist; rose 153.3% since the prior saved observation across 2 available price sources.",
+      "risk": "Thin-listing or reversal risk; do not treat velocity alone as durable demand.",
+      "verifiedAt": "2026-12-03T03:12:15.482Z",
+      "prediction": {
+        "horizonDays": 14,
+        "expectedDirection": "UP",
+        "projectedPctRange": [
+          8,
+          24
+        ],
+        "model": "granular-v2 momentum bands; not a verified AI forecast",
+        "rangeFormula": "14-day range selected by direction and absolute observed momentum: <1%, 1–3%, 3–5%, 5–8%, 8–12%, 12–20%, 20–30%, or ≥30%",
+        "confidence": "Developing",
+        "openedAt": "2026-12-03",
+        "evaluationDate": "2026-12-17"
+      }
+    },
+    {
+      "rank": 21,
+      "name": "Deepglow Skate",
+      "setCode": "eoc",
+      "setName": "EOC",
+      "collectorNumber": "70",
+      "currentUsd": 0.91,
+      "previousUsd": 0.37,
+      "percentChange": 145.95,
+      "category": "penny-risers",
+      "sourceCount": 2,
+      "confidence": "Developing",
+      "action": "MONITOR",
+      "thesis": "Commander decklist; rose 145.9% since the prior saved observation across 2 available price sources.",
+      "risk": "Thin-listing or reversal risk; do not treat velocity alone as durable demand.",
+      "verifiedAt": "2026-12-03T03:12:15.482Z",
+      "prediction": {
+        "horizonDays": 14,
+        "expectedDirection": "UP",
+        "projectedPctRange": [
+          8,
+          24
+        ],
+        "model": "granular-v2 momentum bands; not a verified AI forecast",
+        "rangeFormula": "14-day range selected by direction and absolute observed momentum: <1%, 1–3%, 3–5%, 5–8%, 8–12%, 12–20%, 20–30%, or ≥30%",
+        "confidence": "Developing",
+        "openedAt": "2026-12-03",
+        "evaluationDate": "2026-12-17"
+      }
+    },
+    {
+      "rank": 22,
+      "name": "Dispatch",
+      "setCode": "pip",
+      "setName": "PIP",
+      "collectorNumber": "159",
+      "currentUsd": 1.4,
+      "previousUsd": 0.57,
+      "percentChange": 145.61,
+      "category": "penny-risers",
+      "sourceCount": 2,
+      "confidence": "Developing",
+      "action": "MONITOR",
+      "thesis": "Commander decklist; rose 145.6% since the prior saved observation across 2 available price sources.",
+      "risk": "Thin-listing or reversal risk; do not treat velocity alone as durable demand.",
+      "verifiedAt": "2026-12-03T03:12:15.482Z",
+      "prediction": {
+        "horizonDays": 14,
+        "expectedDirection": "UP",
+        "projectedPctRange": [
+          8,
+          24
+        ],
+        "model": "granular-v2 momentum bands; not a verified AI forecast",
+        "rangeFormula": "14-day range selected by direction and absolute observed momentum: <1%, 1–3%, 3–5%, 5–8%, 8–12%, 12–20%, 20–30%, or ≥30%",
+        "confidence": "Developing",
+        "openedAt": "2026-12-03",
+        "evaluationDate": "2026-12-17"
+      }
+    },
+    {
+      "rank": 23,
+      "name": "Star Whale",
+      "setCode": "who",
+      "setName": "WHO",
+      "collectorNumber": "55",
+      "currentUsd": 5.9,
+      "previousUsd": 2.48,
+      "percentChange": 137.9,
+      "category": "commander-picks",
+      "sourceCount": 2,
+      "confidence": "Developing",
+      "action": "DO_NOT_CHASE",
+      "thesis": "Commander decklist; rose 137.9% since the prior saved observation across 2 available price sources.",
+      "risk": "Thin-listing or reversal risk; do not treat velocity alone as durable demand.",
+      "verifiedAt": "2026-12-03T03:12:15.482Z",
+      "prediction": {
+        "horizonDays": 14,
+        "expectedDirection": "UP",
+        "projectedPctRange": [
+          8,
+          24
+        ],
+        "model": "granular-v2 momentum bands; not a verified AI forecast",
+        "rangeFormula": "14-day range selected by direction and absolute observed momentum: <1%, 1–3%, 3–5%, 5–8%, 8–12%, 12–20%, 20–30%, or ≥30%",
+        "confidence": "Developing",
+        "openedAt": "2026-12-03",
+        "evaluationDate": "2026-12-17"
+      }
+    },
+    {
+      "rank": 24,
+      "name": "Dispatch",
+      "setCode": "msc",
+      "setName": "MSC",
+      "collectorNumber": "130",
+      "currentUsd": 0.95,
+      "previousUsd": 0.41,
+      "percentChange": 131.71,
+      "category": "penny-risers",
+      "sourceCount": 2,
+      "confidence": "Developing",
+      "action": "MONITOR",
+      "thesis": "Commander decklist; rose 131.7% since the prior saved observation across 2 available price sources.",
+      "risk": "Thin-listing or reversal risk; do not treat velocity alone as durable demand.",
+      "verifiedAt": "2026-12-03T03:12:15.482Z",
+      "prediction": {
+        "horizonDays": 14,
+        "expectedDirection": "UP",
+        "projectedPctRange": [
+          8,
+          24
+        ],
+        "model": "granular-v2 momentum bands; not a verified AI forecast",
+        "rangeFormula": "14-day range selected by direction and absolute observed momentum: <1%, 1–3%, 3–5%, 5–8%, 8–12%, 12–20%, 20–30%, or ≥30%",
+        "confidence": "Developing",
+        "openedAt": "2026-12-03",
+        "evaluationDate": "2026-12-17"
+      }
+    },
+    {
+      "rank": 25,
+      "name": "Reckless Fireweaver",
+      "setCode": "drc",
+      "setName": "DRC",
+      "collectorNumber": "106",
+      "currentUsd": 1.04,
+      "previousUsd": 0.45,
+      "percentChange": 131.11,
+      "category": "penny-risers",
+      "sourceCount": 2,
+      "confidence": "Developing",
+      "action": "MONITOR",
+      "thesis": "Commander decklist; rose 131.1% since the prior saved observation across 2 available price sources.",
+      "risk": "Thin-listing or reversal risk; do not treat velocity alone as durable demand.",
+      "verifiedAt": "2026-12-03T03:12:15.482Z",
+      "prediction": {
+        "horizonDays": 14,
+        "expectedDirection": "UP",
+        "projectedPctRange": [
+          8,
+          24
+        ],
+        "model": "granular-v2 momentum bands; not a verified AI forecast",
+        "rangeFormula": "14-day range selected by direction and absolute observed momentum: <1%, 1–3%, 3–5%, 5–8%, 8–12%, 12–20%, 20–30%, or ≥30%",
+        "confidence": "Developing",
+        "openedAt": "2026-12-03",
+        "evaluationDate": "2026-12-17"
+      }
+    }
+  ],
+  "sources": [
+    "MTGJSON set data",
+    "MTGJSON paper price data",
+    "Scryfall image endpoint"
+  ],
+  "methodology": "Signals compare the current normalized MTGJSON paper price with the prior local daily snapshot. A flat first observation establishes a baseline rather than fabricating movement.",
+  "marketStatus": "Reprint-heavy; Commander-driven",
+  "researchContext": {
+    "pricingDate": "2026-12-03",
+    "dataWindow": "2026-10-16 through 2026-12-03",
+    "executiveSummary": [
+      "12511 exact-printing price observations were screened for 2026-12-03; 4870 rose and 6058 fell in the latest snapshot.",
+      "penny-risers has the strongest latest average movement at +37.39% across 1277 cards.",
+      "156 signals have fewer than two price sources; treat large percentage changes as a research queue, not confirmed demand.",
+      "1437 reprint-floor observations require supply and reprint-risk review before buying.",
+      "Live catalyst, policy, tournament, EDHREC, completed-sale, and retailer evidence must be reviewed separately before a signal is promoted to Confirmed."
+    ],
+    "whatChangedSinceYesterday": {
+      "newSignals": [],
+      "topGainers": [
+        {
+          "name": "Stoneshock Giant",
+          "setCode": "c15",
+          "collectorNumber": "165",
+          "currentUsd": 0.25,
+          "percentChange": 2400,
+          "sourceCount": 2,
+          "category": "penny-risers"
+        },
+        {
+          "name": "Piper Wright, Publick Reporter",
+          "setCode": "pip",
+          "collectorNumber": "36",
+          "currentUsd": 1.6,
+          "percentChange": 344.44,
+          "sourceCount": 2,
+          "category": "penny-risers"
+        },
+        {
+          "name": "Skyward Eye Prophets",
+          "setCode": "cma",
+          "collectorNumber": "193",
+          "currentUsd": 0.28,
+          "percentChange": 300,
+          "sourceCount": 2,
+          "category": "penny-risers"
+        },
+        {
+          "name": "Organic Extinction",
+          "setCode": "nec",
+          "collectorNumber": "8",
+          "currentUsd": 2.33,
+          "percentChange": 275.81,
+          "sourceCount": 2,
+          "category": "commander-picks"
+        },
+        {
+          "name": "Temple of Malice",
+          "setCode": "pip",
+          "collectorNumber": "307",
+          "currentUsd": 1.23,
+          "percentChange": 272.73,
+          "sourceCount": 2,
+          "category": "penny-risers"
+        }
+      ],
+      "topDecliners": [
+        {
+          "name": "Boros Guildmage",
+          "setCode": "cma",
+          "collectorNumber": "199",
+          "currentUsd": 0.05,
+          "percentChange": -87.5,
+          "sourceCount": 2,
+          "category": "reprint-squashes"
+        },
+        {
+          "name": "Plains",
+          "setCode": "cm2",
+          "collectorNumber": "285",
+          "currentUsd": 0.08,
+          "percentChange": -83.67,
+          "sourceCount": 2,
+          "category": "reprint-squashes"
+        },
+        {
+          "name": "Citadel Gate",
+          "setCode": "plst",
+          "collectorNumber": "CLB-349",
+          "currentUsd": 0.27,
+          "percentChange": -80.99,
+          "sourceCount": 2,
+          "category": "reprint-squashes"
+        },
+        {
+          "name": "Nucklavee",
+          "setCode": "cmd",
+          "collectorNumber": "214",
+          "currentUsd": 0.16,
+          "percentChange": -77.14,
+          "sourceCount": 2,
+          "category": "reprint-squashes"
+        },
+        {
+          "name": "Sea Gate",
+          "setCode": "plst",
+          "collectorNumber": "CLB-359",
+          "currentUsd": 0.35,
+          "percentChange": -73.68,
+          "sourceCount": 2,
+          "category": "reprint-squashes"
+        }
+      ],
+      "snapshotWarnings": []
+    },
+    "historicalSignalCheck": {
+      "windowDays": 21,
+      "snapshotsReviewed": 21,
+      "repeatedMovers": [
+        {
+          "name": "Command Tower",
+          "setCode": "cmd",
+          "collectorNumber": "269",
+          "observations": 21,
+          "firstDate": "2026-10-16",
+          "lastDate": "2026-12-03",
+          "totalPctChange": -6.86,
+          "positiveDays": 3,
+          "negativeDays": 2
+        },
+        {
+          "name": "Idol of Oblivion",
+          "setCode": "plst",
+          "collectorNumber": "BLC-277",
+          "observations": 21,
+          "firstDate": "2026-10-16",
+          "lastDate": "2026-12-03",
+          "totalPctChange": 4.61,
+          "positiveDays": 3,
+          "negativeDays": 1
+        },
+        {
+          "name": "Piper Wright, Publick Reporter",
+          "setCode": "pip",
+          "collectorNumber": "36",
+          "observations": 20,
+          "firstDate": "2026-10-20",
+          "lastDate": "2026-12-03",
+          "totalPctChange": 357.14,
+          "positiveDays": 2,
+          "negativeDays": 1
+        },
+        {
+          "name": "Divergent Transformations",
+          "setCode": "c16",
+          "collectorNumber": "17",
+          "observations": 20,
+          "firstDate": "2026-10-20",
+          "lastDate": "2026-12-03",
+          "totalPctChange": 332.68,
+          "positiveDays": 13,
+          "negativeDays": 0
+        },
+        {
+          "name": "Organic Extinction",
+          "setCode": "nec",
+          "collectorNumber": "8",
+          "observations": 20,
+          "firstDate": "2026-10-20",
+          "lastDate": "2026-12-03",
+          "totalPctChange": 331.48,
+          "positiveDays": 12,
+          "negativeDays": 3
+        }
+      ],
+      "predictionsDue": [
+        {
+          "name": "Woe Strider",
+          "setCode": "soc",
+          "collectorNumber": "231",
+          "evaluationDate": "2026-11-20"
+        },
+        {
+          "name": "Nyx Weaver",
+          "setCode": "dsc",
+          "collectorNumber": "226",
+          "evaluationDate": "2026-11-20"
+        },
+        {
+          "name": "Lord of the Forsaken",
+          "setCode": "tdc",
+          "collectorNumber": "186",
+          "evaluationDate": "2026-11-20"
+        },
+        {
+          "name": "Hinterland Harbor",
+          "setCode": "fic",
+          "collectorNumber": "403",
+          "evaluationDate": "2026-11-20"
+        },
+        {
+          "name": "Into the Pit",
+          "setCode": "dsc",
+          "collectorNumber": "20",
+          "evaluationDate": "2026-11-20"
+        },
+        {
+          "name": "Drownyard Temple",
+          "setCode": "dsc",
+          "collectorNumber": "272",
+          "evaluationDate": "2026-11-20"
+        },
+        {
+          "name": "Elvish Skysweeper",
+          "setCode": "cma",
+          "collectorNumber": "104",
+          "evaluationDate": "2026-11-20"
+        },
+        {
+          "name": "Necromantic Selection",
+          "setCode": "tdc",
+          "collectorNumber": "189",
+          "evaluationDate": "2026-11-20"
+        },
+        {
+          "name": "Atsushi, the Blazing Sky",
+          "setCode": "soc",
+          "collectorNumber": "236",
+          "evaluationDate": "2026-11-19"
+        },
+        {
+          "name": "Sunscorch Regent",
+          "setCode": "fic",
+          "collectorNumber": "255",
+          "evaluationDate": "2026-11-19"
+        }
+      ],
+      "predictionsResolved": [],
+      "recurringCatalystsToReview": [
+        "spoilers",
+        "precons",
+        "reprints",
+        "tournament results",
+        "rules and policy",
+        "collector demand"
+      ],
+      "patternWarnings": [
+        "thin listings",
+        "spoiler reversal",
+        "post-release supply",
+        "reprint compression",
+        "low-liquidity premium"
+      ]
+    },
+    "externalResearchQueue": {
+      "status": "pending-live-web-review",
+      "requiredBeforeConfirmed": [
+        "Official Wizards, Magic.gg, Arena, and Commander Rules Committee policy/product checks",
+        "Completed sales, market-price tools, buylist, and multiple-marketplace comparison",
+        "Tournament and deck-data review for Constructed adoption",
+        "EDHREC, Moxfield, Archidekt, and upgrade-list review for Commander demand",
+        "Release, spoiler, reprint, restock, preorder, and rotation review"
+      ],
+      "sourceDiversityTarget": "At least 10 distinct domains when reasonably available; no single source family above 25% of material claims.",
+      "unavailableClaims": "No live-web catalyst or completed-sale claim is invented by this deterministic job."
+    },
+    "confidenceRules": {
+      "Confirmed": "Printing-specific price movement corroborated by reliable market or liquidity evidence.",
+      "Developing": "Real catalyst or deck demand with incomplete broad price/liquidity confirmation.",
+      "Speculative": "Spoiler, social, thin-listing, or anticipated-synergy thesis; not confirmed demand.",
+      "Unverified": "Useful context exists, but live price, volume, or adoption evidence is not confirmed."
+    },
+    "actionGuardrails": {
+      "buyDiscipline": "Prefer targeted singles, portable utility, and verified sealed value over random $50–$60 gift-box purchases.",
+      "dipRule": "Use WAIT_FOR_DIP only when a dip, supply wave, sale volume, or market cooldown is independently visible; otherwise WATCH.",
+      "doNotChase": "Do not promote a thin-listing spike, premium treatment, spoiler premium, or single-source percentage move to a buy call.",
+      "preconDecisions": [
+        "BUY_SEALED",
+        "BUY_SINGLES",
+        "WAIT_FOR_DIP",
+        "SKIP_OR_MONITOR"
+      ]
+    }
+  },
+  "disclaimer": "This is market research and hobby commentary, not financial advice. Verify condition, printing, fees, shipping, and completed sales before transacting."
+}

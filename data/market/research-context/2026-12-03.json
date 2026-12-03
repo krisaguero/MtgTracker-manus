@@ -1,0 +1,328 @@
+{
+  "schemaVersion": 1,
+  "generatedAt": "2026-12-03T03:12:30.980Z",
+  "pricingDate": "2026-12-03",
+  "dataWindow": "2026-10-16 through 2026-12-03",
+  "marketStatus": [
+    "Reprint-heavy",
+    "Commander-driven"
+  ],
+  "signalCount": 12511,
+  "positiveSignals": 4870,
+  "negativeSignals": 6058,
+  "sourceCoverage": {
+    "declaredSources": [
+      "MTGJSON set data",
+      "MTGJSON paper price data",
+      "Scryfall image endpoint"
+    ],
+    "singleSourceSignals": 156,
+    "multiSourceSignals": 12355,
+    "limitation": "Price snapshots are not completed-sale or broad-market volume evidence; single-source and thin-listing moves remain unverified."
+  },
+  "categoryStats": [
+    {
+      "category": "penny-risers",
+      "cards": 1277,
+      "positiveSignals": 1277,
+      "negativeSignals": 0,
+      "averagePctChange": 37.39
+    },
+    {
+      "category": "high-spikes",
+      "cards": 2,
+      "positiveSignals": 2,
+      "negativeSignals": 0,
+      "averagePctChange": 11.23
+    },
+    {
+      "category": "commander-picks",
+      "cards": 9795,
+      "positiveSignals": 3591,
+      "negativeSignals": 4621,
+      "averagePctChange": -0.36
+    },
+    {
+      "category": "reprint-squashes",
+      "cards": 1437,
+      "positiveSignals": 0,
+      "negativeSignals": 1437,
+      "averagePctChange": -25.29
+    }
+  ],
+  "executiveSummary": [
+    "12511 exact-printing price observations were screened for 2026-12-03; 4870 rose and 6058 fell in the latest snapshot.",
+    "penny-risers has the strongest latest average movement at +37.39% across 1277 cards.",
+    "156 signals have fewer than two price sources; treat large percentage changes as a research queue, not confirmed demand.",
+    "1437 reprint-floor observations require supply and reprint-risk review before buying.",
+    "Live catalyst, policy, tournament, EDHREC, completed-sale, and retailer evidence must be reviewed separately before a signal is promoted to Confirmed."
+  ],
+  "whatChangedSinceYesterday": {
+    "newSignals": [],
+    "topGainers": [
+      {
+        "name": "Stoneshock Giant",
+        "setCode": "c15",
+        "collectorNumber": "165",
+        "currentUsd": 0.25,
+        "percentChange": 2400,
+        "sourceCount": 2,
+        "category": "penny-risers"
+      },
+      {
+        "name": "Piper Wright, Publick Reporter",
+        "setCode": "pip",
+        "collectorNumber": "36",
+        "currentUsd": 1.6,
+        "percentChange": 344.44,
+        "sourceCount": 2,
+        "category": "penny-risers"
+      },
+      {
+        "name": "Skyward Eye Prophets",
+        "setCode": "cma",
+        "collectorNumber": "193",
+        "currentUsd": 0.28,
+        "percentChange": 300,
+        "sourceCount": 2,
+        "category": "penny-risers"
+      },
+      {
+        "name": "Organic Extinction",
+        "setCode": "nec",
+        "collectorNumber": "8",
+        "currentUsd": 2.33,
+        "percentChange": 275.81,
+        "sourceCount": 2,
+        "category": "commander-picks"
+      },
+      {
+        "name": "Temple of Malice",
+        "setCode": "pip",
+        "collectorNumber": "307",
+        "currentUsd": 1.23,
+        "percentChange": 272.73,
+        "sourceCount": 2,
+        "category": "penny-risers"
+      }
+    ],
+    "topDecliners": [
+      {
+        "name": "Boros Guildmage",
+        "setCode": "cma",
+        "collectorNumber": "199",
+        "currentUsd": 0.05,
+        "percentChange": -87.5,
+        "sourceCount": 2,
+        "category": "reprint-squashes"
+      },
+      {
+        "name": "Plains",
+        "setCode": "cm2",
+        "collectorNumber": "285",
+        "currentUsd": 0.08,
+        "percentChange": -83.67,
+        "sourceCount": 2,
+        "category": "reprint-squashes"
+      },
+      {
+        "name": "Citadel Gate",
+        "setCode": "plst",
+        "collectorNumber": "CLB-349",
+        "currentUsd": 0.27,
+        "percentChange": -80.99,
+        "sourceCount": 2,
+        "category": "reprint-squashes"
+      },
+      {
+        "name": "Nucklavee",
+        "setCode": "cmd",
+        "collectorNumber": "214",
+        "currentUsd": 0.16,
+        "percentChange": -77.14,
+        "sourceCount": 2,
+        "category": "reprint-squashes"
+      },
+      {
+        "name": "Sea Gate",
+        "setCode": "plst",
+        "collectorNumber": "CLB-359",
+        "currentUsd": 0.35,
+        "percentChange": -73.68,
+        "sourceCount": 2,
+        "category": "reprint-squashes"
+      }
+    ],
+    "snapshotWarnings": []
+  },
+  "historicalSignalCheck": {
+    "windowDays": 21,
+    "snapshotsReviewed": 21,
+    "repeatedMovers": [
+      {
+        "name": "Command Tower",
+        "setCode": "cmd",
+        "collectorNumber": "269",
+        "observations": 21,
+        "firstDate": "2026-10-16",
+        "lastDate": "2026-12-03",
+        "totalPctChange": -6.86,
+        "positiveDays": 3,
+        "negativeDays": 2
+      },
+      {
+        "name": "Idol of Oblivion",
+        "setCode": "plst",
+        "collectorNumber": "BLC-277",
+        "observations": 21,
+        "firstDate": "2026-10-16",
+        "lastDate": "2026-12-03",
+        "totalPctChange": 4.61,
+        "positiveDays": 3,
+        "negativeDays": 1
+      },
+      {
+        "name": "Piper Wright, Publick Reporter",
+        "setCode": "pip",
+        "collectorNumber": "36",
+        "observations": 20,
+        "firstDate": "2026-10-20",
+        "lastDate": "2026-12-03",
+        "totalPctChange": 357.14,
+        "positiveDays": 2,
+        "negativeDays": 1
+      },
+      {
+        "name": "Divergent Transformations",
+        "setCode": "c16",
+        "collectorNumber": "17",
+        "observations": 20,
+        "firstDate": "2026-10-20",
+        "lastDate": "2026-12-03",
+        "totalPctChange": 332.68,
+        "positiveDays": 13,
+        "negativeDays": 0
+      },
+      {
+        "name": "Organic Extinction",
+        "setCode": "nec",
+        "collectorNumber": "8",
+        "observations": 20,
+        "firstDate": "2026-10-20",
+        "lastDate": "2026-12-03",
+        "totalPctChange": 331.48,
+        "positiveDays": 12,
+        "negativeDays": 3
+      }
+    ],
+    "predictionsDue": [
+      {
+        "name": "Woe Strider",
+        "setCode": "soc",
+        "collectorNumber": "231",
+        "evaluationDate": "2026-11-20"
+      },
+      {
+        "name": "Nyx Weaver",
+        "setCode": "dsc",
+        "collectorNumber": "226",
+        "evaluationDate": "2026-11-20"
+      },
+      {
+        "name": "Lord of the Forsaken",
+        "setCode": "tdc",
+        "collectorNumber": "186",
+        "evaluationDate": "2026-11-20"
+      },
+      {
+        "name": "Hinterland Harbor",
+        "setCode": "fic",
+        "collectorNumber": "403",
+        "evaluationDate": "2026-11-20"
+      },
+      {
+        "name": "Into the Pit",
+        "setCode": "dsc",
+        "collectorNumber": "20",
+        "evaluationDate": "2026-11-20"
+      },
+      {
+        "name": "Drownyard Temple",
+        "setCode": "dsc",
+        "collectorNumber": "272",
+        "evaluationDate": "2026-11-20"
+      },
+      {
+        "name": "Elvish Skysweeper",
+        "setCode": "cma",
+        "collectorNumber": "104",
+        "evaluationDate": "2026-11-20"
+      },
+      {
+        "name": "Necromantic Selection",
+        "setCode": "tdc",
+        "collectorNumber": "189",
+        "evaluationDate": "2026-11-20"
+      },
+      {
+        "name": "Atsushi, the Blazing Sky",
+        "setCode": "soc",
+        "collectorNumber": "236",
+        "evaluationDate": "2026-11-19"
+      },
+      {
+        "name": "Sunscorch Regent",
+        "setCode": "fic",
+        "collectorNumber": "255",
+        "evaluationDate": "2026-11-19"
+      }
+    ],
+    "predictionsResolved": [],
+    "recurringCatalystsToReview": [
+      "spoilers",
+      "precons",
+      "reprints",
+      "tournament results",
+      "rules and policy",
+      "collector demand"
+    ],
+    "patternWarnings": [
+      "thin listings",
+      "spoiler reversal",
+      "post-release supply",
+      "reprint compression",
+      "low-liquidity premium"
+    ]
+  },
+  "externalResearchQueue": {
+    "status": "pending-live-web-review",
+    "requiredBeforeConfirmed": [
+      "Official Wizards, Magic.gg, Arena, and Commander Rules Committee policy/product checks",
+      "Completed sales, market-price tools, buylist, and multiple-marketplace comparison",
+      "Tournament and deck-data review for Constructed adoption",
+      "EDHREC, Moxfield, Archidekt, and upgrade-list review for Commander demand",
+      "Release, spoiler, reprint, restock, preorder, and rotation review"
+    ],
+    "sourceDiversityTarget": "At least 10 distinct domains when reasonably available; no single source family above 25% of material claims.",
+    "unavailableClaims": "No live-web catalyst or completed-sale claim is invented by this deterministic job."
+  },
+  "confidenceRules": {
+    "Confirmed": "Printing-specific price movement corroborated by reliable market or liquidity evidence.",
+    "Developing": "Real catalyst or deck demand with incomplete broad price/liquidity confirmation.",
+    "Speculative": "Spoiler, social, thin-listing, or anticipated-synergy thesis; not confirmed demand.",
+    "Unverified": "Useful context exists, but live price, volume, or adoption evidence is not confirmed."
+  },
+  "actionGuardrails": {
+    "buyDiscipline": "Prefer targeted singles, portable utility, and verified sealed value over random $50–$60 gift-box purchases.",
+    "dipRule": "Use WAIT_FOR_DIP only when a dip, supply wave, sale volume, or market cooldown is independently visible; otherwise WATCH.",
+    "doNotChase": "Do not promote a thin-listing spike, premium treatment, spoiler premium, or single-source percentage move to a buy call.",
+    "preconDecisions": [
+      "BUY_SEALED",
+      "BUY_SINGLES",
+      "WAIT_FOR_DIP",
+      "SKIP_OR_MONITOR"
+    ]
+  },
+  "methodology": "Signals compare the current normalized MTGJSON paper price with the prior local daily snapshot. A flat first observation establishes a baseline rather than fabricating movement.",
+  "disclaimer": "This is market research and hobby commentary, not financial advice. Prices may be volatile, treatment-specific, region-specific, and distorted by low-liquidity inventory. Verify condition, printing, fees, shipping, and completed sales before transacting."
+}
