@@ -564,6 +564,7 @@ const relatedReadingCards: Record<string, string> = {
   'daily-mtg-market-movers-30-signal-2026-11-13': 'Uthros Research Craft',
   'prediction-highlights-lovers-found-2026-11-14': 'Mold Shambler',
   'daily-precon-upgrade-radar-2026-11-17': 'Academy Ruins',
+  'star-trek-zero-cut-battle-box-commander-master-guide-2026-12-02': 'Captain Jean-Luc Picard',
 };
 
 function relatedReadingImage(slug: string) {
