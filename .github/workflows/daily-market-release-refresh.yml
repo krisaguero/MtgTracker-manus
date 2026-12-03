@@ -101,61 +101,41 @@ jobs:
           console.log(`Validated ${prices.records.length} price records, ${calendar.records.length} precon calendar records, and ${spoilers.records.length} release/spoiler records.`);
           NODE
 
-      - name: Open or update one daily data pull request
-        id: daily-data-pr
-        uses: peter-evans/create-pull-request@v7
-        with:
-          token: ${{ secrets.GITHUB_TOKEN }}
-          base: publish-movers
-          branch: automation/daily-market-release-refresh
-          delete-branch: true
-          add-paths: |
-            client/public/mtg-movers.json
-            client/src/data/automatedSpoilerArticles.json
-            client/src/data/commanderCardPriceMeta.json
-            client/src/data/commanderCardPriceSnapshot.json
-            client/src/data/dailyMarketSnapshot.json
-            client/src/data/dailyMoverHistory.json
-            client/src/data/dailyResearchContext.json
-            client/src/data/marketPredictionLedger.json
-            client/src/data/marketResearchFeed.json
-            client/src/data/marketSignalAudit.json
-            client/src/data/marketWatchBacklog.json
-            client/src/data/metaWatch.json
-            client/src/data/mtgjsonPreconCatalog.json
-            client/src/data/mtgjsonPreconDecks.json
-            client/src/data/spoilerAnnouncementFeed.json
-            data/market/category-signal-audit.json
-            data/market/daily-movers-history.json
-            data/market/daily
-            data/market/meta-watch.json
-            data/market/prediction-ledger.json
-            data/market/research
-            data/market/research-context
-            data/releases/precon-release-calendar.json
-            data/releases/spoiler-announcement-feed.json
+          - name: Commit and push data refresh to publish-movers
+            run: |
+          set -euo pipefail
+          git add \
+            client/public/mtg-movers.json \
+            client/src/data/automatedSpoilerArticles.json \
+            client/src/data/commanderCardPriceMeta.json \
+            client/src/data/commanderCardPriceSnapshot.json \
+            client/src/data/dailyMarketSnapshot.json \
+            client/src/data/dailyMoverHistory.json \
+            client/src/data/dailyResearchContext.json \
+            client/src/data/marketPredictionLedger.json \
+            client/src/data/marketResearchFeed.json \
+            client/src/data/marketSignalAudit.json \
+            client/src/data/marketWatchBacklog.json \
+            client/src/data/metaWatch.json \
+            client/src/data/mtgjsonPreconCatalog.json \
+            client/src/data/mtgjsonPreconDecks.json \
+            client/src/data/spoilerAnnouncementFeed.json \
+            data/market/category-signal-audit.json \
+            data/market/daily-movers-history.json \
+            data/market/daily \
+            data/market/meta-watch.json \
+            data/market/prediction-ledger.json \
+            data/market/research \
+            data/market/research-context \
+            data/releases/precon-release-calendar.json \
+            data/releases/spoiler-announcement-feed.json \
             data/releases/upcoming-sets.json
-          commit-message: "chore(data): refresh daily market and release data"
-          title: "chore(data): refresh daily market and release data"
-          body: |
-            ## Automated daily data refresh
-
-            This pull request keeps the tracker’s dated research artifacts current without silently changing collection, editorial, or provisional deck records.
-
-            Refreshed sources:
-            - MTGJSON `AllPricesToday` paper quotes with explicit USD/EUR coverage
-            - MTGJSON precon catalog and complete deck payloads
-            - MTGJSON set and precon release calendars
-            - Scryfall preview cards for upcoming releases
-            - Official DailyMTG spoiler, product, and Commander announcement index
-            - Daily market movers, rolling history, research context, and meta watch
-
-            The workflow validates source schemas, dated price coverage, diff safety, tests, and TypeScript before opening or updating this PR. Review exact printings, source dates, and unresolved quotes before merging.
-
-      - name: Report pull-request result
-        run: |
-          if [[ -n "${{ steps.daily-data-pr.outputs.pull-request-number }}" ]]; then
-            echo "Daily data refresh PR #${{ steps.daily-data-pr.outputs.pull-request-number }}: ${{ steps.daily-data-pr.outputs.pull-request-url }}"
-          else
-            echo 'No generated data changes detected; no pull request was created.'
+          if git diff --cached --quiet; then
+            echo "No staged changes to commit."
+            exit 0
           fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -m "chore(data): refresh market and release data"
+          git pull --rebase origin publish-movers
+          git push origin HEAD:publish-movers
