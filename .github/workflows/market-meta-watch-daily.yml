@@ -1,8 +1,7 @@
 name: Daily MTG Market and Meta Watch
 
 on:
-  schedule:
-    - cron: "0 12 * * *" # Daily at 12:00 UTC, after market and release-calendar refreshes
+  # Daily scheduling is owned by daily-market-release-refresh.yml.
   workflow_dispatch:
 
 concurrency:

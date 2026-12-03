@@ -1,8 +1,7 @@
 name: Daily Market Data Refresh
 
 on:
-  schedule:
-    - cron: "0 8 * * *" # Every day at 8:00 AM UTC
+  # Daily scheduling is owned by daily-market-release-refresh.yml.
   workflow_dispatch:
 
 concurrency:

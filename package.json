@@ -13,6 +13,7 @@
     "market:research-context": "node scripts/build-daily-research-context.mjs",
     "market:prediction-audit": "node scripts/audit-prediction-accuracy.mjs",
     "market:range-sim": "python3 scripts/simulate-prediction-ranges.py",
+    "market:price-refresh": "node scripts/refresh-commander-card-prices.mjs",
     "audit:market": "node scripts/audit-market-categories.mjs",
     "release:calendar": "node scripts/sync-release-calendar.mjs",
     "release:announcements": "node scripts/sync-spoiler-announcements.mjs",

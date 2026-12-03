@@ -1,7 +1,6 @@
 name: Daily Official Spoiler and Precon Announcement Watch
 on:
-  schedule:
-    - cron: "20 11 * * *" # 11:20 UTC, after the release-calendar sync
+  # Daily scheduling is owned by daily-market-release-refresh.yml.
   workflow_dispatch:
 concurrency:
   group: spoiler-precon-announcement-watch

@@ -1,8 +1,7 @@
 name: Daily MTG Release Calendar Sync
 
 on:
-  schedule:
-    - cron: "0 10 * * *" # Daily at 10:00 AM UTC, after the market refresh
+  # Daily scheduling is owned by daily-market-release-refresh.yml.
   workflow_dispatch:
 
 concurrency:

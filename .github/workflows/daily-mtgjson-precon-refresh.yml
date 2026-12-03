@@ -1,8 +1,7 @@
 name: Daily MTGJSON Precon Catalog Refresh
 
 on:
-  schedule:
-    - cron: '0 15 * * *' # Daily at 15:00 UTC, after MTGJSON's usual update window
+  # Daily scheduling is owned by daily-market-release-refresh.yml.
   workflow_dispatch:
 
 concurrency:
@@ -26,7 +25,7 @@ jobs:
       - name: Set up Node.js
         uses: actions/setup-node@v4
         with:
-          node-version: '22'
+          node-version: "22"
 
       - name: Refresh MTGJSON catalog and attributed spoiler previews
         run: node scripts/refresh-mtgjson-precon-catalog.mjs

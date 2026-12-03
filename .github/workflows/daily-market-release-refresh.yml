@@ -1,0 +1,161 @@
+name: Daily Market, Release, Precon & Spoiler Refresh
+
+on:
+  schedule:
+    - cron: "0 8 * * *" # Daily at 08:00 UTC
+  workflow_dispatch:
+
+concurrency:
+  group: daily-market-release-refresh
+  cancel-in-progress: false
+
+permissions:
+  contents: write
+  pull-requests: write
+
+env:
+  NODE_VERSION: "22"
+
+jobs:
+  refresh-and-open-pull-request:
+    if: github.ref == 'refs/heads/main' || github.event_name == 'schedule'
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - name: Check out the live publish branch
+        uses: actions/checkout@v4
+        with:
+          ref: publish-movers
+          fetch-depth: 0
+
+      - name: Set up pnpm
+        uses: pnpm/action-setup@v4
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: ${{ env.NODE_VERSION }}
+          cache: pnpm
+
+      - name: Install dependencies
+        run: pnpm install --frozen-lockfile
+
+      - name: Refresh structured release calendars
+        run: pnpm release:calendar
+
+      - name: Refresh MTGJSON precon catalog and Scryfall spoiler previews
+        run: node scripts/refresh-mtgjson-precon-catalog.mjs
+
+      - name: Refresh official spoiler and precon announcement feed
+        run: pnpm release:announcements
+
+      - name: Refresh Commander card prices from MTGJSON AllPricesToday
+        run: pnpm market:price-refresh
+
+      - name: Rebuild daily market movers and research artifacts
+        run: |
+          node scripts/daily-market-movers.mjs
+          pnpm audit:market
+          cp data/market/daily-movers-history.json client/src/data/dailyMoverHistory.json
+          python3 scripts/mtg-finance/build_tracker_movers_feed.py \
+            --snapshot client/src/data/dailyMarketSnapshot.json \
+            --history data/market/daily-movers-history.json \
+            --output client/public/mtg-movers.json
+          pnpm market:research-context
+          pnpm market:research-feed
+          pnpm market:watch-backlog
+          pnpm market:meta-watch
+
+      - name: Validate generated data and application
+        run: |
+          set -euo pipefail
+          git diff --check
+          pnpm check
+          pnpm exec vitest run \
+            scripts/sync-release-calendar.test.mjs \
+            scripts/mtgjson-precon-catalog.test.mjs \
+            scripts/build-market-meta-watch.test.mjs \
+            scripts/daily-market-movers.test.mjs
+          node --input-type=module <<'NODE'
+          import fs from 'node:fs';
+          const jsonFiles = [
+            'client/src/data/commanderCardPriceSnapshot.json',
+            'client/src/data/mtgjsonPreconCatalog.json',
+            'client/src/data/mtgjsonPreconDecks.json',
+            'client/src/data/spoilerAnnouncementFeed.json',
+            'client/src/data/automatedSpoilerArticles.json',
+            'data/releases/precon-release-calendar.json',
+            'data/releases/upcoming-sets.json',
+            'data/releases/spoiler-announcement-feed.json',
+            'data/market/meta-watch.json',
+            'client/src/data/metaWatch.json',
+          ];
+          for (const file of jsonFiles) JSON.parse(fs.readFileSync(file, 'utf8'));
+          const prices = JSON.parse(fs.readFileSync('client/src/data/commanderCardPriceSnapshot.json', 'utf8'));
+          if (!prices.priceDate || !prices.coverage || !Array.isArray(prices.records)) throw new Error('Price snapshot is missing dated coverage metadata.');
+          if (prices.coverage.total !== prices.records.length) throw new Error('Price coverage total does not match records.');
+          const calendar = JSON.parse(fs.readFileSync('data/releases/precon-release-calendar.json', 'utf8'));
+          if (calendar.schemaVersion !== 1 || !Array.isArray(calendar.records)) throw new Error('Precon release calendar schema is invalid.');
+          const spoilers = JSON.parse(fs.readFileSync('data/releases/spoiler-announcement-feed.json', 'utf8'));
+          if (spoilers.schemaVersion !== 1 || !Array.isArray(spoilers.records) || !spoilers.asOf) throw new Error('Spoiler announcement feed schema is invalid.');
+          console.log(`Validated ${prices.records.length} price records, ${calendar.records.length} precon calendar records, and ${spoilers.records.length} release/spoiler records.`);
+          NODE
+
+      - name: Open or update one daily data pull request
+        id: daily-data-pr
+        uses: peter-evans/create-pull-request@v7
+        with:
+          token: ${{ secrets.GITHUB_TOKEN }}
+          base: publish-movers
+          branch: automation/daily-market-release-refresh
+          delete-branch: true
+          add-paths: |
+            client/public/mtg-movers.json
+            client/src/data/automatedSpoilerArticles.json
+            client/src/data/commanderCardPriceMeta.json
+            client/src/data/commanderCardPriceSnapshot.json
+            client/src/data/dailyMarketSnapshot.json
+            client/src/data/dailyMoverHistory.json
+            client/src/data/dailyResearchContext.json
+            client/src/data/marketPredictionLedger.json
+            client/src/data/marketResearchFeed.json
+            client/src/data/marketSignalAudit.json
+            client/src/data/marketWatchBacklog.json
+            client/src/data/metaWatch.json
+            client/src/data/mtgjsonPreconCatalog.json
+            client/src/data/mtgjsonPreconDecks.json
+            client/src/data/spoilerAnnouncementFeed.json
+            data/market/category-signal-audit.json
+            data/market/daily-movers-history.json
+            data/market/daily
+            data/market/meta-watch.json
+            data/market/prediction-ledger.json
+            data/market/research
+            data/market/research-context
+            data/releases/precon-release-calendar.json
+            data/releases/spoiler-announcement-feed.json
+            data/releases/upcoming-sets.json
+          commit-message: "chore(data): refresh daily market and release data"
+          title: "chore(data): refresh daily market and release data"
+          body: |
+            ## Automated daily data refresh
+
+            This pull request keeps the tracker’s dated research artifacts current without silently changing collection, editorial, or provisional deck records.
+
+            Refreshed sources:
+            - MTGJSON `AllPricesToday` paper quotes with explicit USD/EUR coverage
+            - MTGJSON precon catalog and complete deck payloads
+            - MTGJSON set and precon release calendars
+            - Scryfall preview cards for upcoming releases
+            - Official DailyMTG spoiler, product, and Commander announcement index
+            - Daily market movers, rolling history, research context, and meta watch
+
+            The workflow validates source schemas, dated price coverage, diff safety, tests, and TypeScript before opening or updating this PR. Review exact printings, source dates, and unresolved quotes before merging.
+
+      - name: Report pull-request result
+        run: |
+          if [[ -n "${{ steps.daily-data-pr.outputs.pull-request-number }}" ]]; then
+            echo "Daily data refresh PR #${{ steps.daily-data-pr.outputs.pull-request-number }}: ${{ steps.daily-data-pr.outputs.pull-request-url }}"
+          else
+            echo 'No generated data changes detected; no pull request was created.'
+          fi
