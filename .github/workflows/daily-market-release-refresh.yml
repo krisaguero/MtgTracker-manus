@@ -50,7 +50,7 @@ jobs:
         run: pnpm release:announcements
 
       - name: Refresh Commander card prices from MTGJSON AllPricesToday
-        run: pnpm market:price-refresh
+        run: node scripts/refresh-commander-card-prices.mjs
 
       - name: Rebuild daily market movers and research artifacts
         run: |
