@@ -1,7 +1,657 @@
 {
   "schemaVersion": 1,
-  "updatedAt": "2026-11-10T13:57:35.594Z",
+  "updatedAt": "2026-12-03T03:12:31.593Z",
   "records": [
+    {
+      "id": "2026-12-03-constructed-format-watch:1:c15:165",
+      "dateKey": "2026-12-03",
+      "postId": "2026-12-03-constructed-format-watch",
+      "prompt": "Assess Stoneshock Giant (C15 165) for a 14-day market direction and precon/third-party demand risk.",
+      "name": "Stoneshock Giant",
+      "setCode": "c15",
+      "collectorNumber": "165",
+      "entryUsd": 0.25,
+      "action": "MONITOR",
+      "thesis": "Commander decklist; rose 2400.0% since the prior saved observation across 2 available price sources.",
+      "prediction": {
+        "horizonDays": 14,
+        "expectedDirection": "UP",
+        "projectedPctRange": [
+          8,
+          24
+        ],
+        "model": "granular-v2 momentum bands; not a verified AI forecast",
+        "rangeFormula": "14-day range selected by direction and absolute observed momentum: <1%, 1–3%, 3–5%, 5–8%, 8–12%, 12–20%, 20–30%, or ≥30%",
+        "confidence": "Developing",
+        "openedAt": "2026-12-03",
+        "evaluationDate": "2026-12-17"
+      },
+      "outcome": null
+    },
+    {
+      "id": "2026-12-03-constructed-format-watch:2:pip:36",
+      "dateKey": "2026-12-03",
+      "postId": "2026-12-03-constructed-format-watch",
+      "prompt": "Assess Piper Wright, Publick Reporter (PIP 36) for a 14-day market direction and precon/third-party demand risk.",
+      "name": "Piper Wright, Publick Reporter",
+      "setCode": "pip",
+      "collectorNumber": "36",
+      "entryUsd": 1.6,
+      "action": "MONITOR",
+      "thesis": "Commander decklist; rose 344.4% since the prior saved observation across 2 available price sources.",
+      "prediction": {
+        "horizonDays": 14,
+        "expectedDirection": "UP",
+        "projectedPctRange": [
+          8,
+          24
+        ],
+        "model": "granular-v2 momentum bands; not a verified AI forecast",
+        "rangeFormula": "14-day range selected by direction and absolute observed momentum: <1%, 1–3%, 3–5%, 5–8%, 8–12%, 12–20%, 20–30%, or ≥30%",
+        "confidence": "Developing",
+        "openedAt": "2026-12-03",
+        "evaluationDate": "2026-12-17"
+      },
+      "outcome": null
+    },
+    {
+      "id": "2026-12-03-constructed-format-watch:3:cma:193",
+      "dateKey": "2026-12-03",
+      "postId": "2026-12-03-constructed-format-watch",
+      "prompt": "Assess Skyward Eye Prophets (CMA 193) for a 14-day market direction and precon/third-party demand risk.",
+      "name": "Skyward Eye Prophets",
+      "setCode": "cma",
+      "collectorNumber": "193",
+      "entryUsd": 0.28,
+      "action": "MONITOR",
+      "thesis": "Commander decklist; rose 300.0% since the prior saved observation across 2 available price sources.",
+      "prediction": {
+        "horizonDays": 14,
+        "expectedDirection": "UP",
+        "projectedPctRange": [
+          8,
+          24
+        ],
+        "model": "granular-v2 momentum bands; not a verified AI forecast",
+        "rangeFormula": "14-day range selected by direction and absolute observed momentum: <1%, 1–3%, 3–5%, 5–8%, 8–12%, 12–20%, 20–30%, or ≥30%",
+        "confidence": "Developing",
+        "openedAt": "2026-12-03",
+        "evaluationDate": "2026-12-17"
+      },
+      "outcome": null
+    },
+    {
+      "id": "2026-12-03-constructed-format-watch:4:nec:8",
+      "dateKey": "2026-12-03",
+      "postId": "2026-12-03-constructed-format-watch",
+      "prompt": "Assess Organic Extinction (NEC 8) for a 14-day market direction and precon/third-party demand risk.",
+      "name": "Organic Extinction",
+      "setCode": "nec",
+      "collectorNumber": "8",
+      "entryUsd": 2.33,
+      "action": "DO_NOT_CHASE",
+      "thesis": "Commander decklist; rose 275.8% since the prior saved observation across 2 available price sources.",
+      "prediction": {
+        "horizonDays": 14,
+        "expectedDirection": "UP",
+        "projectedPctRange": [
+          8,
+          24
+        ],
+        "model": "granular-v2 momentum bands; not a verified AI forecast",
+        "rangeFormula": "14-day range selected by direction and absolute observed momentum: <1%, 1–3%, 3–5%, 5–8%, 8–12%, 12–20%, 20–30%, or ≥30%",
+        "confidence": "Developing",
+        "openedAt": "2026-12-03",
+        "evaluationDate": "2026-12-17"
+      },
+      "outcome": null
+    },
+    {
+      "id": "2026-12-03-constructed-format-watch:5:pip:307",
+      "dateKey": "2026-12-03",
+      "postId": "2026-12-03-constructed-format-watch",
+      "prompt": "Assess Temple of Malice (PIP 307) for a 14-day market direction and precon/third-party demand risk.",
+      "name": "Temple of Malice",
+      "setCode": "pip",
+      "collectorNumber": "307",
+      "entryUsd": 1.23,
+      "action": "MONITOR",
+      "thesis": "Commander decklist; rose 272.7% since the prior saved observation across 2 available price sources.",
+      "prediction": {
+        "horizonDays": 14,
+        "expectedDirection": "UP",
+        "projectedPctRange": [
+          8,
+          24
+        ],
+        "model": "granular-v2 momentum bands; not a verified AI forecast",
+        "rangeFormula": "14-day range selected by direction and absolute observed momentum: <1%, 1–3%, 3–5%, 5–8%, 8–12%, 12–20%, 20–30%, or ≥30%",
+        "confidence": "Developing",
+        "openedAt": "2026-12-03",
+        "evaluationDate": "2026-12-17"
+      },
+      "outcome": null
+    },
+    {
+      "id": "2026-12-03-constructed-format-watch:6:scd:214",
+      "dateKey": "2026-12-03",
+      "postId": "2026-12-03-constructed-format-watch",
+      "prompt": "Assess Verdant Force (SCD 214) for a 14-day market direction and precon/third-party demand risk.",
+      "name": "Verdant Force",
+      "setCode": "scd",
+      "collectorNumber": "214",
+      "entryUsd": 0.73,
+      "action": "MONITOR",
+      "thesis": "Commander decklist; rose 217.4% since the prior saved observation across 2 available price sources.",
+      "prediction": {
+        "horizonDays": 14,
+        "expectedDirection": "UP",
+        "projectedPctRange": [
+          8,
+          24
+        ],
+        "model": "granular-v2 momentum bands; not a verified AI forecast",
+        "rangeFormula": "14-day range selected by direction and absolute observed momentum: <1%, 1–3%, 3–5%, 5–8%, 8–12%, 12–20%, 20–30%, or ≥30%",
+        "confidence": "Developing",
+        "openedAt": "2026-12-03",
+        "evaluationDate": "2026-12-17"
+      },
+      "outcome": null
+    },
+    {
+      "id": "2026-12-03-constructed-format-watch:7:afr:256",
+      "dateKey": "2026-12-03",
+      "postId": "2026-12-03-constructed-format-watch",
+      "prompt": "Assess Evolving Wilds (AFR 256) for a 14-day market direction and precon/third-party demand risk.",
+      "name": "Evolving Wilds",
+      "setCode": "afr",
+      "collectorNumber": "256",
+      "entryUsd": 0.25,
+      "action": "MONITOR",
+      "thesis": "Commander decklist; rose 212.5% since the prior saved observation across 2 available price sources.",
+      "prediction": {
+        "horizonDays": 14,
+        "expectedDirection": "UP",
+        "projectedPctRange": [
+          8,
+          24
+        ],
+        "model": "granular-v2 momentum bands; not a verified AI forecast",
+        "rangeFormula": "14-day range selected by direction and absolute observed momentum: <1%, 1–3%, 3–5%, 5–8%, 8–12%, 12–20%, 20–30%, or ≥30%",
+        "confidence": "Developing",
+        "openedAt": "2026-12-03",
+        "evaluationDate": "2026-12-17"
+      },
+      "outcome": null
+    },
+    {
+      "id": "2026-12-03-constructed-format-watch:8:eoc:105",
+      "dateKey": "2026-12-03",
+      "postId": "2026-12-03-constructed-format-watch",
+      "prompt": "Assess Roiling Regrowth (EOC 105) for a 14-day market direction and precon/third-party demand risk.",
+      "name": "Roiling Regrowth",
+      "setCode": "eoc",
+      "collectorNumber": "105",
+      "entryUsd": 0.96,
+      "action": "MONITOR",
+      "thesis": "Commander decklist; rose 209.7% since the prior saved observation across 2 available price sources.",
+      "prediction": {
+        "horizonDays": 14,
+        "expectedDirection": "UP",
+        "projectedPctRange": [
+          8,
+          24
+        ],
+        "model": "granular-v2 momentum bands; not a verified AI forecast",
+        "rangeFormula": "14-day range selected by direction and absolute observed momentum: <1%, 1–3%, 3–5%, 5–8%, 8–12%, 12–20%, 20–30%, or ≥30%",
+        "confidence": "Developing",
+        "openedAt": "2026-12-03",
+        "evaluationDate": "2026-12-17"
+      },
+      "outcome": null
+    },
+    {
+      "id": "2026-12-03-constructed-format-watch:9:dsc:248",
+      "dateKey": "2026-12-03",
+      "postId": "2026-12-03-constructed-format-watch",
+      "prompt": "Assess Mind Stone (DSC 248) for a 14-day market direction and precon/third-party demand risk.",
+      "name": "Mind Stone",
+      "setCode": "dsc",
+      "collectorNumber": "248",
+      "entryUsd": 1.02,
+      "action": "MONITOR",
+      "thesis": "Commander decklist; rose 200.0% since the prior saved observation across 2 available price sources.",
+      "prediction": {
+        "horizonDays": 14,
+        "expectedDirection": "UP",
+        "projectedPctRange": [
+          8,
+          24
+        ],
+        "model": "granular-v2 momentum bands; not a verified AI forecast",
+        "rangeFormula": "14-day range selected by direction and absolute observed momentum: <1%, 1–3%, 3–5%, 5–8%, 8–12%, 12–20%, 20–30%, or ≥30%",
+        "confidence": "Developing",
+        "openedAt": "2026-12-03",
+        "evaluationDate": "2026-12-17"
+      },
+      "outcome": null
+    },
+    {
+      "id": "2026-12-03-constructed-format-watch:10:scd:239",
+      "dateKey": "2026-12-03",
+      "postId": "2026-12-03-constructed-format-watch",
+      "prompt": "Assess Rakdos Charm (SCD 239) for a 14-day market direction and precon/third-party demand risk.",
+      "name": "Rakdos Charm",
+      "setCode": "scd",
+      "collectorNumber": "239",
+      "entryUsd": 1.82,
+      "action": "MONITOR",
+      "thesis": "Commander decklist; rose 193.6% since the prior saved observation across 2 available price sources.",
+      "prediction": {
+        "horizonDays": 14,
+        "expectedDirection": "UP",
+        "projectedPctRange": [
+          8,
+          24
+        ],
+        "model": "granular-v2 momentum bands; not a verified AI forecast",
+        "rangeFormula": "14-day range selected by direction and absolute observed momentum: <1%, 1–3%, 3–5%, 5–8%, 8–12%, 12–20%, 20–30%, or ≥30%",
+        "confidence": "Developing",
+        "openedAt": "2026-12-03",
+        "evaluationDate": "2026-12-17"
+      },
+      "outcome": null
+    },
+    {
+      "id": "2026-12-03-constructed-format-watch:11:pip:131",
+      "dateKey": "2026-12-03",
+      "postId": "2026-12-03-constructed-format-watch",
+      "prompt": "Assess ED-E, Lonesome Eyebot (PIP 131) for a 14-day market direction and precon/third-party demand risk.",
+      "name": "ED-E, Lonesome Eyebot",
+      "setCode": "pip",
+      "collectorNumber": "131",
+      "entryUsd": 1.09,
+      "action": "MONITOR",
+      "thesis": "Commander decklist; rose 186.8% since the prior saved observation across 2 available price sources.",
+      "prediction": {
+        "horizonDays": 14,
+        "expectedDirection": "UP",
+        "projectedPctRange": [
+          8,
+          24
+        ],
+        "model": "granular-v2 momentum bands; not a verified AI forecast",
+        "rangeFormula": "14-day range selected by direction and absolute observed momentum: <1%, 1–3%, 3–5%, 5–8%, 8–12%, 12–20%, 20–30%, or ≥30%",
+        "confidence": "Developing",
+        "openedAt": "2026-12-03",
+        "evaluationDate": "2026-12-17"
+      },
+      "outcome": null
+    },
+    {
+      "id": "2026-12-03-constructed-format-watch:12:dsc:275",
+      "dateKey": "2026-12-03",
+      "postId": "2026-12-03-constructed-format-watch",
+      "prompt": "Assess Exotic Orchard (DSC 275) for a 14-day market direction and precon/third-party demand risk.",
+      "name": "Exotic Orchard",
+      "setCode": "dsc",
+      "collectorNumber": "275",
+      "entryUsd": 0.6,
+      "action": "MONITOR",
+      "thesis": "Commander decklist; rose 185.7% since the prior saved observation across 2 available price sources.",
+      "prediction": {
+        "horizonDays": 14,
+        "expectedDirection": "UP",
+        "projectedPctRange": [
+          8,
+          24
+        ],
+        "model": "granular-v2 momentum bands; not a verified AI forecast",
+        "rangeFormula": "14-day range selected by direction and absolute observed momentum: <1%, 1–3%, 3–5%, 5–8%, 8–12%, 12–20%, 20–30%, or ≥30%",
+        "confidence": "Developing",
+        "openedAt": "2026-12-03",
+        "evaluationDate": "2026-12-17"
+      },
+      "outcome": null
+    },
+    {
+      "id": "2026-12-03-constructed-format-watch:13:scd:305",
+      "dateKey": "2026-12-03",
+      "postId": "2026-12-03-constructed-format-watch",
+      "prompt": "Assess Holdout Settlement (SCD 305) for a 14-day market direction and precon/third-party demand risk.",
+      "name": "Holdout Settlement",
+      "setCode": "scd",
+      "collectorNumber": "305",
+      "entryUsd": 0.68,
+      "action": "MONITOR",
+      "thesis": "Commander decklist; rose 183.3% since the prior saved observation across 2 available price sources.",
+      "prediction": {
+        "horizonDays": 14,
+        "expectedDirection": "UP",
+        "projectedPctRange": [
+          8,
+          24
+        ],
+        "model": "granular-v2 momentum bands; not a verified AI forecast",
+        "rangeFormula": "14-day range selected by direction and absolute observed momentum: <1%, 1–3%, 3–5%, 5–8%, 8–12%, 12–20%, 20–30%, or ≥30%",
+        "confidence": "Developing",
+        "openedAt": "2026-12-03",
+        "evaluationDate": "2026-12-17"
+      },
+      "outcome": null
+    },
+    {
+      "id": "2026-12-03-constructed-format-watch:14:khc:81",
+      "dateKey": "2026-12-03",
+      "postId": "2026-12-03-constructed-format-watch",
+      "prompt": "Assess Abomination of Llanowar (KHC 81) for a 14-day market direction and precon/third-party demand risk.",
+      "name": "Abomination of Llanowar",
+      "setCode": "khc",
+      "collectorNumber": "81",
+      "entryUsd": 2.01,
+      "action": "DO_NOT_CHASE",
+      "thesis": "Commander decklist; rose 171.6% since the prior saved observation across 2 available price sources.",
+      "prediction": {
+        "horizonDays": 14,
+        "expectedDirection": "UP",
+        "projectedPctRange": [
+          8,
+          24
+        ],
+        "model": "granular-v2 momentum bands; not a verified AI forecast",
+        "rangeFormula": "14-day range selected by direction and absolute observed momentum: <1%, 1–3%, 3–5%, 5–8%, 8–12%, 12–20%, 20–30%, or ≥30%",
+        "confidence": "Developing",
+        "openedAt": "2026-12-03",
+        "evaluationDate": "2026-12-17"
+      },
+      "outcome": null
+    },
+    {
+      "id": "2026-12-03-constructed-format-watch:15:cm2:120",
+      "dateKey": "2026-12-03",
+      "postId": "2026-12-03-constructed-format-watch",
+      "prompt": "Assess Stoneshock Giant (CM2 120) for a 14-day market direction and precon/third-party demand risk.",
+      "name": "Stoneshock Giant",
+      "setCode": "cm2",
+      "collectorNumber": "120",
+      "entryUsd": 0.35,
+      "action": "MONITOR",
+      "thesis": "Commander decklist; rose 169.2% since the prior saved observation across 1 available price source.",
+      "prediction": {
+        "horizonDays": 14,
+        "expectedDirection": "UP",
+        "projectedPctRange": [
+          8,
+          24
+        ],
+        "model": "granular-v2 momentum bands; not a verified AI forecast",
+        "rangeFormula": "14-day range selected by direction and absolute observed momentum: <1%, 1–3%, 3–5%, 5–8%, 8–12%, 12–20%, 20–30%, or ≥30%",
+        "confidence": "Unverified",
+        "openedAt": "2026-12-03",
+        "evaluationDate": "2026-12-17"
+      },
+      "outcome": null
+    },
+    {
+      "id": "2026-12-03-constructed-format-watch:16:scd:243",
+      "dateKey": "2026-12-03",
+      "postId": "2026-12-03-constructed-format-watch",
+      "prompt": "Assess Skycat Sovereign (SCD 243) for a 14-day market direction and precon/third-party demand risk.",
+      "name": "Skycat Sovereign",
+      "setCode": "scd",
+      "collectorNumber": "243",
+      "entryUsd": 0.65,
+      "action": "MONITOR",
+      "thesis": "Commander decklist; rose 160.0% since the prior saved observation across 2 available price sources.",
+      "prediction": {
+        "horizonDays": 14,
+        "expectedDirection": "UP",
+        "projectedPctRange": [
+          8,
+          24
+        ],
+        "model": "granular-v2 momentum bands; not a verified AI forecast",
+        "rangeFormula": "14-day range selected by direction and absolute observed momentum: <1%, 1–3%, 3–5%, 5–8%, 8–12%, 12–20%, 20–30%, or ≥30%",
+        "confidence": "Developing",
+        "openedAt": "2026-12-03",
+        "evaluationDate": "2026-12-17"
+      },
+      "outcome": null
+    },
+    {
+      "id": "2026-12-03-constructed-format-watch:17:msc:193",
+      "dateKey": "2026-12-03",
+      "postId": "2026-12-03-constructed-format-watch",
+      "prompt": "Assess Arcane Signet (MSC 193) for a 14-day market direction and precon/third-party demand risk.",
+      "name": "Arcane Signet",
+      "setCode": "msc",
+      "collectorNumber": "193",
+      "entryUsd": 1.09,
+      "action": "MONITOR",
+      "thesis": "Commander decklist; rose 159.5% since the prior saved observation across 2 available price sources.",
+      "prediction": {
+        "horizonDays": 14,
+        "expectedDirection": "UP",
+        "projectedPctRange": [
+          8,
+          24
+        ],
+        "model": "granular-v2 momentum bands; not a verified AI forecast",
+        "rangeFormula": "14-day range selected by direction and absolute observed momentum: <1%, 1–3%, 3–5%, 5–8%, 8–12%, 12–20%, 20–30%, or ≥30%",
+        "confidence": "Developing",
+        "openedAt": "2026-12-03",
+        "evaluationDate": "2026-12-17"
+      },
+      "outcome": null
+    },
+    {
+      "id": "2026-12-03-constructed-format-watch:18:c19:126",
+      "dateKey": "2026-12-03",
+      "postId": "2026-12-03-constructed-format-watch",
+      "prompt": "Assess Plaguecrafter (C19 126) for a 14-day market direction and precon/third-party demand risk.",
+      "name": "Plaguecrafter",
+      "setCode": "c19",
+      "collectorNumber": "126",
+      "entryUsd": 1.38,
+      "action": "MONITOR",
+      "thesis": "Commander decklist; rose 155.6% since the prior saved observation across 2 available price sources.",
+      "prediction": {
+        "horizonDays": 14,
+        "expectedDirection": "UP",
+        "projectedPctRange": [
+          8,
+          24
+        ],
+        "model": "granular-v2 momentum bands; not a verified AI forecast",
+        "rangeFormula": "14-day range selected by direction and absolute observed momentum: <1%, 1–3%, 3–5%, 5–8%, 8–12%, 12–20%, 20–30%, or ≥30%",
+        "confidence": "Developing",
+        "openedAt": "2026-12-03",
+        "evaluationDate": "2026-12-17"
+      },
+      "outcome": null
+    },
+    {
+      "id": "2026-12-03-constructed-format-watch:19:msc:191",
+      "dateKey": "2026-12-03",
+      "postId": "2026-12-03-constructed-format-watch",
+      "prompt": "Assess Arcane Signet (MSC 191) for a 14-day market direction and precon/third-party demand risk.",
+      "name": "Arcane Signet",
+      "setCode": "msc",
+      "collectorNumber": "191",
+      "entryUsd": 1.04,
+      "action": "MONITOR",
+      "thesis": "Commander decklist; rose 153.7% since the prior saved observation across 2 available price sources.",
+      "prediction": {
+        "horizonDays": 14,
+        "expectedDirection": "UP",
+        "projectedPctRange": [
+          8,
+          24
+        ],
+        "model": "granular-v2 momentum bands; not a verified AI forecast",
+        "rangeFormula": "14-day range selected by direction and absolute observed momentum: <1%, 1–3%, 3–5%, 5–8%, 8–12%, 12–20%, 20–30%, or ≥30%",
+        "confidence": "Developing",
+        "openedAt": "2026-12-03",
+        "evaluationDate": "2026-12-17"
+      },
+      "outcome": null
+    },
+    {
+      "id": "2026-12-03-constructed-format-watch:20:eoe:271",
+      "dateKey": "2026-12-03",
+      "postId": "2026-12-03-constructed-format-watch",
+      "prompt": "Assess Swamp (EOE 271) for a 14-day market direction and precon/third-party demand risk.",
+      "name": "Swamp",
+      "setCode": "eoe",
+      "collectorNumber": "271",
+      "entryUsd": 0.38,
+      "action": "MONITOR",
+      "thesis": "Commander decklist; rose 153.3% since the prior saved observation across 2 available price sources.",
+      "prediction": {
+        "horizonDays": 14,
+        "expectedDirection": "UP",
+        "projectedPctRange": [
+          8,
+          24
+        ],
+        "model": "granular-v2 momentum bands; not a verified AI forecast",
+        "rangeFormula": "14-day range selected by direction and absolute observed momentum: <1%, 1–3%, 3–5%, 5–8%, 8–12%, 12–20%, 20–30%, or ≥30%",
+        "confidence": "Developing",
+        "openedAt": "2026-12-03",
+        "evaluationDate": "2026-12-17"
+      },
+      "outcome": null
+    },
+    {
+      "id": "2026-12-03-constructed-format-watch:21:eoc:70",
+      "dateKey": "2026-12-03",
+      "postId": "2026-12-03-constructed-format-watch",
+      "prompt": "Assess Deepglow Skate (EOC 70) for a 14-day market direction and precon/third-party demand risk.",
+      "name": "Deepglow Skate",
+      "setCode": "eoc",
+      "collectorNumber": "70",
+      "entryUsd": 0.91,
+      "action": "MONITOR",
+      "thesis": "Commander decklist; rose 145.9% since the prior saved observation across 2 available price sources.",
+      "prediction": {
+        "horizonDays": 14,
+        "expectedDirection": "UP",
+        "projectedPctRange": [
+          8,
+          24
+        ],
+        "model": "granular-v2 momentum bands; not a verified AI forecast",
+        "rangeFormula": "14-day range selected by direction and absolute observed momentum: <1%, 1–3%, 3–5%, 5–8%, 8–12%, 12–20%, 20–30%, or ≥30%",
+        "confidence": "Developing",
+        "openedAt": "2026-12-03",
+        "evaluationDate": "2026-12-17"
+      },
+      "outcome": null
+    },
+    {
+      "id": "2026-12-03-constructed-format-watch:22:pip:159",
+      "dateKey": "2026-12-03",
+      "postId": "2026-12-03-constructed-format-watch",
+      "prompt": "Assess Dispatch (PIP 159) for a 14-day market direction and precon/third-party demand risk.",
+      "name": "Dispatch",
+      "setCode": "pip",
+      "collectorNumber": "159",
+      "entryUsd": 1.4,
+      "action": "MONITOR",
+      "thesis": "Commander decklist; rose 145.6% since the prior saved observation across 2 available price sources.",
+      "prediction": {
+        "horizonDays": 14,
+        "expectedDirection": "UP",
+        "projectedPctRange": [
+          8,
+          24
+        ],
+        "model": "granular-v2 momentum bands; not a verified AI forecast",
+        "rangeFormula": "14-day range selected by direction and absolute observed momentum: <1%, 1–3%, 3–5%, 5–8%, 8–12%, 12–20%, 20–30%, or ≥30%",
+        "confidence": "Developing",
+        "openedAt": "2026-12-03",
+        "evaluationDate": "2026-12-17"
+      },
+      "outcome": null
+    },
+    {
+      "id": "2026-12-03-constructed-format-watch:23:who:55",
+      "dateKey": "2026-12-03",
+      "postId": "2026-12-03-constructed-format-watch",
+      "prompt": "Assess Star Whale (WHO 55) for a 14-day market direction and precon/third-party demand risk.",
+      "name": "Star Whale",
+      "setCode": "who",
+      "collectorNumber": "55",
+      "entryUsd": 5.9,
+      "action": "DO_NOT_CHASE",
+      "thesis": "Commander decklist; rose 137.9% since the prior saved observation across 2 available price sources.",
+      "prediction": {
+        "horizonDays": 14,
+        "expectedDirection": "UP",
+        "projectedPctRange": [
+          8,
+          24
+        ],
+        "model": "granular-v2 momentum bands; not a verified AI forecast",
+        "rangeFormula": "14-day range selected by direction and absolute observed momentum: <1%, 1–3%, 3–5%, 5–8%, 8–12%, 12–20%, 20–30%, or ≥30%",
+        "confidence": "Developing",
+        "openedAt": "2026-12-03",
+        "evaluationDate": "2026-12-17"
+      },
+      "outcome": null
+    },
+    {
+      "id": "2026-12-03-constructed-format-watch:24:msc:130",
+      "dateKey": "2026-12-03",
+      "postId": "2026-12-03-constructed-format-watch",
+      "prompt": "Assess Dispatch (MSC 130) for a 14-day market direction and precon/third-party demand risk.",
+      "name": "Dispatch",
+      "setCode": "msc",
+      "collectorNumber": "130",
+      "entryUsd": 0.95,
+      "action": "MONITOR",
+      "thesis": "Commander decklist; rose 131.7% since the prior saved observation across 2 available price sources.",
+      "prediction": {
+        "horizonDays": 14,
+        "expectedDirection": "UP",
+        "projectedPctRange": [
+          8,
+          24
+        ],
+        "model": "granular-v2 momentum bands; not a verified AI forecast",
+        "rangeFormula": "14-day range selected by direction and absolute observed momentum: <1%, 1–3%, 3–5%, 5–8%, 8–12%, 12–20%, 20–30%, or ≥30%",
+        "confidence": "Developing",
+        "openedAt": "2026-12-03",
+        "evaluationDate": "2026-12-17"
+      },
+      "outcome": null
+    },
+    {
+      "id": "2026-12-03-constructed-format-watch:25:drc:106",
+      "dateKey": "2026-12-03",
+      "postId": "2026-12-03-constructed-format-watch",
+      "prompt": "Assess Reckless Fireweaver (DRC 106) for a 14-day market direction and precon/third-party demand risk.",
+      "name": "Reckless Fireweaver",
+      "setCode": "drc",
+      "collectorNumber": "106",
+      "entryUsd": 1.04,
+      "action": "MONITOR",
+      "thesis": "Commander decklist; rose 131.1% since the prior saved observation across 2 available price sources.",
+      "prediction": {
+        "horizonDays": 14,
+        "expectedDirection": "UP",
+        "projectedPctRange": [
+          8,
+          24
+        ],
+        "model": "granular-v2 momentum bands; not a verified AI forecast",
+        "rangeFormula": "14-day range selected by direction and absolute observed momentum: <1%, 1–3%, 3–5%, 5–8%, 8–12%, 12–20%, 20–30%, or ≥30%",
+        "confidence": "Developing",
+        "openedAt": "2026-12-03",
+        "evaluationDate": "2026-12-17"
+      },
+      "outcome": null
+    },
     {
       "id": "2026-11-06-penny-watch:1:soc:231",
       "dateKey": "2026-11-06",
@@ -26,7 +676,13 @@
         "openedAt": "2026-11-06",
         "evaluationDate": "2026-11-20"
       },
-      "outcome": null
+      "outcome": {
+        "status": "EVALUATED",
+        "correct": false,
+        "evaluatedAt": "2026-12-03",
+        "actualChangePct": -36.36,
+        "actualDirection": "DOWN"
+      }
     },
     {
       "id": "2026-11-06-penny-watch:2:dsc:226",
@@ -52,7 +708,13 @@
         "openedAt": "2026-11-06",
         "evaluationDate": "2026-11-20"
       },
-      "outcome": null
+      "outcome": {
+        "status": "EVALUATED",
+        "correct": true,
+        "evaluatedAt": "2026-12-03",
+        "actualChangePct": 15.25,
+        "actualDirection": "UP"
+      }
     },
     {
       "id": "2026-11-06-penny-watch:3:tdc:186",
@@ -78,7 +740,13 @@
         "openedAt": "2026-11-06",
         "evaluationDate": "2026-11-20"
       },
-      "outcome": null
+      "outcome": {
+        "status": "EVALUATED",
+        "correct": false,
+        "evaluatedAt": "2026-12-03",
+        "actualChangePct": -52.38,
+        "actualDirection": "DOWN"
+      }
     },
     {
       "id": "2026-11-06-penny-watch:4:fic:403",
@@ -104,7 +772,13 @@
         "openedAt": "2026-11-06",
         "evaluationDate": "2026-11-20"
       },
-      "outcome": null
+      "outcome": {
+        "status": "EVALUATED",
+        "correct": false,
+        "evaluatedAt": "2026-12-03",
+        "actualChangePct": -52.38,
+        "actualDirection": "DOWN"
+      }
     },
     {
       "id": "2026-11-06-penny-watch:5:dsc:20",
@@ -130,7 +804,13 @@
         "openedAt": "2026-11-06",
         "evaluationDate": "2026-11-20"
       },
-      "outcome": null
+      "outcome": {
+        "status": "EVALUATED",
+        "correct": false,
+        "evaluatedAt": "2026-12-03",
+        "actualChangePct": -38.98,
+        "actualDirection": "DOWN"
+      }
     },
     {
       "id": "2026-11-06-penny-watch:6:dsc:272",
@@ -156,7 +836,13 @@
         "openedAt": "2026-11-06",
         "evaluationDate": "2026-11-20"
       },
-      "outcome": null
+      "outcome": {
+        "status": "EVALUATED",
+        "correct": false,
+        "evaluatedAt": "2026-12-03",
+        "actualChangePct": -56.06,
+        "actualDirection": "DOWN"
+      }
     },
     {
       "id": "2026-11-06-penny-watch:7:cma:104",
@@ -182,7 +868,13 @@
         "openedAt": "2026-11-06",
         "evaluationDate": "2026-11-20"
       },
-      "outcome": null
+      "outcome": {
+        "status": "EVALUATED",
+        "correct": false,
+        "evaluatedAt": "2026-12-03",
+        "actualChangePct": -23.33,
+        "actualDirection": "DOWN"
+      }
     },
     {
       "id": "2026-11-06-penny-watch:8:tdc:189",
@@ -208,7 +900,13 @@
         "openedAt": "2026-11-06",
         "evaluationDate": "2026-11-20"
       },
-      "outcome": null
+      "outcome": {
+        "status": "EVALUATED",
+        "correct": false,
+        "evaluatedAt": "2026-12-03",
+        "actualChangePct": -48.57,
+        "actualDirection": "DOWN"
+      }
     },
     {
       "id": "2026-11-05-constructed-format-watch:1:soc:236",
@@ -234,7 +932,13 @@
         "openedAt": "2026-11-05",
         "evaluationDate": "2026-11-19"
       },
-      "outcome": null
+      "outcome": {
+        "status": "EVALUATED",
+        "correct": false,
+        "evaluatedAt": "2026-12-03",
+        "actualChangePct": -51.47,
+        "actualDirection": "DOWN"
+      }
     },
     {
       "id": "2026-11-05-constructed-format-watch:2:fic:255",
@@ -260,7 +964,13 @@
         "openedAt": "2026-11-05",
         "evaluationDate": "2026-11-19"
       },
-      "outcome": null
+      "outcome": {
+        "status": "EVALUATED",
+        "correct": false,
+        "evaluatedAt": "2026-12-03",
+        "actualChangePct": -43.08,
+        "actualDirection": "DOWN"
+      }
     },
     {
       "id": "2026-11-05-constructed-format-watch:3:c21:216",
@@ -286,7 +996,13 @@
         "openedAt": "2026-11-05",
         "evaluationDate": "2026-11-19"
       },
-      "outcome": null
+      "outcome": {
+        "status": "EVALUATED",
+        "correct": false,
+        "evaluatedAt": "2026-12-03",
+        "actualChangePct": -2.9,
+        "actualDirection": "DOWN"
+      }
     },
     {
       "id": "2026-11-05-constructed-format-watch:4:msc:189",
@@ -312,7 +1028,13 @@
         "openedAt": "2026-11-05",
         "evaluationDate": "2026-11-19"
       },
-      "outcome": null
+      "outcome": {
+        "status": "EVALUATED",
+        "correct": false,
+        "evaluatedAt": "2026-12-03",
+        "actualChangePct": -44.78,
+        "actualDirection": "DOWN"
+      }
     },
     {
       "id": "2026-11-05-constructed-format-watch:5:tdc:408",
@@ -338,7 +1060,13 @@
         "openedAt": "2026-11-05",
         "evaluationDate": "2026-11-19"
       },
-      "outcome": null
+      "outcome": {
+        "status": "EVALUATED",
+        "correct": false,
+        "evaluatedAt": "2026-12-03",
+        "actualChangePct": -5.88,
+        "actualDirection": "DOWN"
+      }
     },
     {
       "id": "2026-11-05-constructed-format-watch:6:cm2:278",
@@ -364,7 +1092,13 @@
         "openedAt": "2026-11-05",
         "evaluationDate": "2026-11-19"
       },
-      "outcome": null
+      "outcome": {
+        "status": "EVALUATED",
+        "correct": false,
+        "evaluatedAt": "2026-12-03",
+        "actualChangePct": 0,
+        "actualDirection": "FLAT"
+      }
     },
     {
       "id": "2026-11-05-constructed-format-watch:7:moc:362",
@@ -390,7 +1124,13 @@
         "openedAt": "2026-11-05",
         "evaluationDate": "2026-11-19"
       },
-      "outcome": null
+      "outcome": {
+        "status": "EVALUATED",
+        "correct": false,
+        "evaluatedAt": "2026-12-03",
+        "actualChangePct": 1.09,
+        "actualDirection": "FLAT"
+      }
     },
     {
       "id": "2026-11-05-constructed-format-watch:8:soc:147",
@@ -416,7 +1156,13 @@
         "openedAt": "2026-11-05",
         "evaluationDate": "2026-11-19"
       },
-      "outcome": null
+      "outcome": {
+        "status": "EVALUATED",
+        "correct": false,
+        "evaluatedAt": "2026-12-03",
+        "actualChangePct": 0,
+        "actualDirection": "FLAT"
+      }
     },
     {
       "id": "2026-11-04-commander-demand:1:c15:165",
@@ -442,7 +1188,13 @@
         "openedAt": "2026-11-04",
         "evaluationDate": "2026-11-18"
       },
-      "outcome": null
+      "outcome": {
+        "status": "EVALUATED",
+        "correct": false,
+        "evaluatedAt": "2026-12-03",
+        "actualChangePct": 2400,
+        "actualDirection": "UP"
+      }
     },
     {
       "id": "2026-11-04-commander-demand:2:tdc:248",
@@ -468,7 +1220,13 @@
         "openedAt": "2026-11-04",
         "evaluationDate": "2026-11-18"
       },
-      "outcome": null
+      "outcome": {
+        "status": "EVALUATED",
+        "correct": false,
+        "evaluatedAt": "2026-12-03",
+        "actualChangePct": -46.88,
+        "actualDirection": "DOWN"
+      }
     },
     {
       "id": "2026-11-04-commander-demand:3:soc:262",
@@ -494,7 +1252,13 @@
         "openedAt": "2026-11-04",
         "evaluationDate": "2026-11-18"
       },
-      "outcome": null
+      "outcome": {
+        "status": "EVALUATED",
+        "correct": false,
+        "evaluatedAt": "2026-12-03",
+        "actualChangePct": -51.35,
+        "actualDirection": "DOWN"
+      }
     },
     {
       "id": "2026-11-04-commander-demand:4:tdc:360",
@@ -520,7 +1284,13 @@
         "openedAt": "2026-11-04",
         "evaluationDate": "2026-11-18"
       },
-      "outcome": null
+      "outcome": {
+        "status": "EVALUATED",
+        "correct": false,
+        "evaluatedAt": "2026-12-03",
+        "actualChangePct": -33.33,
+        "actualDirection": "DOWN"
+      }
     },
     {
       "id": "2026-11-04-commander-demand:5:c19:223",
@@ -546,7 +1316,13 @@
         "openedAt": "2026-11-04",
         "evaluationDate": "2026-11-18"
       },
-      "outcome": null
+      "outcome": {
+        "status": "EVALUATED",
+        "correct": true,
+        "evaluatedAt": "2026-12-03",
+        "actualChangePct": 35.9,
+        "actualDirection": "UP"
+      }
     },
     {
       "id": "2026-11-04-commander-demand:6:scd:293",
@@ -572,7 +1348,13 @@
         "openedAt": "2026-11-04",
         "evaluationDate": "2026-11-18"
       },
-      "outcome": null
+      "outcome": {
+        "status": "EVALUATED",
+        "correct": false,
+        "evaluatedAt": "2026-12-03",
+        "actualChangePct": 0,
+        "actualDirection": "FLAT"
+      }
     },
     {
       "id": "2026-11-04-commander-demand:7:fic:261",
@@ -598,7 +1380,13 @@
         "openedAt": "2026-11-04",
         "evaluationDate": "2026-11-18"
       },
-      "outcome": null
+      "outcome": {
+        "status": "EVALUATED",
+        "correct": false,
+        "evaluatedAt": "2026-12-03",
+        "actualChangePct": -39.86,
+        "actualDirection": "DOWN"
+      }
     },
     {
       "id": "2026-11-04-commander-demand:8:c19:287",
@@ -624,7 +1412,13 @@
         "openedAt": "2026-11-04",
         "evaluationDate": "2026-11-18"
       },
-      "outcome": null
+      "outcome": {
+        "status": "EVALUATED",
+        "correct": false,
+        "evaluatedAt": "2026-12-03",
+        "actualChangePct": 84.62,
+        "actualDirection": "UP"
+      }
     },
     {
       "id": "2026-11-03-bulk-collection-triage:1:cm2:279",
@@ -650,7 +1444,13 @@
         "openedAt": "2026-11-03",
         "evaluationDate": "2026-11-17"
       },
-      "outcome": null
+      "outcome": {
+        "status": "EVALUATED",
+        "correct": false,
+        "evaluatedAt": "2026-12-03",
+        "actualChangePct": 0,
+        "actualDirection": "FLAT"
+      }
     },
     {
       "id": "2026-11-03-bulk-collection-triage:2:blc:299",
@@ -676,7 +1476,13 @@
         "openedAt": "2026-11-03",
         "evaluationDate": "2026-11-17"
       },
-      "outcome": null
+      "outcome": {
+        "status": "EVALUATED",
+        "correct": true,
+        "evaluatedAt": "2026-12-03",
+        "actualChangePct": 15,
+        "actualDirection": "UP"
+      }
     },
     {
       "id": "2026-11-03-bulk-collection-triage:3:drc:156",
@@ -702,7 +1508,13 @@
         "openedAt": "2026-11-03",
         "evaluationDate": "2026-11-17"
       },
-      "outcome": null
+      "outcome": {
+        "status": "EVALUATED",
+        "correct": false,
+        "evaluatedAt": "2026-12-03",
+        "actualChangePct": -63.93,
+        "actualDirection": "DOWN"
+      }
     },
     {
       "id": "2026-11-03-bulk-collection-triage:4:msc:241",
@@ -728,7 +1540,13 @@
         "openedAt": "2026-11-03",
         "evaluationDate": "2026-11-17"
       },
-      "outcome": null
+      "outcome": {
+        "status": "EVALUATED",
+        "correct": false,
+        "evaluatedAt": "2026-12-03",
+        "actualChangePct": -55.22,
+        "actualDirection": "DOWN"
+      }
     },
     {
       "id": "2026-11-03-bulk-collection-triage:5:m3c:321",
@@ -754,7 +1572,13 @@
         "openedAt": "2026-11-03",
         "evaluationDate": "2026-11-17"
       },
-      "outcome": null
+      "outcome": {
+        "status": "EVALUATED",
+        "correct": false,
+        "evaluatedAt": "2026-12-03",
+        "actualChangePct": -42.19,
+        "actualDirection": "DOWN"
+      }
     },
     {
       "id": "2026-11-03-bulk-collection-triage:6:tmc:69",
@@ -780,7 +1604,13 @@
         "openedAt": "2026-11-03",
         "evaluationDate": "2026-11-17"
       },
-      "outcome": null
+      "outcome": {
+        "status": "EVALUATED",
+        "correct": false,
+        "evaluatedAt": "2026-12-03",
+        "actualChangePct": -38.71,
+        "actualDirection": "DOWN"
+      }
     },
     {
       "id": "2026-11-03-bulk-collection-triage:7:who:86",
@@ -806,7 +1636,13 @@
         "openedAt": "2026-11-03",
         "evaluationDate": "2026-11-17"
       },
-      "outcome": null
+      "outcome": {
+        "status": "EVALUATED",
+        "correct": false,
+        "evaluatedAt": "2026-12-03",
+        "actualChangePct": -43.94,
+        "actualDirection": "DOWN"
+      }
     },
     {
       "id": "2026-11-03-bulk-collection-triage:8:cma:206",
@@ -832,7 +1668,13 @@
         "openedAt": "2026-11-03",
         "evaluationDate": "2026-11-17"
       },
-      "outcome": null
+      "outcome": {
+        "status": "EVALUATED",
+        "correct": false,
+        "evaluatedAt": "2026-12-03",
+        "actualChangePct": 0,
+        "actualDirection": "FLAT"
+      }
     },
     {
       "id": "2026-11-02-precon-sealed-economics:1:soc:232",
@@ -858,7 +1700,13 @@
         "openedAt": "2026-11-02",
         "evaluationDate": "2026-11-16"
       },
-      "outcome": null
+      "outcome": {
+        "status": "EVALUATED",
+        "correct": false,
+        "evaluatedAt": "2026-12-03",
+        "actualChangePct": -52.31,
+        "actualDirection": "DOWN"
+      }
     },
     {
       "id": "2026-11-02-precon-sealed-economics:3:tdc:120",
@@ -884,7 +1732,13 @@
         "openedAt": "2026-11-02",
         "evaluationDate": "2026-11-16"
       },
-      "outcome": null
+      "outcome": {
+        "status": "EVALUATED",
+        "correct": false,
+        "evaluatedAt": "2026-12-03",
+        "actualChangePct": -52.46,
+        "actualDirection": "DOWN"
+      }
     },
     {
       "id": "2026-11-02-precon-sealed-economics:5:tdc:382",
@@ -910,7 +1764,13 @@
         "openedAt": "2026-11-02",
         "evaluationDate": "2026-11-16"
       },
-      "outcome": null
+      "outcome": {
+        "status": "EVALUATED",
+        "correct": false,
+        "evaluatedAt": "2026-12-03",
+        "actualChangePct": -47.37,
+        "actualDirection": "DOWN"
+      }
     },
     {
       "id": "2026-11-02-precon-sealed-economics:6:lcc:346",
@@ -936,7 +1796,13 @@
         "openedAt": "2026-11-02",
         "evaluationDate": "2026-11-16"
       },
-      "outcome": null
+      "outcome": {
+        "status": "EVALUATED",
+        "correct": false,
+        "evaluatedAt": "2026-12-03",
+        "actualChangePct": 86.67,
+        "actualDirection": "UP"
+      }
     },
     {
       "id": "2026-11-02-precon-sealed-economics:7:ncc:435",
@@ -962,7 +1828,13 @@
         "openedAt": "2026-11-02",
         "evaluationDate": "2026-11-16"
       },
-      "outcome": null
+      "outcome": {
+        "status": "EVALUATED",
+        "correct": false,
+        "evaluatedAt": "2026-12-03",
+        "actualChangePct": 16,
+        "actualDirection": "UP"
+      }
     },
     {
       "id": "2026-11-02-precon-sealed-economics:1:drc:39",
@@ -988,7 +1860,13 @@
         "openedAt": "2026-11-02",
         "evaluationDate": "2026-11-16"
       },
-      "outcome": null
+      "outcome": {
+        "status": "EVALUATED",
+        "correct": false,
+        "evaluatedAt": "2026-12-03",
+        "actualChangePct": -43.33,
+        "actualDirection": "DOWN"
+      }
     },
     {
       "id": "2026-11-02-precon-sealed-economics:2:msc:272",
@@ -1014,7 +1892,13 @@
         "openedAt": "2026-11-02",
         "evaluationDate": "2026-11-16"
       },
-      "outcome": null
+      "outcome": {
+        "status": "EVALUATED",
+        "correct": false,
+        "evaluatedAt": "2026-12-03",
+        "actualChangePct": -49.23,
+        "actualDirection": "DOWN"
+      }
     },
     {
       "id": "2026-11-02-precon-sealed-economics:3:drc:164",
@@ -1040,7 +1924,13 @@
         "openedAt": "2026-11-02",
         "evaluationDate": "2026-11-16"
       },
-      "outcome": null
+      "outcome": {
+        "status": "EVALUATED",
+        "correct": false,
+        "evaluatedAt": "2026-12-03",
+        "actualChangePct": 3.45,
+        "actualDirection": "UP"
+      }
     },
     {
       "id": "2026-11-02-precon-sealed-economics:4:msc:134",
@@ -1066,7 +1956,13 @@
         "openedAt": "2026-11-02",
         "evaluationDate": "2026-11-16"
       },
-      "outcome": null
+      "outcome": {
+        "status": "EVALUATED",
+        "correct": false,
+        "evaluatedAt": "2026-12-03",
+        "actualChangePct": -26.92,
+        "actualDirection": "DOWN"
+      }
     },
     {
       "id": "2026-11-02-precon-sealed-economics:5:blc:322",
@@ -1092,7 +1988,13 @@
         "openedAt": "2026-11-02",
         "evaluationDate": "2026-11-16"
       },
-      "outcome": null
+      "outcome": {
+        "status": "EVALUATED",
+        "correct": true,
+        "evaluatedAt": "2026-12-03",
+        "actualChangePct": -5.88,
+        "actualDirection": "DOWN"
+      }
     },
     {
       "id": "2026-11-02-precon-sealed-economics:6:tdc:201",
@@ -1118,7 +2020,13 @@
         "openedAt": "2026-11-02",
         "evaluationDate": "2026-11-16"
       },
-      "outcome": null
+      "outcome": {
+        "status": "EVALUATED",
+        "correct": true,
+        "evaluatedAt": "2026-12-03",
+        "actualChangePct": -6.25,
+        "actualDirection": "DOWN"
+      }
     },
     {
       "id": "2026-11-02-precon-sealed-economics:7:tdc:99",
@@ -1144,7 +2052,13 @@
         "openedAt": "2026-11-02",
         "evaluationDate": "2026-11-16"
       },
-      "outcome": null
+      "outcome": {
+        "status": "EVALUATED",
+        "correct": true,
+        "evaluatedAt": "2026-12-03",
+        "actualChangePct": -8.82,
+        "actualDirection": "DOWN"
+      }
     },
     {
       "id": "2026-11-02-precon-sealed-economics:8:soc:160",
@@ -1170,7 +2084,13 @@
         "openedAt": "2026-11-02",
         "evaluationDate": "2026-11-16"
       },
-      "outcome": null
+      "outcome": {
+        "status": "EVALUATED",
+        "correct": true,
+        "evaluatedAt": "2026-12-03",
+        "actualChangePct": -18.42,
+        "actualDirection": "DOWN"
+      }
     },
     {
       "id": "2026-10-31-collection-buy-list:1:c19:273",
@@ -1196,7 +2116,13 @@
         "openedAt": "2026-10-31",
         "evaluationDate": "2026-11-14"
       },
-      "outcome": null
+      "outcome": {
+        "status": "EVALUATED",
+        "correct": true,
+        "evaluatedAt": "2026-12-03",
+        "actualChangePct": 7.69,
+        "actualDirection": "UP"
+      }
     },
     {
       "id": "2026-10-31-collection-buy-list:2:m3c:289",
@@ -1222,7 +2148,13 @@
         "openedAt": "2026-10-31",
         "evaluationDate": "2026-11-14"
       },
-      "outcome": null
+      "outcome": {
+        "status": "EVALUATED",
+        "correct": false,
+        "evaluatedAt": "2026-12-03",
+        "actualChangePct": -43.08,
+        "actualDirection": "DOWN"
+      }
     },
     {
       "id": "2026-10-31-collection-buy-list:3:msc:227",
@@ -1248,7 +2180,13 @@
         "openedAt": "2026-10-31",
         "evaluationDate": "2026-11-14"
       },
-      "outcome": null
+      "outcome": {
+        "status": "EVALUATED",
+        "correct": false,
+        "evaluatedAt": "2026-12-03",
+        "actualChangePct": -44.62,
+        "actualDirection": "DOWN"
+      }
     },
     {
       "id": "2026-10-31-collection-buy-list:4:soc:214",
@@ -1274,7 +2212,13 @@
         "openedAt": "2026-10-31",
         "evaluationDate": "2026-11-14"
       },
-      "outcome": null
+      "outcome": {
+        "status": "EVALUATED",
+        "correct": false,
+        "evaluatedAt": "2026-12-03",
+        "actualChangePct": -36.9,
+        "actualDirection": "DOWN"
+      }
     },
     {
       "id": "2026-10-31-collection-buy-list:5:msc:169",
@@ -1300,7 +2244,13 @@
         "openedAt": "2026-10-31",
         "evaluationDate": "2026-11-14"
       },
-      "outcome": null
+      "outcome": {
+        "status": "EVALUATED",
+        "correct": true,
+        "evaluatedAt": "2026-12-03",
+        "actualChangePct": 6.06,
+        "actualDirection": "UP"
+      }
     },
     {
       "id": "2026-10-31-collection-buy-list:6:scd:194",
@@ -1326,7 +2276,13 @@
         "openedAt": "2026-10-31",
         "evaluationDate": "2026-11-14"
       },
-      "outcome": null
+      "outcome": {
+        "status": "EVALUATED",
+        "correct": false,
+        "evaluatedAt": "2026-12-03",
+        "actualChangePct": 0,
+        "actualDirection": "FLAT"
+      }
     },
     {
       "id": "2026-10-31-collection-buy-list:7:fic:302",
@@ -1352,7 +2308,13 @@
         "openedAt": "2026-10-31",
         "evaluationDate": "2026-11-14"
       },
-      "outcome": null
+      "outcome": {
+        "status": "EVALUATED",
+        "correct": false,
+        "evaluatedAt": "2026-12-03",
+        "actualChangePct": -37.78,
+        "actualDirection": "DOWN"
+      }
     },
     {
       "id": "2026-10-31-collection-buy-list:8:drc:82",
@@ -1378,7 +2340,13 @@
         "openedAt": "2026-10-31",
         "evaluationDate": "2026-11-14"
       },
-      "outcome": null
+      "outcome": {
+        "status": "EVALUATED",
+        "correct": true,
+        "evaluatedAt": "2026-12-03",
+        "actualChangePct": -3.03,
+        "actualDirection": "DOWN"
+      }
     },
     {
       "id": "2026-10-30-top-10:1:soc:205",
@@ -1404,7 +2372,13 @@
         "openedAt": "2026-10-30",
         "evaluationDate": "2026-11-13"
       },
-      "outcome": null
+      "outcome": {
+        "status": "EVALUATED",
+        "correct": false,
+        "evaluatedAt": "2026-12-03",
+        "actualChangePct": -35.29,
+        "actualDirection": "DOWN"
+      }
     },
     {
       "id": "2026-10-30-top-10:2:cm2:285",
@@ -1430,7 +2404,13 @@
         "openedAt": "2026-10-30",
         "evaluationDate": "2026-11-13"
       },
-      "outcome": null
+      "outcome": {
+        "status": "EVALUATED",
+        "correct": false,
+        "evaluatedAt": "2026-12-03",
+        "actualChangePct": -83.67,
+        "actualDirection": "DOWN"
+      }
     },
     {
       "id": "2026-10-30-top-10:3:c15:117",
@@ -1456,7 +2436,13 @@
         "openedAt": "2026-10-30",
         "evaluationDate": "2026-11-13"
       },
-      "outcome": null
+      "outcome": {
+        "status": "EVALUATED",
+        "correct": false,
+        "evaluatedAt": "2026-12-03",
+        "actualChangePct": -21.05,
+        "actualDirection": "DOWN"
+      }
     },
     {
       "id": "2026-10-30-top-10:4:soc:208",
@@ -1482,7 +2468,13 @@
         "openedAt": "2026-10-30",
         "evaluationDate": "2026-11-13"
       },
-      "outcome": null
+      "outcome": {
+        "status": "EVALUATED",
+        "correct": false,
+        "evaluatedAt": "2026-12-03",
+        "actualChangePct": -40.91,
+        "actualDirection": "DOWN"
+      }
     },
     {
       "id": "2026-10-30-top-10:5:soc:147",
@@ -1508,7 +2500,13 @@
         "openedAt": "2026-10-30",
         "evaluationDate": "2026-11-13"
       },
-      "outcome": null
+      "outcome": {
+        "status": "EVALUATED",
+        "correct": false,
+        "evaluatedAt": "2026-12-03",
+        "actualChangePct": -43.48,
+        "actualDirection": "DOWN"
+      }
     },
     {
       "id": "2026-10-30-top-10:6:pip:294",
@@ -1534,7 +2532,13 @@
         "openedAt": "2026-10-30",
         "evaluationDate": "2026-11-13"
       },
-      "outcome": null
+      "outcome": {
+        "status": "EVALUATED",
+        "correct": false,
+        "evaluatedAt": "2026-12-03",
+        "actualChangePct": -59.42,
+        "actualDirection": "DOWN"
+      }
     },
     {
       "id": "2026-10-30-top-10:7:soc:250",
@@ -1560,7 +2564,13 @@
         "openedAt": "2026-10-30",
         "evaluationDate": "2026-11-13"
       },
-      "outcome": null
+      "outcome": {
+        "status": "EVALUATED",
+        "correct": false,
+        "evaluatedAt": "2026-12-03",
+        "actualChangePct": -58.49,
+        "actualDirection": "DOWN"
+      }
     },
     {
       "id": "2026-10-30-top-10:8:moc:386",
@@ -1586,7 +2596,13 @@
         "openedAt": "2026-10-30",
         "evaluationDate": "2026-11-13"
       },
-      "outcome": null
+      "outcome": {
+        "status": "EVALUATED",
+        "correct": false,
+        "evaluatedAt": "2026-12-03",
+        "actualChangePct": -48.65,
+        "actualDirection": "DOWN"
+      }
     },
     {
       "id": "2026-10-30-top-10:9:msc:115",
@@ -1612,7 +2628,13 @@
         "openedAt": "2026-10-30",
         "evaluationDate": "2026-11-13"
       },
-      "outcome": null
+      "outcome": {
+        "status": "EVALUATED",
+        "correct": false,
+        "evaluatedAt": "2026-12-03",
+        "actualChangePct": 0,
+        "actualDirection": "FLAT"
+      }
     },
     {
       "id": "2026-10-30-top-10:10:blc:10",
@@ -1638,7 +2660,13 @@
         "openedAt": "2026-10-30",
         "evaluationDate": "2026-11-13"
       },
-      "outcome": null
+      "outcome": {
+        "status": "EVALUATED",
+        "correct": false,
+        "evaluatedAt": "2026-12-03",
+        "actualChangePct": -40.32,
+        "actualDirection": "DOWN"
+      }
     },
     {
       "id": "2026-10-29-constructed-format-watch:1:c14:330",
@@ -1664,7 +2692,13 @@
         "openedAt": "2026-10-29",
         "evaluationDate": "2026-11-12"
       },
-      "outcome": null
+      "outcome": {
+        "status": "EVALUATED",
+        "correct": false,
+        "evaluatedAt": "2026-12-03",
+        "actualChangePct": -21.74,
+        "actualDirection": "DOWN"
+      }
     },
     {
       "id": "2026-10-29-constructed-format-watch:2:c18:66",
@@ -1690,7 +2724,13 @@
         "openedAt": "2026-10-29",
         "evaluationDate": "2026-11-12"
       },
-      "outcome": null
+      "outcome": {
+        "status": "EVALUATED",
+        "correct": true,
+        "evaluatedAt": "2026-12-03",
+        "actualChangePct": 20,
+        "actualDirection": "UP"
+      }
     },
     {
       "id": "2026-10-29-constructed-format-watch:3:blc:131",
@@ -1716,7 +2756,13 @@
         "openedAt": "2026-10-29",
         "evaluationDate": "2026-11-12"
       },
-      "outcome": null
+      "outcome": {
+        "status": "EVALUATED",
+        "correct": false,
+        "evaluatedAt": "2026-12-03",
+        "actualChangePct": -40.3,
+        "actualDirection": "DOWN"
+      }
     },
     {
       "id": "2026-10-29-constructed-format-watch:4:scd:216",
@@ -1742,7 +2788,13 @@
         "openedAt": "2026-10-29",
         "evaluationDate": "2026-11-12"
       },
-      "outcome": null
+      "outcome": {
+        "status": "EVALUATED",
+        "correct": false,
+        "evaluatedAt": "2026-12-03",
+        "actualChangePct": -40.3,
+        "actualDirection": "DOWN"
+      }
     },
     {
       "id": "2026-10-29-constructed-format-watch:5:pip:259",
@@ -1768,7 +2820,13 @@
         "openedAt": "2026-10-29",
         "evaluationDate": "2026-11-12"
       },
-      "outcome": null
+      "outcome": {
+        "status": "EVALUATED",
+        "correct": false,
+        "evaluatedAt": "2026-12-03",
+        "actualChangePct": -42.42,
+        "actualDirection": "DOWN"
+      }
     },
     {
       "id": "2026-10-29-constructed-format-watch:6:msc:221",
@@ -1794,7 +2852,13 @@
         "openedAt": "2026-10-29",
         "evaluationDate": "2026-11-12"
       },
-      "outcome": null
+      "outcome": {
+        "status": "EVALUATED",
+        "correct": false,
+        "evaluatedAt": "2026-12-03",
+        "actualChangePct": -46.38,
+        "actualDirection": "DOWN"
+      }
     },
     {
       "id": "2026-10-29-constructed-format-watch:7:blc:175",
@@ -1820,7 +2884,13 @@
         "openedAt": "2026-10-29",
         "evaluationDate": "2026-11-12"
       },
-      "outcome": null
+      "outcome": {
+        "status": "EVALUATED",
+        "correct": false,
+        "evaluatedAt": "2026-12-03",
+        "actualChangePct": -47.76,
+        "actualDirection": "DOWN"
+      }
     },
     {
       "id": "2026-10-29-constructed-format-watch:8:c19:287",
@@ -1846,7 +2916,13 @@
         "openedAt": "2026-10-29",
         "evaluationDate": "2026-11-12"
       },
-      "outcome": null
+      "outcome": {
+        "status": "EVALUATED",
+        "correct": true,
+        "evaluatedAt": "2026-12-03",
+        "actualChangePct": 2.86,
+        "actualDirection": "UP"
+      }
     },
     {
       "id": "2026-10-28-commander-demand:1:soc:129",
@@ -1872,7 +2948,13 @@
         "openedAt": "2026-10-28",
         "evaluationDate": "2026-11-11"
       },
-      "outcome": null
+      "outcome": {
+        "status": "EVALUATED",
+        "correct": false,
+        "evaluatedAt": "2026-12-03",
+        "actualChangePct": -50,
+        "actualDirection": "DOWN"
+      }
     },
     {
       "id": "2026-10-28-commander-demand:2:blc:298",
@@ -1898,7 +2980,13 @@
         "openedAt": "2026-10-28",
         "evaluationDate": "2026-11-11"
       },
-      "outcome": null
+      "outcome": {
+        "status": "EVALUATED",
+        "correct": false,
+        "evaluatedAt": "2026-12-03",
+        "actualChangePct": -46.03,
+        "actualDirection": "DOWN"
+      }
     },
     {
       "id": "2026-10-28-commander-demand:3:drc:112",
@@ -1924,7 +3012,13 @@
         "openedAt": "2026-10-28",
         "evaluationDate": "2026-11-11"
       },
-      "outcome": null
+      "outcome": {
+        "status": "EVALUATED",
+        "correct": false,
+        "evaluatedAt": "2026-12-03",
+        "actualChangePct": -14.06,
+        "actualDirection": "DOWN"
+      }
     },
     {
       "id": "2026-10-28-commander-demand:4:tdc:309",
@@ -1950,7 +3044,13 @@
         "openedAt": "2026-10-28",
         "evaluationDate": "2026-11-11"
       },
-      "outcome": null
+      "outcome": {
+        "status": "EVALUATED",
+        "correct": false,
+        "evaluatedAt": "2026-12-03",
+        "actualChangePct": -41.94,
+        "actualDirection": "DOWN"
+      }
     },
     {
       "id": "2026-10-28-commander-demand:5:soc:276",
@@ -1976,7 +3076,13 @@
         "openedAt": "2026-10-28",
         "evaluationDate": "2026-11-11"
       },
-      "outcome": null
+      "outcome": {
+        "status": "EVALUATED",
+        "correct": false,
+        "evaluatedAt": "2026-12-03",
+        "actualChangePct": -37.31,
+        "actualDirection": "DOWN"
+      }
     },
     {
       "id": "2026-10-28-commander-demand:6:drc:82",
@@ -2002,7 +3108,13 @@
         "openedAt": "2026-10-28",
         "evaluationDate": "2026-11-11"
       },
-      "outcome": null
+      "outcome": {
+        "status": "EVALUATED",
+        "correct": false,
+        "evaluatedAt": "2026-12-03",
+        "actualChangePct": -52.24,
+        "actualDirection": "DOWN"
+      }
     },
     {
       "id": "2026-10-28-commander-demand:7:blc:216",
@@ -2028,7 +3140,13 @@
         "openedAt": "2026-10-28",
         "evaluationDate": "2026-11-11"
       },
-      "outcome": null
+      "outcome": {
+        "status": "EVALUATED",
+        "correct": false,
+        "evaluatedAt": "2026-12-03",
+        "actualChangePct": -42.42,
+        "actualDirection": "DOWN"
+      }
     },
     {
       "id": "2026-10-28-commander-demand:8:ltc:296",
@@ -2054,7 +3172,13 @@
         "openedAt": "2026-10-28",
         "evaluationDate": "2026-11-11"
       },
-      "outcome": null
+      "outcome": {
+        "status": "EVALUATED",
+        "correct": false,
+        "evaluatedAt": "2026-12-03",
+        "actualChangePct": -43.28,
+        "actualDirection": "DOWN"
+      }
     },
     {
       "id": "2026-10-27-bulk-collection-triage:1:lcc:236",
