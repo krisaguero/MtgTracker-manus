@@ -53,7 +53,7 @@ const features = {
   },
   'invisible-woman-build-the-wall': {
     label: 'Fantastic Four upgrade desk', icon: Layers3, card: 'Invisible Woman',
-    href: '/card/Invisible%20Woman',
+    href: '/card/Invisible%20Woman', imageUrl: 'https://api.scryfall.com/cards/named?exact=High%20Alert&format=image&version=normal',
     takeaways: ['Build Invisible Woman as defensive spellslinger tokens, not generic four-color value.', 'Start with cheap interaction, token engines, and High Alert before premium doublers.', 'Import the full ManaBox export before treating any card as a confirmed buy.'],
     action: 'Open the Commander Library', target: '/commander',
   },
@@ -71,7 +71,7 @@ const features = {
   },
   'typa-restock-alerts-reality-fracture': {
     label: 'Restock desk · FOMO control', icon: MonitorPlay, card: 'TYPA restock alerts',
-    href: 'https://apps.apple.com/app/id6744125469', imageUrl: 'https://api.scryfall.com/cards/named?exact=Reality%20Fracture&format=image&version=normal',
+    href: 'https://apps.apple.com/app/id6744125469', imageUrl: 'https://api.scryfall.com/cards/named?exact=Fractured%20Identity&format=image&version=normal',
     takeaways: ['Use a small, budget-approved watchlist instead of tracking every trending product.', 'A restock alert is an availability signal, not proof that the price is good.', 'The Reality Fracture bundle example shows how a focused alert can turn into a real find.'],
     action: 'Open TYPA on the App Store', target: 'https://apps.apple.com/app/id6744125469',
   },
@@ -170,7 +170,7 @@ const features = {
     href: '/market-watch', imageUrl: 'https://api.scryfall.com/cards/named?exact=Academy%20Ruins&format=image&version=normal',
     takeaways: ['Treats the first post-launch repricing as a floor-formation test, not a reason to chase.', 'Separates portable utility from Star Trek theme speculation and keeps Research Watch signals labeled.', 'Builds cross-deck bridges across We Are the Borg, Keen Engineering, Landing Party, Klingon Fury, and Explorers of the Deep.'],
     action: 'Open Market Watch', target: '/market-watch',
-  },
+  }, 'star-trek-mtg-zero-cut-battle-box-commander-guide': { label: 'Battle Box · Star Trek Guide', icon: TrendingUp, card: 'Command Tower', href: '/battle-box', imageUrl: 'https://api.scryfall.com/cards/named?exact=Command%20Tower&format=image&version=normal', takeaways: ['Zero-cut commander guide for the Star Trek Battle Box.', 'Compare decklists and track live card prices in Battle Box.'], action: 'Open Battle Box', target: '/battle-box', },
 };
 export function readingFeature(slug: string) { return features[slug as keyof typeof features]; }
 export function readingMinutes(body: string) { return Math.max(1, Math.ceil(body.split(/\s+/).length / 220)); }
@@ -556,7 +556,7 @@ const relatedReadingCards: Record<string, string> = {
   'invisible-woman-build-the-wall': 'Invisible Woman',
   'invisible-woman-post-star-trek-tempo-part-two': 'Spock, Always Your Friend',
   'invisible-woman-sideboards-switch-personalities': 'High Alert',
-  'typa-restock-alerts-reality-fracture': 'Reality Fracture',
+  'typa-restock-alerts-reality-fracture': 'Fractured Identity',
   'star-trek-adventure-deck-building-2026-11-10': 'The Borg Queen',
   'deckbox-decks-visual-archive-2026-11-10': 'Delraich',
   'precon-upgrade-market-radar-2026-11-10': "Primevals' Glorious Rebirth",
@@ -564,7 +564,7 @@ const relatedReadingCards: Record<string, string> = {
   'daily-mtg-market-movers-30-signal-2026-11-13': 'Uthros Research Craft',
   'prediction-highlights-lovers-found-2026-11-14': 'Mold Shambler',
   'daily-precon-upgrade-radar-2026-11-17': 'Academy Ruins',
-  'star-trek-zero-cut-battle-box-commander-master-guide-2026-12-02': 'Captain Jean-Luc Picard',
+  'star-trek-mtg-zero-cut-battle-box-commander-guide': 'Captain Jean-Luc Picard',
 };
 
 function relatedReadingImage(slug: string) {
