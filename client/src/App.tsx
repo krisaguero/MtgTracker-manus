@@ -49,6 +49,7 @@ const CostcoDealArticle = lazy(() => import('@/pages/CostcoDealArticle'));
 const DupeDecks = lazy(() => import('@/pages/DupeDecks').then((module) => ({ default: module.DupeDecks })));
 const DuelBattleBoxArticle = lazy(() => import('@/pages/DuelBattleBoxArticle'));
 const RetroBattleBox = lazy(() => import('@/pages/RetroBattleBox'));
+const StarTrekZeroCutBattleBox = lazy(() => import('@/pages/StarTrekZeroCutBattleBox'));
 const BattleBoxDeckDetail = lazy(() => import('@/pages/BattleBoxDeckDetail'));
 const DeckboxBattleBoxDetail = lazy(() => import('@/pages/DeckboxBattleBoxDetail'));
 const BrawlBox = lazy(() => import('@/pages/BrawlBox'));
@@ -129,6 +130,7 @@ function Router() {
         <Route path="/duel-battle-box" component={DuelBattleBoxArticle} />
         <Route path="/battle-box" component={RetroBattleBox} />
         <Route path="/battle-box/deckbox/:deckId" component={DeckboxBattleBoxDetail} />
+            <Route path="/battle-box/star-trek-zero-cut" component={StarTrekZeroCutBattleBox} />
         <Route path="/battle-box/:deckId" component={BattleBoxDeckDetail} />
         <Route path="/brawl-box" component={BrawlBox} />
         <Route path="/brawl-box/:deckId" component={BrawlDeckDetail} />
