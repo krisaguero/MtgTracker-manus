@@ -3,76 +3,114 @@ import { Link, useLocation } from 'wouter';
 import { ChevronDown, Menu, X } from 'lucide-react';
 
 type SiteLink = { href: string; label: string };
+type SiteSection = { title: string; links: SiteLink[] };
 type SiteItem =
   | ({ type: 'link' } & SiteLink)
-  | { type: 'group'; id: string; label: string; links: SiteLink[] };
+  | { type: 'group'; id: string; label: string; sections: SiteSection[] };
 
 const navigation: SiteItem[] = [
-  { type: 'link', href: '/', label: 'Sets' },
-  {
-    type: 'group',
-    id: 'browse',
-    label: 'Browse',
-    links: [
-      { href: '/commander', label: 'Commander archive' },
-      { href: '/deck-gallery', label: 'Deck Gallery' },
-      { href: '/deck-matrix', label: 'Deck Matrix' },
-      { href: '/spoiler-calendar', label: 'Release calendar' },
-    ],
-  },
-  {
-    type: 'group',
-    id: 'build',
-    label: 'Build',
-    links: [
-      { href: '/precon-studio', label: 'Precon Studio' },
-      { href: '/deck-workshop', label: 'Build & check a deck' },
-      { href: '/brawl/mazirek', label: 'Brawl lab' },
-      { href: '/limited', label: 'Sealed & draft pool' },
-    ],
-  },
-  {
-    type: 'group',
-    id: 'collect',
-    label: 'Collect',
-    links: [
-      { href: '/collection', label: 'Collection goals & imports' },
-      { href: '/dupe-decks', label: 'Themed 60-card decks' },
-      { href: '/precon-studio', label: 'Precon portfolio' },
-      { href: '/duel-battle-box', label: 'Duel Battle Box' },
-    ],
-  },
   {
     type: 'group',
     id: 'markets',
-    label: 'Research',
-    links: [
-      { href: '/market-desk', label: 'Market Desk index' },
-      { href: '/movers', label: 'Current movers' },
-      { href: '/commander-market', label: 'Commander demand' },
-      { href: '/market-watch', label: 'Market watch' },
+    label: 'Markets',
+    sections: [
+      {
+        title: 'Live Signals',
+        links: [
+          { href: '/movers', label: 'Current Movers' },
+          { href: '/market-desk', label: 'Market Desk' },
+          { href: '/market-watch', label: 'Market Watch' },
+        ],
+      },
+      {
+        title: 'Set & Format Radar',
+        links: [
+          { href: '/commander-market', label: 'Commander Demand' },
+          { href: '/spoiler-calendar', label: 'Release Calendar' },
+          { href: '/market-reports', label: 'Report Archive' },
+          { href: '/q4-release-risk', label: 'Q4 Preorder Risk' },
+          { href: '/markets', label: 'All Market Tools' },
+        ],
+      },
     ],
   },
-  { type: 'link', href: '/blog', label: 'Blog / Journal' },
   {
     type: 'group',
-    id: 'more',
-    label: 'More',
-    links: [
-      { href: '/battle-box', label: 'Battle Box' },
-      { href: '/brawl-box', label: 'Brawlternatives' },
-      { href: '/deck-gallery/wip', label: 'WIP & offbeat decks' },
-      { href: '/deck-gallery/robogles', label: 'Robert “Robogles” showcase' },
-      { href: '/deck-brewery/reviews', label: 'Deck Brewery reviews' },
-      { href: '/deck-brewery/matchups', label: 'Brewery matchups & combo lab' },
-      { href: '/markets', label: 'All market research & tools' },
-      { href: '/market-reports', label: 'Report archive' },
-      { href: '/q4-release-risk', label: 'Q4 preorder risk desk' },
-      { href: '/battle-box-method', label: 'Battle Box build record' },
-      { href: '/battle-box-proxy-print', label: 'Battle Box proxy-print how-to' },
-      { href: '/roadmap', label: 'Product roadmap' },
+    id: 'battle-box',
+    label: 'Battle Box',
+    sections: [
+      {
+        title: 'Hubs & Formats',
+        links: [
+          { href: '/battle-box', label: 'Battle Box Hub' },
+          { href: '/duel-battle-box', label: 'Duel Battle Box' },
+        ],
+      },
+      {
+        title: 'Star Trek Series',
+        links: [
+          { href: '/blog/star-trek-mtg-zero-cut-battle-box-commander-guide', label: 'Star Trek Zero-Cut Guide' },
+          { href: '/star-trek-campaign-box', label: 'Star Trek Campaign Box' },
+          { href: '/star-trek-brawlternative-box', label: 'Star Trek Brawlternatives' },
+        ],
+      },
+      {
+        title: 'Guides & Printing',
+        links: [
+          { href: '/battle-box-method', label: 'Battle Box Build Record' },
+          { href: '/battle-box-proxy-print', label: 'Proxy-Print How-To' },
+        ],
+      },
     ],
   },
+  {
+    type: 'group',
+    id: 'decks',
+    label: 'Decks & Brawl',
+    sections: [
+      {
+        title: 'Deck Libraries',
+        links: [
+          { href: '/commander', label: 'Commander Archive' },
+          { href: '/deck-gallery', label: 'Deck Gallery' },
+          { href: '/deck-matrix', label: 'Deck Matrix' },
+        ],
+      },
+      {
+        title: 'Brewing & Brawl',
+        links: [
+          { href: '/deck-workshop', label: 'Deck Workshop' },
+          { href: '/deck-brewery/reviews', label: 'Deck Brewery Reviews' },
+          { href: '/deck-brewery/matchups', label: 'Brewery Matchups' },
+          { href: '/brawl-box', label: 'Brawl Box' },
+          { href: '/brawl/mazirek', label: 'Brawl Lab' },
+        ],
+      },
+    ],
+  },
+  {
+    type: 'group',
+    id: 'collection',
+    label: 'Collection',
+    sections: [
+      {
+        title: 'Sets & Inventory',
+        links: [
+          { href: '/', label: 'Sets' },
+          { href: '/collection', label: 'Collection Goals & Imports' },
+          { href: '/precon-studio', label: 'Precon Studio' },
+        ],
+      },
+      {
+        title: 'Pods & Limited',
+        links: [
+          { href: '/dupe-decks', label: 'Themed 60-Card Decks' },
+          { href: '/limited', label: 'Sealed & Draft Pool' },
+        ],
+      },
+    ],
+  },
+  { type: 'link', href: '/blog', label: 'Blog' },
 ];
 
 function routeIsActive(path: string, href: string) {
@@ -92,28 +130,29 @@ export function InternalPageNav({ active: _legacyActive }: { active?: string } =
   const navRef = useRef<HTMLElement>(null);
 
   useEffect(() => {
-    if (!openDesktopMenu && !openMobileMenu) return;
-    const onPointerDown = (event: MouseEvent) => {
+    setOpenDesktopMenu(null);
+    setOpenMobileMenu(false);
+  }, [location]);
+
+  useEffect(() => {
+    function handleOutsideClick(event: MouseEvent) {
       if (navRef.current && !navRef.current.contains(event.target as Node)) {
         setOpenDesktopMenu(null);
-        setOpenMobileMenu(false);
-        setOpenMobileGroup(null);
       }
-    };
-    const onKeyDown = (event: KeyboardEvent) => {
+    }
+    function handleEscape(event: KeyboardEvent) {
       if (event.key === 'Escape') {
         setOpenDesktopMenu(null);
         setOpenMobileMenu(false);
-        setOpenMobileGroup(null);
       }
-    };
-    document.addEventListener('mousedown', onPointerDown);
-    document.addEventListener('keydown', onKeyDown);
+    }
+    document.addEventListener('mousedown', handleOutsideClick);
+    document.addEventListener('keydown', handleEscape);
     return () => {
-      document.removeEventListener('mousedown', onPointerDown);
-      document.removeEventListener('keydown', onKeyDown);
+      document.removeEventListener('mousedown', handleOutsideClick);
+      document.removeEventListener('keydown', handleEscape);
     };
-  }, [openDesktopMenu, openMobileMenu]);
+  }, []);
 
   // Pages migrated to the app-level shell still pass their old active prop; suppress those duplicates.
   if (_legacyActive !== undefined) return null;
@@ -121,68 +160,98 @@ export function InternalPageNav({ active: _legacyActive }: { active?: string } =
   const closeMenus = () => {
     setOpenDesktopMenu(null);
     setOpenMobileMenu(false);
-    setOpenMobileGroup(null);
   };
 
   return (
-    <nav ref={navRef} className="sticky top-0 z-[60] border-b-2 border-border bg-background/95 shadow-sm backdrop-blur-md" aria-label="Main site navigation">
-      <div className="mx-auto flex max-w-[1440px] items-center justify-between gap-3 px-3 py-2 sm:px-5 lg:px-8">
-        <Link href="/" onClick={closeMenus} aria-label="MTG Tracker home" className="shrink-0 border-r border-border pr-3 font-mono text-xs font-black uppercase tracking-widest text-primary sm:pr-5">
-          MTG <span className="text-foreground">Tracker</span>
+    <header className="sticky top-0 z-40 border-b-2 border-border bg-card/95 backdrop-blur supports-[backdrop-filter]:bg-card/85">
+      <div className="mx-auto flex max-w-7xl items-center justify-between gap-3 px-4 py-2.5 sm:px-6">
+        <Link href="/" onClick={closeMenus} className="group flex min-w-0 items-center gap-2.5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+          <div className="flex h-8 w-8 shrink-0 items-center justify-center border-2 border-primary bg-primary text-primary-foreground">
+            <span className="font-mono text-xs font-black tracking-tighter">MTG</span>
+          </div>
+          <div className="min-w-0">
+            <div className="truncate font-serif text-sm font-bold tracking-tight text-foreground group-hover:text-primary sm:text-base">MTG Tracker</div>
+            <div className="hidden font-mono text-[9px] uppercase tracking-[0.2em] text-muted-foreground sm:block">Market &amp; Collection Desk</div>
+          </div>
         </Link>
 
-        <div className="hidden min-w-0 flex-1 items-center justify-end gap-1 xl:flex">
+        <nav ref={navRef} className="hidden items-center gap-1.5 lg:flex" aria-label="Primary navigation">
           {navigation.map((item) => {
             if (item.type === 'link') {
               const selected = routeIsActive(location, item.href);
-              return <Link key={item.href} href={item.href} aria-current={selected ? 'page' : undefined} className={linkClass(selected)}>{item.label}</Link>;
+              return <Link key={item.href} href={item.href} onClick={closeMenus} aria-current={selected ? 'page' : undefined} className={linkClass(selected)}>{item.label}</Link>;
             }
-            const selected = item.links.some((link) => routeIsActive(location, link.href));
+
+            const selected = item.sections.some((section) => section.links.some((link) => routeIsActive(location, link.href)));
             const isOpen = openDesktopMenu === item.id;
             return (
               <div key={item.id} className="relative">
-                <button type="button" onClick={() => setOpenDesktopMenu(isOpen ? null : item.id)} aria-expanded={isOpen} aria-haspopup="true" aria-controls={`desktop-submenu-${item.id}`} className={`${linkClass(selected)} inline-flex items-center gap-1.5`}>
-                  {item.label}<ChevronDown className={`h-3.5 w-3.5 transition-transform ${isOpen ? 'rotate-180' : ''}`} />
+                <button type="button" aria-expanded={isOpen} aria-haspopup="true" aria-controls={`desktop-submenu-${item.id}`} onClick={() => setOpenDesktopMenu(isOpen ? null : item.id)} className={`inline-flex items-center gap-1 border px-3 py-2 font-mono text-[10px] font-black uppercase tracking-wider transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary ${selected || isOpen ? 'border-primary bg-primary text-primary-foreground' : 'border-border bg-background text-muted-foreground hover:border-primary hover:text-foreground'}`}>
+                  <span>{item.label}</span>
+                  <ChevronDown className={`h-3 w-3 transition-transform ${isOpen ? 'rotate-180' : ''}`} />
                 </button>
-                {isOpen && <div id={`desktop-submenu-${item.id}`} className="absolute right-0 top-full z-[70] mt-2 max-h-[min(70vh,34rem)] w-72 overflow-y-auto border-2 border-border bg-background p-2 shadow-xl" role="menu" aria-label={`${item.label} pages`}>
-                  {item.links.map((link) => {
-                    const linkActive = routeIsActive(location, link.href);
-                    return <Link key={link.href} role="menuitem" href={link.href} onClick={closeMenus} aria-current={linkActive ? 'page' : undefined} className={`block px-3 py-2 text-xs font-semibold transition-colors ${linkActive ? 'bg-primary text-primary-foreground' : 'text-foreground hover:bg-muted hover:text-primary'}`}>{link.label}</Link>;
-                  })}
-                </div>}
+                {isOpen && (
+                  <div id={`desktop-submenu-${item.id}`} className="absolute right-0 top-full z-[70] mt-2 max-h-[min(70vh,34rem)] w-72 overflow-y-auto border-2 border-border bg-background p-2 shadow-xl" role="menu" aria-label={`${item.label} pages`}>
+                    {item.sections.map((section, sectionIndex) => (
+                      <div key={section.title} className={sectionIndex > 0 ? 'mt-2 border-t border-border pt-2' : ''}>
+                        <div className="px-3 py-1 font-mono text-[10px] font-bold uppercase tracking-wider text-muted-foreground">{section.title}</div>
+                        {section.links.map((link) => {
+                          const linkActive = routeIsActive(location, link.href);
+                          return <Link key={link.href} role="menuitem" href={link.href} onClick={closeMenus} aria-current={linkActive ? 'page' : undefined} className={`block px-3 py-2 text-xs font-semibold transition-colors ${linkActive ? 'bg-primary text-primary-foreground' : 'text-foreground hover:bg-muted hover:text-primary'}`}>{link.label}</Link>;
+                        })}
+                      </div>
+                    ))}
+                  </div>
+                )}
               </div>
             );
           })}
-        </div>
+        </nav>
 
-        <button type="button" onClick={() => { setOpenMobileMenu((open) => !open); setOpenDesktopMenu(null); }} aria-label={openMobileMenu ? 'Close navigation menu' : 'Open navigation menu'} aria-expanded={openMobileMenu} aria-controls="mobile-site-navigation" className="inline-flex h-10 w-10 shrink-0 items-center justify-center border-2 border-border bg-background text-foreground hover:border-primary hover:text-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary xl:hidden">
-          {openMobileMenu ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
+        <button type="button" onClick={() => setOpenMobileMenu((v) => !v)} aria-expanded={openMobileMenu} aria-controls="mobile-site-nav" aria-label={openMobileMenu ? 'Close navigation menu' : 'Open navigation menu'} className="inline-flex h-11 items-center gap-1.5 border border-border bg-background px-3 font-mono text-[10px] font-black uppercase tracking-wider text-foreground hover:border-primary lg:hidden">
+          {openMobileMenu ? <X className="h-4 w-4" /> : <Menu className="h-4 w-4" />}
+          <span>Menu</span>
         </button>
       </div>
 
-      {openMobileMenu && <div id="mobile-site-navigation" className="max-h-[calc(100dvh-3.5rem)] overflow-y-auto border-t border-border bg-background px-3 py-3 shadow-lg xl:hidden" aria-label="Mobile site navigation">
-        <div className="mx-auto flex max-w-[1440px] flex-col gap-2 sm:px-2">
-          {navigation.map((item) => {
-            if (item.type === 'link') {
-              const selected = routeIsActive(location, item.href);
-              return <Link key={item.href} href={item.href} onClick={closeMenus} aria-current={selected ? 'page' : undefined} className={`${linkClass(selected, true)} flex min-h-11 items-center`}>{item.label}</Link>;
-            }
-            const selected = item.links.some((link) => routeIsActive(location, link.href));
-            const isOpen = openMobileGroup === item.id;
-            return <section key={item.id} className="border border-border bg-card">
-              <button type="button" onClick={() => setOpenMobileGroup(isOpen ? null : item.id)} aria-expanded={isOpen} aria-controls={`mobile-submenu-${item.id}`} className={`flex min-h-11 w-full items-center justify-between px-3 py-2.5 font-mono text-[10px] font-black uppercase tracking-wider ${selected ? 'text-primary' : 'text-foreground'}`}>
-                {item.label}<ChevronDown className={`h-4 w-4 transition-transform ${isOpen ? 'rotate-180' : ''}`} />
-              </button>
-              {isOpen && <div id={`mobile-submenu-${item.id}`} className="grid gap-1 border-t border-border p-2 sm:grid-cols-2">
-                {item.links.map((link) => {
-                  const linkActive = routeIsActive(location, link.href);
-                  return <Link key={link.href} href={link.href} onClick={closeMenus} aria-current={linkActive ? 'page' : undefined} className={`flex min-h-11 items-center px-3 py-2 text-xs font-semibold transition-colors ${linkActive ? 'bg-primary text-primary-foreground' : 'text-muted-foreground hover:bg-muted hover:text-primary'}`}>{link.label}</Link>;
-                })}
-              </div>}
-            </section>;
-          })}
+      {openMobileMenu && (
+        <div id="mobile-site-nav" className="max-h-[calc(100vh-4rem)] overflow-y-auto border-t border-border bg-background px-4 py-3 lg:hidden">
+          <div className="mx-auto grid max-w-7xl gap-2">
+            {navigation.map((item) => {
+              if (item.type === 'link') {
+                const selected = routeIsActive(location, item.href);
+                return <Link key={item.href} href={item.href} onClick={closeMenus} aria-current={selected ? 'page' : undefined} className={linkClass(selected, true)}>{item.label}</Link>;
+              }
+
+              const selected = item.sections.some((section) => section.links.some((link) => routeIsActive(location, link.href)));
+              const isOpen = openMobileGroup === item.id;
+              return (
+                <div key={item.id} className="border border-border bg-card/30">
+                  <button type="button" aria-expanded={isOpen} aria-controls={`mobile-submenu-${item.id}`} onClick={() => setOpenMobileGroup(isOpen ? null : item.id)} className={`flex min-h-11 w-full items-center justify-between px-3 py-2 text-left font-mono text-[10px] font-black uppercase tracking-wider ${selected ? 'text-primary' : 'text-foreground'}`}>
+                    <span>{item.label}</span>
+                    <ChevronDown className={`h-3.5 w-3.5 transition-transform ${isOpen ? 'rotate-180' : ''}`} />
+                  </button>
+                  {isOpen && (
+                    <div id={`mobile-submenu-${item.id}`} className="flex flex-col gap-3 border-t border-border p-2">
+                      {item.sections.map((section, sectionIndex) => (
+                        <div key={section.title} className={sectionIndex > 0 ? 'border-t border-border pt-2' : ''}>
+                          <div className="px-3 py-1 font-mono text-[10px] font-bold uppercase tracking-wider text-muted-foreground">{section.title}</div>
+                          <div className="grid gap-1 sm:grid-cols-2">
+                            {section.links.map((link) => {
+                              const linkActive = routeIsActive(location, link.href);
+                              return <Link key={link.href} href={link.href} onClick={closeMenus} aria-current={linkActive ? 'page' : undefined} className={`flex min-h-11 items-center px-3 py-2 text-xs font-semibold transition-colors ${linkActive ? 'bg-primary text-primary-foreground' : 'text-muted-foreground hover:bg-muted hover:text-primary'}`}>{link.label}</Link>;
+                            })}
+                          </div>
+                        </div>
+                      ))}
+                    </div>
+                  )}
+                </div>
+              );
+            })}
+          </div>
         </div>
-      </div>}
-    </nav>
+      )}
+    </header>
   );
 }
