@@ -25,7 +25,7 @@ jobs:
       - name: Check out the live publish branch
         uses: actions/checkout@v4
         with:
-          ref: publish-movers
+          ref: main
           fetch-depth: 0
 
       - name: Set up pnpm
@@ -101,7 +101,7 @@ jobs:
           console.log(`Validated ${prices.records.length} price records, ${calendar.records.length} precon calendar records, and ${spoilers.records.length} release/spoiler records.`);
           NODE
 
-          - name: Commit and push data refresh to publish-movers
+          - name: Commit and push data refresh to main
             run: |
           set -euo pipefail
           git add \
@@ -137,5 +137,5 @@ jobs:
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git commit -m "chore(data): refresh market and release data"
-          git pull --rebase origin publish-movers
-          git push origin HEAD:publish-movers
+          git pull --rebase origin main
+          git push origin HEAD:main
