@@ -340,6 +340,18 @@ const editorialSpotlights: Record<string, { heading: string; description: string
       { name: 'Screeching Scorchbeast', label: 'Wasteland threat', reason: 'A story-forward card whose value is judged by the matchup, not a broad Commander ranking.' },
     ],
   },
+  'star-trek-mtg-zero-cut-battle-box-commander-guide': {
+    heading: 'Core Mana & Flagship Anchors',
+    description: 'Key lands and multi-phase anchors powering the 40 → 60 → 100 Star Trek Zero-Cut system.',
+    cards: [
+      { name: 'Command Tower', label: 'Flagship command mana', reason: 'Universal five-color Commander anchor that bridges Picard and every multi-phase Starfleet list.' },
+      { name: 'Azorius Chancery', label: 'Starfleet Command bounce land', reason: 'Generates two mana in a single land drop to fuel Starfleet Command tempo and card advantage.' },
+      { name: 'Simic Growth Chamber', label: 'Science & Temporal anchor', reason: 'Ramps Simic Science and Temporal lists while smoothing early-to-midgame curve transitions.' },
+      { name: 'Golgari Rot Farm', label: 'Borg / Section 31 engine', reason: 'Supports Golgari graveyard recursion and resource-efficiency lines across 40, 60, and 100 cards.' },
+      { name: 'Blood Crypt', label: 'Klingon Vanguard shock land', reason: 'Enables aggressive Rakdos curve-outs on turn one for Klingon Vanguard combat pressure.' },
+      { name: 'Sacred Foundry', label: 'Strange New Worlds shock land', reason: 'Provides untapped Boros mana for Strange New Worlds equipment and combat-phase pivots.' },
+    ],
+  },
 };
 
 type SpotlightCard = { name: string; label: string; reason: string; imageUrl?: string; scryfallUri?: string; usd?: string | null; usdFoil?: string | null };
