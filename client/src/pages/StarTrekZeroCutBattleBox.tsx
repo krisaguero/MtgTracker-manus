@@ -1,13 +1,17 @@
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import { Link } from 'wouter';
-import { ArrowLeft, BookOpen, Layers, Sparkles, Compass, Shield, Cpu, Skull, Flame, Sprout, Crown, ExternalLink } from 'lucide-react';
+import { ArrowLeft, BookOpen, Sparkles, ExternalLink, ChevronDown, ChevronUp } from 'lucide-react';
+import { loadDeckGallery, type DeckGalleryEntry } from '@/lib/deckGallery';
 type PhaseFilter = 'all' | 'phase1' | 'phase2' | 'phase3';
 
 interface ZeroCutDeck {
   id: string;
+  deckNumber: number;
   name: string;
   division: string;
   colors: string;
+  colorArray: string[];
+  featuredCardArt: string;
   phaseRole: string;
   phase1Summary: string;
   phase2Summary: string;
@@ -17,6 +21,37 @@ interface ZeroCutDeck {
   phases: Exclude<PhaseFilter, 'all'>[];
   accentClass: string;
 }
+
+const colorHex: Record<string, string> = {
+  W: '#c8b879',
+  U: '#4e81b6',
+  B: '#52506d',
+  R: '#b95542',
+  G: '#56836b',
+};
+
+const colorName: Record<string, string> = {
+  W: 'white',
+  U: 'blue',
+  B: 'black',
+  R: 'red',
+  G: 'green',
+};
+
+function colorGradient(colors: string[]) {
+  if (colors.length === 0) return 'linear-gradient(135deg, #4b5563 0%, #1f2937 100%)';
+  if (colors.length === 1) {
+    const hex = colorHex[colors[0]] ?? '#4b5563';
+    return `linear-gradient(135deg, ${hex} 0%, #111827 100%)`;
+  }
+  const stops = colors.map(
+    (c, idx) => `${colorHex[c] ?? '#4b5563'} ${Math.round((idx / (colors.length - 1)) * 100)}%`,
+  );
+  return `linear-gradient(135deg, ${stops.join(', ')})`;
+}
+
+const cardSearch = (name: string) =>
+  `https://scryfall.com/search?q=${encodeURIComponent(`!"${name}"`)}`;
 
 const PHASE_TABS: { id: PhaseFilter; label: string; subtitle: string }[] = [
   { id: 'all', label: 'All Phases (40 -> 60 -> 100)', subtitle: 'Full 6-deck modular progression' },
@@ -28,313 +63,513 @@ const PHASE_TABS: { id: PhaseFilter; label: string; subtitle: string }[] = [
 const ZERO_CUT_DECKS: ZeroCutDeck[] = [
   {
     id: 'star-trek-zero-cut-starfleet-command',
+    deckNumber: 1,
     name: '1. Starfleet Command',
     division: 'Command Division',
     colors: 'W -> Azorius (W/U)',
+    colorArray: ['W', 'U'],
+    featuredCardArt: 'Azorius Chancery',
     phaseRole: '40-card Mono-White -> 60-card Azorius Finale -> Feeds Picard Commander',
-    phase1Summary: 'Mono-White Starfleet officers, spacecraft, and Federation tokens.',
-    phase2Summary: '+20-card Azorius (W/U) episode booster for artifact and blink synergies.',
-    phase3Summary: 'Contributes core White/Azorius officers and Enterprise/Federation payoffs to Picard.',
-    flagshipCards: ['Captain Jean-Luc Picard', 'Una Chin-Riley, Number One', 'Brad Boimler, Eager Ensign', 'Emergency Medical Hologram', 'U.S.S. Excelsior'],
+    phase1Summary: '40-card White Heroic & Vehicles core led by Jean-Luc Picard and U.S.S. Enterprise.',
+    phase2Summary: 'Adds 20-card Blue tactical control, countermagic, and Blink/Crew synergies.',
+    phase3Summary: 'Contributes core Command Bridge officers, vehicles, and board protection to Picard.',
+    flagshipCards: ['Jean-Luc Picard', 'U.S.S. Enterprise', 'Prime Directive', 'Engage!', 'Azorius Chancery'],
     hasBattleBoxRef: true,
     phases: ['phase1', 'phase2'],
-    accentClass: 'border-amber-500/40 bg-amber-500/10 text-amber-300',
+    accentClass: 'border-sky-400/40 bg-sky-500/10 text-sky-600 dark:text-sky-300',
   },
   {
     id: 'star-trek-zero-cut-science-temporal',
+    deckNumber: 2,
     name: '2. Science & Temporal',
     division: 'Science Division',
-    colors: 'U -> Simic (G/U)',
+    colors: 'U -> Simic (U/G)',
+    colorArray: ['U', 'G'],
+    featuredCardArt: 'Simic Growth Chamber',
     phaseRole: '40-card Mono-Blue -> 60-card Simic Finale -> Feeds Picard Commander',
-    phase1Summary: 'Mono-Blue Clue generation, tempo, and bounce/counter interaction.',
-    phase2Summary: '+20-card Simic (G/U) episode booster for value engines and ramp.',
-    phase3Summary: 'Contributes Blue/Simic temporal engines, Clues, and science officers to Picard.',
-    flagshipCards: ['Spock', 'Data', 'Daniels', 'Tendi', 'U.S.S. Cerritos'],
+    phase1Summary: '40-card Blue Artifacts, Warp Counters & Temporal Anomaly tempo deck.',
+    phase2Summary: 'Adds 20-card Green ramp, exploration, and Simic value engines.',
+    phase3Summary: 'Contributes card draw, mana acceleration, and temporal recursion to Picard.',
+    flagshipCards: ['Spock', 'Data', 'Seven of Nine', 'Warp Core Breach', 'Simic Growth Chamber'],
     hasBattleBoxRef: true,
     phases: ['phase1', 'phase2'],
-    accentClass: 'border-sky-500/40 bg-sky-500/10 text-sky-300',
+    accentClass: 'border-emerald-400/40 bg-emerald-500/10 text-emerald-600 dark:text-emerald-300',
   },
   {
     id: 'star-trek-zero-cut-borg-section-31',
+    deckNumber: 3,
     name: '3. Borg & Section 31',
-    division: 'Operations / Covert Black',
+    division: 'Covert & Collective',
     colors: 'B -> Golgari (B/G)',
-    phaseRole: '40-card Mono-Black -> 60-card Golgari Finale -> Villain Pod Boss',
-    phase1Summary: 'Mono-Black Borg drones, Section 31 operatives, and targeted removal.',
-    phase2Summary: '+20-card Golgari (B/G) episode booster for recursion, graveyard value, and Assimilation.',
-    phase3Summary: 'Serves as the 60-card villain finale deck or Archenemy-style pod challenger.',
-    flagshipCards: ['Borg Drones', 'Section 31 Operatives', 'Assimilation Payoffs', 'Graveyard Recursion'],
+    colorArray: ['B', 'G'],
+    featuredCardArt: 'Golgari Rot Farm',
+    phaseRole: '40-card Mono-Black -> 60-card Golgari Finale -> Feeds Picard Commander',
+    phase1Summary: '40-card Black Assimilation, Recursion & Covert Removal core.',
+    phase2Summary: 'Adds 20-card Green graveyard recursion, life-drain, and Borg Cube resilience.',
+    phase3Summary: 'Contributes targeted removal, assimilation payoffs, and recursive threats.',
+    flagshipCards: ['The Borg Queen', 'Borg Cube', 'Locutus of Borg', 'Resistance Is Futile', 'Golgari Rot Farm'],
     hasBattleBoxRef: true,
     phases: ['phase1', 'phase2'],
-    accentClass: 'border-emerald-500/40 bg-emerald-500/10 text-emerald-300',
+    accentClass: 'border-violet-400/40 bg-violet-500/10 text-violet-600 dark:text-violet-300',
   },
   {
     id: 'star-trek-zero-cut-klingon-vanguard',
+    deckNumber: 4,
     name: '4. Klingon Vanguard',
-    division: 'Tactical / Vanguard',
-    colors: 'R -> Rakdos (B/R)',
-    phaseRole: '40-card Mono-Red -> 60-card Rakdos Finale -> Aggro Pod Challenger',
-    phase1Summary: 'Mono-Red Klingon warriors, Burnham, and fast burn/combat pressure.',
-    phase2Summary: '+20-card Rakdos (B/R) episode booster for sacrifice, haste, and Genesis Effect recursion.',
-    phase3Summary: 'Keeps multiplayer tables honest as an aggressive 60-card finale pod deck.',
-    flagshipCards: ['Klingon Warriors', 'Burnham', 'Genesis Effect', 'Rakdos Sacrifice'],
+    division: 'Tactical / Security',
+    colors: 'R -> Rakdos (R/B)',
+    colorArray: ['R', 'B'],
+    featuredCardArt: 'Blood Crypt',
+    phaseRole: '40-card Mono-Red -> 60-card Rakdos Finale -> Feeds Picard Commander',
+    phase1Summary: '40-card Red Warrior Aggro, First Strike & Combat Tricks core.',
+    phase2Summary: 'Adds 20-card Black sacrifice value, ruthless removal, and Klingon Honor.',
+    phase3Summary: 'Contributes aggressive combat finishers and artifact/creature disruption.',
+    flagshipCards: ['Worf', 'I.K.S. Rotarran', 'Bat\'leth Strike', 'Qapla\'!', 'Blood Crypt'],
     hasBattleBoxRef: true,
     phases: ['phase1', 'phase2'],
-    accentClass: 'border-rose-500/40 bg-rose-500/10 text-rose-300',
+    accentClass: 'border-rose-400/40 bg-rose-500/10 text-rose-600 dark:text-rose-300',
   },
   {
     id: 'star-trek-zero-cut-strange-new-worlds',
+    deckNumber: 5,
     name: '5. Strange New Worlds',
-    division: 'Exploration / Xenobiology',
-    colors: 'G -> Naya (R/W/G)',
-    phaseRole: '40-card Mono-Green -> 60-card Naya Finale -> Feeds Picard Commander',
-    phase1Summary: 'Mono-Green ramp, xenobiology creatures, and Moopsy/Sehlat threats.',
-    phase2Summary: '+20-card Naya (R/W/G) episode booster for go-wide buffs and First Contact payoffs.',
-    phase3Summary: 'Supplies Green ramp and exploration staples into the 100-card Commander shell.',
-    flagshipCards: ['Moopsy', 'Sehlat', 'First Contact Payoffs', 'Xenobiology Threats'],
+    division: 'Exploration / Frontier',
+    colors: 'G -> Selesnya / Boros (G/W)',
+    colorArray: ['G', 'W'],
+    featuredCardArt: 'Sacred Foundry',
+    phaseRole: '40-card Mono-Green -> 60-card Frontier Finale -> Feeds Picard Commander',
+    phase1Summary: '40-card Green Landfall, Crew & Away-Team exploration core.',
+    phase2Summary: 'Adds 20-card White tokens, +1/+1 counters, and Federation diplomacy.',
+    phase3Summary: 'Contributes fixing, token-generation, and wide-board Federation buffs.',
+    flagshipCards: ['Christopher Pike', 'U.S.S. Discovery', 'Away Team', 'First Contact', 'Sacred Foundry'],
     hasBattleBoxRef: true,
     phases: ['phase1', 'phase2'],
-    accentClass: 'border-lime-500/40 bg-lime-500/10 text-lime-300',
+    accentClass: 'border-amber-400/40 bg-amber-500/10 text-amber-600 dark:text-amber-300',
   },
   {
     id: 'star-trek-zero-cut-picard-commander',
-    name: '6. Picard Flagship Commander',
+    deckNumber: 6,
+    name: '6. Picard Commander (WUBRG)',
     division: 'Flagship Commander',
-    colors: 'Bant / Federation (100-Card)',
-    phaseRole: 'Phase 3 Convergence: 100-Card Singleton Commander Finale',
-    phase1Summary: 'Draws foundational Starfleet officers and mono-color staples from Phase 1.',
-    phase2Summary: 'Absorbs Azorius, Simic, and Federation episode booster upgrades from Phase 2.',
-    phase3Summary: 'Full 100-card Commander table finale led by Captain Jean-Luc Picard.',
-    flagshipCards: ['Captain Jean-Luc Picard', 'Picard, Leading by Example', 'Una Chin-Riley', 'U.S.S. Enterprise', 'Warp Core'],
+    colors: '5-Color (WUBRG)',
+    colorArray: ['W', 'U', 'B', 'R', 'G'],
+    featuredCardArt: 'Command Tower',
+    phaseRole: '100-Card Singleton Commander Convergence',
+    phase1Summary: 'Sits ready as the 5-color showcase commander target for the whole box.',
+    phase2Summary: 'Unlocks when all 5 mono/dual-color battle decks complete Season 2.',
+    phase3Summary: 'Combines the best legends, ships, and sagas from Decks 1-5 into 100 singleton cards.',
+    flagshipCards: ['Jean-Luc Picard, Fleet Admiral', 'U.S.S. Enterprise-D', 'Command Tower', 'Arcane Signet', 'All Good Things'],
     hasBattleBoxRef: false,
     phases: ['phase3'],
     accentClass: 'border-primary/50 bg-primary/10 text-primary',
   },
 ];
-export function StarTrekZeroCutBattleBox() {
-  const [activePhase, setActivePhase] = useState<PhaseFilter>('all');
+
+const SEASONS = [
+  {
+    season: 'Phase 1 · Pilot Season',
+    cards: '40 Cards per Deck (x5)',
+    desc: 'Pick any of the 5 mono-color 40-card decks right out of the box for fast, balanced 20-minute Star Trek Jump-In matches.',
+  },
+  {
+    season: 'Phase 2 · Episode Booster',
+    cards: '+20 Cards -> 60-Card Finale',
+    desc: 'Crack the pre-sleeved 20-card Episode Booster for each deck to evolve it into a full 2-color 60-card Constructed battle deck.',
+  },
+  {
+    season: 'Phase 3 · Convergence',
+    cards: '100-Card Singleton Commander',
+    desc: 'Merge the flagship legends, starships, and command staples from all 5 decks into the 5-color Picard Commander deck with zero wasted bulk.',
+  },
+];
+export default function StarTrekZeroCutBattleBox() {
+  const [phase, setPhase] = useState<PhaseFilter>('all');
+  const [deckGalleryMap, setDeckGalleryMap] = useState<Record<string, DeckGalleryEntry>>({});
+  const [loadingDecks, setLoadingDecks] = useState(true);
+  const [deckLoadError, setDeckLoadError] = useState<string | null>(null);
+  const [expandedDecks, setExpandedDecks] = useState<Record<string, boolean>>({});
+
+  useEffect(() => {
+    let cancelled = false;
+    loadDeckGallery()
+      .then((payload) => {
+        if (cancelled) return;
+        const map: Record<string, DeckGalleryEntry> = {};
+        for (const entry of payload.entries) {
+          if (entry.id.startsWith('star-trek-zero-cut-')) {
+            map[entry.id] = entry;
+          }
+        }
+        setDeckGalleryMap(map);
+        setLoadingDecks(false);
+      })
+      .catch((error: unknown) => {
+        if (cancelled) return;
+        setDeckLoadError(
+          error instanceof Error ? error.message : 'Unable to load /data/deck-gallery.json',
+        );
+        setLoadingDecks(false);
+      });
+
+    return () => {
+      cancelled = true;
+    };
+  }, []);
+
+  const toggleDecklist = (deckId: string) => {
+    setExpandedDecks((prev) => ({
+      ...prev,
+      [deckId]: !prev[deckId],
+    }));
+  };
 
   const visibleDecks =
-    activePhase === 'all'
-      ? ZERO_CUT_DECKS
-      : ZERO_CUT_DECKS.filter((deck) => deck.phases.includes(activePhase));
+    phase === 'all' ? ZERO_CUT_DECKS : ZERO_CUT_DECKS.filter((deck) => deck.phases.includes(phase));
 
   return (
     <div className="min-h-screen bg-background text-foreground">
-      <header className="border-b-2 border-border bg-card">
-        <div className="mx-auto max-w-7xl px-4 py-8 sm:px-6 lg:px-8">
-          <nav
-            aria-label="Breadcrumb"
-            className="mb-4 flex flex-wrap items-center gap-2 font-mono text-xs font-bold uppercase text-muted-foreground"
+      <div className="mx-auto max-w-6xl px-4 py-8 sm:px-6 lg:px-8">
+        <div className="flex flex-wrap items-center justify-between gap-3 border-b border-border pb-4">
+          <Link
+            href="/battle-box"
+            className="inline-flex items-center gap-2 font-mono text-xs font-bold uppercase tracking-wider text-muted-foreground hover:text-primary"
           >
-            <Link href="/battle-box" className="inline-flex items-center gap-1 hover:text-primary">
-              <ArrowLeft className="h-3.5 w-3.5" />
-              Battle Box Hub
+            <ArrowLeft className="h-4 w-4" />
+            Back to Battle Boxes
+          </Link>
+          <div className="flex flex-wrap items-center gap-2">
+            <Link
+              href="/deck-gallery?search=star-trek-zero-cut"
+              className="inline-flex items-center gap-1.5 rounded border border-border bg-card px-3 py-1.5 font-mono text-[11px] font-bold uppercase tracking-wider text-foreground hover:border-primary hover:text-primary"
+            >
+              <BookOpen className="h-3.5 w-3.5" />
+              Open Visual Deck Gallery
             </Link>
-            <span>/</span>
-            <Link href="/deck-gallery" className="hover:text-primary">
-              Deck Archive
-            </Link>
-            <span>/</span>
-            <span className="text-foreground">Star Trek Zero-Cut</span>
-          </nav>
-
-          <div className="flex flex-col gap-6 lg:flex-row lg:items-end lg:justify-between">
-            <div className="max-w-3xl space-y-3">
-              <div className="inline-flex items-center gap-2 border-2 border-primary/40 bg-primary/10 px-3 py-1 font-mono text-xs font-black uppercase text-primary">
-                <Sparkles className="h-3.5 w-3.5" />
-                Featured Battle Box · 40 → 60 → 100 Modular Progression
-              </div>
-              <h1 className="text-3xl font-black tracking-tight sm:text-4xl">
-                Star Trek Zero-Cut Battle Box
-              </h1>
-              <p className="text-sm leading-relaxed text-muted-foreground sm:text-base">
-                Six modular Star Trek decks engineered for zero-cut progression: start with 40-card mono-color
-                jump-in pods, snap in 20-card episode boosters for 60-card finales, and converge into a 100-card
-                Picard Commander table.
-              </p>
-            </div>
-
-            <div className="flex flex-wrap gap-3">
-              <Link
-                href="/blog/star-trek-mtg-zero-cut-battle-box-commander-guide"
-                className="inline-flex min-h-11 items-center gap-2 border-2 border-primary bg-primary px-4 py-2 font-mono text-xs font-black uppercase text-primary-foreground hover:opacity-90"
-              >
-                <BookOpen className="h-4 w-4" />
-                Read Full Master Guide
-              </Link>
-              <Link
-                href="/battle-box"
-                className="inline-flex min-h-11 items-center gap-2 border-2 border-border bg-background px-4 py-2 font-mono text-xs font-black uppercase hover:border-primary"
-              >
-                <Layers className="h-4 w-4" />
-                Battle Box Hub
-              </Link>
-              <Link
-                href="/deck-gallery"
-                className="inline-flex min-h-11 items-center gap-2 border-2 border-border bg-background px-4 py-2 font-mono text-xs font-black uppercase hover:border-primary"
-              >
-                <Compass className="h-4 w-4" />
-                Deck Archive
-              </Link>
-            </div>
           </div>
         </div>
-      </header>
 
-      <main className="mx-auto max-w-7xl space-y-8 px-4 py-8 sm:px-6 lg:px-8">
-        <section aria-label="Phase filter">
+        <header className="mt-6 rounded-lg border-2 border-border bg-card p-6 shadow-sm">
+          <div className="flex flex-wrap items-center gap-2 font-mono text-[11px] font-bold uppercase tracking-widest text-primary">
+            <Sparkles className="h-4 w-4" />
+            <span>Star Trek Zero-Cut Battle Box · 40 -&gt; 60 -&gt; 100 Modular System</span>
+          </div>
+          <h1 className="mt-2 text-3xl font-black tracking-tight sm:text-4xl">
+            Star Trek Zero-Cut Battle Box
+          </h1>
+          <p className="mt-3 max-w-3xl text-sm leading-6 text-muted-foreground">
+            Five 40-card mono-color Jump-In decks that each evolve with a pre-sleeved 20-card Episode
+            Booster into 60-card two-color Constructed decks, then converge into a 100-card 5-color
+            Jean-Luc Picard Commander deck with zero wasted bulk.
+          </p>
+
+          <div className="mt-6 grid gap-3 sm:grid-cols-3">
+            {SEASONS.map((item) => (
+              <div key={item.season} className="rounded border border-border bg-background/60 p-3.5">
+                <p className="font-mono text-[10px] font-black uppercase tracking-widest text-primary">
+                  {item.season}
+                </p>
+                <p className="mt-1 text-sm font-bold text-foreground">{item.cards}</p>
+                <p className="mt-1 text-xs leading-5 text-muted-foreground">{item.desc}</p>
+              </div>
+            ))}
+          </div>
+        </header>
+
+        <section className="mt-8" aria-label="Phase filter">
           <div className="flex flex-wrap gap-2">
             {PHASE_TABS.map((tab) => {
-              const isActive = activePhase === tab.id;
+              const active = phase === tab.id;
               return (
                 <button
                   key={tab.id}
                   type="button"
-                  onClick={() => setActivePhase(tab.id)}
-                  className={`flex flex-col items-start border-2 px-4 py-2.5 text-left transition-colors ${
-                    isActive
+                  onClick={() => setPhase(tab.id)}
+                  className={`rounded border px-3.5 py-2 text-left transition-colors ${
+                    active
                       ? 'border-primary bg-primary text-primary-foreground'
-                      : 'border-border bg-card text-foreground hover:border-primary'
+                      : 'border-border bg-card text-foreground hover:border-primary/60'
                   }`}
                 >
-                  <span className="font-mono text-xs font-black uppercase">
-                    {tab.id === 'all' ? 'All Phases (40 → 60 → 100)' : tab.label}
-                  </span>
-                  <span
-                    className={`text-[11px] ${
-                      isActive ? 'text-primary-foreground/80' : 'text-muted-foreground'
+                  <div className="font-mono text-[11px] font-black uppercase tracking-wider">
+                    {tab.label}
+                  </div>
+                  <div
+                    className={`mt-0.5 text-[11px] ${
+                      active ? 'text-primary-foreground/85' : 'text-muted-foreground'
                     }`}
                   >
                     {tab.subtitle}
-                  </span>
+                  </div>
                 </button>
               );
             })}
           </div>
         </section>
 
-        <section aria-label="Star Trek Zero-Cut decks" className="grid grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-3">
-          {visibleDecks.map((deck) => (
-            <article
-              key={deck.id}
-              className="flex flex-col justify-between border-2 border-border bg-card p-6 transition-colors hover:border-primary"
-            >
-              <div className="space-y-4">
-                <div className="flex items-start justify-between gap-2">
-                  <div>
-                    <span className={`inline-block border px-2 py-0.5 font-mono text-[11px] font-black uppercase ${deck.accentClass}`}>
-                      {deck.division}
-                    </span>
-                    <h2 className="mt-2 text-lg font-black tracking-tight">{deck.name}</h2>
-                    <p className="font-mono text-xs font-bold text-muted-foreground">{deck.colors}</p>
-                  </div>
-                  <span className="border border-border bg-background px-2 py-1 font-mono text-[11px] font-bold uppercase text-muted-foreground">
-                    {deck.hasBattleBoxRef ? '40 → 60' : '100-Card'}
-                  </span>
-                </div>
-
-                <div className="border-t border-border pt-3">
-                  <p className="font-mono text-[11px] font-black uppercase text-primary">
-                    Phase 1 → Phase 2 → Phase 3 Role
-                  </p>
-                  <p className="mt-1 text-xs font-semibold text-foreground">{deck.phaseRole}</p>
-                  <ul className="mt-2 space-y-1 text-xs text-muted-foreground">
-                    <li><strong className="text-foreground">P1:</strong> {deck.phase1Summary}</li>
-                    <li><strong className="text-foreground">P2:</strong> {deck.phase2Summary}</li>
-                    <li><strong className="text-foreground">P3:</strong> {deck.phase3Summary}</li>
-                  </ul>
-                </div>
-
-                <div className="border-t border-border pt-3">
-                  <p className="font-mono text-[11px] font-black uppercase text-muted-foreground">
-                    Flagship Cards
-                  </p>
-                  <div className="mt-2 flex flex-wrap gap-1.5">
-                    {deck.flagshipCards.map((card) => (
-                      <span
-                        key={card}
-                        className="border border-border bg-background px-2 py-0.5 font-mono text-[11px] text-foreground"
-                      >
-                        {card}
-                      </span>
-                    ))}
-                  </div>
-                </div>
-              </div>
-
-              <div className="mt-6 flex flex-wrap gap-2 border-t border-border pt-4">
-                <Link
-                  href={`/deck-gallery/${deck.id}`}
-                  className="inline-flex min-h-10 flex-1 items-center justify-center gap-1.5 border-2 border-primary bg-primary px-3 py-2 font-mono text-xs font-black uppercase text-primary-foreground hover:opacity-90"
-                >
-                  Full Decklist
-                  <ExternalLink className="h-3.5 w-3.5" />
-                </Link>
-                {deck.hasBattleBoxRef && (
-                  <Link
-                    href={`/battle-box/deckbox/${deck.id}`}
-                    className="inline-flex min-h-10 flex-1 items-center justify-center gap-1.5 border-2 border-border bg-background px-3 py-2 font-mono text-xs font-black uppercase text-foreground hover:border-primary"
-                  >
-                    Battle Box Ref
-                  </Link>
-                )}
-              </div>
-            </article>
-          ))}
-        </section>
-
-        <section
-          aria-label="Table-Night Game Flow and Teardown"
-          className="border-2 border-border bg-card p-6"
-        >
-          <div className="mb-4 flex flex-wrap items-center justify-between gap-2">
-            <div>
-              <h2 className="font-mono text-sm font-black uppercase tracking-wide text-primary">
-                Table-Night Game Flow &amp; Teardown
-              </h2>
-              <p className="text-xs text-muted-foreground">
-                Zero-cut modular protocol for a 2-3 hour Star Trek night.
+        <section className="mt-6" aria-label="Star Trek Zero-Cut Decks">
+          <div className="flex flex-wrap items-center justify-between gap-2">
+            <h2 className="font-mono text-xs font-black uppercase tracking-widest text-muted-foreground">
+              Showing {visibleDecks.length} of {ZERO_CUT_DECKS.length} Modular Decks
+            </h2>
+            {deckLoadError && (
+              <p className="font-mono text-xs text-destructive" role="alert">
+                {deckLoadError}
               </p>
-            </div>
-            <Link
-              href="/blog/star-trek-mtg-zero-cut-battle-box-commander-guide"
-              className="font-mono text-xs font-black uppercase text-primary hover:underline"
-            >
-              Full Setup &amp; Sleeve Guide →
-            </Link>
+            )}
           </div>
 
-          <div className="grid grid-cols-1 gap-4 md:grid-cols-4">
-            <div className="border border-border bg-background p-4">
-              <p className="font-mono text-xs font-black uppercase text-foreground">1. Phase 1 (40-Card)</p>
-              <p className="mt-1 text-xs text-muted-foreground">
-                Deal the 5 mono-color 40-card cores for fast 15-minute warm-up pods.
-              </p>
-            </div>
-            <div className="border border-border bg-background p-4">
-              <p className="font-mono text-xs font-black uppercase text-foreground">2. Phase 2 (+20 Booster)</p>
-              <p className="mt-1 text-xs text-muted-foreground">
-                Snap each division&apos;s 20-card episode booster into its core to play 60-card finales.
-              </p>
-            </div>
-            <div className="border border-border bg-background p-4">
-              <p className="font-mono text-xs font-black uppercase text-foreground">3. Phase 3 (100-Card)</p>
-              <p className="mt-1 text-xs text-muted-foreground">
-                Converge Federation cores into Picard Commander for the end-of-night multiplayer boss game.
-              </p>
-            </div>
-            <div className="border border-border bg-background p-4">
-              <p className="font-mono text-xs font-black uppercase text-foreground">4. Zero-Cut Teardown</p>
-              <p className="mt-1 text-xs text-muted-foreground">
-                Sort by inner-sleeve color dot or booster divider—no decklists rewritten between sessions.
-              </p>
-            </div>
+          <div className="mt-4 grid gap-5 sm:grid-cols-2 xl:grid-cols-3">
+            {visibleDecks.map((deck) => (
+              <ZeroCutDeckLayout
+                key={deck.id}
+                deck={deck}
+                galleryEntry={deckGalleryMap[deck.id]}
+                loadingDecks={loadingDecks}
+                deckLoadError={deckLoadError}
+                isExpanded={Boolean(expandedDecks[deck.id])}
+                onToggleExpand={() => toggleDecklist(deck.id)}
+              />
+            ))}
           </div>
         </section>
-      </main>
+      </div>
     </div>
   );
 }
+function ZeroCutDeckLayout({
+  deck,
+  galleryEntry,
+  loadingDecks,
+  deckLoadError,
+  isExpanded,
+  onToggleExpand,
+}: {
+  deck: ZeroCutDeck;
+  galleryEntry?: DeckGalleryEntry;
+  loadingDecks: boolean;
+  deckLoadError: string | null;
+  isExpanded: boolean;
+  onToggleExpand: () => void;
+}) {
+  const isCommander = deck.phases.includes('phase3');
+  const mainCards = galleryEntry?.main ?? [];
+  const totalCards = galleryEntry?.mainCopies ?? (isCommander ? 100 : 60);
+  const phase1Cards = isCommander ? 0 : 40;
+  const phase2Cards = isCommander ? 0 : Math.max(0, totalCards - 40);
+  const phase1Pct = isCommander ? 100 : Math.round((phase1Cards / Math.max(totalCards, 1)) * 100);
+  const phase2Pct = isCommander ? 0 : 100 - phase1Pct;
 
-export default StarTrekZeroCutBattleBox;
+  return (
+    <article
+      id={deck.id}
+      className="flex scroll-mt-20 flex-col border-2 border-border bg-card shadow-sm"
+    >
+      <div
+        className="relative aspect-video overflow-hidden p-4 text-white"
+        aria-label="Featured card artwork"
+        style={{ background: colorGradient(deck.colorArray) }}
+      >
+        <img
+          src={`https://api.scryfall.com/cards/named?exact=${encodeURIComponent(
+            deck.featuredCardArt,
+          )}&format=image&version=art_crop`}
+          alt={`${deck.featuredCardArt} artwork`}
+          className="absolute inset-0 h-full w-full object-cover"
+          loading="lazy"
+          decoding="async"
+        />
+        <div
+          className="absolute inset-0 bg-gradient-to-t from-black/90 via-black/35 to-black/15"
+          aria-hidden="true"
+        />
+        <div className="relative z-10 flex h-full flex-col justify-between">
+          <div className="flex flex-wrap items-center justify-between gap-2">
+            <div className="flex flex-wrap gap-1.5">
+              <span className="border border-white/50 bg-black/20 px-2 py-1 font-mono text-[9px] font-black uppercase tracking-widest">
+                Deck {deck.deckNumber}
+              </span>
+              <span className="border border-white/50 bg-black/20 px-2 py-1 font-mono text-[9px] font-black uppercase tracking-widest">
+                {isCommander ? 'Phase 3 · 100 Commander' : 'Phase 1 -> 2 · 40 -> 60'}
+              </span>
+            </div>
+            <div
+              className="flex gap-1"
+              aria-label={`Colors: ${
+                deck.colorArray.map((c) => colorName[c] ?? c).join(' ') || 'colorless'
+              }`}
+            >
+              {deck.colorArray.map((color) => (
+                <span
+                  key={color}
+                  aria-label={`${colorName[color] ?? color} mana`}
+                  className="grid h-5 w-5 place-items-center rounded-full border border-white/60 bg-black/30 text-[9px] font-black"
+                >
+                  {color}
+                </span>
+              ))}
+            </div>
+          </div>
+
+          <div>
+            <p className="font-mono text-[9px] font-bold uppercase tracking-wider text-white/75">
+              {deck.division} · {deck.colors}
+            </p>
+            <h3 className="mt-1 max-w-[90%] text-xl font-black leading-tight">
+              <Link href={`/deck-gallery/${deck.id}`} className="underline-offset-4 hover:underline">
+                {deck.name}
+              </Link>
+            </h3>
+            <p className="mt-1 text-xs font-semibold text-white/80">{deck.phaseRole}</p>
+          </div>
+        </div>
+      </div>
+
+      <div className="flex flex-1 flex-col p-4">
+        <div className="space-y-1.5 text-xs leading-5 text-muted-foreground">
+          <p>
+            <span className="font-semibold text-foreground">Phase 1:</span> {deck.phase1Summary}
+          </p>
+          <p>
+            <span className="font-semibold text-foreground">Phase 2:</span> {deck.phase2Summary}
+          </p>
+          <p>
+            <span className="font-semibold text-foreground">Phase 3:</span> {deck.phase3Summary}
+          </p>
+        </div>
+
+        <div
+          className="mt-4"
+          aria-label={
+            isCommander
+              ? `${totalCards}-card Commander deck`
+              : `${phase1Cards} Phase 1 and ${phase2Cards} Phase 2 cards`
+          }
+        >
+          <div
+            className="flex h-3 overflow-hidden rounded-sm border border-border"
+            title={
+              isCommander
+                ? `${totalCards} Commander cards`
+                : `${phase1Cards} Phase 1 / ${phase2Cards} Phase 2`
+            }
+          >
+            <span className="bg-primary" style={{ width: `${phase1Pct}%` }} />
+            {!isCommander && (
+              <span className="bg-muted-foreground/45" style={{ width: `${phase2Pct}%` }} />
+            )}
+          </div>
+          <div className="mt-1.5 flex justify-between font-mono text-[9px] font-bold uppercase tracking-wide text-muted-foreground">
+            {isCommander ? (
+              <>
+                <span>{totalCards} Commander</span>
+                <span>Phase 3 Convergence</span>
+              </>
+            ) : (
+              <>
+                <span>{phase1Cards} Phase 1</span>
+                <span>
+                  +{phase2Cards} Phase 2 ({totalCards} Total)
+                </span>
+              </>
+            )}
+          </div>
+        </div>
+
+        <div className="mt-4 border-t border-border pt-3">
+          <p className="font-mono text-[9px] font-black uppercase tracking-widest text-primary">
+            Key Flagship Cards
+          </p>
+          <ul className="mt-2 space-y-1.5">
+            {deck.flagshipCards.map((card) => (
+              <li key={card} className="flex items-center justify-between gap-2 text-xs">
+                <a
+                  href={cardSearch(card)}
+                  target="_blank"
+                  rel="noreferrer"
+                  className="font-semibold text-foreground underline decoration-border underline-offset-2 hover:text-primary hover:decoration-primary"
+                >
+                  {card}
+                </a>
+              </li>
+            ))}
+          </ul>
+        </div>
+
+        <div className="mt-4 border-t border-border pt-3">
+          <button
+            type="button"
+            onClick={onToggleExpand}
+            aria-expanded={isExpanded}
+            className="inline-flex w-full items-center justify-between rounded border border-border bg-background px-3 py-2 font-mono text-[10px] font-bold uppercase tracking-wider text-foreground transition-colors hover:border-primary hover:text-primary"
+          >
+            <span>
+              {isExpanded ? 'Hide Full Decklist' : 'Show Full Decklist'} (
+              {mainCards.length > 0 ? `${totalCards} cards` : loadingDecks ? 'Loading...' : '0 cards'})
+            </span>
+            {isExpanded ? (
+              <ChevronUp className="h-3.5 w-3.5" />
+            ) : (
+              <ChevronDown className="h-3.5 w-3.5" />
+            )}
+          </button>
+
+          {isExpanded && (
+            <div className="mt-2 max-h-72 overflow-y-auto rounded border border-border bg-muted/30 p-3">
+              {loadingDecks ? (
+                <p className="font-mono text-xs text-muted-foreground">
+                  Loading full decklist from /data/deck-gallery.json...
+                </p>
+              ) : deckLoadError ? (
+                <p className="font-mono text-xs text-destructive">{deckLoadError}</p>
+              ) : mainCards.length === 0 ? (
+                <p className="font-mono text-xs text-muted-foreground">
+                  No decklist entries found for {deck.id}.
+                </p>
+              ) : (
+                <ul className="space-y-1 font-mono text-xs">
+                  {mainCards.map((card) => (
+                    <li
+                      key={`${deck.id}-${card.name}`}
+                      className="flex items-baseline justify-between gap-2 border-b border-border/40 pb-1 last:border-b-0 last:pb-0"
+                    >
+                      <span className="text-foreground">
+                        <span className="font-bold text-primary">{card.quantity} x</span>{' '}
+                        <a
+                          href={cardSearch(card.name)}
+                          target="_blank"
+                          rel="noreferrer"
+                          className="hover:text-primary hover:underline"
+                        >
+                          {card.name}
+                        </a>
+                      </span>
+                    </li>
+                  ))}
+                </ul>
+              )}
+            </div>
+          )}
+        </div>
+
+        <div className="mt-auto flex flex-wrap gap-2 border-t border-border pt-4">
+          <Link
+            href={`/deck-gallery/${deck.id}`}
+            className="inline-flex items-center gap-1.5 rounded bg-primary px-3 py-1.5 font-mono text-[10px] font-bold uppercase tracking-wider text-primary-foreground hover:opacity-90"
+          >
+            <BookOpen className="h-3.5 w-3.5" />
+            Open Visual Decklist
+          </Link>
+          {deck.hasBattleBoxRef && (
+            <Link
+              href={`/battle-box/deckbox/${deck.id}`}
+              className="inline-flex items-center gap-1.5 rounded border border-border bg-background px-3 py-1.5 font-mono text-[10px] font-bold uppercase tracking-wider text-foreground hover:border-primary hover:text-primary"
+            >
+              <ExternalLink className="h-3.5 w-3.5" />
+              Battle Box Sheet
+            </Link>
+          )}
+        </div>
+      </div>
+    </article>
+  );
+}
