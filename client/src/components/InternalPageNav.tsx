@@ -1,6 +1,8 @@
-import { useEffect, useRef, useState } from 'react';
+import { useEffect, useMemo, useRef, useState } from 'react';
 import { Link, useLocation } from 'wouter';
-import { ChevronDown, Menu, X } from 'lucide-react';
+import { ChevronDown, Menu, Search, X } from 'lucide-react';
+import journalArticles from '@/data/journalArticles.json';
+import retroBattleBox2026 from '@/data/retroBattleBox2026.json';
 
 type SiteLink = { href: string; label: string };
 type SiteSection = { title: string; links: SiteLink[] };
@@ -49,6 +51,7 @@ const navigation: SiteItem[] = [
       {
         title: 'Star Trek Series',
         links: [
+          { href: '/battle-box/star-trek-zero-cut', label: 'Star Trek Zero-Cut Layout' },
           { href: '/blog/star-trek-mtg-zero-cut-battle-box-commander-guide', label: 'Star Trek Zero-Cut Guide' },
           { href: '/star-trek-campaign-box', label: 'Star Trek Campaign Box' },
           { href: '/star-trek-brawlternative-box', label: 'Star Trek Brawlternatives' },
@@ -123,12 +126,15 @@ function linkClass(active: boolean, compact = false) {
 
 /** Shared navigation used by every route. Legacy per-page instances are intentionally suppressed. */
 export function InternalPageNav({ active: _legacyActive }: { active?: string } = {}) {
-  const [location] = useLocation();
+  const [location, setLocation] = useLocation();
   const [openDesktopMenu, setOpenDesktopMenu] = useState<string | null>(null);
   const [openMobileMenu, setOpenMobileMenu] = useState(false);
   const [openMobileGroup, setOpenMobileGroup] = useState<string | null>(null);
   const navRef = useRef<HTMLElement>(null);
-
+  const [searchOpen, setSearchOpen] = useState(false);
+  const [searchQuery, setSearchQuery] = useState('');
+  const searchInputRef = useRef<HTMLInputElement>(null);
+  
   useEffect(() => {
     setOpenDesktopMenu(null);
     setOpenMobileMenu(false);
@@ -144,7 +150,10 @@ export function InternalPageNav({ active: _legacyActive }: { active?: string } =
       if (event.key === 'Escape') {
         setOpenDesktopMenu(null);
         setOpenMobileMenu(false);
-      }
+        setSearchOpen(false);
+      } else if ((event.metaKey || event.ctrlKey) && event.key.toLowerCase() === 'k') {
+        event.preventDefault();
+        setSearchOpen((v) => !v);
     }
     document.addEventListener('mousedown', handleOutsideClick);
     document.addEventListener('keydown', handleEscape);
@@ -153,7 +162,20 @@ export function InternalPageNav({ active: _legacyActive }: { active?: string } =
       document.removeEventListener('keydown', handleEscape);
     };
   }, []);
-
+  useEffect(() => {
+    if (searchOpen) setTimeout(() => searchInputRef.current?.focus(), 0); else setSearchQuery('');
+      }, [searchOpen]);
+  const searchItems = useMemo(() => {
+    const items: Array<{ id: string; title: string; subtitle: string; href: string; category: string; keywords: string }> = [];
+    const seen = new Set<string>();
+    const add = (id: string, title: string, subtitle: string, href: string, category: string, keywords = '') => {
+      if (seen.has(href)) return; seen.add(href); items.push({ id, title, subtitle, href, category, keywords }); };
+    navigation.forEach((n) => n.type === 'link' ? add(`nav-${n.href}`, n.label, 'Page', n.href, 'Page')
+      : n.sections.forEach((s) => s.links.forEach((l) => add(`nav-${l.href}`, l.label, `${n.label} · ${s.title}`, l.href, 'Page', n.label))));
+    journalArticles.forEach((a) => add(`blog-${a.slug}`, a.title, `${a.category} · ${a.dateLabel}`, `/blog/${a.slug}`, 'Blog', a.summary ?? ''));
+    retroBattleBox2026.forEach((d) => add(`deck-${d.id}`, d.name, `${d.subtitle} · ${d.colorLabel}`, `/battle-box/${encodeURIComponent(d.id)}`, 'Battle Box', `${d.archetype} ${d.era ?? ''}`));
+    return items; }, []);
+  const filteredSearchItems = useMemo(() => { const q = searchQuery.trim().toLowerCase(); if (!q) return searchItems.slice(0, 12); return searchItems.filter((i) => `${i.title} ${i.subtitle} ${i.href} ${i.keywords}`.toLowerCase().includes(q)).slice(0, 24); }, [searchItems, searchQuery]);
   // Pages migrated to the app-level shell still pass their old active prop; suppress those duplicates.
   if (_legacyActive !== undefined) return null;
 
@@ -207,11 +229,13 @@ export function InternalPageNav({ active: _legacyActive }: { active?: string } =
             );
           })}
         </nav>
-
+        <div className="flex items-center gap-2">
+          <button type="button" onClick={() => setSearchOpen(true)} aria-label="Open search" className="inline-flex h-9 items-center gap-2 border border-border bg-card px-2.5 font-mono text-[10px] font-black uppercase tracking-wider text-muted-foreground transition-colors hover:border-primary/40 hover:text-foreground"><Search className="h-3.5 w-3.5" /><span>Search</span><kbd className="hidden border border-border bg-background px-1.5 py-0.5 text-[9px] text-muted-foreground lg:inline-block">⌘K</kbd></button>
         <button type="button" onClick={() => setOpenMobileMenu((v) => !v)} aria-expanded={openMobileMenu} aria-controls="mobile-site-nav" aria-label={openMobileMenu ? 'Close navigation menu' : 'Open navigation menu'} className="inline-flex h-11 items-center gap-1.5 border border-border bg-background px-3 font-mono text-[10px] font-black uppercase tracking-wider text-foreground hover:border-primary lg:hidden">
           {openMobileMenu ? <X className="h-4 w-4" /> : <Menu className="h-4 w-4" />}
           <span>Menu</span>
         </button>
+              </div>
       </div>
 
       {openMobileMenu && (
@@ -249,6 +273,76 @@ export function InternalPageNav({ active: _legacyActive }: { active?: string } =
                 </div>
               );
             })}
+          </div>
+        </div>
+      )}
+{searchOpen && (
+        <div
+          className="fixed inset-0 z-50 flex items-start justify-center bg-black/60 px-4 pt-20 backdrop-blur-sm"
+          role="dialog"
+          aria-modal="true"
+          aria-label="Quick search"
+          onClick={() => setSearchOpen(false)}
+        >
+          <div
+            className="w-full max-w-xl border border-border bg-background shadow-2xl"
+            onClick={(e) => e.stopPropagation()}
+          >
+            <div className="flex items-center gap-2 border-b border-border px-3 py-2.5">
+              <Search className="h-4 w-4 shrink-0 text-muted-foreground" />
+              <input
+                ref={searchInputRef}
+                type="text"
+                value={searchQuery}
+                onChange={(e) => setSearchQuery(e.target.value)}
+                onKeyDown={(e) => {
+                  if (e.key === 'Escape') {
+                    setSearchOpen(false);
+                  }
+                }}
+                placeholder="Search pages, trackers, reports..."
+                aria-label="Search navigation"
+                className="w-full bg-transparent text-sm text-foreground placeholder:text-muted-foreground focus:outline-none"
+              />
+              <button
+                type="button"
+                onClick={() => setSearchOpen(false)}
+                aria-label="Close search"
+                className="inline-flex h-7 w-7 items-center justify-center border border-border bg-card text-muted-foreground hover:text-foreground"
+              >
+                <X className="h-3.5 w-3.5" />
+              </button>
+            </div>
+            <div className="max-h-80 overflow-y-auto p-2">
+              {filteredSearchItems.length === 0 ? (
+                <div className="px-3 py-6 text-center font-mono text-xs text-muted-foreground">
+                  No matching pages found.
+                </div>
+              ) : (
+                <div className="flex flex-col gap-1">
+                  {filteredSearchItems.map((item) => (
+                    <Link
+                      key={item.id}
+                      href={item.href}
+                      onClick={() => setSearchOpen(false)}
+                      className="flex items-center justify-between gap-3 px-3 py-2 text-left transition-colors hover:bg-muted"
+                    >
+                      <div className="min-w-0">
+                        <div className="truncate text-xs font-semibold text-foreground">
+                          {item.title}
+                        </div>
+                        <div className="truncate text-[11px] text-muted-foreground">
+                          {item.subtitle}
+                        </div>
+                      </div>
+                      <span className="shrink-0 border border-border bg-card px-1.5 py-0.5 font-mono text-[9px] font-bold uppercase tracking-wider text-muted-foreground">
+                        {item.category}
+                      </span>
+                    </Link>
+                  ))}
+                </div>
+              )}
+            </div>
           </div>
         </div>
       )}
