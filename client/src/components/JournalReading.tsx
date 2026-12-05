@@ -52,7 +52,7 @@ const features = {
   },
   'invisible-woman-build-the-wall': {
     label: 'Fantastic Four upgrade desk', icon: Layers3, card: 'Invisible Woman',
-    href: '/card/Invisible%20Woman', imageUrl: 'https://api.scryfall.com/cards/named?exact=High%20Alert&format=image&version=normal',
+    href: '/card/Invisible%20Woman', imageUrl: 'https://api.scryfall.com/cards/named?exact=Invisible%20Woman&format=image&version=normal',
     takeaways: ['Build Invisible Woman as defensive spellslinger tokens, not generic four-color value.', 'Start with cheap interaction, token engines, and High Alert before premium doublers.', 'Import the full ManaBox export before treating any card as a confirmed buy.'],
     action: 'Open the Commander Library', target: '/commander',
   },

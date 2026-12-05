@@ -228,7 +228,7 @@ export default function StarTrekZeroCutBattleBox() {
 
   return (
     <div className="min-h-screen bg-background text-foreground">
-      <div className="mx-auto max-w-6xl px-4 py-8 sm:px-6 lg:px-8">
+      <div className="mx-auto max-w-7xl px-4 py-8 sm:px-6 lg:px-8">
         <div className="flex flex-wrap items-center justify-between gap-3 border-b border-border pb-4">
           <Link
             href="/battle-box"
@@ -248,7 +248,7 @@ export default function StarTrekZeroCutBattleBox() {
           </div>
         </div>
 
-        <header className="mt-6 rounded-lg border-2 border-border bg-card p-6 shadow-sm">
+        <header className="mt-6 border-2 border-border bg-card p-6">
           <div className="flex flex-wrap items-center gap-2 font-mono text-[11px] font-bold uppercase tracking-widest text-primary">
             <Sparkles className="h-4 w-4" />
             <span>Star Trek Zero-Cut Battle Box · 40 -&gt; 60 -&gt; 100 Modular System</span>
@@ -264,7 +264,7 @@ export default function StarTrekZeroCutBattleBox() {
 
           <div className="mt-6 grid gap-3 sm:grid-cols-3">
             {SEASONS.map((item) => (
-              <div key={item.season} className="rounded border border-border bg-background/60 p-3.5">
+              <div key={item.season} className="border border-border bg-background/60 p-3.5">
                 <p className="font-mono text-[10px] font-black uppercase tracking-widest text-primary">
                   {item.season}
                 </p>
@@ -284,7 +284,7 @@ export default function StarTrekZeroCutBattleBox() {
                   key={tab.id}
                   type="button"
                   onClick={() => setPhase(tab.id)}
-                  className={`rounded border px-3.5 py-2 text-left transition-colors ${
+                    className={`border px-3.5 py-2 text-left transition-colors ${
                     active
                       ? 'border-primary bg-primary text-primary-foreground'
                       : 'border-border bg-card text-foreground hover:border-primary/60'
@@ -362,7 +362,7 @@ function ZeroCutDeckLayout({
   return (
     <article
       id={deck.id}
-      className="flex scroll-mt-20 flex-col border-2 border-border bg-card shadow-sm"
+      className="flex scroll-mt-20 flex-col border-2 border-border bg-card"
     >
       <div
         className="relative aspect-video overflow-hidden p-4 text-white"
@@ -500,7 +500,7 @@ function ZeroCutDeckLayout({
             type="button"
             onClick={onToggleExpand}
             aria-expanded={isExpanded}
-            className="inline-flex w-full items-center justify-between rounded border border-border bg-background px-3 py-2 font-mono text-[10px] font-bold uppercase tracking-wider text-foreground transition-colors hover:border-primary hover:text-primary"
+            className="inline-flex w-full items-center justify-between border border-border bg-background px-3 py-2 font-mono text-[10px] font-bold uppercase tracking-wider text-foreground transition-colors hover:border-primary hover:text-primary"
           >
             <span>
               {isExpanded ? 'Hide Full Decklist' : 'Show Full Decklist'} (
@@ -514,7 +514,7 @@ function ZeroCutDeckLayout({
           </button>
 
           {isExpanded && (
-            <div className="mt-2 max-h-72 overflow-y-auto rounded border border-border bg-muted/30 p-3">
+            <div className="mt-2 max-h-72 overflow-y-auto border border-border bg-muted/30 p-3">
               {loadingDecks ? (
                 <p className="font-mono text-xs text-muted-foreground">
                   Loading full decklist from /data/deck-gallery.json...
@@ -554,7 +554,7 @@ function ZeroCutDeckLayout({
         <div className="mt-auto flex flex-wrap gap-2 border-t border-border pt-4">
           <Link
             href={`/deck-gallery/${deck.id}`}
-            className="inline-flex items-center gap-1.5 rounded bg-primary px-3 py-1.5 font-mono text-[10px] font-bold uppercase tracking-wider text-primary-foreground hover:opacity-90"
+            className="inline-flex items-center gap-1.5 border-2 border-primary bg-primary px-3 py-1.5 font-mono text-[10px] font-bold uppercase tracking-wider text-primary-foreground hover:opacity-90"
           >
             <BookOpen className="h-3.5 w-3.5" />
             Open Visual Decklist
@@ -562,7 +562,7 @@ function ZeroCutDeckLayout({
           {deck.hasBattleBoxRef && (
             <Link
               href={`/battle-box/deckbox/${deck.id}`}
-              className="inline-flex items-center gap-1.5 rounded border border-border bg-background px-3 py-1.5 font-mono text-[10px] font-bold uppercase tracking-wider text-foreground hover:border-primary hover:text-primary"
+            className="inline-flex items-center gap-1.5 border border-border bg-background px-3 py-1.5 font-mono text-[10px] font-bold uppercase tracking-wider text-foreground hover:border-primary hover:text-primary"
             >
               <ExternalLink className="h-3.5 w-3.5" />
               Battle Box Sheet

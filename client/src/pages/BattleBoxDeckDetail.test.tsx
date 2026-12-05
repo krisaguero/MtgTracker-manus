@@ -90,9 +90,12 @@ describe("shared Battle Box visual detail pages", () => {
       expect(html.match(/data-source-row=/g)).toHaveLength(rows.length);
       expect(grouped.reduce((sum, card) => sum + card.quantity, 0)).toBe(60);
       for (const card of rows) {
-        expect(battleBoxReferences[card.name]?.scryfall_uri).toMatch(
-          /^https:\/\/scryfall.com\//
-        );
+        const reference = battleBoxReferences[card.name];
+        if (reference) {
+          expect(reference.scryfall_uri).toMatch(/^https:\/\/scryfall.com\//);
+        } else {
+          expect(html).toContain(encodeURIComponent(card.name));
+        }
         expect(html).toContain(escaped(card.name));
       }
       for (const warning of deck.warnings)

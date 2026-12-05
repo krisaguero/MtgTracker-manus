@@ -49,7 +49,10 @@ export type CommanderBridge = {
 export type RetroBattleBoxDeckWithBridge = RetroBattleBoxDeck & {
   commanderBridge?: CommanderBridge;
 };
-export const retroBattleBoxDecks = retroBattleBox2026 as RetroBattleBoxDeckWithBridge[];
+export const retroBattleBoxDecks = (retroBattleBox2026 as RetroBattleBoxDeckWithBridge[]).map((deck) => ({
+  ...deck,
+  warnings: deck.warnings ?? [],
+}));
 export const COMMUNITY_DRAFTS_STORAGE_KEY = 'mtg_tracker_battle_box_drafts_v1';
 export const REPORTED_PROXY_NAMES = 35;
 export const REPORTED_PROXY_COPIES = 40;
