@@ -1163,5 +1163,1880 @@
         ]
       }
     ]
+  },
+  {
+    "id": "mono-white-plainswalkers-muster",
+    "name": "Plainswalkers' Muster",
+    "subtitle": "Mono-white Soldiers and anthem pressure",
+    "colorLabel": "Mono-white",
+    "colors": [
+      "W"
+    ],
+    "archetype": "Go-wide aggro",
+    "era": "Cross-era Soldier and anthem mix",
+    "summary": "Make a board of Soldiers, reward coordinated attacks, and use clean white answers to keep the formation intact.",
+    "engines": [
+      [
+        "Raise the Alarm",
+        "Adds two bodies at instant speed for formation payoffs."
+      ],
+      [
+        "Honor the Pure",
+        "Turns a wide white board into a meaningful combat clock."
+      ],
+      [
+        "Captain of the Watch",
+        "Closes the curve with Soldiers, vigilance, and a team-wide anthem."
+      ]
+    ],
+    "groups": [
+      {
+        "label": "Creatures & Spells",
+        "expected": 36,
+        "cards": [
+          {
+            "quantity": 4,
+            "name": "Elite Vanguard",
+            "proxy": false
+          },
+          {
+            "quantity": 4,
+            "name": "Doomed Traveler",
+            "proxy": false
+          },
+          {
+            "quantity": 4,
+            "name": "Raise the Alarm",
+            "proxy": false
+          },
+          {
+            "quantity": 3,
+            "name": "Precinct Captain",
+            "proxy": false
+          },
+          {
+            "quantity": 2,
+            "name": "Thalia, Heretic Cathar",
+            "proxy": false
+          },
+          {
+            "quantity": 3,
+            "name": "Field Marshal",
+            "proxy": false
+          },
+          {
+            "quantity": 2,
+            "name": "Captain of the Watch",
+            "proxy": false
+          },
+          {
+            "quantity": 2,
+            "name": "Cloudgoat Ranger",
+            "proxy": false
+          },
+          {
+            "quantity": 2,
+            "name": "Gideon's Lawkeeper",
+            "proxy": false
+          },
+          {
+            "quantity": 2,
+            "name": "Spear of Heliod",
+            "proxy": false
+          },
+          {
+            "quantity": 3,
+            "name": "Honor the Pure",
+            "proxy": false
+          },
+          {
+            "quantity": 2,
+            "name": "Swords to Plowshares",
+            "proxy": false
+          },
+          {
+            "quantity": 1,
+            "name": "Path to Exile",
+            "proxy": false
+          },
+          {
+            "quantity": 1,
+            "name": "Journey to Nowhere",
+            "proxy": false
+          },
+          {
+            "quantity": 1,
+            "name": "Day of Judgment",
+            "proxy": false
+          }
+        ]
+      },
+      {
+        "label": "Lands",
+        "expected": 24,
+        "cards": [
+          {
+            "quantity": 24,
+            "name": "Plains",
+            "proxy": false
+          }
+        ]
+      }
+    ],
+    "commanderBridge": {
+      "commander": "Adeline, Resplendent Cathar",
+      "format": "Proposed mono-color Commander companion shell",
+      "status": "Editorial bridge only · not an official decklist, legality claim, or inventory record",
+      "groups": [
+        {
+          "label": "Commander",
+          "expected": 1,
+          "cards": [
+            {
+              "quantity": 1,
+              "name": "Adeline, Resplendent Cathar",
+              "proxy": false
+            }
+          ]
+        },
+        {
+          "label": "Creatures",
+          "expected": 15,
+          "cards": [
+            {
+              "quantity": 1,
+              "name": "Recruitment Officer",
+              "proxy": false
+            },
+            {
+              "quantity": 1,
+              "name": "Myrel, Shield of Argive",
+              "proxy": false
+            },
+            {
+              "quantity": 1,
+              "name": "Hero of Bladehold",
+              "proxy": false
+            },
+            {
+              "quantity": 1,
+              "name": "Brimaz, King of Oreskos",
+              "proxy": false
+            },
+            {
+              "quantity": 1,
+              "name": "Cathar Commando",
+              "proxy": false
+            },
+            {
+              "quantity": 1,
+              "name": "Mentor of the Meek",
+              "proxy": false
+            },
+            {
+              "quantity": 1,
+              "name": "Welcoming Vampire",
+              "proxy": false
+            },
+            {
+              "quantity": 1,
+              "name": "Field Marshal",
+              "proxy": false
+            },
+            {
+              "quantity": 1,
+              "name": "Captain of the Watch",
+              "proxy": false
+            },
+            {
+              "quantity": 1,
+              "name": "Cloudgoat Ranger",
+              "proxy": false
+            },
+            {
+              "quantity": 1,
+              "name": "Knight-Captain of Eos",
+              "proxy": false
+            },
+            {
+              "quantity": 1,
+              "name": "Darien, King of Kjeldor",
+              "proxy": false
+            },
+            {
+              "quantity": 1,
+              "name": "Elspeth, Sun's Champion",
+              "proxy": false
+            },
+            {
+              "quantity": 1,
+              "name": "Grand Abolisher",
+              "proxy": false
+            },
+            {
+              "quantity": 1,
+              "name": "Selfless Spirit",
+              "proxy": false
+            }
+          ]
+        },
+        {
+          "label": "Other spells",
+          "expected": 30,
+          "cards": [
+            {
+              "quantity": 1,
+              "name": "Raise the Alarm",
+              "proxy": false
+            },
+            {
+              "quantity": 1,
+              "name": "Secure the Wastes",
+              "proxy": false
+            },
+            {
+              "quantity": 1,
+              "name": "Swords to Plowshares",
+              "proxy": false
+            },
+            {
+              "quantity": 1,
+              "name": "Path to Exile",
+              "proxy": false
+            },
+            {
+              "quantity": 1,
+              "name": "Generous Gift",
+              "proxy": false
+            },
+            {
+              "quantity": 1,
+              "name": "Return to Dust",
+              "proxy": false
+            },
+            {
+              "quantity": 1,
+              "name": "Austere Command",
+              "proxy": false
+            },
+            {
+              "quantity": 1,
+              "name": "Skullclamp",
+              "proxy": false
+            },
+            {
+              "quantity": 1,
+              "name": "Heraldic Banner",
+              "proxy": false
+            },
+            {
+              "quantity": 1,
+              "name": "Honor the Pure",
+              "proxy": false
+            },
+            {
+              "quantity": 1,
+              "name": "Spear of Heliod",
+              "proxy": false
+            },
+            {
+              "quantity": 1,
+              "name": "Reconnaissance",
+              "proxy": false
+            },
+            {
+              "quantity": 1,
+              "name": "Martial Coup",
+              "proxy": false
+            },
+            {
+              "quantity": 1,
+              "name": "Day of Judgment",
+              "proxy": false
+            },
+            {
+              "quantity": 1,
+              "name": "White Sun's Zenith",
+              "proxy": false
+            },
+            {
+              "quantity": 1,
+              "name": "Arcane Signet",
+              "proxy": false
+            },
+            {
+              "quantity": 1,
+              "name": "Sol Ring",
+              "proxy": false
+            },
+            {
+              "quantity": 1,
+              "name": "Smothering Tithe",
+              "proxy": false
+            },
+            {
+              "quantity": 1,
+              "name": "Land Tax",
+              "proxy": false
+            },
+            {
+              "quantity": 1,
+              "name": "Flawless Maneuver",
+              "proxy": false
+            },
+            {
+              "quantity": 1,
+              "name": "Cathars' Crusade",
+              "proxy": false
+            },
+            {
+              "quantity": 1,
+              "name": "Anointed Procession",
+              "proxy": false
+            },
+            {
+              "quantity": 1,
+              "name": "Wrath of God",
+              "proxy": false
+            },
+            {
+              "quantity": 1,
+              "name": "Teferi's Protection",
+              "proxy": false
+            },
+            {
+              "quantity": 1,
+              "name": "Swiftfoot Boots",
+              "proxy": false
+            },
+            {
+              "quantity": 1,
+              "name": "Lightning Greaves",
+              "proxy": false
+            },
+            {
+              "quantity": 1,
+              "name": "Rally the Ranks",
+              "proxy": false
+            },
+            {
+              "quantity": 1,
+              "name": "Intangible Virtue",
+              "proxy": false
+            },
+            {
+              "quantity": 1,
+              "name": "Luminarch Ascension",
+              "proxy": false
+            },
+            {
+              "quantity": 1,
+              "name": "Brave the Elements",
+              "proxy": false
+            }
+          ]
+        },
+        {
+          "label": "Lands",
+          "expected": 53,
+          "cards": [
+            {
+              "quantity": 53,
+              "name": "Plains",
+              "proxy": false
+            }
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "id": "mono-blue-tides-of-time",
+    "name": "Tides of Time",
+    "subtitle": "Mono-blue Wizards and tempo",
+    "colorLabel": "Mono-blue",
+    "colors": [
+      "U"
+    ],
+    "archetype": "Tempo / spells",
+    "era": "Cross-era Island control",
+    "summary": "Develop evasive threats, trade efficiently on the stack, and turn card selection into a late-game air force.",
+    "engines": [
+      [
+        "Delver of Secrets",
+        "A cheap evasive threat that rewards a spell-dense shell."
+      ],
+      [
+        "Counterspell",
+        "Keeps the opponent from converting a tempo loss into a stable board."
+      ],
+      [
+        "Talrand, Sky Summoner",
+        "Turns spell velocity into evasive pressure."
+      ]
+    ],
+    "groups": [
+      {
+        "label": "Creatures & Spells",
+        "expected": 36,
+        "cards": [
+          {
+            "quantity": 4,
+            "name": "Delver of Secrets",
+            "proxy": false
+          },
+          {
+            "quantity": 4,
+            "name": "Faerie Seer",
+            "proxy": false
+          },
+          {
+            "quantity": 3,
+            "name": "Merfolk Trickster",
+            "proxy": false
+          },
+          {
+            "quantity": 3,
+            "name": "Augur of Bolas",
+            "proxy": false
+          },
+          {
+            "quantity": 4,
+            "name": "Spellstutter Sprite",
+            "proxy": false
+          },
+          {
+            "quantity": 1,
+            "name": "Talrand, Sky Summoner",
+            "proxy": false
+          },
+          {
+            "quantity": 1,
+            "name": "Vendilion Clique",
+            "proxy": false
+          },
+          {
+            "quantity": 2,
+            "name": "Snapcaster Mage",
+            "proxy": false
+          },
+          {
+            "quantity": 4,
+            "name": "Counterspell",
+            "proxy": false
+          },
+          {
+            "quantity": 2,
+            "name": "Mana Leak",
+            "proxy": false
+          },
+          {
+            "quantity": 4,
+            "name": "Opt",
+            "proxy": false
+          },
+          {
+            "quantity": 2,
+            "name": "Preordain",
+            "proxy": false
+          },
+          {
+            "quantity": 2,
+            "name": "Unsummon",
+            "proxy": false
+          }
+        ]
+      },
+      {
+        "label": "Lands",
+        "expected": 24,
+        "cards": [
+          {
+            "quantity": 24,
+            "name": "Island",
+            "proxy": false
+          }
+        ]
+      }
+    ],
+    "commanderBridge": {
+      "commander": "Talrand, Sky Summoner",
+      "format": "Proposed mono-color Commander companion shell",
+      "status": "Editorial bridge only · not an official decklist, legality claim, or inventory record",
+      "groups": [
+        {
+          "label": "Commander",
+          "expected": 1,
+          "cards": [
+            {
+              "quantity": 1,
+              "name": "Talrand, Sky Summoner",
+              "proxy": false
+            }
+          ]
+        },
+        {
+          "label": "Creatures",
+          "expected": 15,
+          "cards": [
+            {
+              "quantity": 1,
+              "name": "Baral, Chief of Compliance",
+              "proxy": false
+            },
+            {
+              "quantity": 1,
+              "name": "Docent of Perfection",
+              "proxy": false
+            },
+            {
+              "quantity": 1,
+              "name": "Murmuring Mystic",
+              "proxy": false
+            },
+            {
+              "quantity": 1,
+              "name": "Naban, Dean of Iteration",
+              "proxy": false
+            },
+            {
+              "quantity": 1,
+              "name": "Master of Waves",
+              "proxy": false
+            },
+            {
+              "quantity": 1,
+              "name": "Sphinx of Jwar Isle",
+              "proxy": false
+            },
+            {
+              "quantity": 1,
+              "name": "Archaeomancer",
+              "proxy": false
+            },
+            {
+              "quantity": 1,
+              "name": "Solemn Simulacrum",
+              "proxy": false
+            },
+            {
+              "quantity": 1,
+              "name": "Peregrine Drake",
+              "proxy": false
+            },
+            {
+              "quantity": 1,
+              "name": "Trinket Mage",
+              "proxy": false
+            },
+            {
+              "quantity": 1,
+              "name": "Vedalken Aethermage",
+              "proxy": false
+            },
+            {
+              "quantity": 1,
+              "name": "Thassa, God of the Sea",
+              "proxy": false
+            },
+            {
+              "quantity": 1,
+              "name": "Consecrated Sphinx",
+              "proxy": false
+            },
+            {
+              "quantity": 1,
+              "name": "Torrential Gearhulk",
+              "proxy": false
+            },
+            {
+              "quantity": 1,
+              "name": "Nezahal, Primal Tide",
+              "proxy": false
+            }
+          ]
+        },
+        {
+          "label": "Other spells",
+          "expected": 30,
+          "cards": [
+            {
+              "quantity": 1,
+              "name": "Counterspell",
+              "proxy": false
+            },
+            {
+              "quantity": 1,
+              "name": "Ponder",
+              "proxy": false
+            },
+            {
+              "quantity": 1,
+              "name": "Preordain",
+              "proxy": false
+            },
+            {
+              "quantity": 1,
+              "name": "Brainstorm",
+              "proxy": false
+            },
+            {
+              "quantity": 1,
+              "name": "Cyclonic Rift",
+              "proxy": false
+            },
+            {
+              "quantity": 1,
+              "name": "Rapid Hybridization",
+              "proxy": false
+            },
+            {
+              "quantity": 1,
+              "name": "Reality Shift",
+              "proxy": false
+            },
+            {
+              "quantity": 1,
+              "name": "Pongify",
+              "proxy": false
+            },
+            {
+              "quantity": 1,
+              "name": "Swan Song",
+              "proxy": false
+            },
+            {
+              "quantity": 1,
+              "name": "Arcane Denial",
+              "proxy": false
+            },
+            {
+              "quantity": 1,
+              "name": "Negate",
+              "proxy": false
+            },
+            {
+              "quantity": 1,
+              "name": "Dismiss",
+              "proxy": false
+            },
+            {
+              "quantity": 1,
+              "name": "Fact or Fiction",
+              "proxy": false
+            },
+            {
+              "quantity": 1,
+              "name": "Mystic Confluence",
+              "proxy": false
+            },
+            {
+              "quantity": 1,
+              "name": "Dig Through Time",
+              "proxy": false
+            },
+            {
+              "quantity": 1,
+              "name": "Treasure Cruise",
+              "proxy": false
+            },
+            {
+              "quantity": 1,
+              "name": "Blue Sun's Zenith",
+              "proxy": false
+            },
+            {
+              "quantity": 1,
+              "name": "Rhystic Study",
+              "proxy": false
+            },
+            {
+              "quantity": 1,
+              "name": "Mystical Tutor",
+              "proxy": false
+            },
+            {
+              "quantity": 1,
+              "name": "Long-Term Plans",
+              "proxy": false
+            },
+            {
+              "quantity": 1,
+              "name": "Talrand's Invocation",
+              "proxy": false
+            },
+            {
+              "quantity": 1,
+              "name": "Metallurgic Summonings",
+              "proxy": false
+            },
+            {
+              "quantity": 1,
+              "name": "Propaganda",
+              "proxy": false
+            },
+            {
+              "quantity": 1,
+              "name": "High Tide",
+              "proxy": false
+            },
+            {
+              "quantity": 1,
+              "name": "Extraplanar Lens",
+              "proxy": false
+            },
+            {
+              "quantity": 1,
+              "name": "Sol Ring",
+              "proxy": false
+            },
+            {
+              "quantity": 1,
+              "name": "Arcane Signet",
+              "proxy": false
+            },
+            {
+              "quantity": 1,
+              "name": "Mind Stone",
+              "proxy": false
+            },
+            {
+              "quantity": 1,
+              "name": "Swiftfoot Boots",
+              "proxy": false
+            },
+            {
+              "quantity": 1,
+              "name": "Lightning Greaves",
+              "proxy": false
+            }
+          ]
+        },
+        {
+          "label": "Lands",
+          "expected": 53,
+          "cards": [
+            {
+              "quantity": 53,
+              "name": "Island",
+              "proxy": false
+            }
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "id": "mono-black-grave-pact",
+    "name": "Grave Pact",
+    "subtitle": "Mono-black Zombies and attrition",
+    "colorLabel": "Mono-black",
+    "colors": [
+      "B"
+    ],
+    "archetype": "Tribal attrition",
+    "era": "Cross-era graveyard pressure",
+    "summary": "Trade creatures, recur the graveyard, and turn every sacrifice into a resource swing.",
+    "engines": [
+      [
+        "Gravecrawler",
+        "A repeatable body for sacrifice and recursion."
+      ],
+      [
+        "Undead Warchief",
+        "Makes the Zombie curve cheaper and more threatening."
+      ],
+      [
+        "Grave Pact",
+        "Turns creature trades into a board-control engine."
+      ]
+    ],
+    "groups": [
+      {
+        "label": "Creatures & Spells",
+        "expected": 36,
+        "cards": [
+          {
+            "quantity": 4,
+            "name": "Gravecrawler",
+            "proxy": false
+          },
+          {
+            "quantity": 3,
+            "name": "Carrion Feeder",
+            "proxy": false
+          },
+          {
+            "quantity": 4,
+            "name": "Diregraf Ghoul",
+            "proxy": false
+          },
+          {
+            "quantity": 3,
+            "name": "Cryptbreaker",
+            "proxy": false
+          },
+          {
+            "quantity": 2,
+            "name": "Relentless Dead",
+            "proxy": false
+          },
+          {
+            "quantity": 3,
+            "name": "Geralf's Messenger",
+            "proxy": false
+          },
+          {
+            "quantity": 3,
+            "name": "Lord of the Accursed",
+            "proxy": false
+          },
+          {
+            "quantity": 3,
+            "name": "Undead Warchief",
+            "proxy": false
+          },
+          {
+            "quantity": 3,
+            "name": "Fleshbag Marauder",
+            "proxy": false
+          },
+          {
+            "quantity": 2,
+            "name": "Gray Merchant of Asphodel",
+            "proxy": false
+          },
+          {
+            "quantity": 2,
+            "name": "Doom Blade",
+            "proxy": false
+          },
+          {
+            "quantity": 2,
+            "name": "Go for the Throat",
+            "proxy": false
+          },
+          {
+            "quantity": 2,
+            "name": "Sign in Blood",
+            "proxy": false
+          }
+        ]
+      },
+      {
+        "label": "Lands",
+        "expected": 24,
+        "cards": [
+          {
+            "quantity": 24,
+            "name": "Swamp",
+            "proxy": false
+          }
+        ]
+      }
+    ],
+    "commanderBridge": {
+      "commander": "Ayara, First of Locthwain",
+      "format": "Proposed mono-color Commander companion shell",
+      "status": "Editorial bridge only · not an official decklist, legality claim, or inventory record",
+      "groups": [
+        {
+          "label": "Commander",
+          "expected": 1,
+          "cards": [
+            {
+              "quantity": 1,
+              "name": "Ayara, First of Locthwain",
+              "proxy": false
+            }
+          ]
+        },
+        {
+          "label": "Creatures",
+          "expected": 15,
+          "cards": [
+            {
+              "quantity": 1,
+              "name": "Gravecrawler",
+              "proxy": false
+            },
+            {
+              "quantity": 1,
+              "name": "Carrion Feeder",
+              "proxy": false
+            },
+            {
+              "quantity": 1,
+              "name": "Cryptbreaker",
+              "proxy": false
+            },
+            {
+              "quantity": 1,
+              "name": "Blood Artist",
+              "proxy": false
+            },
+            {
+              "quantity": 1,
+              "name": "Zulaport Cutthroat",
+              "proxy": false
+            },
+            {
+              "quantity": 1,
+              "name": "Reassembling Skeleton",
+              "proxy": false
+            },
+            {
+              "quantity": 1,
+              "name": "Ophiomancer",
+              "proxy": false
+            },
+            {
+              "quantity": 1,
+              "name": "Mikaeus, the Unhallowed",
+              "proxy": false
+            },
+            {
+              "quantity": 1,
+              "name": "Gray Merchant of Asphodel",
+              "proxy": false
+            },
+            {
+              "quantity": 1,
+              "name": "Sheoldred, Whispering One",
+              "proxy": false
+            },
+            {
+              "quantity": 1,
+              "name": "Endrek Sahr, Master Breeder",
+              "proxy": false
+            },
+            {
+              "quantity": 1,
+              "name": "Pitiless Plunderer",
+              "proxy": false
+            },
+            {
+              "quantity": 1,
+              "name": "Pawn of Ulamog",
+              "proxy": false
+            },
+            {
+              "quantity": 1,
+              "name": "Yawgmoth, Thran Physician",
+              "proxy": false
+            },
+            {
+              "quantity": 1,
+              "name": "Syr Konrad, the Grim",
+              "proxy": false
+            }
+          ]
+        },
+        {
+          "label": "Other spells",
+          "expected": 30,
+          "cards": [
+            {
+              "quantity": 1,
+              "name": "Sol Ring",
+              "proxy": false
+            },
+            {
+              "quantity": 1,
+              "name": "Arcane Signet",
+              "proxy": false
+            },
+            {
+              "quantity": 1,
+              "name": "Charcoal Diamond",
+              "proxy": false
+            },
+            {
+              "quantity": 1,
+              "name": "Jet Medallion",
+              "proxy": false
+            },
+            {
+              "quantity": 1,
+              "name": "Grave Pact",
+              "proxy": false
+            },
+            {
+              "quantity": 1,
+              "name": "Dictate of Erebos",
+              "proxy": false
+            },
+            {
+              "quantity": 1,
+              "name": "Phyrexian Arena",
+              "proxy": false
+            },
+            {
+              "quantity": 1,
+              "name": "Bolas's Citadel",
+              "proxy": false
+            },
+            {
+              "quantity": 1,
+              "name": "Black Market",
+              "proxy": false
+            },
+            {
+              "quantity": 1,
+              "name": "Skullclamp",
+              "proxy": false
+            },
+            {
+              "quantity": 1,
+              "name": "Demonic Tutor",
+              "proxy": false
+            },
+            {
+              "quantity": 1,
+              "name": "Victimize",
+              "proxy": false
+            },
+            {
+              "quantity": 1,
+              "name": "Living Death",
+              "proxy": false
+            },
+            {
+              "quantity": 1,
+              "name": "Patriarch's Bidding",
+              "proxy": false
+            },
+            {
+              "quantity": 1,
+              "name": "Animate Dead",
+              "proxy": false
+            },
+            {
+              "quantity": 1,
+              "name": "Reanimate",
+              "proxy": false
+            },
+            {
+              "quantity": 1,
+              "name": "Unearth",
+              "proxy": false
+            },
+            {
+              "quantity": 1,
+              "name": "Buried Alive",
+              "proxy": false
+            },
+            {
+              "quantity": 1,
+              "name": "Dark Ritual",
+              "proxy": false
+            },
+            {
+              "quantity": 1,
+              "name": "Cabal Ritual",
+              "proxy": false
+            },
+            {
+              "quantity": 1,
+              "name": "Village Rites",
+              "proxy": false
+            },
+            {
+              "quantity": 1,
+              "name": "Deadly Dispute",
+              "proxy": false
+            },
+            {
+              "quantity": 1,
+              "name": "Read the Bones",
+              "proxy": false
+            },
+            {
+              "quantity": 1,
+              "name": "Sign in Blood",
+              "proxy": false
+            },
+            {
+              "quantity": 1,
+              "name": "Go for the Throat",
+              "proxy": false
+            },
+            {
+              "quantity": 1,
+              "name": "Infernal Grasp",
+              "proxy": false
+            },
+            {
+              "quantity": 1,
+              "name": "Feed the Swarm",
+              "proxy": false
+            },
+            {
+              "quantity": 1,
+              "name": "Toxic Deluge",
+              "proxy": false
+            },
+            {
+              "quantity": 1,
+              "name": "Damnation",
+              "proxy": false
+            },
+            {
+              "quantity": 1,
+              "name": "Exsanguinate",
+              "proxy": false
+            }
+          ]
+        },
+        {
+          "label": "Lands",
+          "expected": 53,
+          "cards": [
+            {
+              "quantity": 53,
+              "name": "Swamp",
+              "proxy": false
+            }
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "id": "mono-red-ashes-and-bolts",
+    "name": "Ashes and Bolts",
+    "subtitle": "Mono-red burn and prowess",
+    "colorLabel": "Mono-red",
+    "colors": [
+      "R"
+    ],
+    "archetype": "Burn / tempo",
+    "era": "Cross-era red spell suite",
+    "summary": "Spend mana efficiently on direct damage, attack with spell-fueled threats, and finish before the opponent stabilizes.",
+    "engines": [
+      [
+        "Lightning Bolt",
+        "The cleanest early answer and reach spell."
+      ],
+      [
+        "Monastery Swiftspear",
+        "Converts every cheap noncreature spell into combat pressure."
+      ],
+      [
+        "Eidolon of the Great Revel",
+        "Punishes low-cost spell chains from either player."
+      ]
+    ],
+    "groups": [
+      {
+        "label": "Creatures & Spells",
+        "expected": 36,
+        "cards": [
+          {
+            "quantity": 4,
+            "name": "Monastery Swiftspear",
+            "proxy": false
+          },
+          {
+            "quantity": 4,
+            "name": "Ghitu Lavarunner",
+            "proxy": false
+          },
+          {
+            "quantity": 2,
+            "name": "Eidolon of the Great Revel",
+            "proxy": false
+          },
+          {
+            "quantity": 3,
+            "name": "Viashino Pyromancer",
+            "proxy": false
+          },
+          {
+            "quantity": 4,
+            "name": "Lightning Bolt",
+            "proxy": false
+          },
+          {
+            "quantity": 4,
+            "name": "Chain Lightning",
+            "proxy": false
+          },
+          {
+            "quantity": 4,
+            "name": "Shock",
+            "proxy": false
+          },
+          {
+            "quantity": 4,
+            "name": "Lava Spike",
+            "proxy": false
+          },
+          {
+            "quantity": 3,
+            "name": "Searing Blaze",
+            "proxy": false
+          },
+          {
+            "quantity": 4,
+            "name": "Skewer the Critics",
+            "proxy": false
+          }
+        ]
+      },
+      {
+        "label": "Lands",
+        "expected": 24,
+        "cards": [
+          {
+            "quantity": 24,
+            "name": "Mountain",
+            "proxy": false
+          }
+        ]
+      }
+    ],
+    "commanderBridge": {
+      "commander": "Torbran, Thane of Red Fell",
+      "format": "Proposed mono-color Commander companion shell",
+      "status": "Editorial bridge only · not an official decklist, legality claim, or inventory record",
+      "groups": [
+        {
+          "label": "Commander",
+          "expected": 1,
+          "cards": [
+            {
+              "quantity": 1,
+              "name": "Torbran, Thane of Red Fell",
+              "proxy": false
+            }
+          ]
+        },
+        {
+          "label": "Creatures",
+          "expected": 15,
+          "cards": [
+            {
+              "quantity": 1,
+              "name": "Thermo-Alchemist",
+              "proxy": false
+            },
+            {
+              "quantity": 1,
+              "name": "Kessig Flamebreather",
+              "proxy": false
+            },
+            {
+              "quantity": 1,
+              "name": "Guttersnipe",
+              "proxy": false
+            },
+            {
+              "quantity": 1,
+              "name": "Young Pyromancer",
+              "proxy": false
+            },
+            {
+              "quantity": 1,
+              "name": "Goblin Rabblemaster",
+              "proxy": false
+            },
+            {
+              "quantity": 1,
+              "name": "Hordeling Outburst",
+              "proxy": false
+            },
+            {
+              "quantity": 1,
+              "name": "Chandra's Spitfire",
+              "proxy": false
+            },
+            {
+              "quantity": 1,
+              "name": "Chandra, Torch of Defiance",
+              "proxy": false
+            },
+            {
+              "quantity": 1,
+              "name": "Purphoros, God of the Forge",
+              "proxy": false
+            },
+            {
+              "quantity": 1,
+              "name": "Impact Tremors",
+              "proxy": false
+            },
+            {
+              "quantity": 1,
+              "name": "Solphim, Mayhem Dominus",
+              "proxy": false
+            },
+            {
+              "quantity": 1,
+              "name": "Feldon of the Third Path",
+              "proxy": false
+            },
+            {
+              "quantity": 1,
+              "name": "Embermaw Hellion",
+              "proxy": false
+            },
+            {
+              "quantity": 1,
+              "name": "Neheb, the Eternal",
+              "proxy": false
+            },
+            {
+              "quantity": 1,
+              "name": "Magus of the Wheel",
+              "proxy": false
+            }
+          ]
+        },
+        {
+          "label": "Other spells",
+          "expected": 30,
+          "cards": [
+            {
+              "quantity": 1,
+              "name": "Sol Ring",
+              "proxy": false
+            },
+            {
+              "quantity": 1,
+              "name": "Arcane Signet",
+              "proxy": false
+            },
+            {
+              "quantity": 1,
+              "name": "Ruby Medallion",
+              "proxy": false
+            },
+            {
+              "quantity": 1,
+              "name": "Mind Stone",
+              "proxy": false
+            },
+            {
+              "quantity": 1,
+              "name": "Lightning Bolt",
+              "proxy": false
+            },
+            {
+              "quantity": 1,
+              "name": "Chain Lightning",
+              "proxy": false
+            },
+            {
+              "quantity": 1,
+              "name": "Lava Spike",
+              "proxy": false
+            },
+            {
+              "quantity": 1,
+              "name": "Rift Bolt",
+              "proxy": false
+            },
+            {
+              "quantity": 1,
+              "name": "Skewer the Critics",
+              "proxy": false
+            },
+            {
+              "quantity": 1,
+              "name": "Searing Blaze",
+              "proxy": false
+            },
+            {
+              "quantity": 1,
+              "name": "Abrade",
+              "proxy": false
+            },
+            {
+              "quantity": 1,
+              "name": "Chaos Warp",
+              "proxy": false
+            },
+            {
+              "quantity": 1,
+              "name": "Blasphemous Act",
+              "proxy": false
+            },
+            {
+              "quantity": 1,
+              "name": "Vandalblast",
+              "proxy": false
+            },
+            {
+              "quantity": 1,
+              "name": "Reforge the Soul",
+              "proxy": false
+            },
+            {
+              "quantity": 1,
+              "name": "Wheel of Misfortune",
+              "proxy": false
+            },
+            {
+              "quantity": 1,
+              "name": "Faithless Looting",
+              "proxy": false
+            },
+            {
+              "quantity": 1,
+              "name": "Reckless Impulse",
+              "proxy": false
+            },
+            {
+              "quantity": 1,
+              "name": "Light Up the Stage",
+              "proxy": false
+            },
+            {
+              "quantity": 1,
+              "name": "Jeska's Will",
+              "proxy": false
+            },
+            {
+              "quantity": 1,
+              "name": "Mana Geyser",
+              "proxy": false
+            },
+            {
+              "quantity": 1,
+              "name": "Valakut Exploration",
+              "proxy": false
+            },
+            {
+              "quantity": 1,
+              "name": "Outpost Siege",
+              "proxy": false
+            },
+            {
+              "quantity": 1,
+              "name": "Underworld Breach",
+              "proxy": false
+            },
+            {
+              "quantity": 1,
+              "name": "Past in Flames",
+              "proxy": false
+            },
+            {
+              "quantity": 1,
+              "name": "Fling",
+              "proxy": false
+            },
+            {
+              "quantity": 1,
+              "name": "Stoke the Flames",
+              "proxy": false
+            },
+            {
+              "quantity": 1,
+              "name": "Fireblast",
+              "proxy": false
+            },
+            {
+              "quantity": 1,
+              "name": "Sulfuric Vortex",
+              "proxy": false
+            },
+            {
+              "quantity": 1,
+              "name": "Roiling Vortex",
+              "proxy": false
+            }
+          ]
+        },
+        {
+          "label": "Lands",
+          "expected": 53,
+          "cards": [
+            {
+              "quantity": 53,
+              "name": "Mountain",
+              "proxy": false
+            }
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "id": "mono-green-might-of-the-wild",
+    "name": "Might of the Wild",
+    "subtitle": "Mono-green ramp and stompy",
+    "colorLabel": "Mono-green",
+    "colors": [
+      "G"
+    ],
+    "archetype": "Ramp / creature midrange",
+    "era": "Cross-era Forest pressure",
+    "summary": "Accelerate mana, deploy oversized creatures, and use trample and fight effects to turn board presence into inevitability.",
+    "engines": [
+      [
+        "Llanowar Elves",
+        "Moves the deck from setup to pressure a turn early."
+      ],
+      [
+        "Leatherback Baloth",
+        "A high-power early body that makes combat matter."
+      ],
+      [
+        "Overrun",
+        "Converts a wide board into a decisive finishing attack."
+      ]
+    ],
+    "groups": [
+      {
+        "label": "Creatures & Spells",
+        "expected": 36,
+        "cards": [
+          {
+            "quantity": 4,
+            "name": "Llanowar Elves",
+            "proxy": false
+          },
+          {
+            "quantity": 4,
+            "name": "Elvish Mystic",
+            "proxy": false
+          },
+          {
+            "quantity": 3,
+            "name": "Arbor Elf",
+            "proxy": false
+          },
+          {
+            "quantity": 4,
+            "name": "Leatherback Baloth",
+            "proxy": false
+          },
+          {
+            "quantity": 3,
+            "name": "Strangleroot Geist",
+            "proxy": false
+          },
+          {
+            "quantity": 3,
+            "name": "Steel Leaf Champion",
+            "proxy": false
+          },
+          {
+            "quantity": 2,
+            "name": "Elder Gargaroth",
+            "proxy": false
+          },
+          {
+            "quantity": 2,
+            "name": "Thragtusk",
+            "proxy": false
+          },
+          {
+            "quantity": 2,
+            "name": "Acidic Slime",
+            "proxy": false
+          },
+          {
+            "quantity": 3,
+            "name": "Garruk's Companion",
+            "proxy": false
+          },
+          {
+            "quantity": 2,
+            "name": "Cultivate",
+            "proxy": false
+          },
+          {
+            "quantity": 2,
+            "name": "Rampant Growth",
+            "proxy": false
+          },
+          {
+            "quantity": 2,
+            "name": "Overrun",
+            "proxy": false
+          }
+        ]
+      },
+      {
+        "label": "Lands",
+        "expected": 24,
+        "cards": [
+          {
+            "quantity": 24,
+            "name": "Forest",
+            "proxy": false
+          }
+        ]
+      }
+    ],
+    "commanderBridge": {
+      "commander": "Yeva, Nature's Herald",
+      "format": "Proposed mono-color Commander companion shell",
+      "status": "Editorial bridge only · not an official decklist, legality claim, or inventory record",
+      "groups": [
+        {
+          "label": "Commander",
+          "expected": 1,
+          "cards": [
+            {
+              "quantity": 1,
+              "name": "Yeva, Nature's Herald",
+              "proxy": false
+            }
+          ]
+        },
+        {
+          "label": "Creatures",
+          "expected": 15,
+          "cards": [
+            {
+              "quantity": 1,
+              "name": "Llanowar Elves",
+              "proxy": false
+            },
+            {
+              "quantity": 1,
+              "name": "Elvish Mystic",
+              "proxy": false
+            },
+            {
+              "quantity": 1,
+              "name": "Arbor Elf",
+              "proxy": false
+            },
+            {
+              "quantity": 1,
+              "name": "Elvish Visionary",
+              "proxy": false
+            },
+            {
+              "quantity": 1,
+              "name": "Reclamation Sage",
+              "proxy": false
+            },
+            {
+              "quantity": 1,
+              "name": "Acidic Slime",
+              "proxy": false
+            },
+            {
+              "quantity": 1,
+              "name": "Eternal Witness",
+              "proxy": false
+            },
+            {
+              "quantity": 1,
+              "name": "Wood Elves",
+              "proxy": false
+            },
+            {
+              "quantity": 1,
+              "name": "Farhaven Elf",
+              "proxy": false
+            },
+            {
+              "quantity": 1,
+              "name": "Seedborn Muse",
+              "proxy": false
+            },
+            {
+              "quantity": 1,
+              "name": "Avenger of Zendikar",
+              "proxy": false
+            },
+            {
+              "quantity": 1,
+              "name": "Craterhoof Behemoth",
+              "proxy": false
+            },
+            {
+              "quantity": 1,
+              "name": "Terastodon",
+              "proxy": false
+            },
+            {
+              "quantity": 1,
+              "name": "Beast Whisperer",
+              "proxy": false
+            },
+            {
+              "quantity": 1,
+              "name": "Kogla, the Titan Ape",
+              "proxy": false
+            }
+          ]
+        },
+        {
+          "label": "Other spells",
+          "expected": 30,
+          "cards": [
+            {
+              "quantity": 1,
+              "name": "Sol Ring",
+              "proxy": false
+            },
+            {
+              "quantity": 1,
+              "name": "Arcane Signet",
+              "proxy": false
+            },
+            {
+              "quantity": 1,
+              "name": "Swiftfoot Boots",
+              "proxy": false
+            },
+            {
+              "quantity": 1,
+              "name": "Lightning Greaves",
+              "proxy": false
+            },
+            {
+              "quantity": 1,
+              "name": "Cultivate",
+              "proxy": false
+            },
+            {
+              "quantity": 1,
+              "name": "Kodama's Reach",
+              "proxy": false
+            },
+            {
+              "quantity": 1,
+              "name": "Rampant Growth",
+              "proxy": false
+            },
+            {
+              "quantity": 1,
+              "name": "Nature's Lore",
+              "proxy": false
+            },
+            {
+              "quantity": 1,
+              "name": "Three Visits",
+              "proxy": false
+            },
+            {
+              "quantity": 1,
+              "name": "Skyshroud Claim",
+              "proxy": false
+            },
+            {
+              "quantity": 1,
+              "name": "Explosive Vegetation",
+              "proxy": false
+            },
+            {
+              "quantity": 1,
+              "name": "Harmonize",
+              "proxy": false
+            },
+            {
+              "quantity": 1,
+              "name": "Return of the Wildspeaker",
+              "proxy": false
+            },
+            {
+              "quantity": 1,
+              "name": "Guardian Project",
+              "proxy": false
+            },
+            {
+              "quantity": 1,
+              "name": "The Great Henge",
+              "proxy": false
+            },
+            {
+              "quantity": 1,
+              "name": "Garruk's Uprising",
+              "proxy": false
+            },
+            {
+              "quantity": 1,
+              "name": "Tribute to the World Tree",
+              "proxy": false
+            },
+            {
+              "quantity": 1,
+              "name": "Overrun",
+              "proxy": false
+            },
+            {
+              "quantity": 1,
+              "name": "Overwhelming Stampede",
+              "proxy": false
+            },
+            {
+              "quantity": 1,
+              "name": "Beast Within",
+              "proxy": false
+            },
+            {
+              "quantity": 1,
+              "name": "Krosan Grip",
+              "proxy": false
+            },
+            {
+              "quantity": 1,
+              "name": "Return to Nature",
+              "proxy": false
+            },
+            {
+              "quantity": 1,
+              "name": "Ram Through",
+              "proxy": false
+            },
+            {
+              "quantity": 1,
+              "name": "Vastwood Surge",
+              "proxy": false
+            },
+            {
+              "quantity": 1,
+              "name": "Heroic Intervention",
+              "proxy": false
+            },
+            {
+              "quantity": 1,
+              "name": "Asceticism",
+              "proxy": false
+            },
+            {
+              "quantity": 1,
+              "name": "Song of the Dryads",
+              "proxy": false
+            },
+            {
+              "quantity": 1,
+              "name": "Rishkar's Expertise",
+              "proxy": false
+            },
+            {
+              "quantity": 1,
+              "name": "Regrowth",
+              "proxy": false
+            },
+            {
+              "quantity": 1,
+              "name": "Beastmaster Ascension",
+              "proxy": false
+            }
+          ]
+        },
+        {
+          "label": "Lands",
+          "expected": 53,
+          "cards": [
+            {
+              "quantity": 53,
+              "name": "Forest",
+              "proxy": false
+            }
+          ]
+        }
+      ]
+    }
   }
 ]

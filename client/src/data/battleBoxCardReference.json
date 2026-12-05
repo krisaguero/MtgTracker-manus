@@ -3808,5 +3808,1332 @@
     "scryfall_uri": "https://scryfall.com/card/me4/105/zombie-master?utm_source=api",
     "set": "me4",
     "collector_number": "105"
+  },
+  "Acidic Slime": {
+    "id": "932d48fb-42b5-4aaa-a91c-d35cdb5e41a3",
+    "name": "Acidic Slime",
+    "oracle_text": "Deathtouch (Any amount of damage this deals to a creature is enough to destroy it.)\nWhen this creature enters, destroy target artifact, enchantment, or land.",
+    "type_line": "Creature — Ooze",
+    "mana_cost": "{3}{G}{G}",
+    "power": "2",
+    "toughness": "2",
+    "keywords": [
+      "Deathtouch"
+    ],
+    "color_identity": [
+      "G"
+    ],
+    "image_uris": {
+      "small": "https://cards.scryfall.io/small/front/9/3/932d48fb-42b5-4aaa-a91c-d35cdb5e41a3.jpg?1783915638",
+      "normal": "https://cards.scryfall.io/normal/front/9/3/932d48fb-42b5-4aaa-a91c-d35cdb5e41a3.jpg?1783915638",
+      "large": "https://cards.scryfall.io/large/front/9/3/932d48fb-42b5-4aaa-a91c-d35cdb5e41a3.jpg?1783915638",
+      "png": "https://cards.scryfall.io/png/front/9/3/932d48fb-42b5-4aaa-a91c-d35cdb5e41a3.png?1783915638",
+      "art_crop": "https://cards.scryfall.io/art_crop/front/9/3/932d48fb-42b5-4aaa-a91c-d35cdb5e41a3.jpg?1783915638",
+      "border_crop": "https://cards.scryfall.io/border_crop/front/9/3/932d48fb-42b5-4aaa-a91c-d35cdb5e41a3.jpg?1783915638",
+      "thumb": "https://cards.scryfall.io/thumb/front/9/3/932d48fb-42b5-4aaa-a91c-d35cdb5e41a3.webp?1783915638",
+      "grid": "https://cards.scryfall.io/grid/front/9/3/932d48fb-42b5-4aaa-a91c-d35cdb5e41a3.webp?1783915638",
+      "display": "https://cards.scryfall.io/display/front/9/3/932d48fb-42b5-4aaa-a91c-d35cdb5e41a3.webp?1783915638",
+      "art": "https://cards.scryfall.io/art/front/9/3/932d48fb-42b5-4aaa-a91c-d35cdb5e41a3.webp?1783915638",
+      "crop": "https://cards.scryfall.io/crop/front/9/3/932d48fb-42b5-4aaa-a91c-d35cdb5e41a3.webp?1783915638",
+      "jpeg": "https://cards.scryfall.io/normal/front/9/3/932d48fb-42b5-4aaa-a91c-d35cdb5e41a3.jpg?1783915638"
+    },
+    "scryfall_uri": "https://scryfall.com/card/cmm/270/acidic-slime?utm_source=api",
+    "set": "cmm",
+    "collector_number": "270"
+  },
+  "Arbor Elf": {
+    "id": "4b81165e-f091-4211-8b47-5ea6868b0d4c",
+    "name": "Arbor Elf",
+    "oracle_text": "{T}: Untap target Forest.",
+    "type_line": "Creature — Elf Druid",
+    "mana_cost": "{G}",
+    "power": "1",
+    "toughness": "1",
+    "keywords": [],
+    "color_identity": [
+      "G"
+    ],
+    "image_uris": {
+      "small": "https://cards.scryfall.io/small/front/4/b/4b81165e-f091-4211-8b47-5ea6868b0d4c.jpg?1783935136",
+      "normal": "https://cards.scryfall.io/normal/front/4/b/4b81165e-f091-4211-8b47-5ea6868b0d4c.jpg?1783935136",
+      "large": "https://cards.scryfall.io/large/front/4/b/4b81165e-f091-4211-8b47-5ea6868b0d4c.jpg?1783935136",
+      "png": "https://cards.scryfall.io/png/front/4/b/4b81165e-f091-4211-8b47-5ea6868b0d4c.png?1783935136",
+      "art_crop": "https://cards.scryfall.io/art_crop/front/4/b/4b81165e-f091-4211-8b47-5ea6868b0d4c.jpg?1783935136",
+      "border_crop": "https://cards.scryfall.io/border_crop/front/4/b/4b81165e-f091-4211-8b47-5ea6868b0d4c.jpg?1783935136",
+      "thumb": "https://cards.scryfall.io/thumb/front/4/b/4b81165e-f091-4211-8b47-5ea6868b0d4c.webp?1783935136",
+      "grid": "https://cards.scryfall.io/grid/front/4/b/4b81165e-f091-4211-8b47-5ea6868b0d4c.webp?1783935136",
+      "display": "https://cards.scryfall.io/display/front/4/b/4b81165e-f091-4211-8b47-5ea6868b0d4c.webp?1783935136",
+      "art": "https://cards.scryfall.io/art/front/4/b/4b81165e-f091-4211-8b47-5ea6868b0d4c.webp?1783935136",
+      "crop": "https://cards.scryfall.io/crop/front/4/b/4b81165e-f091-4211-8b47-5ea6868b0d4c.webp?1783935136",
+      "jpeg": "https://cards.scryfall.io/normal/front/4/b/4b81165e-f091-4211-8b47-5ea6868b0d4c.jpg?1783935136"
+    },
+    "scryfall_uri": "https://scryfall.com/card/a25/160/arbor-elf?utm_source=api",
+    "set": "a25",
+    "collector_number": "160"
+  },
+  "Augur of Bolas": {
+    "id": "934b4a7a-f42f-401b-8411-5ecb26bafe01",
+    "name": "Augur of Bolas",
+    "oracle_text": "When this creature enters, look at the top three cards of your library. You may reveal an instant or sorcery card from among them and put it into your hand. Put the rest on the bottom of your library in any order.",
+    "type_line": "Creature — Merfolk Wizard",
+    "mana_cost": "{1}{U}",
+    "power": "1",
+    "toughness": "3",
+    "keywords": [],
+    "color_identity": [
+      "U"
+    ],
+    "image_uris": {
+      "small": "https://cards.scryfall.io/small/front/9/3/934b4a7a-f42f-401b-8411-5ecb26bafe01.jpg?1783908779",
+      "normal": "https://cards.scryfall.io/normal/front/9/3/934b4a7a-f42f-401b-8411-5ecb26bafe01.jpg?1783908779",
+      "large": "https://cards.scryfall.io/large/front/9/3/934b4a7a-f42f-401b-8411-5ecb26bafe01.jpg?1783908779",
+      "png": "https://cards.scryfall.io/png/front/9/3/934b4a7a-f42f-401b-8411-5ecb26bafe01.png?1783908779",
+      "art_crop": "https://cards.scryfall.io/art_crop/front/9/3/934b4a7a-f42f-401b-8411-5ecb26bafe01.jpg?1783908779",
+      "border_crop": "https://cards.scryfall.io/border_crop/front/9/3/934b4a7a-f42f-401b-8411-5ecb26bafe01.jpg?1783908779",
+      "thumb": "https://cards.scryfall.io/thumb/front/9/3/934b4a7a-f42f-401b-8411-5ecb26bafe01.webp?1783908779",
+      "grid": "https://cards.scryfall.io/grid/front/9/3/934b4a7a-f42f-401b-8411-5ecb26bafe01.webp?1783908779",
+      "display": "https://cards.scryfall.io/display/front/9/3/934b4a7a-f42f-401b-8411-5ecb26bafe01.webp?1783908779",
+      "art": "https://cards.scryfall.io/art/front/9/3/934b4a7a-f42f-401b-8411-5ecb26bafe01.webp?1783908779",
+      "crop": "https://cards.scryfall.io/crop/front/9/3/934b4a7a-f42f-401b-8411-5ecb26bafe01.webp?1783908779",
+      "jpeg": "https://cards.scryfall.io/normal/front/9/3/934b4a7a-f42f-401b-8411-5ecb26bafe01.jpg?1783908779"
+    },
+    "scryfall_uri": "https://scryfall.com/card/j25/286/augur-of-bolas?utm_source=api",
+    "set": "j25",
+    "collector_number": "286"
+  },
+  "Captain of the Watch": {
+    "id": "6e201980-e220-44dc-beab-ad13c20332bd",
+    "name": "Captain of the Watch",
+    "oracle_text": "Vigilance (Attacking doesn't cause this creature to tap.)\nOther Soldier creatures you control get +1/+1 and have vigilance.\nWhen this creature enters, create three 1/1 white Soldier creature tokens.",
+    "type_line": "Creature — Human Soldier",
+    "mana_cost": "{4}{W}{W}",
+    "power": "3",
+    "toughness": "3",
+    "keywords": [
+      "Vigilance"
+    ],
+    "color_identity": [
+      "W"
+    ],
+    "image_uris": {
+      "small": "https://cards.scryfall.io/small/front/6/e/6e201980-e220-44dc-beab-ad13c20332bd.jpg?1783938638",
+      "normal": "https://cards.scryfall.io/normal/front/6/e/6e201980-e220-44dc-beab-ad13c20332bd.jpg?1783938638",
+      "large": "https://cards.scryfall.io/large/front/6/e/6e201980-e220-44dc-beab-ad13c20332bd.jpg?1783938638",
+      "png": "https://cards.scryfall.io/png/front/6/e/6e201980-e220-44dc-beab-ad13c20332bd.png?1783938638",
+      "art_crop": "https://cards.scryfall.io/art_crop/front/6/e/6e201980-e220-44dc-beab-ad13c20332bd.jpg?1783938638",
+      "border_crop": "https://cards.scryfall.io/border_crop/front/6/e/6e201980-e220-44dc-beab-ad13c20332bd.jpg?1783938638",
+      "thumb": "https://cards.scryfall.io/thumb/front/6/e/6e201980-e220-44dc-beab-ad13c20332bd.webp?1783938638",
+      "grid": "https://cards.scryfall.io/grid/front/6/e/6e201980-e220-44dc-beab-ad13c20332bd.webp?1783938638",
+      "display": "https://cards.scryfall.io/display/front/6/e/6e201980-e220-44dc-beab-ad13c20332bd.webp?1783938638",
+      "art": "https://cards.scryfall.io/art/front/6/e/6e201980-e220-44dc-beab-ad13c20332bd.webp?1783938638",
+      "crop": "https://cards.scryfall.io/crop/front/6/e/6e201980-e220-44dc-beab-ad13c20332bd.webp?1783938638",
+      "jpeg": "https://cards.scryfall.io/normal/front/6/e/6e201980-e220-44dc-beab-ad13c20332bd.jpg?1783938638"
+    },
+    "scryfall_uri": "https://scryfall.com/card/ddo/3/captain-of-the-watch?utm_source=api",
+    "set": "ddo",
+    "collector_number": "3"
+  },
+  "Chain Lightning": {
+    "id": "2105a0d9-ea2e-4ffc-be08-424b5617205d",
+    "name": "Chain Lightning",
+    "oracle_text": "Chain Lightning deals 3 damage to any target. Then that player or that permanent's controller may pay {R}{R}. If the player does, they may copy this spell and may choose a new target for that copy.",
+    "type_line": "Sorcery",
+    "mana_cost": "{R}",
+    "keywords": [],
+    "color_identity": [
+      "R"
+    ],
+    "image_uris": {
+      "small": "https://cards.scryfall.io/small/front/2/1/2105a0d9-ea2e-4ffc-be08-424b5617205d.jpg?1783918467",
+      "normal": "https://cards.scryfall.io/normal/front/2/1/2105a0d9-ea2e-4ffc-be08-424b5617205d.jpg?1783918467",
+      "large": "https://cards.scryfall.io/large/front/2/1/2105a0d9-ea2e-4ffc-be08-424b5617205d.jpg?1783918467",
+      "png": "https://cards.scryfall.io/png/front/2/1/2105a0d9-ea2e-4ffc-be08-424b5617205d.png?1783918467",
+      "art_crop": "https://cards.scryfall.io/art_crop/front/2/1/2105a0d9-ea2e-4ffc-be08-424b5617205d.jpg?1783918467",
+      "border_crop": "https://cards.scryfall.io/border_crop/front/2/1/2105a0d9-ea2e-4ffc-be08-424b5617205d.jpg?1783918467",
+      "thumb": "https://cards.scryfall.io/thumb/front/2/1/2105a0d9-ea2e-4ffc-be08-424b5617205d.webp?1783918467",
+      "grid": "https://cards.scryfall.io/grid/front/2/1/2105a0d9-ea2e-4ffc-be08-424b5617205d.webp?1783918467",
+      "display": "https://cards.scryfall.io/display/front/2/1/2105a0d9-ea2e-4ffc-be08-424b5617205d.webp?1783918467",
+      "art": "https://cards.scryfall.io/art/front/2/1/2105a0d9-ea2e-4ffc-be08-424b5617205d.webp?1783918467",
+      "crop": "https://cards.scryfall.io/crop/front/2/1/2105a0d9-ea2e-4ffc-be08-424b5617205d.webp?1783918467",
+      "jpeg": "https://cards.scryfall.io/normal/front/2/1/2105a0d9-ea2e-4ffc-be08-424b5617205d.jpg?1783918467"
+    },
+    "scryfall_uri": "https://scryfall.com/card/dmr/113/chain-lightning?utm_source=api",
+    "set": "dmr",
+    "collector_number": "113"
+  },
+  "Cloudgoat Ranger": {
+    "id": "6dfaa74a-0ef0-44bb-b8b5-6d121278b5a2",
+    "name": "Cloudgoat Ranger",
+    "oracle_text": "When this creature enters, create three 1/1 white Kithkin Soldier creature tokens.\nTap three untapped Kithkin you control: This creature gets +2/+0 and gains flying until end of turn.",
+    "type_line": "Creature — Giant Warrior Ranger",
+    "mana_cost": "{3}{W}{W}",
+    "power": "3",
+    "toughness": "3",
+    "keywords": [],
+    "color_identity": [
+      "W"
+    ],
+    "image_uris": {
+      "small": "https://cards.scryfall.io/small/front/6/d/6dfaa74a-0ef0-44bb-b8b5-6d121278b5a2.jpg?1783928333",
+      "normal": "https://cards.scryfall.io/normal/front/6/d/6dfaa74a-0ef0-44bb-b8b5-6d121278b5a2.jpg?1783928333",
+      "large": "https://cards.scryfall.io/large/front/6/d/6dfaa74a-0ef0-44bb-b8b5-6d121278b5a2.jpg?1783928333",
+      "png": "https://cards.scryfall.io/png/front/6/d/6dfaa74a-0ef0-44bb-b8b5-6d121278b5a2.png?1783928333",
+      "art_crop": "https://cards.scryfall.io/art_crop/front/6/d/6dfaa74a-0ef0-44bb-b8b5-6d121278b5a2.jpg?1783928333",
+      "border_crop": "https://cards.scryfall.io/border_crop/front/6/d/6dfaa74a-0ef0-44bb-b8b5-6d121278b5a2.jpg?1783928333",
+      "thumb": "https://cards.scryfall.io/thumb/front/6/d/6dfaa74a-0ef0-44bb-b8b5-6d121278b5a2.webp?1783928333",
+      "grid": "https://cards.scryfall.io/grid/front/6/d/6dfaa74a-0ef0-44bb-b8b5-6d121278b5a2.webp?1783928333",
+      "display": "https://cards.scryfall.io/display/front/6/d/6dfaa74a-0ef0-44bb-b8b5-6d121278b5a2.webp?1783928333",
+      "art": "https://cards.scryfall.io/art/front/6/d/6dfaa74a-0ef0-44bb-b8b5-6d121278b5a2.webp?1783928333",
+      "crop": "https://cards.scryfall.io/crop/front/6/d/6dfaa74a-0ef0-44bb-b8b5-6d121278b5a2.webp?1783928333",
+      "jpeg": "https://cards.scryfall.io/normal/front/6/d/6dfaa74a-0ef0-44bb-b8b5-6d121278b5a2.jpg?1783928333"
+    },
+    "scryfall_uri": "https://scryfall.com/card/khc/21/cloudgoat-ranger?utm_source=api",
+    "set": "khc",
+    "collector_number": "21"
+  },
+  "Cryptbreaker": {
+    "id": "629e37d1-c0f3-44f2-926e-41eb3687c1d9",
+    "name": "Cryptbreaker",
+    "oracle_text": "{1}{B}, {T}, Discard a card: Create a 2/2 black Zombie creature token.\nTap three untapped Zombies you control: You draw a card and lose 1 life.",
+    "type_line": "Creature — Zombie",
+    "mana_cost": "{B}",
+    "power": "1",
+    "toughness": "1",
+    "keywords": [],
+    "color_identity": [
+      "B"
+    ],
+    "image_uris": {
+      "small": "https://cards.scryfall.io/small/front/6/2/629e37d1-c0f3-44f2-926e-41eb3687c1d9.jpg?1783937487",
+      "normal": "https://cards.scryfall.io/normal/front/6/2/629e37d1-c0f3-44f2-926e-41eb3687c1d9.jpg?1783937487",
+      "large": "https://cards.scryfall.io/large/front/6/2/629e37d1-c0f3-44f2-926e-41eb3687c1d9.jpg?1783937487",
+      "png": "https://cards.scryfall.io/png/front/6/2/629e37d1-c0f3-44f2-926e-41eb3687c1d9.png?1783937487",
+      "art_crop": "https://cards.scryfall.io/art_crop/front/6/2/629e37d1-c0f3-44f2-926e-41eb3687c1d9.jpg?1783937487",
+      "border_crop": "https://cards.scryfall.io/border_crop/front/6/2/629e37d1-c0f3-44f2-926e-41eb3687c1d9.jpg?1783937487",
+      "thumb": "https://cards.scryfall.io/thumb/front/6/2/629e37d1-c0f3-44f2-926e-41eb3687c1d9.webp?1783937487",
+      "grid": "https://cards.scryfall.io/grid/front/6/2/629e37d1-c0f3-44f2-926e-41eb3687c1d9.webp?1783937487",
+      "display": "https://cards.scryfall.io/display/front/6/2/629e37d1-c0f3-44f2-926e-41eb3687c1d9.webp?1783937487",
+      "art": "https://cards.scryfall.io/art/front/6/2/629e37d1-c0f3-44f2-926e-41eb3687c1d9.webp?1783937487",
+      "crop": "https://cards.scryfall.io/crop/front/6/2/629e37d1-c0f3-44f2-926e-41eb3687c1d9.webp?1783937487",
+      "jpeg": "https://cards.scryfall.io/normal/front/6/2/629e37d1-c0f3-44f2-926e-41eb3687c1d9.jpg?1783937487"
+    },
+    "scryfall_uri": "https://scryfall.com/card/emn/86/cryptbreaker?utm_source=api",
+    "set": "emn",
+    "collector_number": "86"
+  },
+  "Day of Judgment": {
+    "id": "96e84bdc-8a9a-4c58-ba8b-9f052fd60069",
+    "name": "Day of Judgment",
+    "oracle_text": "Destroy all creatures.",
+    "type_line": "Sorcery",
+    "mana_cost": "{2}{W}{W}",
+    "keywords": [],
+    "color_identity": [
+      "W"
+    ],
+    "image_uris": {
+      "small": "https://cards.scryfall.io/small/front/9/6/96e84bdc-8a9a-4c58-ba8b-9f052fd60069.jpg?1783909086",
+      "normal": "https://cards.scryfall.io/normal/front/9/6/96e84bdc-8a9a-4c58-ba8b-9f052fd60069.jpg?1783909086",
+      "large": "https://cards.scryfall.io/large/front/9/6/96e84bdc-8a9a-4c58-ba8b-9f052fd60069.jpg?1783909086",
+      "png": "https://cards.scryfall.io/png/front/9/6/96e84bdc-8a9a-4c58-ba8b-9f052fd60069.png?1783909086",
+      "art_crop": "https://cards.scryfall.io/art_crop/front/9/6/96e84bdc-8a9a-4c58-ba8b-9f052fd60069.jpg?1783909086",
+      "border_crop": "https://cards.scryfall.io/border_crop/front/9/6/96e84bdc-8a9a-4c58-ba8b-9f052fd60069.jpg?1783909086",
+      "thumb": "https://cards.scryfall.io/thumb/front/9/6/96e84bdc-8a9a-4c58-ba8b-9f052fd60069.webp?1783909086",
+      "grid": "https://cards.scryfall.io/grid/front/9/6/96e84bdc-8a9a-4c58-ba8b-9f052fd60069.webp?1783909086",
+      "display": "https://cards.scryfall.io/display/front/9/6/96e84bdc-8a9a-4c58-ba8b-9f052fd60069.webp?1783909086",
+      "art": "https://cards.scryfall.io/art/front/9/6/96e84bdc-8a9a-4c58-ba8b-9f052fd60069.webp?1783909086",
+      "crop": "https://cards.scryfall.io/crop/front/9/6/96e84bdc-8a9a-4c58-ba8b-9f052fd60069.webp?1783909086",
+      "jpeg": "https://cards.scryfall.io/normal/front/9/6/96e84bdc-8a9a-4c58-ba8b-9f052fd60069.jpg?1783909086"
+    },
+    "scryfall_uri": "https://scryfall.com/card/fdn/140/day-of-judgment?utm_source=api",
+    "set": "fdn",
+    "collector_number": "140"
+  },
+  "Delver of Secrets": {
+    "id": "6904ea20-e504-47da-95a0-08739fdde260",
+    "name": "Delver of Secrets // Insectile Aberration",
+    "type_line": "Creature — Human Wizard // Creature — Human Insect",
+    "keywords": [
+      "Flying",
+      "Transform"
+    ],
+    "color_identity": [
+      "U"
+    ],
+    "card_faces": [
+      {
+        "object": "card_face",
+        "name": "Delver of Secrets",
+        "mana_cost": "{U}",
+        "type_line": "Creature — Human Wizard",
+        "oracle_text": "At the beginning of your upkeep, look at the top card of your library. You may reveal that card. If an instant or sorcery card is revealed this way, transform this creature.",
+        "colors": [
+          "U"
+        ],
+        "power": "1",
+        "toughness": "1",
+        "artist": "Nils Hamm",
+        "artist_id": "c540d1fc-1500-457f-93cf-d6069ee66546",
+        "illustration_id": "1c2fee9b-89ea-4ab1-a751-451c3cd65a88",
+        "image_uris": {
+          "small": "https://cards.scryfall.io/small/front/6/9/6904ea20-e504-47da-95a0-08739fdde260.jpg?1783908173",
+          "normal": "https://cards.scryfall.io/normal/front/6/9/6904ea20-e504-47da-95a0-08739fdde260.jpg?1783908173",
+          "large": "https://cards.scryfall.io/large/front/6/9/6904ea20-e504-47da-95a0-08739fdde260.jpg?1783908173",
+          "png": "https://cards.scryfall.io/png/front/6/9/6904ea20-e504-47da-95a0-08739fdde260.png?1783908173",
+          "art_crop": "https://cards.scryfall.io/art_crop/front/6/9/6904ea20-e504-47da-95a0-08739fdde260.jpg?1783908173",
+          "border_crop": "https://cards.scryfall.io/border_crop/front/6/9/6904ea20-e504-47da-95a0-08739fdde260.jpg?1783908173",
+          "thumb": "https://cards.scryfall.io/thumb/front/6/9/6904ea20-e504-47da-95a0-08739fdde260.webp?1783908173",
+          "grid": "https://cards.scryfall.io/grid/front/6/9/6904ea20-e504-47da-95a0-08739fdde260.webp?1783908173",
+          "display": "https://cards.scryfall.io/display/front/6/9/6904ea20-e504-47da-95a0-08739fdde260.webp?1783908173",
+          "art": "https://cards.scryfall.io/art/front/6/9/6904ea20-e504-47da-95a0-08739fdde260.webp?1783908173",
+          "crop": "https://cards.scryfall.io/crop/front/6/9/6904ea20-e504-47da-95a0-08739fdde260.webp?1783908173",
+          "jpeg": "https://cards.scryfall.io/normal/front/6/9/6904ea20-e504-47da-95a0-08739fdde260.jpg?1783908173"
+        }
+      },
+      {
+        "object": "card_face",
+        "name": "Insectile Aberration",
+        "mana_cost": "",
+        "type_line": "Creature — Human Insect",
+        "oracle_text": "Flying",
+        "colors": [
+          "U"
+        ],
+        "color_indicator": [
+          "U"
+        ],
+        "power": "3",
+        "toughness": "2",
+        "flavor_text": "\"Unfortunately, all my test animals have died or escaped, so I shall be the final subject. I feel no fear. This is a momentous night.\"\n—Laboratory notes, final entry",
+        "artist": "Nils Hamm",
+        "artist_id": "c540d1fc-1500-457f-93cf-d6069ee66546",
+        "illustration_id": "c2b5f731-771b-4949-90f3-0ad40d676100",
+        "image_uris": {
+          "small": "https://cards.scryfall.io/small/back/6/9/6904ea20-e504-47da-95a0-08739fdde260.jpg?1783908173",
+          "normal": "https://cards.scryfall.io/normal/back/6/9/6904ea20-e504-47da-95a0-08739fdde260.jpg?1783908173",
+          "large": "https://cards.scryfall.io/large/back/6/9/6904ea20-e504-47da-95a0-08739fdde260.jpg?1783908173",
+          "png": "https://cards.scryfall.io/png/back/6/9/6904ea20-e504-47da-95a0-08739fdde260.png?1783908173",
+          "art_crop": "https://cards.scryfall.io/art_crop/back/6/9/6904ea20-e504-47da-95a0-08739fdde260.jpg?1783908173",
+          "border_crop": "https://cards.scryfall.io/border_crop/back/6/9/6904ea20-e504-47da-95a0-08739fdde260.jpg?1783908173",
+          "thumb": "https://cards.scryfall.io/thumb/back/6/9/6904ea20-e504-47da-95a0-08739fdde260.webp?1783908173",
+          "grid": "https://cards.scryfall.io/grid/back/6/9/6904ea20-e504-47da-95a0-08739fdde260.webp?1783908173",
+          "display": "https://cards.scryfall.io/display/back/6/9/6904ea20-e504-47da-95a0-08739fdde260.webp?1783908173",
+          "art": "https://cards.scryfall.io/art/back/6/9/6904ea20-e504-47da-95a0-08739fdde260.webp?1783908173",
+          "crop": "https://cards.scryfall.io/crop/back/6/9/6904ea20-e504-47da-95a0-08739fdde260.webp?1783908173",
+          "jpeg": "https://cards.scryfall.io/normal/back/6/9/6904ea20-e504-47da-95a0-08739fdde260.jpg?1783908173"
+        }
+      }
+    ],
+    "scryfall_uri": "https://scryfall.com/card/inr/60/delver-of-secrets-insectile-aberration?utm_source=api",
+    "set": "inr",
+    "collector_number": "60"
+  },
+  "Doomed Traveler": {
+    "id": "8a03d414-bff9-4aba-8b0a-0ed57982251e",
+    "name": "Doomed Traveler",
+    "oracle_text": "When this creature dies, create a 1/1 white Spirit creature token with flying.",
+    "type_line": "Creature — Human Soldier",
+    "mana_cost": "{W}",
+    "power": "1",
+    "toughness": "1",
+    "keywords": [],
+    "color_identity": [
+      "W"
+    ],
+    "image_uris": {
+      "small": "https://cards.scryfall.io/small/front/8/a/8a03d414-bff9-4aba-8b0a-0ed57982251e.jpg?1783912565",
+      "normal": "https://cards.scryfall.io/normal/front/8/a/8a03d414-bff9-4aba-8b0a-0ed57982251e.jpg?1783912565",
+      "large": "https://cards.scryfall.io/large/front/8/a/8a03d414-bff9-4aba-8b0a-0ed57982251e.jpg?1783912565",
+      "png": "https://cards.scryfall.io/png/front/8/a/8a03d414-bff9-4aba-8b0a-0ed57982251e.png?1783912565",
+      "art_crop": "https://cards.scryfall.io/art_crop/front/8/a/8a03d414-bff9-4aba-8b0a-0ed57982251e.jpg?1783912565",
+      "border_crop": "https://cards.scryfall.io/border_crop/front/8/a/8a03d414-bff9-4aba-8b0a-0ed57982251e.jpg?1783912565",
+      "thumb": "https://cards.scryfall.io/thumb/front/8/a/8a03d414-bff9-4aba-8b0a-0ed57982251e.webp?1783912565",
+      "grid": "https://cards.scryfall.io/grid/front/8/a/8a03d414-bff9-4aba-8b0a-0ed57982251e.webp?1783912565",
+      "display": "https://cards.scryfall.io/display/front/8/a/8a03d414-bff9-4aba-8b0a-0ed57982251e.webp?1783912565",
+      "art": "https://cards.scryfall.io/art/front/8/a/8a03d414-bff9-4aba-8b0a-0ed57982251e.webp?1783912565",
+      "crop": "https://cards.scryfall.io/crop/front/8/a/8a03d414-bff9-4aba-8b0a-0ed57982251e.webp?1783912565",
+      "jpeg": "https://cards.scryfall.io/normal/front/8/a/8a03d414-bff9-4aba-8b0a-0ed57982251e.jpg?1783912565"
+    },
+    "scryfall_uri": "https://scryfall.com/card/clu/59/doomed-traveler?utm_source=api",
+    "set": "clu",
+    "collector_number": "59"
+  },
+  "Elder Gargaroth": {
+    "id": "d51269cf-a333-4a64-94cd-245798d840d2",
+    "name": "Elder Gargaroth",
+    "oracle_text": "Reach, vigilance, trample\nWhenever this creature attacks or blocks, choose one —\n• Create a 3/3 green Beast creature token.\n• You gain 3 life.\n• Draw a card.",
+    "type_line": "Creature — Beast",
+    "mana_cost": "{3}{G}{G}",
+    "power": "6",
+    "toughness": "6",
+    "keywords": [
+      "Reach",
+      "Vigilance",
+      "Trample"
+    ],
+    "color_identity": [
+      "G"
+    ],
+    "image_uris": {
+      "small": "https://cards.scryfall.io/small/front/d/5/d51269cf-a333-4a64-94cd-245798d840d2.jpg?1783930678",
+      "normal": "https://cards.scryfall.io/normal/front/d/5/d51269cf-a333-4a64-94cd-245798d840d2.jpg?1783930678",
+      "large": "https://cards.scryfall.io/large/front/d/5/d51269cf-a333-4a64-94cd-245798d840d2.jpg?1783930678",
+      "png": "https://cards.scryfall.io/png/front/d/5/d51269cf-a333-4a64-94cd-245798d840d2.png?1783930678",
+      "art_crop": "https://cards.scryfall.io/art_crop/front/d/5/d51269cf-a333-4a64-94cd-245798d840d2.jpg?1783930678",
+      "border_crop": "https://cards.scryfall.io/border_crop/front/d/5/d51269cf-a333-4a64-94cd-245798d840d2.jpg?1783930678",
+      "thumb": "https://cards.scryfall.io/thumb/front/d/5/d51269cf-a333-4a64-94cd-245798d840d2.webp?1783930678",
+      "grid": "https://cards.scryfall.io/grid/front/d/5/d51269cf-a333-4a64-94cd-245798d840d2.webp?1783930678",
+      "display": "https://cards.scryfall.io/display/front/d/5/d51269cf-a333-4a64-94cd-245798d840d2.webp?1783930678",
+      "art": "https://cards.scryfall.io/art/front/d/5/d51269cf-a333-4a64-94cd-245798d840d2.webp?1783930678",
+      "crop": "https://cards.scryfall.io/crop/front/d/5/d51269cf-a333-4a64-94cd-245798d840d2.webp?1783930678",
+      "jpeg": "https://cards.scryfall.io/normal/front/d/5/d51269cf-a333-4a64-94cd-245798d840d2.jpg?1783930678"
+    },
+    "scryfall_uri": "https://scryfall.com/card/m21/179/elder-gargaroth?utm_source=api",
+    "set": "m21",
+    "collector_number": "179"
+  },
+  "Elite Vanguard": {
+    "id": "28a5c350-2ed1-4a25-9626-0f8da5d1aef7",
+    "name": "Elite Vanguard",
+    "oracle_text": "",
+    "type_line": "Creature — Human Soldier",
+    "mana_cost": "{W}",
+    "power": "2",
+    "toughness": "1",
+    "keywords": [],
+    "color_identity": [
+      "W"
+    ],
+    "image_uris": {
+      "small": "https://cards.scryfall.io/small/front/2/8/28a5c350-2ed1-4a25-9626-0f8da5d1aef7.jpg?1783937635",
+      "normal": "https://cards.scryfall.io/normal/front/2/8/28a5c350-2ed1-4a25-9626-0f8da5d1aef7.jpg?1783937635",
+      "large": "https://cards.scryfall.io/large/front/2/8/28a5c350-2ed1-4a25-9626-0f8da5d1aef7.jpg?1783937635",
+      "png": "https://cards.scryfall.io/png/front/2/8/28a5c350-2ed1-4a25-9626-0f8da5d1aef7.png?1783937635",
+      "art_crop": "https://cards.scryfall.io/art_crop/front/2/8/28a5c350-2ed1-4a25-9626-0f8da5d1aef7.jpg?1783937635",
+      "border_crop": "https://cards.scryfall.io/border_crop/front/2/8/28a5c350-2ed1-4a25-9626-0f8da5d1aef7.jpg?1783937635",
+      "thumb": "https://cards.scryfall.io/thumb/front/2/8/28a5c350-2ed1-4a25-9626-0f8da5d1aef7.webp?1783937635",
+      "grid": "https://cards.scryfall.io/grid/front/2/8/28a5c350-2ed1-4a25-9626-0f8da5d1aef7.webp?1783937635",
+      "display": "https://cards.scryfall.io/display/front/2/8/28a5c350-2ed1-4a25-9626-0f8da5d1aef7.webp?1783937635",
+      "art": "https://cards.scryfall.io/art/front/2/8/28a5c350-2ed1-4a25-9626-0f8da5d1aef7.webp?1783937635",
+      "crop": "https://cards.scryfall.io/crop/front/2/8/28a5c350-2ed1-4a25-9626-0f8da5d1aef7.webp?1783937635",
+      "jpeg": "https://cards.scryfall.io/normal/front/2/8/28a5c350-2ed1-4a25-9626-0f8da5d1aef7.jpg?1783937635"
+    },
+    "scryfall_uri": "https://scryfall.com/card/ema/8/elite-vanguard?utm_source=api",
+    "set": "ema",
+    "collector_number": "8"
+  },
+  "Elvish Mystic": {
+    "id": "08b9a296-3b76-4f8f-9d71-7c9af92bb3b4",
+    "name": "Elvish Mystic",
+    "oracle_text": "{T}: Add {G}.",
+    "type_line": "Creature — Elf Druid",
+    "mana_cost": "{G}",
+    "power": "1",
+    "toughness": "1",
+    "keywords": [],
+    "color_identity": [
+      "G"
+    ],
+    "image_uris": {
+      "small": "https://cards.scryfall.io/small/front/0/8/08b9a296-3b76-4f8f-9d71-7c9af92bb3b4.jpg?1785647413",
+      "normal": "https://cards.scryfall.io/normal/front/0/8/08b9a296-3b76-4f8f-9d71-7c9af92bb3b4.jpg?1785647413",
+      "large": "https://cards.scryfall.io/large/front/0/8/08b9a296-3b76-4f8f-9d71-7c9af92bb3b4.jpg?1785647413",
+      "png": "https://cards.scryfall.io/png/front/0/8/08b9a296-3b76-4f8f-9d71-7c9af92bb3b4.png?1785647413",
+      "art_crop": "https://cards.scryfall.io/art_crop/front/0/8/08b9a296-3b76-4f8f-9d71-7c9af92bb3b4.jpg?1785647413",
+      "border_crop": "https://cards.scryfall.io/border_crop/front/0/8/08b9a296-3b76-4f8f-9d71-7c9af92bb3b4.jpg?1785647413",
+      "thumb": "https://cards.scryfall.io/thumb/front/0/8/08b9a296-3b76-4f8f-9d71-7c9af92bb3b4.webp?1785647413",
+      "grid": "https://cards.scryfall.io/grid/front/0/8/08b9a296-3b76-4f8f-9d71-7c9af92bb3b4.webp?1785647413",
+      "display": "https://cards.scryfall.io/display/front/0/8/08b9a296-3b76-4f8f-9d71-7c9af92bb3b4.webp?1785647413",
+      "art": "https://cards.scryfall.io/art/front/0/8/08b9a296-3b76-4f8f-9d71-7c9af92bb3b4.webp?1785647413",
+      "crop": "https://cards.scryfall.io/crop/front/0/8/08b9a296-3b76-4f8f-9d71-7c9af92bb3b4.webp?1785647413",
+      "jpeg": "https://cards.scryfall.io/normal/front/0/8/08b9a296-3b76-4f8f-9d71-7c9af92bb3b4.jpg?1785647413"
+    },
+    "scryfall_uri": "https://scryfall.com/card/hoc/205/elvish-mystic?utm_source=api",
+    "set": "hoc",
+    "collector_number": "205"
+  },
+  "Faerie Seer": {
+    "id": "f0b96dc7-d046-4b64-b3a8-8bf5ac7c8f9b",
+    "name": "Faerie Seer",
+    "oracle_text": "Flying\nWhen this creature enters, scry 2. (Look at the top two cards of your library, then put any number of them on the bottom and the rest on top in any order.)",
+    "type_line": "Creature — Faerie Wizard",
+    "mana_cost": "{U}",
+    "power": "1",
+    "toughness": "1",
+    "keywords": [
+      "Scry",
+      "Flying"
+    ],
+    "color_identity": [
+      "U"
+    ],
+    "image_uris": {
+      "small": "https://cards.scryfall.io/small/front/f/0/f0b96dc7-d046-4b64-b3a8-8bf5ac7c8f9b.jpg?1783908836",
+      "normal": "https://cards.scryfall.io/normal/front/f/0/f0b96dc7-d046-4b64-b3a8-8bf5ac7c8f9b.jpg?1783908836",
+      "large": "https://cards.scryfall.io/large/front/f/0/f0b96dc7-d046-4b64-b3a8-8bf5ac7c8f9b.jpg?1783908836",
+      "png": "https://cards.scryfall.io/png/front/f/0/f0b96dc7-d046-4b64-b3a8-8bf5ac7c8f9b.png?1783908836",
+      "art_crop": "https://cards.scryfall.io/art_crop/front/f/0/f0b96dc7-d046-4b64-b3a8-8bf5ac7c8f9b.jpg?1783908836",
+      "border_crop": "https://cards.scryfall.io/border_crop/front/f/0/f0b96dc7-d046-4b64-b3a8-8bf5ac7c8f9b.jpg?1783908836",
+      "thumb": "https://cards.scryfall.io/thumb/front/f/0/f0b96dc7-d046-4b64-b3a8-8bf5ac7c8f9b.webp?1783908836",
+      "grid": "https://cards.scryfall.io/grid/front/f/0/f0b96dc7-d046-4b64-b3a8-8bf5ac7c8f9b.webp?1783908836",
+      "display": "https://cards.scryfall.io/display/front/f/0/f0b96dc7-d046-4b64-b3a8-8bf5ac7c8f9b.webp?1783908836",
+      "art": "https://cards.scryfall.io/art/front/f/0/f0b96dc7-d046-4b64-b3a8-8bf5ac7c8f9b.webp?1783908836",
+      "crop": "https://cards.scryfall.io/crop/front/f/0/f0b96dc7-d046-4b64-b3a8-8bf5ac7c8f9b.webp?1783908836",
+      "jpeg": "https://cards.scryfall.io/normal/front/f/0/f0b96dc7-d046-4b64-b3a8-8bf5ac7c8f9b.jpg?1783908836"
+    },
+    "scryfall_uri": "https://scryfall.com/card/j25/106/faerie-seer?utm_source=api",
+    "set": "j25",
+    "collector_number": "106"
+  },
+  "Field Marshal": {
+    "id": "1e22d287-274e-4222-9ed7-3e609a84ac07",
+    "name": "Field Marshal",
+    "oracle_text": "Other Soldier creatures get +1/+1 and have first strike. (They deal combat damage before creatures without first strike.)",
+    "type_line": "Creature — Human Soldier",
+    "mana_cost": "{1}{W}{W}",
+    "power": "2",
+    "toughness": "2",
+    "keywords": [],
+    "color_identity": [
+      "W"
+    ],
+    "image_uris": {
+      "small": "https://cards.scryfall.io/small/front/1/e/1e22d287-274e-4222-9ed7-3e609a84ac07.jpg?1783943081",
+      "normal": "https://cards.scryfall.io/normal/front/1/e/1e22d287-274e-4222-9ed7-3e609a84ac07.jpg?1783943081",
+      "large": "https://cards.scryfall.io/large/front/1/e/1e22d287-274e-4222-9ed7-3e609a84ac07.jpg?1783943081",
+      "png": "https://cards.scryfall.io/png/front/1/e/1e22d287-274e-4222-9ed7-3e609a84ac07.png?1783943081",
+      "art_crop": "https://cards.scryfall.io/art_crop/front/1/e/1e22d287-274e-4222-9ed7-3e609a84ac07.jpg?1783943081",
+      "border_crop": "https://cards.scryfall.io/border_crop/front/1/e/1e22d287-274e-4222-9ed7-3e609a84ac07.jpg?1783943081",
+      "thumb": "https://cards.scryfall.io/thumb/front/1/e/1e22d287-274e-4222-9ed7-3e609a84ac07.webp?1783943081",
+      "grid": "https://cards.scryfall.io/grid/front/1/e/1e22d287-274e-4222-9ed7-3e609a84ac07.webp?1783943081",
+      "display": "https://cards.scryfall.io/display/front/1/e/1e22d287-274e-4222-9ed7-3e609a84ac07.webp?1783943081",
+      "art": "https://cards.scryfall.io/art/front/1/e/1e22d287-274e-4222-9ed7-3e609a84ac07.webp?1783943081",
+      "crop": "https://cards.scryfall.io/crop/front/1/e/1e22d287-274e-4222-9ed7-3e609a84ac07.webp?1783943081",
+      "jpeg": "https://cards.scryfall.io/normal/front/1/e/1e22d287-274e-4222-9ed7-3e609a84ac07.jpg?1783943081"
+    },
+    "scryfall_uri": "https://scryfall.com/card/10e/15/field-marshal?utm_source=api",
+    "set": "10e",
+    "collector_number": "15"
+  },
+  "Garruk's Companion": {
+    "id": "b8d8806c-43c5-4c6c-9420-6210a17ec2b0",
+    "name": "Garruk's Companion",
+    "oracle_text": "Trample (This creature can deal excess combat damage to the player or planeswalker it's attacking.)",
+    "type_line": "Creature — Beast",
+    "mana_cost": "{G}{G}",
+    "power": "3",
+    "toughness": "2",
+    "keywords": [
+      "Trample"
+    ],
+    "color_identity": [
+      "G"
+    ],
+    "image_uris": {
+      "small": "https://cards.scryfall.io/small/front/b/8/b8d8806c-43c5-4c6c-9420-6210a17ec2b0.jpg?1783941062",
+      "normal": "https://cards.scryfall.io/normal/front/b/8/b8d8806c-43c5-4c6c-9420-6210a17ec2b0.jpg?1783941062",
+      "large": "https://cards.scryfall.io/large/front/b/8/b8d8806c-43c5-4c6c-9420-6210a17ec2b0.jpg?1783941062",
+      "png": "https://cards.scryfall.io/png/front/b/8/b8d8806c-43c5-4c6c-9420-6210a17ec2b0.png?1783941062",
+      "art_crop": "https://cards.scryfall.io/art_crop/front/b/8/b8d8806c-43c5-4c6c-9420-6210a17ec2b0.jpg?1783941062",
+      "border_crop": "https://cards.scryfall.io/border_crop/front/b/8/b8d8806c-43c5-4c6c-9420-6210a17ec2b0.jpg?1783941062",
+      "thumb": "https://cards.scryfall.io/thumb/front/b/8/b8d8806c-43c5-4c6c-9420-6210a17ec2b0.webp?1783941062",
+      "grid": "https://cards.scryfall.io/grid/front/b/8/b8d8806c-43c5-4c6c-9420-6210a17ec2b0.webp?1783941062",
+      "display": "https://cards.scryfall.io/display/front/b/8/b8d8806c-43c5-4c6c-9420-6210a17ec2b0.webp?1783941062",
+      "art": "https://cards.scryfall.io/art/front/b/8/b8d8806c-43c5-4c6c-9420-6210a17ec2b0.webp?1783941062",
+      "crop": "https://cards.scryfall.io/crop/front/b/8/b8d8806c-43c5-4c6c-9420-6210a17ec2b0.webp?1783941062",
+      "jpeg": "https://cards.scryfall.io/normal/front/b/8/b8d8806c-43c5-4c6c-9420-6210a17ec2b0.jpg?1783941062"
+    },
+    "scryfall_uri": "https://scryfall.com/card/m12/175/garruks-companion?utm_source=api",
+    "set": "m12",
+    "collector_number": "175"
+  },
+  "Geralf's Messenger": {
+    "id": "bffaad78-97ff-431f-bfb0-e96c7558f974",
+    "name": "Geralf's Messenger",
+    "oracle_text": "This creature enters tapped.\nWhen this creature enters, target opponent loses 2 life.\nUndying (When this creature dies, if it had no +1/+1 counters on it, return it to the battlefield under its owner's control with a +1/+1 counter on it.)",
+    "type_line": "Creature — Zombie",
+    "mana_cost": "{B}{B}{B}",
+    "power": "3",
+    "toughness": "2",
+    "keywords": [
+      "Undying"
+    ],
+    "color_identity": [
+      "B"
+    ],
+    "image_uris": {
+      "small": "https://cards.scryfall.io/small/front/b/f/bffaad78-97ff-431f-bfb0-e96c7558f974.jpg?1783940831",
+      "normal": "https://cards.scryfall.io/normal/front/b/f/bffaad78-97ff-431f-bfb0-e96c7558f974.jpg?1783940831",
+      "large": "https://cards.scryfall.io/large/front/b/f/bffaad78-97ff-431f-bfb0-e96c7558f974.jpg?1783940831",
+      "png": "https://cards.scryfall.io/png/front/b/f/bffaad78-97ff-431f-bfb0-e96c7558f974.png?1783940831",
+      "art_crop": "https://cards.scryfall.io/art_crop/front/b/f/bffaad78-97ff-431f-bfb0-e96c7558f974.jpg?1783940831",
+      "border_crop": "https://cards.scryfall.io/border_crop/front/b/f/bffaad78-97ff-431f-bfb0-e96c7558f974.jpg?1783940831",
+      "thumb": "https://cards.scryfall.io/thumb/front/b/f/bffaad78-97ff-431f-bfb0-e96c7558f974.webp?1783940831",
+      "grid": "https://cards.scryfall.io/grid/front/b/f/bffaad78-97ff-431f-bfb0-e96c7558f974.webp?1783940831",
+      "display": "https://cards.scryfall.io/display/front/b/f/bffaad78-97ff-431f-bfb0-e96c7558f974.webp?1783940831",
+      "art": "https://cards.scryfall.io/art/front/b/f/bffaad78-97ff-431f-bfb0-e96c7558f974.webp?1783940831",
+      "crop": "https://cards.scryfall.io/crop/front/b/f/bffaad78-97ff-431f-bfb0-e96c7558f974.webp?1783940831",
+      "jpeg": "https://cards.scryfall.io/normal/front/b/f/bffaad78-97ff-431f-bfb0-e96c7558f974.jpg?1783940831"
+    },
+    "scryfall_uri": "https://scryfall.com/card/dka/63/geralfs-messenger?utm_source=api",
+    "set": "dka",
+    "collector_number": "63"
+  },
+  "Ghitu Lavarunner": {
+    "id": "8940d76d-c09f-4d72-a037-439c70ee8d9d",
+    "name": "Ghitu Lavarunner",
+    "oracle_text": "As long as there are two or more instant and/or sorcery cards in your graveyard, this creature gets +1/+0 and has haste. (It can attack and {T} as soon as it comes under your control.)",
+    "type_line": "Creature — Human Wizard",
+    "mana_cost": "{R}",
+    "power": "1",
+    "toughness": "2",
+    "keywords": [],
+    "color_identity": [
+      "R"
+    ],
+    "image_uris": {
+      "small": "https://cards.scryfall.io/small/front/8/9/8940d76d-c09f-4d72-a037-439c70ee8d9d.jpg?1783908923",
+      "normal": "https://cards.scryfall.io/normal/front/8/9/8940d76d-c09f-4d72-a037-439c70ee8d9d.jpg?1783908923",
+      "large": "https://cards.scryfall.io/large/front/8/9/8940d76d-c09f-4d72-a037-439c70ee8d9d.jpg?1783908923",
+      "png": "https://cards.scryfall.io/png/front/8/9/8940d76d-c09f-4d72-a037-439c70ee8d9d.png?1783908923",
+      "art_crop": "https://cards.scryfall.io/art_crop/front/8/9/8940d76d-c09f-4d72-a037-439c70ee8d9d.jpg?1783908923",
+      "border_crop": "https://cards.scryfall.io/border_crop/front/8/9/8940d76d-c09f-4d72-a037-439c70ee8d9d.jpg?1783908923",
+      "thumb": "https://cards.scryfall.io/thumb/front/8/9/8940d76d-c09f-4d72-a037-439c70ee8d9d.webp?1783908923",
+      "grid": "https://cards.scryfall.io/grid/front/8/9/8940d76d-c09f-4d72-a037-439c70ee8d9d.webp?1783908923",
+      "display": "https://cards.scryfall.io/display/front/8/9/8940d76d-c09f-4d72-a037-439c70ee8d9d.webp?1783908923",
+      "art": "https://cards.scryfall.io/art/front/8/9/8940d76d-c09f-4d72-a037-439c70ee8d9d.webp?1783908923",
+      "crop": "https://cards.scryfall.io/crop/front/8/9/8940d76d-c09f-4d72-a037-439c70ee8d9d.webp?1783908923",
+      "jpeg": "https://cards.scryfall.io/normal/front/8/9/8940d76d-c09f-4d72-a037-439c70ee8d9d.jpg?1783908923"
+    },
+    "scryfall_uri": "https://scryfall.com/card/fdn/623/ghitu-lavarunner?utm_source=api",
+    "set": "fdn",
+    "collector_number": "623"
+  },
+  "Gideon's Lawkeeper": {
+    "id": "757d58fc-cf26-4095-9616-a47e9501cc0d",
+    "name": "Gideon's Lawkeeper",
+    "oracle_text": "{W}, {T}: Tap target creature.",
+    "type_line": "Creature — Human Soldier",
+    "mana_cost": "{W}",
+    "power": "1",
+    "toughness": "1",
+    "keywords": [],
+    "color_identity": [
+      "W"
+    ],
+    "image_uris": {
+      "small": "https://cards.scryfall.io/small/front/7/5/757d58fc-cf26-4095-9616-a47e9501cc0d.jpg?1783936165",
+      "normal": "https://cards.scryfall.io/normal/front/7/5/757d58fc-cf26-4095-9616-a47e9501cc0d.jpg?1783936165",
+      "large": "https://cards.scryfall.io/large/front/7/5/757d58fc-cf26-4095-9616-a47e9501cc0d.jpg?1783936165",
+      "png": "https://cards.scryfall.io/png/front/7/5/757d58fc-cf26-4095-9616-a47e9501cc0d.png?1783936165",
+      "art_crop": "https://cards.scryfall.io/art_crop/front/7/5/757d58fc-cf26-4095-9616-a47e9501cc0d.jpg?1783936165",
+      "border_crop": "https://cards.scryfall.io/border_crop/front/7/5/757d58fc-cf26-4095-9616-a47e9501cc0d.jpg?1783936165",
+      "thumb": "https://cards.scryfall.io/thumb/front/7/5/757d58fc-cf26-4095-9616-a47e9501cc0d.webp?1783936165",
+      "grid": "https://cards.scryfall.io/grid/front/7/5/757d58fc-cf26-4095-9616-a47e9501cc0d.webp?1783936165",
+      "display": "https://cards.scryfall.io/display/front/7/5/757d58fc-cf26-4095-9616-a47e9501cc0d.webp?1783936165",
+      "art": "https://cards.scryfall.io/art/front/7/5/757d58fc-cf26-4095-9616-a47e9501cc0d.webp?1783936165",
+      "crop": "https://cards.scryfall.io/crop/front/7/5/757d58fc-cf26-4095-9616-a47e9501cc0d.webp?1783936165",
+      "jpeg": "https://cards.scryfall.io/normal/front/7/5/757d58fc-cf26-4095-9616-a47e9501cc0d.jpg?1783936165"
+    },
+    "scryfall_uri": "https://scryfall.com/card/e01/11/gideons-lawkeeper?utm_source=api",
+    "set": "e01",
+    "collector_number": "11"
+  },
+  "Gray Merchant of Asphodel": {
+    "id": "00d001d0-fd29-4b7c-9d0e-9131b995f910",
+    "name": "Gray Merchant of Asphodel",
+    "oracle_text": "When this creature enters, each opponent loses X life, where X is your devotion to black. You gain life equal to the life lost this way. (Each {B} in the mana costs of permanents you control counts toward your devotion to black.)",
+    "type_line": "Creature — Zombie",
+    "mana_cost": "{3}{B}{B}",
+    "power": "2",
+    "toughness": "4",
+    "keywords": [],
+    "color_identity": [
+      "B"
+    ],
+    "image_uris": {
+      "small": "https://cards.scryfall.io/small/front/0/0/00d001d0-fd29-4b7c-9d0e-9131b995f910.jpg?1783909617",
+      "normal": "https://cards.scryfall.io/normal/front/0/0/00d001d0-fd29-4b7c-9d0e-9131b995f910.jpg?1783909617",
+      "large": "https://cards.scryfall.io/large/front/0/0/00d001d0-fd29-4b7c-9d0e-9131b995f910.jpg?1783909617",
+      "png": "https://cards.scryfall.io/png/front/0/0/00d001d0-fd29-4b7c-9d0e-9131b995f910.png?1783909617",
+      "art_crop": "https://cards.scryfall.io/art_crop/front/0/0/00d001d0-fd29-4b7c-9d0e-9131b995f910.jpg?1783909617",
+      "border_crop": "https://cards.scryfall.io/border_crop/front/0/0/00d001d0-fd29-4b7c-9d0e-9131b995f910.jpg?1783909617",
+      "thumb": "https://cards.scryfall.io/thumb/front/0/0/00d001d0-fd29-4b7c-9d0e-9131b995f910.webp?1783909617",
+      "grid": "https://cards.scryfall.io/grid/front/0/0/00d001d0-fd29-4b7c-9d0e-9131b995f910.webp?1783909617",
+      "display": "https://cards.scryfall.io/display/front/0/0/00d001d0-fd29-4b7c-9d0e-9131b995f910.webp?1783909617",
+      "art": "https://cards.scryfall.io/art/front/0/0/00d001d0-fd29-4b7c-9d0e-9131b995f910.webp?1783909617",
+      "crop": "https://cards.scryfall.io/crop/front/0/0/00d001d0-fd29-4b7c-9d0e-9131b995f910.webp?1783909617",
+      "jpeg": "https://cards.scryfall.io/normal/front/0/0/00d001d0-fd29-4b7c-9d0e-9131b995f910.jpg?1783909617"
+    },
+    "scryfall_uri": "https://scryfall.com/card/dsc/142/gray-merchant-of-asphodel?utm_source=api",
+    "set": "dsc",
+    "collector_number": "142"
+  },
+  "Journey to Nowhere": {
+    "id": "4686b51c-e02b-48c1-bafe-e8d08a5407b9",
+    "name": "Journey to Nowhere",
+    "oracle_text": "When this enchantment enters, exile target creature.\nWhen this enchantment leaves the battlefield, return the exiled card to the battlefield under its owner's control.",
+    "type_line": "Enchantment",
+    "mana_cost": "{1}{W}",
+    "keywords": [],
+    "color_identity": [
+      "W"
+    ],
+    "image_uris": {
+      "small": "https://cards.scryfall.io/small/front/4/6/4686b51c-e02b-48c1-bafe-e8d08a5407b9.jpg?1783941252",
+      "normal": "https://cards.scryfall.io/normal/front/4/6/4686b51c-e02b-48c1-bafe-e8d08a5407b9.jpg?1783941252",
+      "large": "https://cards.scryfall.io/large/front/4/6/4686b51c-e02b-48c1-bafe-e8d08a5407b9.jpg?1783941252",
+      "png": "https://cards.scryfall.io/png/front/4/6/4686b51c-e02b-48c1-bafe-e8d08a5407b9.png?1783941252",
+      "art_crop": "https://cards.scryfall.io/art_crop/front/4/6/4686b51c-e02b-48c1-bafe-e8d08a5407b9.jpg?1783941252",
+      "border_crop": "https://cards.scryfall.io/border_crop/front/4/6/4686b51c-e02b-48c1-bafe-e8d08a5407b9.jpg?1783941252",
+      "thumb": "https://cards.scryfall.io/thumb/front/4/6/4686b51c-e02b-48c1-bafe-e8d08a5407b9.webp?1783941252",
+      "grid": "https://cards.scryfall.io/grid/front/4/6/4686b51c-e02b-48c1-bafe-e8d08a5407b9.webp?1783941252",
+      "display": "https://cards.scryfall.io/display/front/4/6/4686b51c-e02b-48c1-bafe-e8d08a5407b9.webp?1783941252",
+      "art": "https://cards.scryfall.io/art/front/4/6/4686b51c-e02b-48c1-bafe-e8d08a5407b9.webp?1783941252",
+      "crop": "https://cards.scryfall.io/crop/front/4/6/4686b51c-e02b-48c1-bafe-e8d08a5407b9.webp?1783941252",
+      "jpeg": "https://cards.scryfall.io/normal/front/4/6/4686b51c-e02b-48c1-bafe-e8d08a5407b9.jpg?1783941252"
+    },
+    "scryfall_uri": "https://scryfall.com/card/cmd/17/journey-to-nowhere?utm_source=api",
+    "set": "cmd",
+    "collector_number": "17"
+  },
+  "Leatherback Baloth": {
+    "id": "55f97b4c-42c7-4986-a150-0b8de11f0537",
+    "name": "Leatherback Baloth",
+    "oracle_text": "",
+    "type_line": "Creature — Beast",
+    "mana_cost": "{G}{G}{G}",
+    "power": "4",
+    "toughness": "5",
+    "keywords": [],
+    "color_identity": [
+      "G"
+    ],
+    "image_uris": {
+      "small": "https://cards.scryfall.io/small/front/5/5/55f97b4c-42c7-4986-a150-0b8de11f0537.jpg?1783942043",
+      "normal": "https://cards.scryfall.io/normal/front/5/5/55f97b4c-42c7-4986-a150-0b8de11f0537.jpg?1783942043",
+      "large": "https://cards.scryfall.io/large/front/5/5/55f97b4c-42c7-4986-a150-0b8de11f0537.jpg?1783942043",
+      "png": "https://cards.scryfall.io/png/front/5/5/55f97b4c-42c7-4986-a150-0b8de11f0537.png?1783942043",
+      "art_crop": "https://cards.scryfall.io/art_crop/front/5/5/55f97b4c-42c7-4986-a150-0b8de11f0537.jpg?1783942043",
+      "border_crop": "https://cards.scryfall.io/border_crop/front/5/5/55f97b4c-42c7-4986-a150-0b8de11f0537.jpg?1783942043",
+      "thumb": "https://cards.scryfall.io/thumb/front/5/5/55f97b4c-42c7-4986-a150-0b8de11f0537.webp?1783942043",
+      "grid": "https://cards.scryfall.io/grid/front/5/5/55f97b4c-42c7-4986-a150-0b8de11f0537.webp?1783942043",
+      "display": "https://cards.scryfall.io/display/front/5/5/55f97b4c-42c7-4986-a150-0b8de11f0537.webp?1783942043",
+      "art": "https://cards.scryfall.io/art/front/5/5/55f97b4c-42c7-4986-a150-0b8de11f0537.webp?1783942043",
+      "crop": "https://cards.scryfall.io/crop/front/5/5/55f97b4c-42c7-4986-a150-0b8de11f0537.webp?1783942043",
+      "jpeg": "https://cards.scryfall.io/normal/front/5/5/55f97b4c-42c7-4986-a150-0b8de11f0537.jpg?1783942043"
+    },
+    "scryfall_uri": "https://scryfall.com/card/wwk/107/leatherback-baloth?utm_source=api",
+    "set": "wwk",
+    "collector_number": "107"
+  },
+  "Llanowar Elves": {
+    "id": "6a0b230b-d391-4998-a3f7-7b158a0ec2cd",
+    "name": "Llanowar Elves",
+    "oracle_text": "{T}: Add {G}.",
+    "type_line": "Creature — Elf Druid",
+    "mana_cost": "{G}",
+    "power": "1",
+    "toughness": "1",
+    "keywords": [],
+    "color_identity": [
+      "G"
+    ],
+    "image_uris": {
+      "small": "https://cards.scryfall.io/small/front/6/a/6a0b230b-d391-4998-a3f7-7b158a0ec2cd.jpg?1783909057",
+      "normal": "https://cards.scryfall.io/normal/front/6/a/6a0b230b-d391-4998-a3f7-7b158a0ec2cd.jpg?1783909057",
+      "large": "https://cards.scryfall.io/large/front/6/a/6a0b230b-d391-4998-a3f7-7b158a0ec2cd.jpg?1783909057",
+      "png": "https://cards.scryfall.io/png/front/6/a/6a0b230b-d391-4998-a3f7-7b158a0ec2cd.png?1783909057",
+      "art_crop": "https://cards.scryfall.io/art_crop/front/6/a/6a0b230b-d391-4998-a3f7-7b158a0ec2cd.jpg?1783909057",
+      "border_crop": "https://cards.scryfall.io/border_crop/front/6/a/6a0b230b-d391-4998-a3f7-7b158a0ec2cd.jpg?1783909057",
+      "thumb": "https://cards.scryfall.io/thumb/front/6/a/6a0b230b-d391-4998-a3f7-7b158a0ec2cd.webp?1783909057",
+      "grid": "https://cards.scryfall.io/grid/front/6/a/6a0b230b-d391-4998-a3f7-7b158a0ec2cd.webp?1783909057",
+      "display": "https://cards.scryfall.io/display/front/6/a/6a0b230b-d391-4998-a3f7-7b158a0ec2cd.webp?1783909057",
+      "art": "https://cards.scryfall.io/art/front/6/a/6a0b230b-d391-4998-a3f7-7b158a0ec2cd.webp?1783909057",
+      "crop": "https://cards.scryfall.io/crop/front/6/a/6a0b230b-d391-4998-a3f7-7b158a0ec2cd.webp?1783909057",
+      "jpeg": "https://cards.scryfall.io/normal/front/6/a/6a0b230b-d391-4998-a3f7-7b158a0ec2cd.jpg?1783909057"
+    },
+    "scryfall_uri": "https://scryfall.com/card/fdn/227/llanowar-elves?utm_source=api",
+    "set": "fdn",
+    "collector_number": "227"
+  },
+  "Merfolk Trickster": {
+    "id": "359b2f2b-7b58-47b6-b00c-8616f981e3a3",
+    "name": "Merfolk Trickster",
+    "oracle_text": "Flash\nWhen this creature enters, tap target creature an opponent controls. It loses all abilities until end of turn.",
+    "type_line": "Creature — Merfolk Wizard",
+    "mana_cost": "{U}{U}",
+    "power": "2",
+    "toughness": "2",
+    "keywords": [
+      "Flash"
+    ],
+    "color_identity": [
+      "U"
+    ],
+    "image_uris": {
+      "small": "https://cards.scryfall.io/small/front/3/5/359b2f2b-7b58-47b6-b00c-8616f981e3a3.jpg?1783935025",
+      "normal": "https://cards.scryfall.io/normal/front/3/5/359b2f2b-7b58-47b6-b00c-8616f981e3a3.jpg?1783935025",
+      "large": "https://cards.scryfall.io/large/front/3/5/359b2f2b-7b58-47b6-b00c-8616f981e3a3.jpg?1783935025",
+      "png": "https://cards.scryfall.io/png/front/3/5/359b2f2b-7b58-47b6-b00c-8616f981e3a3.png?1783935025",
+      "art_crop": "https://cards.scryfall.io/art_crop/front/3/5/359b2f2b-7b58-47b6-b00c-8616f981e3a3.jpg?1783935025",
+      "border_crop": "https://cards.scryfall.io/border_crop/front/3/5/359b2f2b-7b58-47b6-b00c-8616f981e3a3.jpg?1783935025",
+      "thumb": "https://cards.scryfall.io/thumb/front/3/5/359b2f2b-7b58-47b6-b00c-8616f981e3a3.webp?1783935025",
+      "grid": "https://cards.scryfall.io/grid/front/3/5/359b2f2b-7b58-47b6-b00c-8616f981e3a3.webp?1783935025",
+      "display": "https://cards.scryfall.io/display/front/3/5/359b2f2b-7b58-47b6-b00c-8616f981e3a3.webp?1783935025",
+      "art": "https://cards.scryfall.io/art/front/3/5/359b2f2b-7b58-47b6-b00c-8616f981e3a3.webp?1783935025",
+      "crop": "https://cards.scryfall.io/crop/front/3/5/359b2f2b-7b58-47b6-b00c-8616f981e3a3.webp?1783935025",
+      "jpeg": "https://cards.scryfall.io/normal/front/3/5/359b2f2b-7b58-47b6-b00c-8616f981e3a3.jpg?1783935025"
+    },
+    "scryfall_uri": "https://scryfall.com/card/dom/56/merfolk-trickster?utm_source=api",
+    "set": "dom",
+    "collector_number": "56"
+  },
+  "Overrun": {
+    "id": "1d8e9cbb-8bf4-4a48-a58e-79deb3abdf7f",
+    "name": "Overrun",
+    "oracle_text": "Creatures you control get +3/+3 and gain trample until end of turn. (Each of those creatures can deal excess combat damage to the player or planeswalker it's attacking.)",
+    "type_line": "Sorcery",
+    "mana_cost": "{2}{G}{G}{G}",
+    "keywords": [],
+    "color_identity": [
+      "G"
+    ],
+    "image_uris": {
+      "small": "https://cards.scryfall.io/small/front/1/d/1d8e9cbb-8bf4-4a48-a58e-79deb3abdf7f.jpg?1783909056",
+      "normal": "https://cards.scryfall.io/normal/front/1/d/1d8e9cbb-8bf4-4a48-a58e-79deb3abdf7f.jpg?1783909056",
+      "large": "https://cards.scryfall.io/large/front/1/d/1d8e9cbb-8bf4-4a48-a58e-79deb3abdf7f.jpg?1783909056",
+      "png": "https://cards.scryfall.io/png/front/1/d/1d8e9cbb-8bf4-4a48-a58e-79deb3abdf7f.png?1783909056",
+      "art_crop": "https://cards.scryfall.io/art_crop/front/1/d/1d8e9cbb-8bf4-4a48-a58e-79deb3abdf7f.jpg?1783909056",
+      "border_crop": "https://cards.scryfall.io/border_crop/front/1/d/1d8e9cbb-8bf4-4a48-a58e-79deb3abdf7f.jpg?1783909056",
+      "thumb": "https://cards.scryfall.io/thumb/front/1/d/1d8e9cbb-8bf4-4a48-a58e-79deb3abdf7f.webp?1783909056",
+      "grid": "https://cards.scryfall.io/grid/front/1/d/1d8e9cbb-8bf4-4a48-a58e-79deb3abdf7f.webp?1783909056",
+      "display": "https://cards.scryfall.io/display/front/1/d/1d8e9cbb-8bf4-4a48-a58e-79deb3abdf7f.webp?1783909056",
+      "art": "https://cards.scryfall.io/art/front/1/d/1d8e9cbb-8bf4-4a48-a58e-79deb3abdf7f.webp?1783909056",
+      "crop": "https://cards.scryfall.io/crop/front/1/d/1d8e9cbb-8bf4-4a48-a58e-79deb3abdf7f.webp?1783909056",
+      "jpeg": "https://cards.scryfall.io/normal/front/1/d/1d8e9cbb-8bf4-4a48-a58e-79deb3abdf7f.jpg?1783909056"
+    },
+    "scryfall_uri": "https://scryfall.com/card/fdn/230/overrun?utm_source=api",
+    "set": "fdn",
+    "collector_number": "230"
+  },
+  "Path to Exile": {
+    "id": "cba7cf86-a9e7-4022-bb46-d9b0f136f3ca",
+    "name": "Path to Exile",
+    "oracle_text": "Exile target creature. Its controller may search their library for a basic land card, put that card onto the battlefield tapped, then shuffle.",
+    "type_line": "Instant",
+    "mana_cost": "{W}",
+    "keywords": [],
+    "color_identity": [
+      "W"
+    ],
+    "image_uris": {
+      "small": "https://cards.scryfall.io/small/front/c/b/cba7cf86-a9e7-4022-bb46-d9b0f136f3ca.jpg?1793197463",
+      "normal": "https://cards.scryfall.io/normal/front/c/b/cba7cf86-a9e7-4022-bb46-d9b0f136f3ca.jpg?1793197463",
+      "large": "https://cards.scryfall.io/large/front/c/b/cba7cf86-a9e7-4022-bb46-d9b0f136f3ca.jpg?1793197463",
+      "png": "https://cards.scryfall.io/png/front/c/b/cba7cf86-a9e7-4022-bb46-d9b0f136f3ca.png?1793197463",
+      "art_crop": "https://cards.scryfall.io/art_crop/front/c/b/cba7cf86-a9e7-4022-bb46-d9b0f136f3ca.jpg?1793197463",
+      "border_crop": "https://cards.scryfall.io/border_crop/front/c/b/cba7cf86-a9e7-4022-bb46-d9b0f136f3ca.jpg?1793197463",
+      "thumb": "https://cards.scryfall.io/thumb/front/c/b/cba7cf86-a9e7-4022-bb46-d9b0f136f3ca.webp?1793197463",
+      "grid": "https://cards.scryfall.io/grid/front/c/b/cba7cf86-a9e7-4022-bb46-d9b0f136f3ca.webp?1793197463",
+      "display": "https://cards.scryfall.io/display/front/c/b/cba7cf86-a9e7-4022-bb46-d9b0f136f3ca.webp?1793197463",
+      "art": "https://cards.scryfall.io/art/front/c/b/cba7cf86-a9e7-4022-bb46-d9b0f136f3ca.webp?1793197463",
+      "crop": "https://cards.scryfall.io/crop/front/c/b/cba7cf86-a9e7-4022-bb46-d9b0f136f3ca.webp?1793197463",
+      "jpeg": "https://cards.scryfall.io/normal/front/c/b/cba7cf86-a9e7-4022-bb46-d9b0f136f3ca.jpg?1793197463"
+    },
+    "scryfall_uri": "https://scryfall.com/card/trc/425/path-to-exile?utm_source=api",
+    "set": "trc",
+    "collector_number": "425"
+  },
+  "Precinct Captain": {
+    "id": "fef6faa4-520c-4823-bfdf-715cec7fcd4b",
+    "name": "Precinct Captain",
+    "oracle_text": "First strike\nWhenever this creature deals combat damage to a player, create a 1/1 white Soldier creature token.",
+    "type_line": "Creature — Human Soldier",
+    "mana_cost": "{W}{W}",
+    "power": "2",
+    "toughness": "2",
+    "keywords": [
+      "First strike"
+    ],
+    "color_identity": [
+      "W"
+    ],
+    "image_uris": {
+      "small": "https://cards.scryfall.io/small/front/f/e/fef6faa4-520c-4823-bfdf-715cec7fcd4b.jpg?1783936161",
+      "normal": "https://cards.scryfall.io/normal/front/f/e/fef6faa4-520c-4823-bfdf-715cec7fcd4b.jpg?1783936161",
+      "large": "https://cards.scryfall.io/large/front/f/e/fef6faa4-520c-4823-bfdf-715cec7fcd4b.jpg?1783936161",
+      "png": "https://cards.scryfall.io/png/front/f/e/fef6faa4-520c-4823-bfdf-715cec7fcd4b.png?1783936161",
+      "art_crop": "https://cards.scryfall.io/art_crop/front/f/e/fef6faa4-520c-4823-bfdf-715cec7fcd4b.jpg?1783936161",
+      "border_crop": "https://cards.scryfall.io/border_crop/front/f/e/fef6faa4-520c-4823-bfdf-715cec7fcd4b.jpg?1783936161",
+      "thumb": "https://cards.scryfall.io/thumb/front/f/e/fef6faa4-520c-4823-bfdf-715cec7fcd4b.webp?1783936161",
+      "grid": "https://cards.scryfall.io/grid/front/f/e/fef6faa4-520c-4823-bfdf-715cec7fcd4b.webp?1783936161",
+      "display": "https://cards.scryfall.io/display/front/f/e/fef6faa4-520c-4823-bfdf-715cec7fcd4b.webp?1783936161",
+      "art": "https://cards.scryfall.io/art/front/f/e/fef6faa4-520c-4823-bfdf-715cec7fcd4b.webp?1783936161",
+      "crop": "https://cards.scryfall.io/crop/front/f/e/fef6faa4-520c-4823-bfdf-715cec7fcd4b.webp?1783936161",
+      "jpeg": "https://cards.scryfall.io/normal/front/f/e/fef6faa4-520c-4823-bfdf-715cec7fcd4b.jpg?1783936161"
+    },
+    "scryfall_uri": "https://scryfall.com/card/e01/18/precinct-captain?utm_source=api",
+    "set": "e01",
+    "collector_number": "18"
+  },
+  "Preordain": {
+    "id": "dd29a0e5-c1de-4e8a-8866-715e9f9cde1f",
+    "name": "Preordain",
+    "oracle_text": "Scry 2, then draw a card. (To scry 2, look at the top two cards of your library, then put any number of them on the bottom and the rest on top in any order.)",
+    "type_line": "Sorcery",
+    "mana_cost": "{U}",
+    "keywords": [
+      "Scry"
+    ],
+    "color_identity": [
+      "U"
+    ],
+    "image_uris": {
+      "small": "https://cards.scryfall.io/small/front/d/d/dd29a0e5-c1de-4e8a-8866-715e9f9cde1f.jpg?1783907099",
+      "normal": "https://cards.scryfall.io/normal/front/d/d/dd29a0e5-c1de-4e8a-8866-715e9f9cde1f.jpg?1783907099",
+      "large": "https://cards.scryfall.io/large/front/d/d/dd29a0e5-c1de-4e8a-8866-715e9f9cde1f.jpg?1783907099",
+      "png": "https://cards.scryfall.io/png/front/d/d/dd29a0e5-c1de-4e8a-8866-715e9f9cde1f.png?1783907099",
+      "art_crop": "https://cards.scryfall.io/art_crop/front/d/d/dd29a0e5-c1de-4e8a-8866-715e9f9cde1f.jpg?1783907099",
+      "border_crop": "https://cards.scryfall.io/border_crop/front/d/d/dd29a0e5-c1de-4e8a-8866-715e9f9cde1f.jpg?1783907099",
+      "thumb": "https://cards.scryfall.io/thumb/front/d/d/dd29a0e5-c1de-4e8a-8866-715e9f9cde1f.webp?1783907099",
+      "grid": "https://cards.scryfall.io/grid/front/d/d/dd29a0e5-c1de-4e8a-8866-715e9f9cde1f.webp?1783907099",
+      "display": "https://cards.scryfall.io/display/front/d/d/dd29a0e5-c1de-4e8a-8866-715e9f9cde1f.webp?1783907099",
+      "art": "https://cards.scryfall.io/art/front/d/d/dd29a0e5-c1de-4e8a-8866-715e9f9cde1f.webp?1783907099",
+      "crop": "https://cards.scryfall.io/crop/front/d/d/dd29a0e5-c1de-4e8a-8866-715e9f9cde1f.webp?1783907099",
+      "jpeg": "https://cards.scryfall.io/normal/front/d/d/dd29a0e5-c1de-4e8a-8866-715e9f9cde1f.jpg?1783907099"
+    },
+    "scryfall_uri": "https://scryfall.com/card/tdc/161/preordain?utm_source=api",
+    "set": "tdc",
+    "collector_number": "161"
+  },
+  "Relentless Dead": {
+    "id": "2a0d7998-2f3d-43b8-a0be-6ff7e5c83223",
+    "name": "Relentless Dead",
+    "oracle_text": "Menace (This creature can't be blocked except by two or more creatures.)\nWhen this creature dies, you may pay {B}. If you do, return it to its owner's hand.\nWhen this creature dies, you may pay {X}. If you do, return another target Zombie creature card with mana value X from your graveyard to the battlefield.",
+    "type_line": "Creature — Zombie",
+    "mana_cost": "{B}{B}",
+    "power": "2",
+    "toughness": "2",
+    "keywords": [
+      "Menace"
+    ],
+    "color_identity": [
+      "B"
+    ],
+    "image_uris": {
+      "small": "https://cards.scryfall.io/small/front/2/a/2a0d7998-2f3d-43b8-a0be-6ff7e5c83223.jpg?1783937766",
+      "normal": "https://cards.scryfall.io/normal/front/2/a/2a0d7998-2f3d-43b8-a0be-6ff7e5c83223.jpg?1783937766",
+      "large": "https://cards.scryfall.io/large/front/2/a/2a0d7998-2f3d-43b8-a0be-6ff7e5c83223.jpg?1783937766",
+      "png": "https://cards.scryfall.io/png/front/2/a/2a0d7998-2f3d-43b8-a0be-6ff7e5c83223.png?1783937766",
+      "art_crop": "https://cards.scryfall.io/art_crop/front/2/a/2a0d7998-2f3d-43b8-a0be-6ff7e5c83223.jpg?1783937766",
+      "border_crop": "https://cards.scryfall.io/border_crop/front/2/a/2a0d7998-2f3d-43b8-a0be-6ff7e5c83223.jpg?1783937766",
+      "thumb": "https://cards.scryfall.io/thumb/front/2/a/2a0d7998-2f3d-43b8-a0be-6ff7e5c83223.webp?1783937766",
+      "grid": "https://cards.scryfall.io/grid/front/2/a/2a0d7998-2f3d-43b8-a0be-6ff7e5c83223.webp?1783937766",
+      "display": "https://cards.scryfall.io/display/front/2/a/2a0d7998-2f3d-43b8-a0be-6ff7e5c83223.webp?1783937766",
+      "art": "https://cards.scryfall.io/art/front/2/a/2a0d7998-2f3d-43b8-a0be-6ff7e5c83223.webp?1783937766",
+      "crop": "https://cards.scryfall.io/crop/front/2/a/2a0d7998-2f3d-43b8-a0be-6ff7e5c83223.webp?1783937766",
+      "jpeg": "https://cards.scryfall.io/normal/front/2/a/2a0d7998-2f3d-43b8-a0be-6ff7e5c83223.jpg?1783937766"
+    },
+    "scryfall_uri": "https://scryfall.com/card/soi/131/relentless-dead?utm_source=api",
+    "set": "soi",
+    "collector_number": "131"
+  },
+  "Skewer the Critics": {
+    "id": "43ca8f80-e9ed-483f-a8a7-ad6149811df9",
+    "name": "Skewer the Critics",
+    "oracle_text": "Spectacle {R} (You may cast this spell for its spectacle cost rather than its mana cost if an opponent lost life this turn.)\nSkewer the Critics deals 3 damage to any target.",
+    "type_line": "Sorcery",
+    "mana_cost": "{2}{R}",
+    "keywords": [
+      "Spectacle"
+    ],
+    "color_identity": [
+      "R"
+    ],
+    "image_uris": {
+      "small": "https://cards.scryfall.io/small/front/4/3/43ca8f80-e9ed-483f-a8a7-ad6149811df9.jpg?1783913309",
+      "normal": "https://cards.scryfall.io/normal/front/4/3/43ca8f80-e9ed-483f-a8a7-ad6149811df9.jpg?1783913309",
+      "large": "https://cards.scryfall.io/large/front/4/3/43ca8f80-e9ed-483f-a8a7-ad6149811df9.jpg?1783913309",
+      "png": "https://cards.scryfall.io/png/front/4/3/43ca8f80-e9ed-483f-a8a7-ad6149811df9.png?1783913309",
+      "art_crop": "https://cards.scryfall.io/art_crop/front/4/3/43ca8f80-e9ed-483f-a8a7-ad6149811df9.jpg?1783913309",
+      "border_crop": "https://cards.scryfall.io/border_crop/front/4/3/43ca8f80-e9ed-483f-a8a7-ad6149811df9.jpg?1783913309",
+      "thumb": "https://cards.scryfall.io/thumb/front/4/3/43ca8f80-e9ed-483f-a8a7-ad6149811df9.webp?1783913309",
+      "grid": "https://cards.scryfall.io/grid/front/4/3/43ca8f80-e9ed-483f-a8a7-ad6149811df9.webp?1783913309",
+      "display": "https://cards.scryfall.io/display/front/4/3/43ca8f80-e9ed-483f-a8a7-ad6149811df9.webp?1783913309",
+      "art": "https://cards.scryfall.io/art/front/4/3/43ca8f80-e9ed-483f-a8a7-ad6149811df9.webp?1783913309",
+      "crop": "https://cards.scryfall.io/crop/front/4/3/43ca8f80-e9ed-483f-a8a7-ad6149811df9.webp?1783913309",
+      "jpeg": "https://cards.scryfall.io/normal/front/4/3/43ca8f80-e9ed-483f-a8a7-ad6149811df9.jpg?1783913309"
+    },
+    "scryfall_uri": "https://scryfall.com/card/rvr/124/skewer-the-critics?utm_source=api",
+    "set": "rvr",
+    "collector_number": "124"
+  },
+  "Snapcaster Mage": {
+    "id": "22b36ad5-bf4d-436a-9c3c-fa4acd0052fe",
+    "name": "Snapcaster Mage",
+    "oracle_text": "Flash\nWhen this creature enters, target instant or sorcery card in your graveyard gains flashback until end of turn. The flashback cost is equal to its mana cost. (You may cast that card from your graveyard for its flashback cost. Then exile it.)",
+    "type_line": "Creature — Human Wizard",
+    "mana_cost": "{1}{U}",
+    "power": "2",
+    "toughness": "1",
+    "keywords": [
+      "Flash"
+    ],
+    "color_identity": [
+      "U"
+    ],
+    "image_uris": {
+      "small": "https://cards.scryfall.io/small/front/2/2/22b36ad5-bf4d-436a-9c3c-fa4acd0052fe.jpg?1783907976",
+      "normal": "https://cards.scryfall.io/normal/front/2/2/22b36ad5-bf4d-436a-9c3c-fa4acd0052fe.jpg?1783907976",
+      "large": "https://cards.scryfall.io/large/front/2/2/22b36ad5-bf4d-436a-9c3c-fa4acd0052fe.jpg?1783907976",
+      "png": "https://cards.scryfall.io/png/front/2/2/22b36ad5-bf4d-436a-9c3c-fa4acd0052fe.png?1783907976",
+      "art_crop": "https://cards.scryfall.io/art_crop/front/2/2/22b36ad5-bf4d-436a-9c3c-fa4acd0052fe.jpg?1783907976",
+      "border_crop": "https://cards.scryfall.io/border_crop/front/2/2/22b36ad5-bf4d-436a-9c3c-fa4acd0052fe.jpg?1783907976",
+      "thumb": "https://cards.scryfall.io/thumb/front/2/2/22b36ad5-bf4d-436a-9c3c-fa4acd0052fe.webp?1783907976",
+      "grid": "https://cards.scryfall.io/grid/front/2/2/22b36ad5-bf4d-436a-9c3c-fa4acd0052fe.webp?1783907976",
+      "display": "https://cards.scryfall.io/display/front/2/2/22b36ad5-bf4d-436a-9c3c-fa4acd0052fe.webp?1783907976",
+      "art": "https://cards.scryfall.io/art/front/2/2/22b36ad5-bf4d-436a-9c3c-fa4acd0052fe.webp?1783907976",
+      "crop": "https://cards.scryfall.io/crop/front/2/2/22b36ad5-bf4d-436a-9c3c-fa4acd0052fe.webp?1783907976",
+      "jpeg": "https://cards.scryfall.io/normal/front/2/2/22b36ad5-bf4d-436a-9c3c-fa4acd0052fe.jpg?1783907976"
+    },
+    "scryfall_uri": "https://scryfall.com/card/inr/478/snapcaster-mage?utm_source=api",
+    "set": "inr",
+    "collector_number": "478"
+  },
+  "Spear of Heliod": {
+    "id": "34ef01da-d311-4d4f-9f7b-328e7bb17db4",
+    "name": "Spear of Heliod",
+    "oracle_text": "Creatures you control get +1/+1.\n{1}{W}{W}, {T}: Destroy target creature that dealt damage to you this turn.",
+    "type_line": "Legendary Enchantment Artifact",
+    "mana_cost": "{1}{W}{W}",
+    "keywords": [],
+    "color_identity": [
+      "W"
+    ],
+    "image_uris": {
+      "small": "https://cards.scryfall.io/small/front/3/4/34ef01da-d311-4d4f-9f7b-328e7bb17db4.jpg?1783939806",
+      "normal": "https://cards.scryfall.io/normal/front/3/4/34ef01da-d311-4d4f-9f7b-328e7bb17db4.jpg?1783939806",
+      "large": "https://cards.scryfall.io/large/front/3/4/34ef01da-d311-4d4f-9f7b-328e7bb17db4.jpg?1783939806",
+      "png": "https://cards.scryfall.io/png/front/3/4/34ef01da-d311-4d4f-9f7b-328e7bb17db4.png?1783939806",
+      "art_crop": "https://cards.scryfall.io/art_crop/front/3/4/34ef01da-d311-4d4f-9f7b-328e7bb17db4.jpg?1783939806",
+      "border_crop": "https://cards.scryfall.io/border_crop/front/3/4/34ef01da-d311-4d4f-9f7b-328e7bb17db4.jpg?1783939806",
+      "thumb": "https://cards.scryfall.io/thumb/front/3/4/34ef01da-d311-4d4f-9f7b-328e7bb17db4.webp?1783939806",
+      "grid": "https://cards.scryfall.io/grid/front/3/4/34ef01da-d311-4d4f-9f7b-328e7bb17db4.webp?1783939806",
+      "display": "https://cards.scryfall.io/display/front/3/4/34ef01da-d311-4d4f-9f7b-328e7bb17db4.webp?1783939806",
+      "art": "https://cards.scryfall.io/art/front/3/4/34ef01da-d311-4d4f-9f7b-328e7bb17db4.webp?1783939806",
+      "crop": "https://cards.scryfall.io/crop/front/3/4/34ef01da-d311-4d4f-9f7b-328e7bb17db4.webp?1783939806",
+      "jpeg": "https://cards.scryfall.io/normal/front/3/4/34ef01da-d311-4d4f-9f7b-328e7bb17db4.jpg?1783939806"
+    },
+    "scryfall_uri": "https://scryfall.com/card/ths/33/spear-of-heliod?utm_source=api",
+    "set": "ths",
+    "collector_number": "33"
+  },
+  "Spellstutter Sprite": {
+    "id": "3899605d-2203-4ab6-9ff5-69490382eea4",
+    "name": "Spellstutter Sprite",
+    "oracle_text": "Flash\nFlying\nWhen this creature enters, counter target spell with mana value X or less, where X is the number of Faeries you control.",
+    "type_line": "Creature — Faerie Wizard",
+    "mana_cost": "{1}{U}",
+    "power": "1",
+    "toughness": "1",
+    "keywords": [
+      "Flying",
+      "Flash"
+    ],
+    "color_identity": [
+      "U"
+    ],
+    "image_uris": {
+      "small": "https://cards.scryfall.io/small/front/3/8/3899605d-2203-4ab6-9ff5-69490382eea4.jpg?1783939994",
+      "normal": "https://cards.scryfall.io/normal/front/3/8/3899605d-2203-4ab6-9ff5-69490382eea4.jpg?1783939994",
+      "large": "https://cards.scryfall.io/large/front/3/8/3899605d-2203-4ab6-9ff5-69490382eea4.jpg?1783939994",
+      "png": "https://cards.scryfall.io/png/front/3/8/3899605d-2203-4ab6-9ff5-69490382eea4.png?1783939994",
+      "art_crop": "https://cards.scryfall.io/art_crop/front/3/8/3899605d-2203-4ab6-9ff5-69490382eea4.jpg?1783939994",
+      "border_crop": "https://cards.scryfall.io/border_crop/front/3/8/3899605d-2203-4ab6-9ff5-69490382eea4.jpg?1783939994",
+      "thumb": "https://cards.scryfall.io/thumb/front/3/8/3899605d-2203-4ab6-9ff5-69490382eea4.webp?1783939994",
+      "grid": "https://cards.scryfall.io/grid/front/3/8/3899605d-2203-4ab6-9ff5-69490382eea4.webp?1783939994",
+      "display": "https://cards.scryfall.io/display/front/3/8/3899605d-2203-4ab6-9ff5-69490382eea4.webp?1783939994",
+      "art": "https://cards.scryfall.io/art/front/3/8/3899605d-2203-4ab6-9ff5-69490382eea4.webp?1783939994",
+      "crop": "https://cards.scryfall.io/crop/front/3/8/3899605d-2203-4ab6-9ff5-69490382eea4.webp?1783939994",
+      "jpeg": "https://cards.scryfall.io/normal/front/3/8/3899605d-2203-4ab6-9ff5-69490382eea4.jpg?1783939994"
+    },
+    "scryfall_uri": "https://scryfall.com/card/mma/65/spellstutter-sprite?utm_source=api",
+    "set": "mma",
+    "collector_number": "65"
+  },
+  "Steel Leaf Champion": {
+    "id": "24d8a688-79d4-49b9-ab0c-c7f5c9b551f4",
+    "name": "Steel Leaf Champion",
+    "oracle_text": "This creature can't be blocked by creatures with power 2 or less.",
+    "type_line": "Creature — Elf Knight",
+    "mana_cost": "{G}{G}{G}",
+    "power": "5",
+    "toughness": "4",
+    "keywords": [],
+    "color_identity": [
+      "G"
+    ],
+    "image_uris": {
+      "small": "https://cards.scryfall.io/small/front/2/4/24d8a688-79d4-49b9-ab0c-c7f5c9b551f4.jpg?1783934974",
+      "normal": "https://cards.scryfall.io/normal/front/2/4/24d8a688-79d4-49b9-ab0c-c7f5c9b551f4.jpg?1783934974",
+      "large": "https://cards.scryfall.io/large/front/2/4/24d8a688-79d4-49b9-ab0c-c7f5c9b551f4.jpg?1783934974",
+      "png": "https://cards.scryfall.io/png/front/2/4/24d8a688-79d4-49b9-ab0c-c7f5c9b551f4.png?1783934974",
+      "art_crop": "https://cards.scryfall.io/art_crop/front/2/4/24d8a688-79d4-49b9-ab0c-c7f5c9b551f4.jpg?1783934974",
+      "border_crop": "https://cards.scryfall.io/border_crop/front/2/4/24d8a688-79d4-49b9-ab0c-c7f5c9b551f4.jpg?1783934974",
+      "thumb": "https://cards.scryfall.io/thumb/front/2/4/24d8a688-79d4-49b9-ab0c-c7f5c9b551f4.webp?1783934974",
+      "grid": "https://cards.scryfall.io/grid/front/2/4/24d8a688-79d4-49b9-ab0c-c7f5c9b551f4.webp?1783934974",
+      "display": "https://cards.scryfall.io/display/front/2/4/24d8a688-79d4-49b9-ab0c-c7f5c9b551f4.webp?1783934974",
+      "art": "https://cards.scryfall.io/art/front/2/4/24d8a688-79d4-49b9-ab0c-c7f5c9b551f4.webp?1783934974",
+      "crop": "https://cards.scryfall.io/crop/front/2/4/24d8a688-79d4-49b9-ab0c-c7f5c9b551f4.webp?1783934974",
+      "jpeg": "https://cards.scryfall.io/normal/front/2/4/24d8a688-79d4-49b9-ab0c-c7f5c9b551f4.jpg?1783934974"
+    },
+    "scryfall_uri": "https://scryfall.com/card/dom/182/steel-leaf-champion?utm_source=api",
+    "set": "dom",
+    "collector_number": "182"
+  },
+  "Strangleroot Geist": {
+    "id": "bf1fb137-205c-480f-b6dc-dfa137793ae3",
+    "name": "Strangleroot Geist",
+    "oracle_text": "Haste\nUndying (When this creature dies, if it had no +1/+1 counters on it, return it to the battlefield under its owner's control with a +1/+1 counter on it.)",
+    "type_line": "Creature — Spirit",
+    "mana_cost": "{G}{G}",
+    "power": "2",
+    "toughness": "1",
+    "keywords": [
+      "Undying",
+      "Haste"
+    ],
+    "color_identity": [
+      "G"
+    ],
+    "image_uris": {
+      "small": "https://cards.scryfall.io/small/front/b/f/bf1fb137-205c-480f-b6dc-dfa137793ae3.jpg?1783940804",
+      "normal": "https://cards.scryfall.io/normal/front/b/f/bf1fb137-205c-480f-b6dc-dfa137793ae3.jpg?1783940804",
+      "large": "https://cards.scryfall.io/large/front/b/f/bf1fb137-205c-480f-b6dc-dfa137793ae3.jpg?1783940804",
+      "png": "https://cards.scryfall.io/png/front/b/f/bf1fb137-205c-480f-b6dc-dfa137793ae3.png?1783940804",
+      "art_crop": "https://cards.scryfall.io/art_crop/front/b/f/bf1fb137-205c-480f-b6dc-dfa137793ae3.jpg?1783940804",
+      "border_crop": "https://cards.scryfall.io/border_crop/front/b/f/bf1fb137-205c-480f-b6dc-dfa137793ae3.jpg?1783940804",
+      "thumb": "https://cards.scryfall.io/thumb/front/b/f/bf1fb137-205c-480f-b6dc-dfa137793ae3.webp?1783940804",
+      "grid": "https://cards.scryfall.io/grid/front/b/f/bf1fb137-205c-480f-b6dc-dfa137793ae3.webp?1783940804",
+      "display": "https://cards.scryfall.io/display/front/b/f/bf1fb137-205c-480f-b6dc-dfa137793ae3.webp?1783940804",
+      "art": "https://cards.scryfall.io/art/front/b/f/bf1fb137-205c-480f-b6dc-dfa137793ae3.webp?1783940804",
+      "crop": "https://cards.scryfall.io/crop/front/b/f/bf1fb137-205c-480f-b6dc-dfa137793ae3.webp?1783940804",
+      "jpeg": "https://cards.scryfall.io/normal/front/b/f/bf1fb137-205c-480f-b6dc-dfa137793ae3.jpg?1783940804"
+    },
+    "scryfall_uri": "https://scryfall.com/card/dka/127/strangleroot-geist?utm_source=api",
+    "set": "dka",
+    "collector_number": "127"
+  },
+  "Swords to Plowshares": {
+    "id": "4645eebf-c9fc-4ee7-b646-61dc1205b4b0",
+    "name": "Swords to Plowshares",
+    "oracle_text": "Exile target creature. Its controller gains life equal to its power.",
+    "type_line": "Instant",
+    "mana_cost": "{W}",
+    "keywords": [],
+    "color_identity": [
+      "W"
+    ],
+    "image_uris": {
+      "small": "https://cards.scryfall.io/small/front/4/6/4645eebf-c9fc-4ee7-b646-61dc1205b4b0.jpg?1793111861",
+      "normal": "https://cards.scryfall.io/normal/front/4/6/4645eebf-c9fc-4ee7-b646-61dc1205b4b0.jpg?1793111861",
+      "large": "https://cards.scryfall.io/large/front/4/6/4645eebf-c9fc-4ee7-b646-61dc1205b4b0.jpg?1793111861",
+      "png": "https://cards.scryfall.io/png/front/4/6/4645eebf-c9fc-4ee7-b646-61dc1205b4b0.png?1793111861",
+      "art_crop": "https://cards.scryfall.io/art_crop/front/4/6/4645eebf-c9fc-4ee7-b646-61dc1205b4b0.jpg?1793111861",
+      "border_crop": "https://cards.scryfall.io/border_crop/front/4/6/4645eebf-c9fc-4ee7-b646-61dc1205b4b0.jpg?1793111861",
+      "thumb": "https://cards.scryfall.io/thumb/front/4/6/4645eebf-c9fc-4ee7-b646-61dc1205b4b0.webp?1793111861",
+      "grid": "https://cards.scryfall.io/grid/front/4/6/4645eebf-c9fc-4ee7-b646-61dc1205b4b0.webp?1793111861",
+      "display": "https://cards.scryfall.io/display/front/4/6/4645eebf-c9fc-4ee7-b646-61dc1205b4b0.webp?1793111861",
+      "art": "https://cards.scryfall.io/art/front/4/6/4645eebf-c9fc-4ee7-b646-61dc1205b4b0.webp?1793111861",
+      "crop": "https://cards.scryfall.io/crop/front/4/6/4645eebf-c9fc-4ee7-b646-61dc1205b4b0.webp?1793111861",
+      "jpeg": "https://cards.scryfall.io/normal/front/4/6/4645eebf-c9fc-4ee7-b646-61dc1205b4b0.jpg?1793111861"
+    },
+    "scryfall_uri": "https://scryfall.com/card/trc/429/swords-to-plowshares?utm_source=api",
+    "set": "trc",
+    "collector_number": "429"
+  },
+  "Talrand, Sky Summoner": {
+    "id": "1be3ed47-072e-481a-b3d9-dc232ac4b24f",
+    "name": "Talrand, Sky Summoner",
+    "oracle_text": "Whenever you cast an instant or sorcery spell, create a 2/2 blue Drake creature token with flying.",
+    "type_line": "Legendary Creature — Merfolk Wizard",
+    "mana_cost": "{2}{U}{U}",
+    "power": "2",
+    "toughness": "2",
+    "keywords": [],
+    "color_identity": [
+      "U"
+    ],
+    "image_uris": {
+      "small": "https://cards.scryfall.io/small/front/1/b/1be3ed47-072e-481a-b3d9-dc232ac4b24f.jpg?1783911937",
+      "normal": "https://cards.scryfall.io/normal/front/1/b/1be3ed47-072e-481a-b3d9-dc232ac4b24f.jpg?1783911937",
+      "large": "https://cards.scryfall.io/large/front/1/b/1be3ed47-072e-481a-b3d9-dc232ac4b24f.jpg?1783911937",
+      "png": "https://cards.scryfall.io/png/front/1/b/1be3ed47-072e-481a-b3d9-dc232ac4b24f.png?1783911937",
+      "art_crop": "https://cards.scryfall.io/art_crop/front/1/b/1be3ed47-072e-481a-b3d9-dc232ac4b24f.jpg?1783911937",
+      "border_crop": "https://cards.scryfall.io/border_crop/front/1/b/1be3ed47-072e-481a-b3d9-dc232ac4b24f.jpg?1783911937",
+      "thumb": "https://cards.scryfall.io/thumb/front/1/b/1be3ed47-072e-481a-b3d9-dc232ac4b24f.webp?1783911937",
+      "grid": "https://cards.scryfall.io/grid/front/1/b/1be3ed47-072e-481a-b3d9-dc232ac4b24f.webp?1783911937",
+      "display": "https://cards.scryfall.io/display/front/1/b/1be3ed47-072e-481a-b3d9-dc232ac4b24f.webp?1783911937",
+      "art": "https://cards.scryfall.io/art/front/1/b/1be3ed47-072e-481a-b3d9-dc232ac4b24f.webp?1783911937",
+      "crop": "https://cards.scryfall.io/crop/front/1/b/1be3ed47-072e-481a-b3d9-dc232ac4b24f.webp?1783911937",
+      "jpeg": "https://cards.scryfall.io/normal/front/1/b/1be3ed47-072e-481a-b3d9-dc232ac4b24f.jpg?1783911937"
+    },
+    "scryfall_uri": "https://scryfall.com/card/otc/116/talrand-sky-summoner?utm_source=api",
+    "set": "otc",
+    "collector_number": "116"
+  },
+  "Thalia, Heretic Cathar": {
+    "id": "c062937f-d519-4206-99b0-cbea01b85a0d",
+    "name": "Thalia, Heretic Cathar",
+    "oracle_text": "First strike\nCreatures and nonbasic lands your opponents control enter tapped.",
+    "type_line": "Legendary Creature — Human Soldier",
+    "mana_cost": "{2}{W}",
+    "power": "3",
+    "toughness": "2",
+    "keywords": [
+      "First strike"
+    ],
+    "color_identity": [
+      "W"
+    ],
+    "image_uris": {
+      "small": "https://cards.scryfall.io/small/front/c/0/c062937f-d519-4206-99b0-cbea01b85a0d.jpg?1783908172",
+      "normal": "https://cards.scryfall.io/normal/front/c/0/c062937f-d519-4206-99b0-cbea01b85a0d.jpg?1783908172",
+      "large": "https://cards.scryfall.io/large/front/c/0/c062937f-d519-4206-99b0-cbea01b85a0d.jpg?1783908172",
+      "png": "https://cards.scryfall.io/png/front/c/0/c062937f-d519-4206-99b0-cbea01b85a0d.png?1783908172",
+      "art_crop": "https://cards.scryfall.io/art_crop/front/c/0/c062937f-d519-4206-99b0-cbea01b85a0d.jpg?1783908172",
+      "border_crop": "https://cards.scryfall.io/border_crop/front/c/0/c062937f-d519-4206-99b0-cbea01b85a0d.jpg?1783908172",
+      "thumb": "https://cards.scryfall.io/thumb/front/c/0/c062937f-d519-4206-99b0-cbea01b85a0d.webp?1783908172",
+      "grid": "https://cards.scryfall.io/grid/front/c/0/c062937f-d519-4206-99b0-cbea01b85a0d.webp?1783908172",
+      "display": "https://cards.scryfall.io/display/front/c/0/c062937f-d519-4206-99b0-cbea01b85a0d.webp?1783908172",
+      "art": "https://cards.scryfall.io/art/front/c/0/c062937f-d519-4206-99b0-cbea01b85a0d.webp?1783908172",
+      "crop": "https://cards.scryfall.io/crop/front/c/0/c062937f-d519-4206-99b0-cbea01b85a0d.webp?1783908172",
+      "jpeg": "https://cards.scryfall.io/normal/front/c/0/c062937f-d519-4206-99b0-cbea01b85a0d.jpg?1783908172"
+    },
+    "scryfall_uri": "https://scryfall.com/card/inr/44/thalia-heretic-cathar?utm_source=api",
+    "set": "inr",
+    "collector_number": "44"
+  },
+  "Thragtusk": {
+    "id": "beda7acd-e970-4222-9577-5133765d6052",
+    "name": "Thragtusk",
+    "oracle_text": "When this creature enters, you gain 5 life.\nWhen this creature leaves the battlefield, create a 3/3 green Beast creature token.",
+    "type_line": "Creature — Beast",
+    "mana_cost": "{4}{G}",
+    "power": "5",
+    "toughness": "3",
+    "keywords": [],
+    "color_identity": [
+      "G"
+    ],
+    "image_uris": {
+      "small": "https://cards.scryfall.io/small/front/b/e/beda7acd-e970-4222-9577-5133765d6052.jpg?1783923239",
+      "normal": "https://cards.scryfall.io/normal/front/b/e/beda7acd-e970-4222-9577-5133765d6052.jpg?1783923239",
+      "large": "https://cards.scryfall.io/large/front/b/e/beda7acd-e970-4222-9577-5133765d6052.jpg?1783923239",
+      "png": "https://cards.scryfall.io/png/front/b/e/beda7acd-e970-4222-9577-5133765d6052.png?1783923239",
+      "art_crop": "https://cards.scryfall.io/art_crop/front/b/e/beda7acd-e970-4222-9577-5133765d6052.jpg?1783923239",
+      "border_crop": "https://cards.scryfall.io/border_crop/front/b/e/beda7acd-e970-4222-9577-5133765d6052.jpg?1783923239",
+      "thumb": "https://cards.scryfall.io/thumb/front/b/e/beda7acd-e970-4222-9577-5133765d6052.webp?1783923239",
+      "grid": "https://cards.scryfall.io/grid/front/b/e/beda7acd-e970-4222-9577-5133765d6052.webp?1783923239",
+      "display": "https://cards.scryfall.io/display/front/b/e/beda7acd-e970-4222-9577-5133765d6052.webp?1783923239",
+      "art": "https://cards.scryfall.io/art/front/b/e/beda7acd-e970-4222-9577-5133765d6052.webp?1783923239",
+      "crop": "https://cards.scryfall.io/crop/front/b/e/beda7acd-e970-4222-9577-5133765d6052.webp?1783923239",
+      "jpeg": "https://cards.scryfall.io/normal/front/b/e/beda7acd-e970-4222-9577-5133765d6052.jpg?1783923239"
+    },
+    "scryfall_uri": "https://scryfall.com/card/ncc/316/thragtusk?utm_source=api",
+    "set": "ncc",
+    "collector_number": "316"
+  },
+  "Unsummon": {
+    "id": "ddad9f16-52d5-49de-82b0-b1a5294a9c44",
+    "name": "Unsummon",
+    "oracle_text": "Return target creature to its owner's hand.",
+    "type_line": "Instant",
+    "mana_cost": "{U}",
+    "keywords": [],
+    "color_identity": [
+      "U"
+    ],
+    "image_uris": {
+      "small": "https://cards.scryfall.io/small/front/d/d/ddad9f16-52d5-49de-82b0-b1a5294a9c44.jpg?1789556722",
+      "normal": "https://cards.scryfall.io/normal/front/d/d/ddad9f16-52d5-49de-82b0-b1a5294a9c44.jpg?1789556722",
+      "large": "https://cards.scryfall.io/large/front/d/d/ddad9f16-52d5-49de-82b0-b1a5294a9c44.jpg?1789556722",
+      "png": "https://cards.scryfall.io/png/front/d/d/ddad9f16-52d5-49de-82b0-b1a5294a9c44.png?1789556722",
+      "art_crop": "https://cards.scryfall.io/art_crop/front/d/d/ddad9f16-52d5-49de-82b0-b1a5294a9c44.jpg?1789556722",
+      "border_crop": "https://cards.scryfall.io/border_crop/front/d/d/ddad9f16-52d5-49de-82b0-b1a5294a9c44.jpg?1789556722",
+      "thumb": "https://cards.scryfall.io/thumb/front/d/d/ddad9f16-52d5-49de-82b0-b1a5294a9c44.webp?1789556722",
+      "grid": "https://cards.scryfall.io/grid/front/d/d/ddad9f16-52d5-49de-82b0-b1a5294a9c44.webp?1789556722",
+      "display": "https://cards.scryfall.io/display/front/d/d/ddad9f16-52d5-49de-82b0-b1a5294a9c44.webp?1789556722",
+      "art": "https://cards.scryfall.io/art/front/d/d/ddad9f16-52d5-49de-82b0-b1a5294a9c44.webp?1789556722",
+      "crop": "https://cards.scryfall.io/crop/front/d/d/ddad9f16-52d5-49de-82b0-b1a5294a9c44.webp?1789556722",
+      "jpeg": "https://cards.scryfall.io/normal/front/d/d/ddad9f16-52d5-49de-82b0-b1a5294a9c44.jpg?1789556722"
+    },
+    "scryfall_uri": "https://scryfall.com/card/fra/46/unsummon?utm_source=api",
+    "set": "fra",
+    "collector_number": "46"
+  },
+  "Vendilion Clique": {
+    "id": "cd702cf1-10ca-4448-9fb1-b6de635e839c",
+    "name": "Vendilion Clique",
+    "oracle_text": "Flash\nFlying\nWhen Vendilion Clique enters, look at target player's hand. You may choose a nonland card from it. If you do, that player reveals the chosen card, puts it on the bottom of their library, then draws a card.",
+    "type_line": "Legendary Creature — Faerie Wizard",
+    "mana_cost": "{1}{U}{U}",
+    "power": "3",
+    "toughness": "1",
+    "keywords": [
+      "Flying",
+      "Flash"
+    ],
+    "color_identity": [
+      "U"
+    ],
+    "image_uris": {
+      "small": "https://cards.scryfall.io/small/front/c/d/cd702cf1-10ca-4448-9fb1-b6de635e839c.jpg?1783935170",
+      "normal": "https://cards.scryfall.io/normal/front/c/d/cd702cf1-10ca-4448-9fb1-b6de635e839c.jpg?1783935170",
+      "large": "https://cards.scryfall.io/large/front/c/d/cd702cf1-10ca-4448-9fb1-b6de635e839c.jpg?1783935170",
+      "png": "https://cards.scryfall.io/png/front/c/d/cd702cf1-10ca-4448-9fb1-b6de635e839c.png?1783935170",
+      "art_crop": "https://cards.scryfall.io/art_crop/front/c/d/cd702cf1-10ca-4448-9fb1-b6de635e839c.jpg?1783935170",
+      "border_crop": "https://cards.scryfall.io/border_crop/front/c/d/cd702cf1-10ca-4448-9fb1-b6de635e839c.jpg?1783935170",
+      "thumb": "https://cards.scryfall.io/thumb/front/c/d/cd702cf1-10ca-4448-9fb1-b6de635e839c.webp?1783935170",
+      "grid": "https://cards.scryfall.io/grid/front/c/d/cd702cf1-10ca-4448-9fb1-b6de635e839c.webp?1783935170",
+      "display": "https://cards.scryfall.io/display/front/c/d/cd702cf1-10ca-4448-9fb1-b6de635e839c.webp?1783935170",
+      "art": "https://cards.scryfall.io/art/front/c/d/cd702cf1-10ca-4448-9fb1-b6de635e839c.webp?1783935170",
+      "crop": "https://cards.scryfall.io/crop/front/c/d/cd702cf1-10ca-4448-9fb1-b6de635e839c.webp?1783935170",
+      "jpeg": "https://cards.scryfall.io/normal/front/c/d/cd702cf1-10ca-4448-9fb1-b6de635e839c.jpg?1783935170"
+    },
+    "scryfall_uri": "https://scryfall.com/card/a25/76/vendilion-clique?utm_source=api",
+    "set": "a25",
+    "collector_number": "76"
+  },
+  "Viashino Pyromancer": {
+    "id": "9f52ada2-cabc-46a3-99df-271833a86909",
+    "name": "Viashino Pyromancer",
+    "oracle_text": "When this creature enters, it deals 2 damage to target player or planeswalker.",
+    "type_line": "Creature — Lizard Wizard",
+    "mana_cost": "{1}{R}",
+    "power": "2",
+    "toughness": "1",
+    "keywords": [],
+    "color_identity": [
+      "R"
+    ],
+    "image_uris": {
+      "small": "https://cards.scryfall.io/small/front/9/f/9f52ada2-cabc-46a3-99df-271833a86909.jpg?1783908920",
+      "normal": "https://cards.scryfall.io/normal/front/9/f/9f52ada2-cabc-46a3-99df-271833a86909.jpg?1783908920",
+      "large": "https://cards.scryfall.io/large/front/9/f/9f52ada2-cabc-46a3-99df-271833a86909.jpg?1783908920",
+      "png": "https://cards.scryfall.io/png/front/9/f/9f52ada2-cabc-46a3-99df-271833a86909.png?1783908920",
+      "art_crop": "https://cards.scryfall.io/art_crop/front/9/f/9f52ada2-cabc-46a3-99df-271833a86909.jpg?1783908920",
+      "border_crop": "https://cards.scryfall.io/border_crop/front/9/f/9f52ada2-cabc-46a3-99df-271833a86909.jpg?1783908920",
+      "thumb": "https://cards.scryfall.io/thumb/front/9/f/9f52ada2-cabc-46a3-99df-271833a86909.webp?1783908920",
+      "grid": "https://cards.scryfall.io/grid/front/9/f/9f52ada2-cabc-46a3-99df-271833a86909.webp?1783908920",
+      "display": "https://cards.scryfall.io/display/front/9/f/9f52ada2-cabc-46a3-99df-271833a86909.webp?1783908920",
+      "art": "https://cards.scryfall.io/art/front/9/f/9f52ada2-cabc-46a3-99df-271833a86909.webp?1783908920",
+      "crop": "https://cards.scryfall.io/crop/front/9/f/9f52ada2-cabc-46a3-99df-271833a86909.webp?1783908920",
+      "jpeg": "https://cards.scryfall.io/normal/front/9/f/9f52ada2-cabc-46a3-99df-271833a86909.jpg?1783908920"
+    },
+    "scryfall_uri": "https://scryfall.com/card/fdn/634/viashino-pyromancer?utm_source=api",
+    "set": "fdn",
+    "collector_number": "634"
   }
 }

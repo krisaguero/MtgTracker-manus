@@ -32,8 +32,19 @@ export const battleBoxReferences = referenceJson as Record<
 export { battleBoxDeckPath } from "./battleBoxPaths";
 export const findBattleBoxDeck = (id: string) =>
   retroBattleBoxDecks.find(deck => deck.id === id);
-export const battleBoxStrategy = (deck: RetroBattleBoxDeck) =>
-  strategies[deck.id];
+export const battleBoxStrategy = (deck: RetroBattleBoxDeck): BattleBoxStrategy =>
+  strategies[deck.id] ?? {
+    plan: deck.summary,
+    packages: deck.groups.map((group, index) => ({
+      id: `source-${index + 1}`,
+      title: group.label,
+      intro: `Source group preserved as supplied: ${group.expected} copies. This is a visual grouping, not a rules or legality claim.`,
+      cards: group.cards.map(card => ({
+        name: card.name,
+        role: `${card.quantity} ${card.quantity === 1 ? "copy" : "copies"} in the supplied 60-card list.`,
+      })),
+    })),
+  };
 export function battleBoxPackageRows(
   deck: RetroBattleBoxDeck,
   group: BattleBoxPackage

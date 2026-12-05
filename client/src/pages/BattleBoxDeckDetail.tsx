@@ -56,6 +56,7 @@ export default function BattleBoxDeckDetail({
     .reduce((sum, card) => sum + card.quantity, 0);
   const copyWarnings = getRetroBattleBoxStats([deck]).copyLimitWarnings;
   const houseRule = "houseRule" in deck ? deck.houseRule : null;
+  const commanderBridge = deck.commanderBridge;
   function download() {
     if (!deck) return;
     const url = URL.createObjectURL(
@@ -181,6 +182,42 @@ export default function BattleBoxDeckDetail({
               </aside>
             )}
           </header>
+          {commanderBridge && (
+            <section className="border-b border-border bg-primary/5 p-4 sm:p-6" aria-labelledby="commander-companion-heading">
+              <div className="flex flex-wrap items-start justify-between gap-4">
+                <div className="max-w-4xl">
+                  <p className="font-mono text-[10px] font-black uppercase tracking-widest text-primary">Connected Commander path</p>
+                  <h2 id="commander-companion-heading" className="mt-2 text-2xl font-black sm:text-3xl">{commanderBridge.commander} companion shell</h2>
+                  <p className="mt-2 text-sm leading-6 text-muted-foreground">The 60-card Battle Box list stays intact above. This separate Commander view expands its play pattern into a proposed 100-card singleton shell for visualization and future tuning.</p>
+                </div>
+                <div className="grid grid-cols-2 gap-2 text-center">
+                  <div className="border border-border bg-background px-3 py-2"><strong className="block text-xl font-black text-primary">100</strong><span className="font-mono text-[9px] font-bold uppercase tracking-wider text-muted-foreground">cards incl. commander</span></div>
+                  <div className="border border-border bg-background px-3 py-2"><strong className="block text-xl font-black text-primary">{commanderBridge.groups.length}</strong><span className="font-mono text-[9px] font-bold uppercase tracking-wider text-muted-foreground">visual groups</span></div>
+                </div>
+              </div>
+              <p className="mt-4 border-l-4 border-amber-600 bg-amber-500/10 p-3 text-xs leading-5 text-muted-foreground"><strong className="text-foreground">{commanderBridge.status}.</strong> Exact printings, color identity, format legality, ownership, and market records are not inferred from this editorial bridge.</p>
+              <div className="mt-5 grid gap-4 lg:grid-cols-2">
+                {commanderBridge.groups.map((group, groupIndex) => (
+                  <section key={group.label} className="border border-border bg-background p-4" aria-labelledby={`commander-group-${groupIndex}`}>
+                    <div className="flex items-baseline justify-between gap-3 border-b border-border pb-2">
+                      <h3 id={`commander-group-${groupIndex}`} className="font-mono text-xs font-black uppercase tracking-widest">{group.label}</h3>
+                      <span className="font-mono text-[10px] font-bold text-muted-foreground">{group.expected} copies</span>
+                    </div>
+                    <div className="mt-3 grid grid-cols-2 gap-2 sm:grid-cols-3">
+                      {group.cards.map(card => {
+                        const ref = battleBoxReferences[card.name];
+                        const image = ref?.image_uris?.normal ?? ref?.card_faces?.[0]?.image_uris?.normal;
+                        return <article key={`${group.label}-${card.name}`} className="min-w-0 border border-border bg-card">
+                          <div className="aspect-[488/680] bg-muted"><CardImageZoom src={image} alt={card.name} /></div>
+                          <div className="p-2"><p className="text-xs font-black leading-4">{card.name}</p><p className="mt-1 font-mono text-[10px] text-muted-foreground">{card.quantity}× · proposed companion</p><a href={ref?.scryfall_uri ?? `https://scryfall.com/search?q=${encodeURIComponent(`!"${card.name}"`)}`} target="_blank" rel="noopener noreferrer" className="mt-1 inline-flex text-[10px] font-semibold text-primary underline">Scryfall reference</a></div>
+                        </article>;
+                      })}
+                    </div>
+                  </section>
+                ))}
+              </div>
+            </section>
+          )}
           <div className="border-b border-border p-4 sm:p-6">
             <BuyOnlinePanel cards={deck.groups.flatMap(group => group.cards)} sourceLabel="Shared Battle Box source list." proxyHelpHref="/battle-box-proxy-print" />
             <DeckExportPanel

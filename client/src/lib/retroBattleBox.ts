@@ -1,8 +1,55 @@
 import retroBattleBox2026 from '@/data/retroBattleBox2026.json';
 import { mergeOwnedCollection, type OwnedCard } from '@/lib/manaboxParser';
 
-export type RetroBattleBoxDeck = (typeof retroBattleBox2026)[number];
-export const retroBattleBoxDecks = retroBattleBox2026;
+export type RetroBattleBoxCard = {
+  name: string;
+  quantity: number;
+  proxy?: boolean;
+  role?: string;
+};
+export type RetroBattleBoxGroup = {
+  label: string;
+  expected: number;
+  cards: RetroBattleBoxCard[];
+};
+export type RetroBattleBoxDeck = {
+  id: string;
+  name: string;
+  subtitle: string;
+  colorLabel: string;
+  colors: string[];
+  archetype: string;
+  era: string;
+  summary: string;
+  engines: Array<{ card: string; reason: string }>;
+  warnings: string[];
+  sourceTitle: string;
+  featuredArtwork?: Array<{ name: string; imageUrl: string }>;
+  groups: RetroBattleBoxGroup[];
+  houseRule?: {
+    bossCard: string;
+    activation: string;
+    objective: string;
+    trigger: string;
+    reward: string;
+    rulesNote: string;
+  };
+};
+export type CommanderBridgeGroup = {
+  label: string;
+  expected: number;
+  cards: Array<{ name: string; quantity: number; proxy?: boolean }>;
+};
+export type CommanderBridge = {
+  commander: string;
+  format: string;
+  status: string;
+  groups: CommanderBridgeGroup[];
+};
+export type RetroBattleBoxDeckWithBridge = RetroBattleBoxDeck & {
+  commanderBridge?: CommanderBridge;
+};
+export const retroBattleBoxDecks = retroBattleBox2026 as RetroBattleBoxDeckWithBridge[];
 export const COMMUNITY_DRAFTS_STORAGE_KEY = 'mtg_tracker_battle_box_drafts_v1';
 export const REPORTED_PROXY_NAMES = 35;
 export const REPORTED_PROXY_COPIES = 40;
