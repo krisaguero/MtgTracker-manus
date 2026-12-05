@@ -1,4 +1,4 @@
-import React, { useState } from "react";
+import React, { useEffect, useState } from "react";
 import { CardImageZoom } from "@/components/CardImageZoom";
 import {
   getDeckGalleryCardImageUri,
@@ -12,6 +12,7 @@ import {
   type DeckGalleryRoleReading as Reading,
 } from "@/lib/deckGalleryRoles";
 import type { DeckGalleryEntry } from "@/lib/deckGallery";
+import { getMarketCardImageUrls } from "@/lib/marketCardArtLookup";
 
 type DeckSourceView = Pick<
   DeckGalleryEntry,
@@ -26,7 +27,23 @@ function CardGrid({
   cards: DeckGalleryCategoryCard[];
   view: "category" | "remainder";
 }) {
-  if (!cards.length) return null;
+  const [liveImages, setLiveImages] = useState<Record<string, string>>({});
+  useEffect(() => {
+    const missing = cards.filter(card => !getDeckGalleryCardImageUri(card.name, "normal"));
+    if (!missing.length) return;
+    let cancelled = false;
+    for (const card of missing) {
+      getMarketCardImageUrls(card.name).then(urls => {
+         if (cancelled || !urls) return;
+        const resolved = urls.normal ?? urls.small;
+       if (resolved) {
+           setLiveImages(prev => (prev[card.name] === resolved ? prev : { ...prev, [card.name]: resolved }));
+         }
+      });
+    }
+    return () => { cancelled = true; };
+    }, [cards]);
+    if (!cards.length) return null;
   return (
     <ul className="mt-4 grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-4 xl:grid-cols-5">
       {cards.map(card => (
@@ -38,7 +55,7 @@ function CardGrid({
         >
           <div className="aspect-[488/680] overflow-hidden bg-muted">
               <CardImageZoom
-                src={getDeckGalleryCardImageUri(card.name, "normal")}
+                src={getDeckGalleryCardImageUri(card.name, "normal") ?? liveImages[card.name]}
                 srcSet={getPublicCardImageSrcSet(card.name)}
                 sizes="(min-width: 1280px) 20vw, (min-width: 1024px) 25vw, (min-width: 640px) 33vw, 50vw"
                 alt={`${card.name} representative card image`}
