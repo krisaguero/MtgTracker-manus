@@ -157,6 +157,65 @@ export function DeckGalleryDetailView({
       </header>
 
       <div className="mx-auto max-w-7xl">
+{entry.id === "borg-cube-zero-dollar-collective" && (
+  <section
+aria-label="Deck Strategy and Play Paths"
+className="mb-8 border-2 border-primary bg-card p-5 sm:p-7"
+>
+<p className="font-mono text-xs font-black uppercase tracking-[0.2em] text-primary">
+Borg Cube Gameplan
+</p>
+<h2 className="mt-2 text-xl font-black tracking-tight sm:text-2xl">
+Deck Strategy &amp; Play Paths
+</h2>
+<p className="mt-2 max-w-3xl text-sm leading-6 text-muted-foreground">
+Built around artifact-creature swarm and drain engines, this Esper collective turns every turn cycle into extra bodies, mana, and life loss while protecting your board through one-sided resets.
+</p>
+<div className="mt-4 grid gap-3 sm:grid-cols-2">
+<div className="border border-border bg-background p-4">
+<p className="text-sm font-black">Unwinding Clock + Clock of Omens</p>
+<p className="mt-1 text-xs leading-5 text-muted-foreground">
+Untap your artifact army on every opponent&apos;s turn for relentless assimilation, mana generation, and instant-speed activation value.
+</p>
+</div>
+<div className="border border-border bg-background p-4">
+<p className="text-sm font-black">Tombstone Stairwell + Teysa Karlov + Marionette Master</p>
+<p className="mt-1 text-xs leading-5 text-muted-foreground">
+Convert recurring token creation and death triggers into an explosive aristocrat drain engine that punishes the entire table.
+</p>
+</div>
+<div className="border border-border bg-background p-4">
+<p className="text-sm font-black">Tempered Steel</p>
+<p className="mt-1 text-xs leading-5 text-muted-foreground">
+Pump your artifact drones and thopters into a lethal go-wide overrun force that closes games fast through combat.
+</p>
+</div>
+<div className="border border-border bg-background p-4">
+<p className="text-sm font-black">Asymmetrical Wipes + Teferi&apos;s Protection</p>
+<p className="mt-1 text-xs leading-5 text-muted-foreground">
+Reset opposing boards while your artifact collective survives unscathed, or phase out completely to dodge sweepers and lethal swings.
+</p>
+</div>
+</div>
+<div className="mt-5 flex flex-wrap gap-3">
+<Link
+href="/commander/borg-cube"
+className="inline-flex items-center gap-2 border-2 border-primary bg-primary px-4 py-2.5 text-sm font-black text-primary-foreground transition hover:opacity-90"
+>
+Interactive Tactical Dossier &amp; 8-Card Pivot
+<ArrowRight className="h-4 w-4" aria-hidden="true" />
+</Link>
+<Link
+href="/blog/borg-cube-22489-cards-zero-dollar-commander"
+className="inline-flex items-center gap-2 border-2 border-border bg-background px-4 py-2.5 text-sm font-black text-foreground transition hover:border-primary"
+>
+Read Full Article
+<ArrowRight className="h-4 w-4" aria-hidden="true" />
+</Link>
+</div>
+</section>
+)}
+        
         <DeckGalleryRoleReading entry={entry} />
 
         {tunedChildren.length > 0 && (
