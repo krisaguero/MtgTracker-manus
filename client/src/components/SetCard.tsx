@@ -388,7 +388,7 @@ return () => controller.abort();
 </span>
 </div>
 {hotCardsLoading && hotCards.length === 0 ? (
-<div className="grid grid-cols-4 gap-1.5" aria-hidden="true">
+<div className="grid grid-cols-2 gap-2 sm:grid-cols-4" aria-hidden="true">
 {Array.from({ length: 4 }).map((_, idx) => (
 <div
 key={idx}
@@ -397,30 +397,36 @@ className="aspect-[4/3] w-full animate-pulse rounded border border-border bg-mut
 ))}
 </div>
 ) : (
-<div className="grid grid-cols-4 gap-1.5">
+<div className="grid grid-cols-2 gap-2 sm:grid-cols-4">
 {hotCards.map(card => (
 <Link
 key={card.name}
 href={`/card/${encodeURIComponent(card.name)}`}
 title={card.name}
-className="group relative block overflow-hidden rounded border border-border bg-muted transition-colors hover:border-primary"
->
+className="group flex flex-col overflow-hidden rounded-md border border-border bg-background/70 transition-colors hover:border-primary/60">
+  <div className="aspect-[4/3] w-full overflow-hidden bg-muted">
 {card.imageUrl ? (
 <img
 src={card.imageUrl}
 alt={card.name}
 loading="lazy"
 decoding="async"
-className="aspect-[4/3] w-full overflow-hidden rounded border border-border object-cover transition-transform group-hover:scale-105"
+className="h-full w-full object-cover object-top transition-transform duration-200 group-hover:scale-105"
 />
 ) : (
-<div className="flex aspect-[4/3] w-full items-center justify-center p-1 text-center text-[9px] font-medium text-muted-foreground">
+<div className="flex h-full w-full items-center justify-center p-2 text-center text-[10px] font-medium text-muted-foreground">
 {card.name}
 </div>
 )}
-<span className="absolute inset-x-0 bottom-0 truncate bg-black/75 px-1 py-0.5 text-center font-mono text-[9px] font-semibold leading-tight text-white">
-{card.usd ? `$${card.usd}` : isSpoilerMode ? "SPOILER" : card.rarity.toUpperCase()}
+</div>
+<div className="flex flex-col gap-0.5 px-2 py-1.5">
+<span className="truncate text-[11px] font-semibold leading-tight text-foreground">
+{card.name}
 </span>
+<span className="font-mono text-[10px] font-bold uppercase text-primary">
+{card.usd ? `$${card.usd}` : 'SPOILER'}
+</span>
+</div>
 </Link>
 ))}
 </div>
