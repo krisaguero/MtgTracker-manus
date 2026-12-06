@@ -1,4 +1,4 @@
-import { useMemo, useState } from "react";
+import { useMemo,useEffect, useRef,  useState } from "react";
 import {
   Bookmark,
   ExternalLink,
@@ -19,6 +19,153 @@ import type { PreconDeck, ScryfallSet } from "@/hooks/useScryfallSets";
 import { slugify } from "@/hooks/useCommanderDeck";
 import { addOwnedCard, loadOwnedCollection } from "@/lib/manaboxParser";
 import { CommanderCardFrame } from "@/components/CommanderCardFrame";
+interface HotCardPreview {
+name: string;
+imageUrl: string | null;
+usd: string | null;
+rarity: string;
+}
+
+interface HotCardsCacheEntry {
+cards: HotCardPreview[];
+isSpoilerMode: boolean;
+cachedAt: number;
+}
+
+interface ScryfallCardSearchItem {
+name: string;
+rarity?: string;
+image_uris?: {
+art_crop?: string;
+normal?: string;
+};
+card_faces?: Array<{
+image_uris?: {
+art_crop?: string;
+normal?: string;
+};
+}>;
+prices?: {
+usd?: string | null;
+};
+}
+
+interface ScryfallCardSearchResponse {
+data?: ScryfallCardSearchItem[];
+}
+
+const HOT_CARDS_CACHE_TTL_MS = 6 * 60 * 60 * 1000;
+const hotCardsMemoryCache = new Map<string, HotCardsCacheEntry>();
+
+function getHotCardsCacheKey(setCode: string): string {
+return `mtg-set-hot-cards-v1:${setCode}`;
+}
+
+function readHotCardsCache(setCode: string): HotCardsCacheEntry | null {
+const key = getHotCardsCacheKey(setCode);
+const now = Date.now();
+const mem = hotCardsMemoryCache.get(key);
+if (mem && now - mem.cachedAt < HOT_CARDS_CACHE_TTL_MS) {
+return mem;
+}
+if (typeof window === "undefined") return null;
+try {
+const raw = window.localStorage.getItem(key);
+if (!raw) return null;
+const parsed = JSON.parse(raw) as HotCardsCacheEntry;
+if (
+parsed &&
+Array.isArray(parsed.cards) &&
+typeof parsed.isSpoilerMode === "boolean" &&
+typeof parsed.cachedAt === "number" &&
+now - parsed.cachedAt < HOT_CARDS_CACHE_TTL_MS
+) {
+hotCardsMemoryCache.set(key, parsed);
+return parsed;
+}
+} catch {
+// Ignore malformed localStorage cache entries
+}
+return null;
+}
+
+function writeHotCardsCache(setCode: string, entry: HotCardsCacheEntry): void {
+const key = getHotCardsCacheKey(setCode);
+hotCardsMemoryCache.set(key, entry);
+if (typeof window === "undefined") return;
+try {
+window.localStorage.setItem(key, JSON.stringify(entry));
+} catch {
+// Ignore storage quota errors
+}
+}
+
+function mapScryfallCards(items: ScryfallCardSearchItem[]): HotCardPreview[] {
+return items.slice(0, 4).map(card => ({
+name: card.name,
+imageUrl:
+card.image_uris?.art_crop ??
+card.image_uris?.normal ??
+card.card_faces?.[0]?.image_uris?.art_crop ??
+card.card_faces?.[0]?.image_uris?.normal ??
+null,
+usd: card.prices?.usd ?? null,
+rarity: card.rarity ?? "common",
+}));
+}
+
+async function fetchHotOrSpoiledCards(
+setCode: string,
+releasedAt: string,
+signal: AbortSignal
+): Promise<HotCardsCacheEntry> {
+const cached = readHotCardsCache(setCode);
+if (cached) return cached;
+
+const isUnreleased = new Date(`${releasedAt}T00:00:00`).getTime() > Date.now();
+const encodedSet = encodeURIComponent(setCode);
+
+let cards: HotCardPreview[] = [];
+let isSpoilerMode = isUnreleased;
+
+if (!isUnreleased) {
+const res = await fetch(
+`https://api.scryfall.com/cards/search?q=set:${encodedSet}&order=usd&dir=desc`,
+{ signal }
+);
+if (res.ok) {
+const json = (await res.json()) as ScryfallCardSearchResponse;
+const mapped = mapScryfallCards(json.data ?? []);
+const hasAnyPriced = mapped.some(c => c.usd !== null && Number(c.usd) > 0);
+if (hasAnyPriced) {
+cards = mapped;
+isSpoilerMode = false;
+}
+}
+}
+
+if (cards.length === 0) {
+const res = await fetch(
+`https://api.scryfall.com/cards/search?q=set:${encodedSet}&order=spoiled`,
+{ signal }
+);
+if (res.ok) {
+const json = (await res.json()) as ScryfallCardSearchResponse;
+cards = mapScryfallCards(json.data ?? []);
+isSpoilerMode = true;
+}
+}
+
+const entry: HotCardsCacheEntry = {
+cards,
+isSpoilerMode,
+cachedAt: Date.now(),
+};
+if (cards.length > 0) {
+writeHotCardsCache(setCode, entry);
+}
+return entry;
+}
 
 interface SetCardProps {
   set: ScryfallSet;
@@ -64,9 +211,67 @@ export function SetCard({
     day: "numeric",
   }).format(new Date(`${set.released_at}T00:00:00`));
   const scryfallUrl = `https://scryfall.com/sets/${set.code.toLowerCase()}`;
+  const cardRef = useRef<HTMLDivElement | null>(null);
+const [hotCards, setHotCards] = useState<HotCardPreview[]>(
+() => readHotCardsCache(set.code)?.cards ?? []
+);
+const [isSpoilerMode, setIsSpoilerMode] = useState<boolean>(
+() => readHotCardsCache(set.code)?.isSpoilerMode ?? false
+);
+const [hotCardsLoading, setHotCardsLoading] = useState<boolean>(false);
+const [hasEnteredViewport, setHasEnteredViewport] = useState<boolean>(false);
 
+useEffect(() => {
+const cached = readHotCardsCache(set.code);
+if (cached) {
+setHotCards(cached.cards);
+setIsSpoilerMode(cached.isSpoilerMode);
+setHotCardsLoading(false);
+return;
+}
+const el = cardRef.current;
+if (!el || typeof IntersectionObserver === "undefined") {
+setHasEnteredViewport(true);
+return;
+}
+const observer = new IntersectionObserver(
+entries => {
+if (entries.some(entry => entry.isIntersecting)) {
+setHasEnteredViewport(true);
+observer.disconnect();
+}
+},
+{ rootMargin: "150px" }
+);
+observer.observe(el);
+return () => observer.disconnect();
+}, [set.code]);
+
+useEffect(() => {
+if (!hasEnteredViewport) return;
+if (readHotCardsCache(set.code)) return;
+
+const controller = new AbortController();
+setHotCardsLoading(true);
+fetchHotOrSpoiledCards(set.code, set.released_at, controller.signal)
+.then(entry => {
+setHotCards(entry.cards);
+setIsSpoilerMode(entry.isSpoilerMode);
+})
+.catch(() => {
+// Ignore abort / network errors silently so card layout stays clean
+})
+.finally(() => {
+if (!controller.signal.aborted) {
+setHotCardsLoading(false);
+}
+});
+
+return () => controller.abort();
+}, [hasEnteredViewport, set.code, set.released_at]);
+  
   return (
-    <div className="flex flex-col border-2 border-border bg-card shadow-sm transition-all hover:border-primary">
+    <div ref={cardRef} className="flex flex-col border-2 border-border bg-card shadow-sm transition-all hover:border-primary">
       {/* Set Header Banner */}
       <div className="border-b border-border bg-background p-3 sm:p-5">
         <div className="flex items-start justify-between gap-3">
@@ -174,7 +379,55 @@ export function SetCard({
           )}
         </div>
       </div>
-
+      {/* Top 4 Hot / Spoiled Cards Strip */}
+{(hotCardsLoading || hotCards.length > 0) && (
+<div className="border-b border-border bg-background/60 px-3 py-2.5 sm:px-5">
+<div className="mb-1.5 flex items-center justify-between">
+<span className="font-mono text-[10px] font-bold uppercase tracking-wider text-muted-foreground">
+{isSpoilerMode ? "Spoiled Cards" : "Top 4 Hot Cards"}
+</span>
+</div>
+{hotCardsLoading && hotCards.length === 0 ? (
+<div className="grid grid-cols-4 gap-1.5" aria-hidden="true">
+{Array.from({ length: 4 }).map((_, idx) => (
+<div
+key={idx}
+className="aspect-[4/3] w-full animate-pulse rounded border border-border bg-muted"
+/>
+))}
+</div>
+) : (
+<div className="grid grid-cols-4 gap-1.5">
+{hotCards.map(card => (
+<Link
+key={card.name}
+href={`/card/${encodeURIComponent(card.name)}`}
+title={card.name}
+className="group relative block overflow-hidden rounded border border-border bg-muted transition-colors hover:border-primary"
+>
+{card.imageUrl ? (
+<img
+src={card.imageUrl}
+alt={card.name}
+loading="lazy"
+decoding="async"
+className="aspect-[4/3] w-full overflow-hidden rounded border border-border object-cover transition-transform group-hover:scale-105"
+/>
+) : (
+<div className="flex aspect-[4/3] w-full items-center justify-center p-1 text-center text-[9px] font-medium text-muted-foreground">
+{card.name}
+</div>
+)}
+<span className="absolute inset-x-0 bottom-0 truncate bg-black/75 px-1 py-0.5 text-center font-mono text-[9px] font-semibold leading-tight text-white">
+{card.usd ? `$${card.usd}` : isSpoilerMode ? "SPOILER" : card.rarity.toUpperCase()}
+</span>
+</Link>
+))}
+</div>
+)}
+</div>
+)}
+      
       {/* Associated Commander Precons Panel */}
       <div className="border-t border-border bg-card flex flex-col">
         <button
