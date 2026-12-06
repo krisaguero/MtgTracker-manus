@@ -424,7 +424,7 @@ export default function RetroBattleBox() {
 
       <main className="mx-auto max-w-7xl space-y-10 px-4 py-7 sm:px-8 sm:py-10">
         <section
-          className="grid gap-3 md:grid-cols-3"
+          className="grid gap-3 md:grid-cols-2"
           aria-label="Privacy and build summary"
         >
           <div className="flex gap-3 border border-emerald-700/40 bg-emerald-700/5 p-4">
@@ -439,19 +439,7 @@ export default function RetroBattleBox() {
               </p>
             </div>
           </div>
-          <div className="flex gap-3 border border-amber-600/50 bg-amber-500/5 p-4">
-            <CircleAlert className="mt-0.5 h-5 w-5 shrink-0 text-amber-700 dark:text-amber-400" />
-            <div>
-              <h2 className="font-mono text-xs font-black uppercase tracking-widest">
-                Proxy total differs from handoff
-              </h2>
-              <p className="mt-1 text-xs leading-5 text-muted-foreground">
-                The annotated lists contain {stats.proxyDistinctNames} names /{" "}
-                {stats.proxyCopies} copies, not the handoff summary of{" "}
-                {stats.reportedProxyNames} / {stats.reportedProxyCopies}.
-              </p>
-            </div>
-          </div>
+         
           <div className="flex gap-3 border border-border bg-card p-4">
             <ArrowDownToLine className="mt-0.5 h-5 w-5 shrink-0 text-primary" />
             <div>
@@ -499,49 +487,8 @@ export default function RetroBattleBox() {
           </div>
         </section>
 
-        {(stats.copyLimitWarnings.length > 0 ||
-          retroBattleBoxDecks.some(deck => deck.warnings.length > 0)) && (
-          <section
-            className="border-2 border-amber-600/50 bg-amber-500/5 p-4 sm:p-5"
-            aria-labelledby="review-notes-heading"
-          >
-            <h2
-              id="review-notes-heading"
-              className="flex items-center gap-2 font-mono text-xs font-black uppercase tracking-widest text-amber-800 dark:text-amber-300"
-            >
-              <CircleAlert className="h-4 w-4" /> Source-list review notes
-            </h2>
-            <ul className="mt-3 grid gap-2 text-sm leading-6 text-muted-foreground md:grid-cols-2">
-              {retroBattleBoxDecks.flatMap(deck =>
-                deck.warnings.map(warning => (
-                  <li key={`${deck.id}-${warning}`}>
-                    <strong className="text-foreground">{deck.name}:</strong>{" "}
-                    {warning}
-                  </li>
-                ))
-              )}
-              {stats.copyLimitWarnings.map(warning => (
-                <li key={`${warning.deck}-${warning.card}`}>
-                  <strong className="text-foreground">{warning.deck}:</strong>{" "}
-                  {warning.copies} copies of {warning.card}; the supplied deck
-                  exceeds the usual four-copy constructed limit.
-                </li>
-              ))}
-            </ul>
-            <p className="mt-3 text-xs leading-5 text-muted-foreground">
-              These notes preserve the supplied card names and quantities; Deck
-              9’s category correction changes no quantities. Review the original
-              lists on the{" "}
-              <Link
-                href="/battle-box-method"
-                className="font-semibold text-primary underline"
-              >
-                method page
-              </Link>
-              .
-            </p>
-          </section>
-        )}
+     
+     
         <section className="border-2 border-primary/40 bg-card p-4 sm:p-6"><p className="font-mono text-xs font-black uppercase tracking-widest text-primary">Featured Star Trek Series</p><h2 className="mt-2 text-xl font-black tracking-tight text-foreground sm:text-2xl">Star Trek Zero-Cut Battle Box &amp; Commander Master Guide (40 → 60 → 100)</h2><p className="mt-2 text-sm leading-6 text-muted-foreground">Explore the zero-cut Star Trek Battle Box layout, full 40 → 60 → 100 Commander progression guide, and companion Star Trek box formats.</p><div className="mt-4 flex flex-wrap gap-3"><Link href="/battle-box/star-trek-zero-cut" className="inline-flex items-center border-2 border-primary bg-primary px-4 py-2 font-mono text-xs font-black uppercase tracking-wider text-primary-foreground transition-colors hover:bg-primary/90">Star Trek Zero-Cut Layout</Link><Link href="/blog/star-trek-mtg-zero-cut-battle-box-commander-guide" className="inline-flex items-center border-2 border-border bg-background px-4 py-2 font-mono text-xs font-bold uppercase tracking-wider text-foreground transition-colors hover:border-primary hover:text-primary">Read Full Master Guide</Link><Link href="/star-trek-campaign-box" className="inline-flex items-center border-2 border-border bg-background px-4 py-2 font-mono text-xs font-bold uppercase tracking-wider text-foreground transition-colors hover:border-primary hover:text-primary">Star Trek Campaign Box</Link><Link href="/star-trek-brawlternative-box" className="inline-flex items-center border-2 border-border bg-background px-4 py-2 font-mono text-xs font-bold uppercase tracking-wider text-foreground transition-colors hover:border-primary hover:text-primary">Star Trek Brawlternatives</Link></div></section>
         
         <section id="deck-library" className="scroll-mt-20">
@@ -1378,8 +1325,61 @@ export default function RetroBattleBox() {
           >
             Read the method record <ArrowRight className="h-4 w-4" />
           </Link>
-        </section>
-      </main>
+        </section><details className="mt-8 border border-border bg-card p-4"><summary className="cursor-pointer font-mono text-xs font-black uppercase tracking-widest text-muted-foreground">Dev &amp; Source-List Review Notes</summary><div className="mt-4 space-y-4"><div className="flex gap-3 border border-amber-600/50 bg-amber-500/5 p-4">
+            <CircleAlert className="mt-0.5 h-5 w-5 shrink-0 text-amber-700 dark:text-amber-400" />
+            <div>
+              <h2 className="font-mono text-xs font-black uppercase tracking-widest">
+                Proxy total differs from handoff
+              </h2>
+              <p className="mt-1 text-xs leading-5 text-muted-foreground">
+                The annotated lists contain {stats.proxyDistinctNames} names /{" "}
+                {stats.proxyCopies} copies, not the handoff summary of{" "}
+                {stats.reportedProxyNames} / {stats.reportedProxyCopies}.
+              </p>
+            </div>
+          </div>   {(stats.copyLimitWarnings.length > 0 ||
+          retroBattleBoxDecks.some(deck => deck.warnings.length > 0)) && (
+          <section
+            className="border-2 border-amber-600/50 bg-amber-500/5 p-4 sm:p-5"
+            aria-labelledby="review-notes-heading"
+          >
+            <h2
+              id="review-notes-heading"
+              className="flex items-center gap-2 font-mono text-xs font-black uppercase tracking-widest text-amber-800 dark:text-amber-300"
+            >
+              <CircleAlert className="h-4 w-4" /> Source-list review notes
+            </h2>
+            <ul className="mt-3 grid gap-2 text-sm leading-6 text-muted-foreground md:grid-cols-2">
+              {retroBattleBoxDecks.flatMap(deck =>
+                deck.warnings.map(warning => (
+                  <li key={`${deck.id}-${warning}`}>
+                    <strong className="text-foreground">{deck.name}:</strong>{" "}
+                    {warning}
+                  </li>
+                ))
+              )}
+              {stats.copyLimitWarnings.map(warning => (
+                <li key={`${warning.deck}-${warning.card}`}>
+                  <strong className="text-foreground">{warning.deck}:</strong>{" "}
+                  {warning.copies} copies of {warning.card}; the supplied deck
+                  exceeds the usual four-copy constructed limit.
+                </li>
+              ))}
+            </ul>       <p className="mt-3 text-xs leading-5 text-muted-foreground">
+              These notes preserve the supplied card names and quantities; Deck
+              9’s category correction changes no quantities. Review the original
+              lists on the{" "}
+              <Link
+                href="/battle-box-method"
+                className="font-semibold text-primary underline"
+              >
+                method page
+              </Link>
+              .
+            </p>
+          </section>
+        )}
+      </div></details></main>
     </div>
   );
 }
