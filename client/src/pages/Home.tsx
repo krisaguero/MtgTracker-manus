@@ -40,6 +40,7 @@ import {
   type HomeSortMode,
 } from "@/lib/homeCatalogState";
 import type { DeckMarketValue } from "@/lib/marketPriceIndex";
+import journalArticles from "@/data/journalArticles.json";
 
 type SetTypeFilter = HomeSetTypeFilter;
 type SortMode = HomeSortMode;
@@ -629,7 +630,14 @@ export default function Home() {
             ))}
           </div>
         </section>
-
+        <section className="mb-8" aria-label="Recent Articles & Deck Releases">
+       <div className="mb-3"><p className="font-mono text-[10px] font-black uppercase tracking-[0.18em] text-primary">Editorial &amp; Releases</p><h2 className="mt-1 text-lg font-black">Recent Articles &amp; Deck Releases</h2></div>
+          <div className="grid gap-4 md:grid-cols-2">
+            <div className="border border-border bg-card p-4"><div className="mb-3 flex items-center justify-between gap-2"><h3 className="font-mono text-xs font-black uppercase tracking-[0.14em] text-foreground">Recent Articles</h3><a href="/blog" className="font-mono text-[11px] font-bold text-primary hover:underline">View all articles →</a></div><div className="space-y-2">{journalArticles.slice(0, 3).map((article) => (<a key={article.slug} href={`/blog/${article.slug}`} className="group block border border-border bg-background p-3 transition-colors hover:border-primary"><div className="flex flex-wrap items-center justify-between gap-2 font-mono text-[10px] uppercase tracking-[0.14em] text-muted-foreground"><span className="font-bold text-primary">{article.category}</span><span>{article.dateLabel}</span></div><p className="mt-1 text-sm font-bold leading-snug group-hover:text-primary">{article.title}</p></a>))}</div></div>
+            <div className="border border-border bg-card p-4"><div className="mb-3 flex items-center justify-between gap-2"><h3 className="font-mono text-xs font-black uppercase tracking-[0.14em] text-foreground">Featured Deck Releases</h3><a href="/deck-gallery" className="font-mono text-[11px] font-bold text-primary hover:underline">Browse all decks →</a></div><div className="space-y-2">{[{href: "/commander/borg-cube", tag: "Commander Dossier", title: "Borg Cube · Tactical Dossier & Play Paths"}, {href: "/deck-gallery/borg-cube-zero-dollar-collective", tag: "100-Card Decklist", title: "Borg Cube · 100-Card Visual Decklist"}, {href: "/battle-box/star-trek-zero-cut", tag: "Battle Box", title: "Star Trek Zero-Cut Battle Box (40 → 60 → 100)"}].map((release) => (<a key={release.href} href={release.href} className="group block border border-border bg-background p-3 transition-colors hover:border-primary"><span className="font-mono text-[10px] font-bold uppercase tracking-[0.14em] text-primary">{release.tag}</span><p className="mt-1 text-sm font-bold leading-snug group-hover:text-primary">{release.title}</p></a>))}</div></div>
+            </div>
+          </section>
+        
         <div className="mb-6 flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
           <div className="relative min-w-0 flex-1 sm:max-w-xl">
             <Search className="absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-muted-foreground" />
