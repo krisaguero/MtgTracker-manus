@@ -52,7 +52,6 @@ const navigation: SiteItem[] = [
           { href: '/battle-box/star-trek-zero-cut', label: 'Star Trek Zero-Cut Layout' },
           { href: '/blog/star-trek-mtg-zero-cut-battle-box-commander-guide', label: 'Star Trek Zero-Cut Guide' },
           { href: '/star-trek-campaign-box', label: 'Star Trek Campaign Box' },
-          { href: '/star-trek-brawlternative-box', label: 'Star Trek Brawlternatives' },
         ],
       },
       {
@@ -86,6 +85,7 @@ const navigation: SiteItem[] = [
           { href: '/deck-brewery/matchups', label: 'Brewery Matchups' },
           { href: '/brawl-box', label: 'Brawl Box' },
           { href: '/brawl/mazirek', label: 'Brawl Lab' },
+         { href: '/star-trek-brawlternative-box', label: 'Star Trek Brawlternatives' },
         ],
       },
     ],
