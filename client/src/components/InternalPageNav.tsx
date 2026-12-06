@@ -153,7 +153,8 @@ export function InternalPageNav({ active: _legacyActive }: { active?: string } =
         event.preventDefault();
         setSearchOpen((v) => !v);
     }
-    document.addEventListener('mousedown', handleOutsideClick);
+    }
+        document.addEventListener('mousedown', handleOutsideClick);
     document.addEventListener('keydown', handleEscape);
     return () => {
       document.removeEventListener('mousedown', handleOutsideClick);
