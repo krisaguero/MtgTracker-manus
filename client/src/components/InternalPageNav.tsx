@@ -1,8 +1,6 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { Link, useLocation } from 'wouter';
 import { ChevronDown, Menu, Search, X } from 'lucide-react';
-import journalArticles from '@/data/journalArticles.json';
-import retroBattleBox2026 from '@/data/retroBattleBox2026.json';
 
 type SiteLink = { href: string; label: string };
 type SiteSection = { title: string; links: SiteLink[] };
@@ -165,6 +163,15 @@ export function InternalPageNav({ active: _legacyActive }: { active?: string } =
   useEffect(() => {
     if (searchOpen) setTimeout(() => searchInputRef.current?.focus(), 0); else setSearchQuery('');
       }, [searchOpen]);
+  const [dynamicSearchItems, setDynamicSearchItems] = useState<Array<{ id: string; title: string; subtitle: string; href: string; category: string; keywords: string }>>([]);
+  const loadedRef = useRef(false);
+  useEffect(() => { if (!searchOpen || loadedRef.current) return; loadedRef.current = true; (async () => { try {
+    const [articlesMod, battleBoxMod, galleryRes] = await Promise.all([import('@/data/journalArticles.json').catch(() => null), import('@/data/retroBattleBox2026.json').catch(() => null), fetch('/data/deck-gallery.json').then((r) => (r.ok ? r.json() : null)).catch(() => null)]);
+    const items: Array<{ id: string; title: string; subtitle: string; href: string; category: string; keywords: string }> = [];
+    const articles = ((articlesMod as { default?: unknown } | null)?.default ?? articlesMod ?? []) as unknown as Array<Record<string, unknown>>; if (Array.isArray(articles)) articles.forEach((a) => items.push({ id: `blog-${String(a.slug ?? '')}`, title: String(a.title ?? ''), subtitle: `${String(a.category ?? '')} · ${String(a.dateLabel ?? '')}`, href: `/blog/${String(a.slug ?? '')}`, category: 'Blog', keywords: String(a.summary ?? '') }));
+    const battleBox = ((battleBoxMod as { default?: unknown } | null)?.default ?? battleBoxMod ?? []) as unknown as Array<Record<string, unknown>>; if (Array.isArray(battleBox)) battleBox.forEach((d) => items.push({ id: `deck-${String(d.id ?? '')}`, title: String(d.name ?? ''), subtitle: `${String(d.subtitle ?? '')} · ${String(d.colorLabel ?? '')}`, href: `/battle-box/${encodeURIComponent(String(d.id ?? ''))}`, category: 'Battle Box', keywords: `${String(d.archetype ?? '')} ${String(d.era ?? '')}` }));
+    const galleryRaw = galleryRes as { entries?: Array<Record<string, unknown>> } | Array<Record<string, unknown>> | null; const galleryEntries = Array.isArray(galleryRaw) ? galleryRaw : (galleryRaw?.entries ?? []); if (Array.isArray(galleryEntries)) galleryEntries.forEach((g) => items.push({ id: `gallery-${String(g.id ?? '')}`, title: String(g.title ?? ''), subtitle: `${String(g.savedFormat ?? 'Deck Archive')}${g.displayStatus ? ` · ${String(g.displayStatus)}` : ''}`, href: `/deck-gallery/${encodeURIComponent(String(g.id ?? ''))}`, category: 'Deck Archive', keywords: `${String(g.savedFormat ?? '')} ${String(g.group ?? '')} ${String(g.creditLine ?? '')}` }));
+    setDynamicSearchItems(items); } catch { /* ignore */ } })(); }, [searchOpen]);
   const searchItems = useMemo(() => {
     const items: Array<{ id: string; title: string; subtitle: string; href: string; category: string; keywords: string }> = [];
     const seen = new Set<string>();
@@ -172,10 +179,9 @@ export function InternalPageNav({ active: _legacyActive }: { active?: string } =
       if (seen.has(href)) return; seen.add(href); items.push({ id, title, subtitle, href, category, keywords }); };
     navigation.forEach((n) => n.type === 'link' ? add(`nav-${n.href}`, n.label, 'Page', n.href, 'Page')
       : n.sections.forEach((s) => s.links.forEach((l) => add(`nav-${l.href}`, l.label, `${n.label} · ${s.title}`, l.href, 'Page', n.label))));
-    (journalArticles as unknown as Array<Record<string, string | undefined>>).forEach((a) => add(`blog-${a.slug ?? ''}`, a.title ?? '', `${a.category ?? ''} · ${a.dateLabel ?? ''}`, `/blog/${a.slug ?? ''}`, 'Blog', a.summary ?? ''));
-    (retroBattleBox2026 as unknown as Array<Record<string, string | undefined>>).forEach((d) => add(`deck-${d.id ?? ''}`, d.name ?? '', `${d.subtitle ?? ''} · ${d.colorLabel ?? ''}`, `/battle-box/${encodeURIComponent(d.id ?? '')}`, 'Battle Box', `${d.archetype ?? ''} ${d.era ?? ''}`));
-    return items; }, []);
-  const filteredSearchItems = useMemo(() => { const q = searchQuery.trim().toLowerCase(); if (!q) return searchItems.slice(0, 12); return searchItems.filter((i) => `${i.title} ${i.subtitle} ${i.href} ${i.keywords}`.toLowerCase().includes(q)).slice(0, 24); }, [searchItems, searchQuery]);
+     dynamicSearchItems.forEach((d) => add(d.id, d.title, d.subtitle, d.href, d.category, d.keywords));
+  return items; }, [dynamicSearchItems]); 
+   const  filteredSearchItems = useMemo(() => { const q = searchQuery.trim().toLowerCase(); if (!q) return searchItems.slice(0, 12); return searchItems.filter((i) => `${i.title} ${i.subtitle} ${i.href} ${i.keywords}`.toLowerCase().includes(q)).slice(0, 24); }, [searchItems, searchQuery]);
   // Pages migrated to the app-level shell still pass their old active prop; suppress those duplicates.
   if (_legacyActive !== undefined) return null;
 
