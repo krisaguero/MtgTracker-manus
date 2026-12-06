@@ -74,7 +74,7 @@ export type DeckGalleryDisplayMeta = {
 export async function loadDeckGallery(
   fetcher: typeof fetch = fetch
 ): Promise<DeckGalleryPayload> {
-  const response = await fetcher("/data/deck-gallery.json", {
+  const response = await fetcher("/data/deck-gallery.json?v=20261206", {
     cache: "no-store",
     headers: { Accept: "application/json" },
   });
