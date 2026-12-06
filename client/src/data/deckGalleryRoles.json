@@ -9,7 +9,7 @@
           "title": "Commander",
           "copies": 1,
           "rows": 1,
-          "description": "The commander leading the Borg Cube collective.",
+          "description": "Your Orzhov artifact commander that anchors the assimilation engine, untapping for repeated value and fueling token generation and aristocrat drain.",
           "cards": [
             {
               "name": "Borg Cube",
@@ -20,9 +20,9 @@
         {
           "id": "engines",
           "title": "Assimilation, Untap & Token Engines",
-          "copies": 24,
-          "rows": 24,
-          "description": "Assimilation payoffs, artifact untappers, and token generators.",
+          "copies": 22,
+          "rows": 22,
+          "description": "Unwinding Clock, Clock of Omens, and Drone/Token makers turn every opponent's turn into an assimilation cycle.",
           "cards": [
             {
               "name": "Captain Jean-Luc Picard",
@@ -30,10 +30,6 @@
             },
             {
               "name": "Locutus, the One Who Speaks",
-              "quantity": 1
-            },
-            {
-              "name": "Seven of Nine",
               "quantity": 1
             },
             {
@@ -73,7 +69,7 @@
               "quantity": 1
             },
             {
-              "name": "Data, New Life",
+              "name": "Tempered Steel",
               "quantity": 1
             },
             {
@@ -105,10 +101,6 @@
               "quantity": 1
             },
             {
-              "name": "Enterprise NX-01",
-              "quantity": 1
-            },
-            {
               "name": "Virtue of Loyalty // Ardenvale Fealty",
               "quantity": 1
             },
@@ -125,9 +117,9 @@
         {
           "id": "aristocrats",
           "title": "Aristocrat Drain & Sacrifice",
-          "copies": 7,
-          "rows": 7,
-          "description": "Sacrifice outlets and drain payoffs for tokens and artifacts.",
+          "copies": 11,
+          "rows": 11,
+          "description": "Marionette Master, Teysa Karlov, and Tombstone Stairwell convert artifact/token deaths into inevitable table-wide drain.",
           "cards": [
             {
               "name": "Marionette Master",
@@ -156,7 +148,11 @@
             {
               "name": "Blind Obedience",
               "quantity": 1
-            }
+            },
+            { "name": "Kambal, Profiteering Mayor", "quantity": 1 },
+            { "name": "Marionette Apprentice", "quantity": 1 },
+            { "name": "Mirkwood Bats", "quantity": 1 },
+            { "name": "Nadier's Nightblade", "quantity": 1 }
           ]
         },
         {
@@ -164,7 +160,7 @@
           "title": "Ramp & Mana Acceleration",
           "copies": 9,
           "rows": 9,
-          "description": "Mana rocks, cost reducers, and burst mana acceleration.",
+          "description": "Early rocks and Foundry Inspector deploy Borg Cube and key engines ahead of curve.",
           "cards": [
             {
               "name": "Foundry Inspector",
@@ -207,20 +203,12 @@
         {
           "id": "draw",
           "title": "Card Advantage & Tutors",
-          "copies": 13,
-          "rows": 13,
-          "description": "Card draw engines, tutors, and resource advantage.",
+          "copies": 11,
+          "rows": 11,
+          "description": "The One Ring, Skullclamp, Necropotence, and Smothering Tithe keep the Collective fueled.",
           "cards": [
             {
-              "name": "Dominion Supervisor",
-              "quantity": 1
-            },
-            {
-              "name": "Dominion Assault Force",
-              "quantity": 1
-            },
-            {
-              "name": "Dominion Saboteur",
+              "name": "Lotho, Corrupt Shirriff",
               "quantity": 1
             },
             {
@@ -270,7 +258,7 @@
           "title": "Removal, Interaction & Protection",
           "copies": 12,
           "rows": 12,
-          "description": "Targeted removal, board wipes, recursion, and board protection.",
+          "description": "Asymmetrical wipes (Split Up, Merciless Eviction) and Teferi's Protection strip opposing boards while preserving your artifact/aristocrat core.",
           "cards": [
             {
               "name": "Loran of the Third Path",
@@ -327,7 +315,7 @@
           "title": "Lands & Utility Fixing",
           "copies": 34,
           "rows": 19,
-          "description": "Color fixing, utility lands, artifact lands, and basics.",
+          "description": "Artifact lands, recursion (Buried Ruin), and utility fixing keep Orzhov pips and artifact synergies online.",
           "cards": [
             {
               "name": "Command Tower",
