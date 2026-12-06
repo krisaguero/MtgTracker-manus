@@ -1,6 +1,7 @@
-import React, { useState } from "react";
+import React, { useState, useEffect } from "react";
 import { ExternalLink } from "lucide-react";
 import { getPublicCardImageUri } from "@/lib/deckGalleryImageUris";
+import { getMarketCardImageUrls } from "@/lib/marketCardArtLookup";
 import type {
   DeckGalleryChildGuess,
   DeckGalleryHelm,
@@ -20,20 +21,47 @@ function CardArt({
   const imageUri = imageUriForName
     ? imageUriForName(name)
     : getPublicCardImageUri(name, "art_crop");
+const [liveUri, setLiveUri] = useState<string | undefined>(undefined);
+const [liveFailed, setLiveFailed] = useState(false);
+
+useEffect(() => {
+setFailed(false);
+setLiveUri(undefined);
+setLiveFailed(false);
+}, [name, imageUri]);
+
+useEffect(() => {
+if ((imageUri && !failed) || liveUri || liveFailed) return;
+let cancelled = false;
+void getMarketCardImageUrls(name).then((urls) => {
+if (cancelled) return;
+const next = urls?.normal ?? urls?.small;
+if (next) {
+setLiveUri(next);
+} else {
+setLiveFailed(true);
+}
+});
+return () => {
+cancelled = true;
+};
+}, [name, imageUri, failed, liveUri, liveFailed]);
+
+const activeUri = !failed && imageUri ? imageUri : !liveFailed ? liveUri : undefined;
   return (
     <div
       className={`relative overflow-hidden bg-gradient-to-br from-primary/20 via-muted to-amber-500/20 ${className}`}
       role="img"
       aria-label={`${name} card art`}
     >
-      {!failed && imageUri ? (
+      {activeUri ? (
         <img
-          src={imageUri}
+          src={activeUri}
           alt=""
           loading="lazy"
           decoding="async"
           className="h-full w-full object-cover"
-          onError={() => setFailed(true)}
+          onError={() => { if (!failed && imageUri) { setFailed(true); } else { setLiveFailed(true); } }}
         />
       ) : (
         <div className="flex h-full items-center justify-center p-3 text-center font-mono text-[10px] font-black uppercase tracking-wider text-muted-foreground">
