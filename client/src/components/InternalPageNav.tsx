@@ -126,7 +126,7 @@ function linkClass(active: boolean, compact = false) {
 
 /** Shared navigation used by every route. Legacy per-page instances are intentionally suppressed. */
 export function InternalPageNav({ active: _legacyActive }: { active?: string } = {}) {
-  const [location, setLocation] = useLocation();
+  const [location] = useLocation();
   const [openDesktopMenu, setOpenDesktopMenu] = useState<string | null>(null);
   const [openMobileMenu, setOpenMobileMenu] = useState(false);
   const [openMobileGroup, setOpenMobileGroup] = useState<string | null>(null);
@@ -172,8 +172,8 @@ export function InternalPageNav({ active: _legacyActive }: { active?: string } =
       if (seen.has(href)) return; seen.add(href); items.push({ id, title, subtitle, href, category, keywords }); };
     navigation.forEach((n) => n.type === 'link' ? add(`nav-${n.href}`, n.label, 'Page', n.href, 'Page')
       : n.sections.forEach((s) => s.links.forEach((l) => add(`nav-${l.href}`, l.label, `${n.label} · ${s.title}`, l.href, 'Page', n.label))));
-    journalArticles.forEach((a) => add(`blog-${a.slug}`, a.title, `${a.category} · ${a.dateLabel}`, `/blog/${a.slug}`, 'Blog', a.summary ?? ''));
-    retroBattleBox2026.forEach((d) => add(`deck-${d.id}`, d.name, `${d.subtitle} · ${d.colorLabel}`, `/battle-box/${encodeURIComponent(d.id)}`, 'Battle Box', `${d.archetype} ${d.era ?? ''}`));
+    (journalArticles as unknown as Array<Record<string, string | undefined>>).forEach((a) => add(`blog-${a.slug ?? ''}`, a.title ?? '', `${a.category ?? ''} · ${a.dateLabel ?? ''}`, `/blog/${a.slug ?? ''}`, 'Blog', a.summary ?? ''));
+    (retroBattleBox2026 as unknown as Array<Record<string, string | undefined>>).forEach((d) => add(`deck-${d.id ?? ''}`, d.name ?? '', `${d.subtitle ?? ''} · ${d.colorLabel ?? ''}`, `/battle-box/${encodeURIComponent(d.id ?? '')}`, 'Battle Box', `${d.archetype ?? ''} ${d.era ?? ''}`));
     return items; }, []);
   const filteredSearchItems = useMemo(() => { const q = searchQuery.trim().toLowerCase(); if (!q) return searchItems.slice(0, 12); return searchItems.filter((i) => `${i.title} ${i.subtitle} ${i.href} ${i.keywords}`.toLowerCase().includes(q)).slice(0, 24); }, [searchItems, searchQuery]);
   // Pages migrated to the app-level shell still pass their old active prop; suppress those duplicates.
