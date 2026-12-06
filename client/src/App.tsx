@@ -13,6 +13,7 @@ const Home = lazy(() => import('./pages/Home'));
 const SetDetail = lazy(() => import('./pages/SetDetail'));
 const CommanderDeck = lazy(() => import('./pages/CommanderDeck'));
 const PreconCatalog = lazy(() => import('@/pages/PreconCatalog'));
+const BorgCubeCommanderGuide = lazy(() => import('@/pages/BorgCubeCommanderGuide'));
 const CommanderLibrary = lazy(() => import('@/pages/CommanderLibrary'));
 const CommanderPreconLibrary = lazy(() => import('@/pages/CommanderPreconLibrary'));
 const PreconCommandCenter = lazy(() => import('@/pages/PreconCommandCenter'));
@@ -94,6 +95,7 @@ function Router() {
       <Switch>
         <Route path={'/'} component={Home} />
         <Route path={'/commander'} component={CommanderLibrary} />
+        <Route path="/commander/borg-cube" component={BorgCubeCommanderGuide} />
         <Route path={'/precons'} component={CommanderPreconLibrary} />
         <Route path={'/precon-studio'} component={PreconStudio} />
         <Route path={'/precon-command-center'} component={PreconCommandCenter} />
