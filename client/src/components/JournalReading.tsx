@@ -128,6 +128,7 @@ const features = {
     takeaways: ['Estrid gets a strict sub-$50 upgrade path with a $3.08 observed two-card package.', 'Calling All Angels stays on a wait-for-supply posture until Foundations is open.', 'Exact printing, shipping, and completed-sale checks remain required.'],
     action: 'Open the precon upgrade desk', target: '/precon-upgrades?deck=adaptive-enchantment',
   },
+  'borg-cube-22489-cards-zero-dollar-commander': { label: 'Commander upgrade · $0 inventory build', icon: Layers3, card: 'Portal to Phyrexia', href: '/deck-gallery/borg-cube-zero-dollar-collective', imageUrl: 'https://api.scryfall.com/cards/named?exact=Portal%20to%20Phyrexia&format=image&version=normal', takeaways: ['Assembles a 100-card Borg Cube Commander list for $0 out-of-pocket directly from a 22,489-card personal inventory.', 'Combines Unwinding Clock and Clock of Omens to untap key artifacts every turn and fuel a relentless assimilation loop.', 'Uses an 8-card swap rule to pivot cleanly between Bracket 2.0 casual pods and Bracket 4.0 high-power tables.'], action: 'Open 100-Card Borg Cube Deck', target: '/deck-gallery/borg-cube-zero-dollar-collective' }, 
   'fallout-wasteland-battle-box-precon-swerve-2026-11-12': {
     label: 'Fallout Battle Box swerve', icon: Layers3, card: 'The Master, Transcendent',
     href: '/pip', imageUrl: 'https://api.scryfall.com/cards/named?exact=The%20Master%2C%20Transcendent&format=image&version=normal',
@@ -167,6 +168,7 @@ export function journalCardImage(slug: string) {
 }
 
 const editorialSpotlights: Record<string, { heading: string; description: string; cards: { name: string; label: string; reason: string }[] }> = {
+    'borg-cube-22489-cards-zero-dollar-commander': { heading: 'Core Collective Engines & Aristocrat Anchors', description: 'Key artifacts, untap engines, and drain finishers mined from 22,489 owned cards.', cards: [{ name: 'Portal to Phyrexia', label: 'Collective assimilation', reason: 'Forces each opponent to sacrifice three creatures on entry and reanimates threats from any graveyard every upkeep.' }, { name: 'Unwinding Clock', label: 'Four-turn untap engine', reason: "Untaps all your artifacts during every opponent's untap step to multiply mana rocks, draw engines, and tap activations." }, { name: 'Clock of Omens', label: 'Artifact untap loop', reason: 'Taps two untapped artifacts—including tokens or mana rocks—to untap key engines like The One Ring or Portal lines.' }, { name: 'The One Ring', label: 'Protection & card velocity', reason: 'Buys a full turn cycle of protection and turns every Unwinding Clock or Clock of Omens untap into exponential card draw.' }, { name: 'Marionette Master', label: 'Artifact drain finisher', reason: 'Converts every sacrificed Treasure, Clue, or artifact creature into direct life loss scaled by its Fabricate power.' }, { name: 'Teysa Karlov', label: 'Death-trigger doubler', reason: 'Doubles Marionette Master, Tombstone Stairwell, and aristocrat death triggers to close out the table twice as fast.' }, { name: 'Tombstone Stairwell', label: 'Upkeep token storm', reason: 'Floods every upkeep with haste Tombspawn that die at end of turn, feeding massive aristocrat and Teysa drain loops.' }, { name: "Teferi's Protection", label: 'Phase-out insurance', reason: 'Shields your life total and board state through asymmetrical wipes or lethal crackbacks while preserving your setup.' }] },
   'commanders-100-percent-worth-building-around': {
     heading: 'Commanders from the Commander’s Quarters feature',
     description: 'Representative current printings for the seven build-around chapters. Images identify the cards; they are not ownership or edition claims.',
@@ -444,6 +446,7 @@ export function ReadingMeta({ body }: { body: string }) {
 }
 
 const relatedReadingCards: Record<string, string> = {
+  'borg-cube-22489-cards-zero-dollar-commander': 'Portal to Phyrexia',
   'remote-play-shuffle-tests': 'The Wise Mothman',
   'brawlternative-shelf-roundup': 'The Wise Mothman',
   'battle-box-october-17-recap': 'Goblin Rabblemaster',
