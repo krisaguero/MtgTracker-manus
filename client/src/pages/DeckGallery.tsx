@@ -189,7 +189,7 @@ function PageIntro({
             label="Vintage-tagged lists shown as oversized Commander"
           />
         </div>
-        <SourceBoundary mode={mode} />
+        
       </header>
     );
   }
@@ -216,7 +216,7 @@ function PageIntro({
           />
           <Stat value={ownerCount} label="Kris archive entries overall" />
         </div>
-        <SourceBoundary mode={mode} />
+        
       </header>
     );
   }
@@ -224,15 +224,13 @@ function PageIntro({
   return (
     <header className="mx-auto max-w-5xl border-b-2 border-border pb-6">
       <p className="font-mono text-xs font-black uppercase tracking-[0.2em] text-primary">
-        Public deck shelf · exact source rows
+        Deck Archive
       </p>
       <h1 className="mt-3 text-4xl font-black tracking-tight sm:text-5xl">
         Deck Gallery
       </h1>
       <p className="mt-4 max-w-3xl text-sm leading-7 text-muted-foreground">
-        A searchable home for the deck lists in Kris’s Deckbox archive,
-        including oddball brews and a clearly credited Robert showcase. Original
-        source rows remain separate from editorial reading.
+        Browse Commander, Brawl, Battle Box, and archive decklists with full visual card views.
       </p>
       <div className="mt-5 grid gap-3 sm:grid-cols-2 xl:grid-cols-4">
         <Stat value={entries.length} label="proposed list entries" />
@@ -243,7 +241,7 @@ function PageIntro({
           label="Vintage-tagged lists shown as oversized Commander"
         />
       </div>
-      <SourceBoundary mode={mode} />
+      
     </header>
   );
 }
@@ -547,7 +545,7 @@ function DeckGalleryPage({ mode }: { mode: GalleryMode }) {
         return false;
       if (!query) return true;
       return [
-        entry.title,
+        entry.id, entry.title,
         entry.creditLine,
         entry.savedFormat ?? "",
         meta.formatLabel,
@@ -560,6 +558,15 @@ function DeckGalleryPage({ mode }: { mode: GalleryMode }) {
         .join(" ")
         .toLowerCase()
         .includes(query);
+    }).sort((a, b) => {
+      if (statusFilter !== "all") return 0;
+      const rank = (e: (typeof baseEntries)[number]) => {
+        if (e.id === "borg-cube-zero-dollar-collective") return 0;
+        const text = `${e.id} ${e.title}`.toLowerCase();
+        if (text.includes("star-trek") || text.includes("star trek") || text.includes("zero-cut") || text.includes("zero cut")) return 1;
+        return 2;
+      };
+      return rank(a) - rank(b);
     });
   }, [baseEntries, search, statusFilter]);
 
@@ -678,6 +685,14 @@ function DeckGalleryPage({ mode }: { mode: GalleryMode }) {
         collection ownership matches, or collection-derived recommendations are
         included.
       </footer>
+      <div className="mx-auto max-w-5xl">
+        <details className="mt-8 border border-border bg-card p-4">
+          <summary className="cursor-pointer font-mono text-xs font-bold uppercase tracking-wider text-muted-foreground">
+            Archive &amp; source notes
+          </summary>
+          <SourceBoundary mode={mode} />
+        </details>
+      </div>
     </main>
   );
 }
