@@ -73,6 +73,7 @@ const navigation: SiteItem[] = [
         title: 'Deck Libraries',
         links: [
           { href: '/commander', label: 'Commander Archive' },
+          { href: '/commander/borg-cube', label: 'Borg Cube Commander Dossier' },
           { href: '/deck-gallery', label: 'Deck Gallery' },
           { href: '/deck-matrix', label: 'Deck Matrix' },
         ],
