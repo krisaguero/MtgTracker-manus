@@ -303,20 +303,8 @@ export function DupeDecks() {
             <ArrowLeft className="h-4 w-4" /> Back to Recent Sets
           </Link>
           <div className="flex items-center gap-3">
-            <Link
-              href="/market-report"
-              className="border border-border bg-card px-3 py-1.5 font-mono text-xs font-bold uppercase tracking-wider text-muted-foreground hover:border-primary hover:text-primary"
-            >
-              Market Report
-            </Link>
-            <Link
-              href="/movers"
-              className="border border-border bg-card px-3 py-1.5 font-mono text-xs font-bold uppercase tracking-wider text-muted-foreground hover:border-primary hover:text-primary"
-            >
-              Daily Movers
-            </Link>
-            <Link
-              href="/duel-battle-box"
+                      <Link
+                        href="/duel-battle-box"
               className="border border-primary bg-primary/10 px-3 py-1.5 font-mono text-xs font-bold uppercase tracking-wider text-primary hover:bg-primary hover:text-primary-foreground"
             >
               Four-Deck Battle Box
@@ -336,8 +324,7 @@ export function DupeDecks() {
           <p className="mt-3 text-base text-muted-foreground sm:text-lg leading-relaxed">
             Import a card pool or local inventory to build casual 60-card 1v1
             theme decks, compare owned copies, plan a sideboard, and save
-            reusable theme presets. Optional AI-generated lists should be
-            checked before play.
+            reusable theme presets.
           </p>
         </div>
 
@@ -351,8 +338,6 @@ export function DupeDecks() {
               <h2 className="mt-2 text-xl font-bold">Configure Groq API Key</h2>
               <p className="mt-1 text-sm text-muted-foreground">
                 Bring your own Groq API key for optional custom deck ideas.
-                Ordinary deck building and inventory matching stay local and do
-                not need AI.
               </p>
               <input
                 type="password"
@@ -362,10 +347,6 @@ export function DupeDecks() {
                 aria-label="Groq API Key"
                 className="mt-4 w-full border border-border bg-background p-3 font-mono text-xs text-foreground outline-none focus:border-primary focus:ring-2 focus:ring-primary/30"
               />
-              <p className="mt-1.5 font-mono text-[10px] text-muted-foreground">
-                Held in memory only and cleared after each AI request; it is not
-                sent to the app server.
-              </p>
 
               <label className="mt-4 flex cursor-pointer items-start gap-2 border border-border bg-background p-3 text-xs leading-5">
                 <input
@@ -378,12 +359,7 @@ export function DupeDecks() {
                   className="mt-0.5 h-4 w-4 accent-primary"
                 />
                 <span>
-                  <strong>Allow an AI request in this tab.</strong> Nothing is
-                  sent until this is checked and you click Generate. The prompt,
-                  recipe choices, and inventory card count go directly from this
-                  browser to Groq; card names, the collection file, and
-                  ownership records are not included. Your key is sent only to
-                  Groq as the request credential.
+                  <strong>Allow an AI request in this tab.</strong>
                 </span>
               </label>
 
@@ -490,7 +466,7 @@ export function DupeDecks() {
                     <Wand2 className="h-4 w-4" />
                   )}
                   {isGenerating
-                    ? "Generating via Groq AI..."
+                    ? "Generating via ..."
                     : aiOptIn
                       ? "Generate Custom AI Deck"
                       : "AI off · opt in to generate"}
@@ -784,6 +760,7 @@ export function DupeDecks() {
             </div>
           </div>
         </div>
+      <details className="mt-6 border border-border bg-card p-4"><summary className="cursor-pointer font-mono text-xs font-bold uppercase tracking-wider text-muted-foreground">AI &amp; privacy notes</summary><div className="mt-3 space-y-2 text-xs leading-5 text-muted-foreground"><p>Nothing is sent until you check &ldquo;Allow an AI request in this tab&rdquo; and click Generate. The prompt, recipe choices, and inventory card count go directly from this browser to Groq; card names, the collection file, and ownership records are not included.</p><p>Your Groq API key is held in memory only, sent only to Groq as the request credential, and cleared after each AI request; it is not sent to the app server.</p></div></details>
       </main>
     </div>
   );
