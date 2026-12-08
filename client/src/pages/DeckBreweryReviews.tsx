@@ -292,38 +292,6 @@ export function DeckBreweryReviewIndexView({
             Open the 60-card child <ArrowRight className="h-4 w-4" />
           </Link>
         </section>
-        <section
-          className="grid gap-3 border-2 border-primary/30 bg-primary/[0.035] p-4 md:grid-cols-3"
-          aria-label="Proposal handling notes"
-        >
-          <div className="flex gap-3">
-            <ShieldCheck className="mt-0.5 h-5 w-5 shrink-0 text-primary" />
-            <p className="text-xs leading-5 text-muted-foreground">
-              <strong className="text-foreground">
-                Original lists stay unchanged.
-              </strong>{" "}
-              These are separate proposal children, not source-list edits.
-            </p>
-          </div>
-          <div className="flex gap-3">
-            <CircleAlert className="mt-0.5 h-5 w-5 shrink-0 text-amber-700 dark:text-amber-300" />
-            <p className="text-xs leading-5 text-muted-foreground">
-              <strong className="text-foreground">
-                Not final or legally certified.
-              </strong>{" "}
-              Count balance is not a complete legality check, and none of these
-              proposals has been playtested.
-            </p>
-          </div>
-          <div className="flex gap-3">
-            <BookOpen className="mt-0.5 h-5 w-5 shrink-0 text-primary" />
-            <p className="text-xs leading-5 text-muted-foreground">
-              <strong className="text-foreground">No sign-in required.</strong>{" "}
-              Suggestions are not ownership-matched; nothing is marked as owned.
-              Saved format tags are context, not proof of intended format.
-            </p>
-          </div>
-        </section>
 
         <section
           className="border border-border bg-card p-4 sm:p-5"
@@ -478,7 +446,7 @@ export function DeckBreweryReviewIndexView({
             No reviews match those filters.
           </p>
         )}
-      </main>
+      <details className="mt-8 border border-border bg-card p-4"><summary className="cursor-pointer font-mono text-xs font-bold uppercase tracking-wider text-muted-foreground">Archive &amp; review notes</summary><div className="mt-4 grid gap-3 md:grid-cols-3"><div className="flex gap-3"><ShieldCheck className="mt-0.5 h-5 w-5 shrink-0 text-primary" /><p className="text-xs leading-5 text-muted-foreground"><strong className="text-foreground">Original lists stay unchanged.</strong> These are separate proposal children, not source-list edits.</p></div><div className="flex gap-3"><CircleAlert className="mt-0.5 h-5 w-5 shrink-0 text-amber-700 dark:text-amber-300" /><p className="text-xs leading-5 text-muted-foreground"><strong className="text-foreground">Not final or legally certified.</strong> Count balance is not a complete legality check, and none of these proposals has been playtested.</p></div><div className="flex gap-3"><BookOpen className="mt-0.5 h-5 w-5 shrink-0 text-primary" /><p className="text-xs leading-5 text-muted-foreground"><strong className="text-foreground">No sign-in required.</strong> Suggestions are not ownership-matched; nothing is marked as owned. Saved format tags are context, not proof of intended format.</p></div></div></details></main>
     </div>
   );
 }
@@ -875,7 +843,7 @@ export function DeckBreweryReviewDetailView({
             Deck Gallery <ArrowRight className="h-4 w-4" />
           </Link>
         </div>
-      </main>
+      <details className="mt-8 border border-border bg-card p-4"><summary className="cursor-pointer font-mono text-xs font-bold uppercase tracking-wider text-muted-foreground">Archive &amp; review notes</summary><div className="mt-4 grid gap-3 md:grid-cols-3"><div className="flex gap-3"><ShieldCheck className="mt-0.5 h-5 w-5 shrink-0 text-primary" /><p className="text-xs leading-5 text-muted-foreground"><strong className="text-foreground">Original lists stay unchanged.</strong> These are separate proposal children, not source-list edits.</p></div><div className="flex gap-3"><CircleAlert className="mt-0.5 h-5 w-5 shrink-0 text-amber-700 dark:text-amber-300" /><p className="text-xs leading-5 text-muted-foreground"><strong className="text-foreground">Not final or legally certified.</strong> Count balance is not a complete legality check, and none of these proposals has been playtested.</p></div><div className="flex gap-3"><BookOpen className="mt-0.5 h-5 w-5 shrink-0 text-primary" /><p className="text-xs leading-5 text-muted-foreground"><strong className="text-foreground">No sign-in required.</strong> Suggestions are not ownership-matched; nothing is marked as owned. Saved format tags are context, not proof of intended format.</p></div></div></details></main>
     </div>
   );
 }
