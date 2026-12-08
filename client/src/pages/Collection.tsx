@@ -70,7 +70,7 @@ export default function Collection() {
           <Link href="/collection/sets" className="border border-border bg-card px-3 py-2 transition-colors hover:border-primary hover:text-primary">All release checklists</Link>
         </div>
 
-        <LocalDataControls onWorkspaceChanged={() => setCollectionVersion((value) => value + 1)} />
+     {/*    <LocalDataControls onWorkspaceChanged={() => setCollectionVersion((value) => value + 1)} /> */}
 
         {isHydrating ? (
           <CollectionWorkspaceSkeleton />
@@ -101,7 +101,11 @@ export default function Collection() {
           onClose={() => setIsManaBoxOpen(false)}
           onCollectionUpdated={() => setCollectionVersion((value) => value + 1)}
         />
-      </main>
+      <details className="mt-8 border border-border bg-card p-4">
+        <summary className="cursor-pointer font-mono text-xs font-bold uppercase tracking-wider text-muted-foreground">Data, privacy &amp; backup notes</summary>
+     {/* <{/*/{/*  */} <LocalDataControls onWorkspaceChanged={() => setCollectionVersion((value) => value + 1)} />
+           </details>
+     {/*  </   main> */} </main>
 
       <footer className="border-t border-border bg-muted/30 py-8">
         <div className="container text-center text-sm text-muted-foreground">
