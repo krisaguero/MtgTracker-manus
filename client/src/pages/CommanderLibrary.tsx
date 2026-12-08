@@ -120,8 +120,8 @@ export default function CommanderLibrary() {
               <span className="border border-primary/30 bg-primary/5 px-3 py-2 text-primary">2022 → now</span>
             </div>
           </div>
-          <div className="mt-4 grid gap-4 lg:grid-cols-[minmax(0,1fr)_300px] lg:items-center">
-            <div className="border-l-4 border-primary pl-4 sm:pl-5">
+         <div className="mt-4">
+           <div className="border-l-4 border-primary pl-4 sm:pl-5">
               <p className="text-xs font-bold uppercase tracking-[0.24em] text-primary">Commander archive / live Scryfall index</p>
               <h1 className="mt-2 text-3xl font-bold tracking-[-0.04em] sm:text-5xl">The Commander shelf, tracked over time.</h1>
               <p className="mt-2 max-w-4xl text-sm leading-relaxed text-muted-foreground sm:text-base">A chronological library of Commander releases from 2022 forward. Filter by release year, product family, live product records, or local decklist coverage without losing the art that makes each shelf distinct.</p>
@@ -131,7 +131,6 @@ export default function CommanderLibrary() {
                 <Link href="/deck-brewery/matchups" className="inline-flex min-h-10 items-center gap-2 border border-border bg-card px-3 py-2 text-xs font-bold hover:border-primary">Showdowns <ArrowRight className="h-4 w-4" /></Link>
               </nav>
             </div>
-            <div className="border-t border-border pt-3 text-xs leading-relaxed text-muted-foreground lg:border-l lg:border-t-0 lg:pl-5 lg:pt-0"><strong className="text-foreground">Archive rule.</strong> The release index comes from Scryfall; local decklists are labeled separately so imported collection matching never implies unsupported coverage.</div>
           </div>
         </div>
       </header>
@@ -194,7 +193,7 @@ export default function CommanderLibrary() {
               {filteredSets.length === 0 ? <div className="border-2 border-dashed border-border p-12 text-center text-sm text-muted-foreground">No Commander releases match those filters. Color identity only includes products with a verified Scryfall color-identity value; try another color or clear your filters. <button type="button" onClick={() => { setQuery(''); setFamily('all'); setCoverage('all'); setYear('all'); setColorFilter('all'); }} className="font-semibold text-primary hover:underline">Clear the archive filters.</button></div> : <div className="relative space-y-8 pl-7 before:absolute before:bottom-0 before:left-2 before:top-0 before:w-0.5 before:bg-primary/25 lg:space-y-10 lg:pl-0">{filteredSets.map((set, index) => <div key={set.id} className="relative grid gap-4 lg:grid-cols-[170px_minmax(0,1fr)] lg:gap-8"><div className="relative lg:pt-7"><span className="absolute -left-[31px] top-7 h-4 w-4 border-2 border-background bg-primary lg:left-auto lg:right-[-25px]" /><p className="text-xs font-black uppercase tracking-[0.18em] text-primary">{formatDate(set.released_at)}</p><p className="mt-1 font-mono text-sm font-bold text-foreground">{set.code.toUpperCase()}</p><p className="mt-2 text-xs leading-relaxed text-muted-foreground">{set.card_count ? `${set.card_count} indexed cards` : 'Local decklist coverage'}</p></div><div className={index % 2 === 0 ? 'lg:translate-x-0' : 'lg:translate-x-8'}><CommanderArchiveCard set={set} deckEntries={(commanderDeckIndex ?? []).filter((deck) => deck.set_code.toLowerCase() === set.code.toLowerCase())} hasLocalDecklist={localSetCodes.has(set.code.toLowerCase())} onOpen={() => navigate(`/${set.parent_set_code || set.code}`)} /></div></div>)}</div>}
             </section>
           </>
-        )}
+        )}<details className="mt-8 border border-border bg-card p-4"><summary className="cursor-pointer font-mono text-xs font-bold uppercase tracking-wider text-muted-foreground">Archive &amp; source notes</summary><p className="mt-3 text-xs leading-relaxed text-muted-foreground"><strong className="text-foreground">Archive rule.</strong> The release index comes from Scryfall; local decklists are labeled separately so imported collection matching never implies unsupported coverage.</p></details>
       </main>
 
       <footer className="mt-12 border-t border-border bg-muted/30 py-8"><div className="w-full px-4 text-center text-sm text-muted-foreground sm:px-6 lg:px-8 2xl:px-12"><p>Archive metadata and product discovery powered by <a href="https://scryfall.com" target="_blank" rel="noopener noreferrer" className="font-semibold text-primary hover:underline">Scryfall</a>. Magic: The Gathering is © Wizards of the Coast.</p></div></footer>
