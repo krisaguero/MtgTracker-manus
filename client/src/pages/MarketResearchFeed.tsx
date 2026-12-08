@@ -16,7 +16,6 @@ import { MarketCardPreview } from "@/components/MarketCardPreview";
 import { VerifiedHistoricalEvidence } from "@/components/VerifiedHistoricalEvidence";
 import { MarketMetaWatchDashboard } from "@/components/MarketMetaWatchDashboard";
 import { MarketWatchTerminal } from "@/components/MarketWatchTerminal";
-import { StarTrekMarketPanel } from "@/components/StarTrekMarketPanel";
 import { PreconMarketSignalModule } from "@/components/PreconMarketSignalModule";
 import { TabletopPaperSpotlightTeaser } from "./TabletopPaperSpotlight";
 
@@ -589,7 +588,7 @@ export default function MarketResearchFeed() {
             </Link>
           </div>
         </section>
-        <StarTrekMarketPanel />
+        <section className="border border-border bg-card p-4 sm:p-5 flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between"><div><p className="font-mono text-[10px] font-black uppercase tracking-widest text-primary">Live Market Movers</p><p className="mt-1 text-sm text-muted-foreground">Track live market movers, Star Trek release-watch signals, and price swings on the dedicated Movers page.</p></div><Link href="/movers" className="inline-flex items-center justify-center border border-primary/60 bg-primary/5 px-3 py-2 font-mono text-[10px] font-black uppercase tracking-widest text-primary hover:bg-primary/10 shrink-0">Open Live Movers →</Link></section>
         <PreconMarketSignalModule />
         <details className="border border-border bg-card">
           <summary className="cursor-pointer px-4 py-3 font-mono text-xs font-black uppercase tracking-wider">
