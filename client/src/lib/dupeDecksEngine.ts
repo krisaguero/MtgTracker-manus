@@ -392,12 +392,7 @@ export function generateDupeDeck(
     ];
   }
 
-  let total = rawList.reduce((sum, item) => sum + item.quantity, 0);
-  if (total < 60 && rawList.length > 0) {
-    rawList[0].quantity += 60 - total;
-  } else if (total > 60) {
-    rawList[rawList.length - 1].quantity -= total - 60;
-  }
+   const BASIC_LANDS = new Set(["plains", "island", "swamp", "mountain", "forest", "wastes", "snow-covered plains", "snow-covered island", "snow-covered swamp", "snow-covered mountain", "snow-covered forest"]); for (const item of rawList) { if (!BASIC_LANDS.has(item.name.toLowerCase())) { item.quantity = Math.min(item.quantity, 4); } } let total = rawList.reduce((sum, item) => sum + item.quantity, 0); if (total < 60 && rawList.length > 0) { const basicLand = rawList.find((item) => BASIC_LANDS.has(item.name.toLowerCase())); if (basicLand) { basicLand.quantity += 60 - total; } else { rawList.push({ name: "Forest", quantity: 60 - total, type: "Land" }); } } else if (total > 60) { let excess = total - 60; for (let i = rawList.length - 1; i >= 0 && excess > 0; i--) { const take = Math.min(rawList[i].quantity - 1, excess); if (take > 0) { rawList[i].quantity -= take; excess -= take; } } }
 
   let coveredCount = 0;
   const cards: DupeDeckCard[] = rawList.map(item => {
