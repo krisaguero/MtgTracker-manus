@@ -7,7 +7,7 @@ import {
 } from "lucide-react";
 import { Link } from "wouter";
 import products from "@/../../data/releases/preorder-products.json";
-import { InternalPageNav } from "@/components/InternalPageNav";
+
 
 type Product = (typeof products.products)[number];
 const formatDate = (value: string) =>
@@ -117,7 +117,7 @@ export default function Q4ReleaseRisk() {
   ).length;
   return (
     <div className="min-h-screen bg-background text-foreground">
-      <InternalPageNav />
+      
       <header className="border-b-2 border-border bg-card">
         <div className="mx-auto max-w-7xl px-4 py-8 sm:px-8">
           <p className="font-mono text-xs font-black uppercase tracking-[0.2em] text-primary">
