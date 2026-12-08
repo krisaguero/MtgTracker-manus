@@ -103,9 +103,9 @@ export default function Collection() {
         />
       <details className="mt-8 border border-border bg-card p-4">
         <summary className="cursor-pointer font-mono text-xs font-bold uppercase tracking-wider text-muted-foreground">Data, privacy &amp; backup notes</summary>
-     {/* <{/*/{/*  */} <LocalDataControls onWorkspaceChanged={() => setCollectionVersion((value) => value + 1)} />
+               <LocalDataControls onWorkspaceChanged={() => setCollectionVersion((value) => value + 1)} />
            </details>
-     {/*  </   main> */} </main>
+      </main>
 
       <footer className="border-t border-border bg-muted/30 py-8">
         <div className="container text-center text-sm text-muted-foreground">
