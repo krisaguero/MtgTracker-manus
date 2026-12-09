@@ -40,11 +40,34 @@ export default function BrawlBox() {
         <p className="mt-2 max-w-4xl text-sm leading-6 text-muted-foreground">Brawlternatives holds personal, precon-themed and custom non-precon Commander-preview experiments as an alternative to official Brawl. The Retro Battle Box is still the separate, shared non-Commander duel set. Use the Battle Box’s local inventory queue for its public lists; this page does not publish scan-derived ownership or proxy flags.</p>
         <div className="mt-4 flex flex-wrap gap-3"><Link href="/battle-box" className="inline-flex min-h-11 items-center gap-2 border-2 border-border px-4 py-2 font-mono text-xs font-black uppercase hover:border-primary">Retro Battle Box <ArrowRight className="h-4 w-4" /></Link><Link href="/battle-box-proxy-print" className="inline-flex min-h-11 items-center gap-2 border-2 border-border px-4 py-2 font-mono text-xs font-black uppercase hover:border-primary">Proxy-print how-to <ArrowRight className="h-4 w-4" /></Link></div>
       </section>
-      <details className="mt-8 border border-border bg-card p-4"><summary className="cursor-pointer font-mono text-xs font-black uppercase tracking-widest text-muted-foreground">Notes &amp; format disclaimers</summary>      <div className="mt-6 grid gap-3 md:grid-cols>-3">
-          <div className="flex gap-3 border border-primary/40 bg-primary/5 p-4"><ShieldCheck className="mt-0.5 h-5 w-5 shrink-0 text-primary" /><div><h2 className="font-mono text-xs font-black uppercase tracking-widest">Personal data omitted</h2><p className="mt-1 text-xs leading-5 text-muted-foreground">The source’s Owned counts and proxy annotations are not part of this shared list. Treat any collection or proxy planning as local and provisional while scans are incomplete.</p></div></div>
-          <div className="flex gap-3 border border-amber-600/50 bg-amber-500/5 p-4"><CircleAlert className="mt-0.5 h-5 w-5 shrink-0 text-amber-700 dark:text-amber-400" /><div><h2 className="font-mono text-xs font-black uppercase tracking-widest">Not official Brawl</h2><p className="mt-1 text-xs leading-5 text-muted-foreground">The commanders’ Scryfall format statuses are shown with each entry. Brawlternatives are custom Commander-preview builds—not official Brawl lists or regulation 100-card Commander decks. Marchesa is a non-precon build.</p></div></div>
-          <div className="border border-border bg-card p-4"><h2 className="font-mono text-xs font-black uppercase tracking-widest">Separate from Retro Battle Box</h2><p className="mt-1 text-xs leading-5 text-muted-foreground">The Retro Battle Box remains its own shared set of non-Commander 60-card duel decks.</p><Link href="/battle-box" className="mt-2 inline-flex items-center gap-1 font-mono text-[10px] font-black uppercase tracking-wider text-primary underline">Open Retro Battle Box <ArrowRight className="h-3.5 w-3.5" /></Link></div>
-        </div</details>
+      <details className="mt-8 border border-border bg-card p-4">
+        <summary className="cursor-pointer font-mono text-xs font-black uppercase tracking-widest text-muted-foreground">
+          Notes &amp; format disclaimers
+        </summary>
+        <div className="mt-6 grid gap-3 md:grid-cols-3">
+          <div className="flex gap-3 border border-primary/40 bg-primary/5 p-4">
+            <ShieldCheck className="mt-0.5 h-5 w-5 shrink-0 text-primary" />
+            <div>
+              <h2 className="font-mono text-xs font-black uppercase tracking-widest">Personal data omitted</h2>
+              <p className="mt-1 text-xs leading-5 text-muted-foreground">Owned counts and proxy annotations are omitted from this shared list.</p>
+            </div>
+          </div>
+          <div className="flex gap-3 border border-amber-600/50 bg-amber-500/5 p-4">
+            <CircleAlert className="mt-0.5 h-5 w-5 shrink-0 text-amber-700 dark:text-amber-400" />
+            <div>
+              <h2 className="font-mono text-xs font-black uppercase tracking-widest">Not official Brawl</h2>
+              <p className="mt-1 text-xs leading-5 text-muted-foreground">Brawlternatives are custom Commander-preview builds—not official Magic Brawl lists or 100-card Commander decks.</p>
+            </div>
+          </div>
+          <div className="border border-border bg-card p-4">
+            <h2 className="font-mono text-xs font-black uppercase tracking-widest">Separate from Retro Battle Box</h2>
+            <p className="mt-1 text-xs leading-5 text-muted-foreground">The Retro Battle Box remains its own shared set of non-Commander 60-card duel decks.</p>
+            <Link href="/battle-box" className="mt-2 inline-flex items-center gap-1 font-mono text-[10px] font-black uppercase tracking-wider text-primary underline">
+              Open Retro Battle Box <ArrowRight className="h-3.5 w-3.5" />
+            </Link>
+          </div>
+        </div>
+      </details>
     </main>
   </div>;
 }
