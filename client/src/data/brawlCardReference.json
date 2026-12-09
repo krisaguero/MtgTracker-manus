@@ -11,9 +11,7 @@
     "artist": "Volkan Baǵa",
     "oracleText": "First strike\nWhenever a creature dealt damage by this creature this turn dies, you gain life equal to that creature's toughness.",
     "typeLine": "Creature — Zombie",
-    "colorIdentity": [
-      "B"
-    ]
+    "colorIdentity": ["B"]
   },
   "Abzan Falconer": {
     "name": "Abzan Falconer",
@@ -27,9 +25,7 @@
     "artist": "Steven Belledin",
     "oracleText": "Outlast {W} ({W}, {T}: Put a +1/+1 counter on this creature. Outlast only as a sorcery.)\nEach creature you control with a +1/+1 counter on it has flying.",
     "typeLine": "Creature — Human Soldier",
-    "colorIdentity": [
-      "W"
-    ]
+    "colorIdentity": ["W"]
   },
   "Aether Inspector": {
     "name": "Aether Inspector",
@@ -43,9 +39,7 @@
     "artist": "Sidharth Chaturvedi",
     "oracleText": "Vigilance\nWhen this creature enters, you get {E}{E} (two energy counters).\nWhenever this creature attacks, you may pay {E}{E}. If you do, create a 1/1 colorless Servo artifact creature token.",
     "typeLine": "Creature — Dwarf Artificer",
-    "colorIdentity": [
-      "W"
-    ]
+    "colorIdentity": ["W"]
   },
   "Aether Swooper": {
     "name": "Aether Swooper",
@@ -59,9 +53,7 @@
     "artist": "James Ryman",
     "oracleText": "Flying\nWhen this creature enters, you get {E}{E} (two energy counters).\nWhenever this creature attacks, you may pay {E}{E}. If you do, create a 1/1 colorless Servo artifact creature token.",
     "typeLine": "Creature — Vedalken Artificer",
-    "colorIdentity": [
-      "U"
-    ]
+    "colorIdentity": ["U"]
   },
   "Aether Theorist": {
     "name": "Aether Theorist",
@@ -75,9 +67,7 @@
     "artist": "Lucas Graciano",
     "oracleText": "When this creature enters, you get {E}{E}{E} (three energy counters).\n{T}, Pay {E}: Scry 1. (Look at the top card of your library. You may put that card on the bottom.)",
     "typeLine": "Creature — Vedalken Rogue",
-    "colorIdentity": [
-      "U"
-    ]
+    "colorIdentity": ["U"]
   },
   "Aethersquall Ancient": {
     "name": "Aethersquall Ancient",
@@ -91,9 +81,7 @@
     "artist": "Sam Burley",
     "oracleText": "Flying\nAt the beginning of your upkeep, you get {E}{E}{E} (three energy counters).\nPay eight {E}: Return all other creatures to their owners' hands. Activate only as a sorcery.",
     "typeLine": "Creature — Leviathan",
-    "colorIdentity": [
-      "U"
-    ]
+    "colorIdentity": ["U"]
   },
   "Aetherstorm Roc": {
     "name": "Aetherstorm Roc",
@@ -107,9 +95,7 @@
     "artist": "Scott Murphy",
     "oracleText": "Flying\nWhenever this creature or another creature you control enters, you get {E} (an energy counter).\nWhenever this creature attacks, you may pay {E}{E}. If you do, put a +1/+1 counter on it and tap up to one target creature defending player controls.",
     "typeLine": "Creature — Bird",
-    "colorIdentity": [
-      "W"
-    ]
+    "colorIdentity": ["W"]
   },
   "Aethertide Whale": {
     "name": "Aethertide Whale",
@@ -123,9 +109,7 @@
     "artist": "Steven Belledin",
     "oracleText": "Flying\nWhen this creature enters, you get six {E} (energy counters).\nPay {E}{E}{E}{E}: Return this creature to its owner's hand.",
     "typeLine": "Creature — Whale",
-    "colorIdentity": [
-      "U"
-    ]
+    "colorIdentity": ["U"]
   },
   "Aetherworks Marvel": {
     "name": "Aetherworks Marvel",
@@ -153,10 +137,7 @@
     "artist": "Wisnu Tan",
     "oracleText": "Trample\nAgent Frank Horrigan has indestructible as long as it attacked this turn.\nWhenever Agent Frank Horrigan enters or attacks, proliferate twice. (To proliferate, choose any number of permanents and/or players, then give each another counter of each kind already there.)",
     "typeLine": "Legendary Creature — Mutant Warrior",
-    "colorIdentity": [
-      "B",
-      "G"
-    ]
+    "colorIdentity": ["B", "G"]
   },
   "Ajani's Welcome": {
     "name": "Ajani's Welcome",
@@ -170,9 +151,7 @@
     "artist": "Eric Deschamps",
     "oracleText": "Whenever a creature you control enters, you gain 1 life.",
     "typeLine": "Enchantment",
-    "colorIdentity": [
-      "W"
-    ]
+    "colorIdentity": ["W"]
   },
   "Alpha Deathclaw": {
     "name": "Alpha Deathclaw",
@@ -186,10 +165,7 @@
     "artist": "Daarken",
     "oracleText": "Menace, trample\nWhen this creature enters or becomes monstrous, destroy target permanent.\n{5}{B}{G}: Monstrosity 4. (If this creature isn't monstrous, put four +1/+1 counters on it and it becomes monstrous.)",
     "typeLine": "Creature — Lizard Mutant",
-    "colorIdentity": [
-      "B",
-      "G"
-    ]
+    "colorIdentity": ["B", "G"]
   },
   "Altar of the Brood": {
     "name": "Altar of the Brood",
@@ -217,10 +193,7 @@
     "artist": "Wesley Burt",
     "oracleText": "Exile target nonland permanent. You lose 3 life.",
     "typeLine": "Instant",
-    "colorIdentity": [
-      "B",
-      "W"
-    ]
+    "colorIdentity": ["B", "W"]
   },
   "Approach of the Second Sun": {
     "name": "Approach of the Second Sun",
@@ -234,9 +207,7 @@
     "artist": "Noah Bradley",
     "oracleText": "If this spell was cast from your hand and you've cast another spell named Approach of the Second Sun this game, you win the game. Otherwise, put Approach of the Second Sun into its owner's library seventh from the top and you gain 7 life.",
     "typeLine": "Sorcery",
-    "colorIdentity": [
-      "W"
-    ]
+    "colorIdentity": ["W"]
   },
   "Aqueous Form": {
     "name": "Aqueous Form",
@@ -250,9 +221,7 @@
     "artist": "Slawomir Maniak",
     "oracleText": "Enchant creature\nEnchanted creature can't be blocked.\nWhenever enchanted creature attacks, scry 1. (Look at the top card of your library. You may put that card on the bottom.)",
     "typeLine": "Enchantment — Aura",
-    "colorIdentity": [
-      "U"
-    ]
+    "colorIdentity": ["U"]
   },
   "Araumi of the Dead Tide": {
     "name": "Araumi of the Dead Tide",
@@ -266,10 +235,7 @@
     "artist": "Daarken",
     "oracleText": "{T}, Exile cards from your graveyard equal to the number of opponents you have: Target creature card in your graveyard gains encore until end of turn. The encore cost is equal to its mana cost. (Exile the creature card and pay its mana cost: For each opponent, create a token copy that attacks that opponent this turn if able. They gain haste. Sacrifice them at the beginning of the next end step. Activate only as a sorcery.)",
     "typeLine": "Legendary Creature — Merfolk Wizard",
-    "colorIdentity": [
-      "B",
-      "U"
-    ]
+    "colorIdentity": ["B", "U"]
   },
   "Arcane Denial": {
     "name": "Arcane Denial",
@@ -283,20 +249,18 @@
     "artist": "Bastien L. Deharme",
     "oracleText": "Counter target spell. Its controller may draw up to two cards at the beginning of the next turn's upkeep.\nYou draw a card at the beginning of the next turn's upkeep.",
     "typeLine": "Instant",
-    "colorIdentity": [
-      "U"
-    ]
+    "colorIdentity": ["U"]
   },
   "Arcane Signet": {
     "name": "Arcane Signet",
-    "id": "c6b6117c-faab-4bbb-b851-07bd8061ef03",
-    "scryfallUrl": "https://scryfall.com/card/frc/20/arcane-signet?utm_source=api",
-    "imageUrl": "https://cards.scryfall.io/normal/front/c/6/c6b6117c-faab-4bbb-b851-07bd8061ef03.jpg?1789644435",
-    "artUrl": "https://cards.scryfall.io/art_crop/front/c/6/c6b6117c-faab-4bbb-b851-07bd8061ef03.jpg?1789644435",
-    "set": "frc",
-    "setName": "Reality Fracture Commander",
-    "collectorNumber": "20",
-    "artist": "Josu Solano",
+    "id": "795df2ee-fbfc-4961-852c-e3ec50cc52da",
+    "scryfallUrl": "https://scryfall.com/card/trc/485/arcane-signet?utm_source=api",
+    "imageUrl": "https://cards.scryfall.io/normal/front/7/9/795df2ee-fbfc-4961-852c-e3ec50cc52da.jpg?1793021117",
+    "artUrl": "https://cards.scryfall.io/art_crop/front/7/9/795df2ee-fbfc-4961-852c-e3ec50cc52da.jpg?1793021117",
+    "set": "trc",
+    "setName": "Star Trek Commander",
+    "collectorNumber": "485",
+    "artist": "Tomáš Honz",
     "oracleText": "{T}: Add one mana of any color in your commander's color identity.",
     "typeLine": "Artifact",
     "colorIdentity": []
@@ -313,9 +277,7 @@
     "artist": "James Ryman",
     "oracleText": "Flying\nLifelink (Damage dealt by this creature also causes you to gain that much life.)\nWhenever you gain life, put a +1/+1 counter on each creature you control.",
     "typeLine": "Creature — Angel",
-    "colorIdentity": [
-      "W"
-    ]
+    "colorIdentity": ["W"]
   },
   "Archfiend of Depravity": {
     "name": "Archfiend of Depravity",
@@ -329,9 +291,7 @@
     "artist": "Daarken",
     "oracleText": "Flying\nAt the beginning of each opponent's end step, that player chooses up to two creatures they control, then sacrifices the rest.",
     "typeLine": "Creature — Demon",
-    "colorIdentity": [
-      "B"
-    ]
+    "colorIdentity": ["B"]
   },
   "Archmage Emeritus": {
     "name": "Archmage Emeritus",
@@ -345,9 +305,7 @@
     "artist": "Caio Monteiro",
     "oracleText": "Magecraft — Whenever you cast or copy an instant or sorcery spell, draw a card.",
     "typeLine": "Creature — Human Wizard",
-    "colorIdentity": [
-      "U"
-    ]
+    "colorIdentity": ["U"]
   },
   "Artisan of Kozilek": {
     "name": "Artisan of Kozilek",
@@ -375,9 +333,7 @@
     "artist": "Tommy Arnold",
     "oracleText": "At the beginning of your upkeep, put a time counter on this enchantment.\nOnce each turn, you may pay {0} rather than pay the mana cost for a spell you cast with mana value X or less, where X is the number of time counters on this enchantment.",
     "typeLine": "Enchantment",
-    "colorIdentity": [
-      "U"
-    ]
+    "colorIdentity": ["U"]
   },
   "Ashnod's Altar": {
     "name": "Ashnod's Altar",
@@ -405,9 +361,7 @@
     "artist": "Lake Hurwitz",
     "oracleText": "Creatures your opponents control enter tapped.\nWhenever a creature an opponent controls enters, you gain 1 life.",
     "typeLine": "Enchantment",
-    "colorIdentity": [
-      "W"
-    ]
+    "colorIdentity": ["W"]
   },
   "Azorius Chancery": {
     "name": "Azorius Chancery",
@@ -421,10 +375,7 @@
     "artist": "John Avon",
     "oracleText": "This land enters tapped.\nWhen this land enters, return a land you control to its owner's hand.\n{T}: Add {W}{U}.",
     "typeLine": "Land",
-    "colorIdentity": [
-      "U",
-      "W"
-    ]
+    "colorIdentity": ["U", "W"]
   },
   "Balefire Dragon": {
     "name": "Balefire Dragon",
@@ -438,9 +389,7 @@
     "artist": "Eric Deschamps",
     "oracleText": "Flying\nWhenever this creature deals combat damage to a player, it deals that much damage to each creature that player controls.",
     "typeLine": "Creature — Dragon",
-    "colorIdentity": [
-      "R"
-    ]
+    "colorIdentity": ["R"]
   },
   "Bedevil": {
     "name": "Bedevil",
@@ -454,10 +403,7 @@
     "artist": "Björn Barends",
     "oracleText": "Destroy target artifact, creature, or planeswalker.",
     "typeLine": "Instant",
-    "colorIdentity": [
-      "B",
-      "R"
-    ]
+    "colorIdentity": ["B", "R"]
   },
   "Black Market": {
     "name": "Black Market",
@@ -471,9 +417,7 @@
     "artist": "Jeff Easley",
     "oracleText": "Whenever a creature dies, put a charge counter on this enchantment.\nAt the beginning of your first main phase, add {B} for each charge counter on this enchantment.",
     "typeLine": "Enchantment",
-    "colorIdentity": [
-      "B"
-    ]
+    "colorIdentity": ["B"]
   },
   "Black Sun's Zenith": {
     "name": "Black Sun's Zenith",
@@ -487,9 +431,7 @@
     "artist": "Daniel Ljunggren",
     "oracleText": "Put X -1/-1 counters on each creature. Shuffle Black Sun's Zenith into its owner's library.",
     "typeLine": "Sorcery",
-    "colorIdentity": [
-      "B"
-    ]
+    "colorIdentity": ["B"]
   },
   "Blasphemous Act": {
     "name": "Blasphemous Act",
@@ -503,9 +445,7 @@
     "artist": "Immanuela Crovius",
     "oracleText": "This spell costs {1} less to cast for each creature on the battlefield.\nBlasphemous Act deals 13 damage to each creature.",
     "typeLine": "Sorcery",
-    "colorIdentity": [
-      "R"
-    ]
+    "colorIdentity": ["R"]
   },
   "Blind Obedience": {
     "name": "Blind Obedience",
@@ -519,9 +459,7 @@
     "artist": "Seb McKinnon",
     "oracleText": "Extort (Whenever you cast a spell, you may pay {W/B}. If you do, each opponent loses 1 life and you gain that much life.)\nArtifacts and creatures your opponents control enter tapped.",
     "typeLine": "Enchantment",
-    "colorIdentity": [
-      "W"
-    ]
+    "colorIdentity": ["W"]
   },
   "Bogardan Hellkite": {
     "name": "Bogardan Hellkite",
@@ -535,9 +473,7 @@
     "artist": "Scott M. Fischer",
     "oracleText": "Flash\nFlying\nWhen this creature enters, it deals 5 damage divided as you choose among any number of targets.",
     "typeLine": "Creature — Dragon",
-    "colorIdentity": [
-      "R"
-    ]
+    "colorIdentity": ["R"]
   },
   "Bojuka Bog": {
     "name": "Bojuka Bog",
@@ -551,9 +487,7 @@
     "artist": "Howard Lyon",
     "oracleText": "This land enters tapped.\nWhen this land enters, exile target player's graveyard.\n{T}: Add {B}.",
     "typeLine": "Land",
-    "colorIdentity": [
-      "B"
-    ]
+    "colorIdentity": ["B"]
   },
   "Bolas's Citadel": {
     "name": "Bolas's Citadel",
@@ -567,9 +501,7 @@
     "artist": "Jonas De Ro",
     "oracleText": "You may look at the top card of your library any time.\nYou may play lands and cast spells from the top of your library. If you cast a spell this way, pay life equal to its mana value rather than pay its mana cost.\n{T}, Sacrifice ten nonland permanents: Each opponent loses 10 life.",
     "typeLine": "Legendary Artifact",
-    "colorIdentity": [
-      "B"
-    ]
+    "colorIdentity": ["B"]
   },
   "Brago, King Eternal": {
     "name": "Brago, King Eternal",
@@ -583,10 +515,7 @@
     "artist": "Karla Ortiz",
     "oracleText": "Flying\nWhenever Brago deals combat damage to a player, exile any number of target nonland permanents you control, then return those cards to the battlefield under their owner's control.",
     "typeLine": "Legendary Creature — Spirit Noble",
-    "colorIdentity": [
-      "U",
-      "W"
-    ]
+    "colorIdentity": ["U", "W"]
   },
   "Brainstorm": {
     "name": "Brainstorm",
@@ -600,9 +529,7 @@
     "artist": "Daarken",
     "oracleText": "Draw three cards, then put two cards from your hand on top of your library in any order.",
     "typeLine": "Instant",
-    "colorIdentity": [
-      "U"
-    ]
+    "colorIdentity": ["U"]
   },
   "Bump in the Night": {
     "name": "Bump in the Night",
@@ -616,10 +543,7 @@
     "artist": "Kev Walker",
     "oracleText": "Target opponent loses 3 life.\nFlashback {5}{R} (You may cast this card from your graveyard for its flashback cost. Then exile it.)",
     "typeLine": "Sorcery",
-    "colorIdentity": [
-      "B",
-      "R"
-    ]
+    "colorIdentity": ["B", "R"]
   },
   "Burnished Hart": {
     "name": "Burnished Hart",
@@ -647,9 +571,7 @@
     "artist": "Dave Kendall",
     "oracleText": "Flying\nWhen this creature enters, you may return target creature card from your graveyard to your hand.",
     "typeLine": "Creature — Imp",
-    "colorIdentity": [
-      "B"
-    ]
+    "colorIdentity": ["B"]
   },
   "Carnival Hellsteed": {
     "name": "Carnival Hellsteed",
@@ -663,10 +585,7 @@
     "artist": "Chase Stone",
     "oracleText": "First strike, haste\nUnleash (You may have this creature enter with a +1/+1 counter on it. It can't block as long as it has a +1/+1 counter on it.)",
     "typeLine": "Creature — Nightmare Horse",
-    "colorIdentity": [
-      "B",
-      "R"
-    ]
+    "colorIdentity": ["B", "R"]
   },
   "Carrion Feeder": {
     "name": "Carrion Feeder",
@@ -680,9 +599,7 @@
     "artist": "Svetlin Velinov",
     "oracleText": "This creature can't block.\nSacrifice a creature: Put a +1/+1 counter on this creature.",
     "typeLine": "Creature — Zombie",
-    "colorIdentity": [
-      "B"
-    ]
+    "colorIdentity": ["B"]
   },
   "Caves of Koilos": {
     "name": "Caves of Koilos",
@@ -696,10 +613,7 @@
     "artist": "Julian Kok Joon Wen",
     "oracleText": "{T}: Add {C}.\n{T}: Add {W} or {B}. This land deals 1 damage to you.",
     "typeLine": "Land",
-    "colorIdentity": [
-      "B",
-      "W"
-    ]
+    "colorIdentity": ["B", "W"]
   },
   "Chaos Imps": {
     "name": "Chaos Imps",
@@ -713,9 +627,7 @@
     "artist": "Tyler Jacobson",
     "oracleText": "Flying\nUnleash (You may have this creature enter with a +1/+1 counter on it. It can't block as long as it has a +1/+1 counter on it.)\nThis creature has trample as long as it has a +1/+1 counter on it.",
     "typeLine": "Creature — Imp",
-    "colorIdentity": [
-      "R"
-    ]
+    "colorIdentity": ["R"]
   },
   "Chaos Warp": {
     "name": "Chaos Warp",
@@ -729,9 +641,7 @@
     "artist": "Trevor Claxton",
     "oracleText": "The owner of target permanent shuffles it into their library, then reveals the top card of their library. If it's a permanent card, they put it onto the battlefield.",
     "typeLine": "Instant",
-    "colorIdentity": [
-      "R"
-    ]
+    "colorIdentity": ["R"]
   },
   "Charcoal Diamond": {
     "name": "Charcoal Diamond",
@@ -745,9 +655,7 @@
     "artist": "Gaboleps",
     "oracleText": "This artifact enters tapped.\n{T}: Add {B}.",
     "typeLine": "Artifact",
-    "colorIdentity": [
-      "B"
-    ]
+    "colorIdentity": ["B"]
   },
   "Chasm Skulker": {
     "name": "Chasm Skulker",
@@ -761,9 +669,7 @@
     "artist": "Jack Wang",
     "oracleText": "Whenever you draw a card, put a +1/+1 counter on this creature.\nWhen this creature dies, create X 1/1 blue Squid creature tokens with islandwalk, where X is the number of +1/+1 counters on this creature. (They can't be blocked as long as defending player controls an Island.)",
     "typeLine": "Creature — Squid Horror",
-    "colorIdentity": [
-      "U"
-    ]
+    "colorIdentity": ["U"]
   },
   "City of Brass": {
     "name": "City of Brass",
@@ -791,9 +697,7 @@
     "artist": "Alayna Danner",
     "oracleText": "(Gain the next level as a sorcery to add its ability.)\nIf you would gain life, you gain that much life plus 1 instead.\n{3}{W}: Level 2\nWhenever you gain life, put a +1/+1 counter on target creature you control.\n{4}{W}: Level 3\nWhen this Class becomes level 3, return target creature card from your graveyard to the battlefield. You gain life equal to that creature's toughness.",
     "typeLine": "Enchantment — Class",
-    "colorIdentity": [
-      "W"
-    ]
+    "colorIdentity": ["W"]
   },
   "Combustible Gearhulk": {
     "name": "Combustible Gearhulk",
@@ -807,9 +711,7 @@
     "artist": "Daarken",
     "oracleText": "First strike\nWhen this creature enters, target opponent may have you draw three cards. If the player doesn't, you mill three cards, then this creature deals damage to that player equal to the total mana value of those cards.",
     "typeLine": "Artifact Creature — Construct",
-    "colorIdentity": [
-      "R"
-    ]
+    "colorIdentity": ["R"]
   },
   "Command Tower": {
     "name": "Command Tower",
@@ -837,9 +739,7 @@
     "artist": "Sara Winters",
     "oracleText": "Target player draws three cards. Then that player discards two cards unless they discard a land card.",
     "typeLine": "Sorcery",
-    "colorIdentity": [
-      "U"
-    ]
+    "colorIdentity": ["U"]
   },
   "Confiscation Coup": {
     "name": "Confiscation Coup",
@@ -853,9 +753,7 @@
     "artist": "Joseph Meehan",
     "oracleText": "Choose target artifact or creature. You get {E}{E}{E}{E} (four energy counters), then you may pay an amount of {E} equal to that permanent's mana value. If you do, gain control of it.",
     "typeLine": "Sorcery",
-    "colorIdentity": [
-      "U"
-    ]
+    "colorIdentity": ["U"]
   },
   "Consul's Shieldguard": {
     "name": "Consul's Shieldguard",
@@ -869,9 +767,7 @@
     "artist": "David Gaillet",
     "oracleText": "When this creature enters, you get {E}{E} (two energy counters).\nWhenever this creature attacks, you may pay {E}. If you do, another target attacking creature gains indestructible until end of turn.",
     "typeLine": "Creature — Dwarf Soldier",
-    "colorIdentity": [
-      "W"
-    ]
+    "colorIdentity": ["W"]
   },
   "Consuming Aberration": {
     "name": "Consuming Aberration",
@@ -885,10 +781,7 @@
     "artist": "Karl Kopinski",
     "oracleText": "Consuming Aberration's power and toughness are each equal to the number of cards in your opponents' graveyards.\nWhenever you cast a spell, each opponent reveals cards from the top of their library until they reveal a land card, then puts those cards into their graveyard.",
     "typeLine": "Creature — Horror",
-    "colorIdentity": [
-      "B",
-      "U"
-    ]
+    "colorIdentity": ["B", "U"]
   },
   "Corpsejack Menace": {
     "name": "Corpsejack Menace",
@@ -902,10 +795,7 @@
     "artist": "Chris Rahn",
     "oracleText": "If one or more +1/+1 counters would be put on a creature you control, twice that many +1/+1 counters are put on it instead.",
     "typeLine": "Creature — Fungus",
-    "colorIdentity": [
-      "B",
-      "G"
-    ]
+    "colorIdentity": ["B", "G"]
   },
   "Counterspell": {
     "name": "Counterspell",
@@ -919,9 +809,7 @@
     "artist": "Zack Stella",
     "oracleText": "Counter target spell.",
     "typeLine": "Instant",
-    "colorIdentity": [
-      "U"
-    ]
+    "colorIdentity": ["U"]
   },
   "Crested Sunmare": {
     "name": "Crested Sunmare",
@@ -935,9 +823,7 @@
     "artist": "Lucas Graciano",
     "oracleText": "Other Horses you control have indestructible.\nAt the beginning of each end step, if you gained life this turn, create a 5/5 white Horse creature token.",
     "typeLine": "Creature — Horse",
-    "colorIdentity": [
-      "W"
-    ]
+    "colorIdentity": ["W"]
   },
   "Crumbling Necropolis": {
     "name": "Crumbling Necropolis",
@@ -951,11 +837,7 @@
     "artist": "Shahab Alizadeh",
     "oracleText": "This land enters tapped.\n{T}: Add {U}, {B}, or {R}.",
     "typeLine": "Land",
-    "colorIdentity": [
-      "B",
-      "R",
-      "U"
-    ]
+    "colorIdentity": ["B", "R", "U"]
   },
   "Crux of Fate": {
     "name": "Crux of Fate",
@@ -969,9 +851,7 @@
     "artist": "Michael Komarck",
     "oracleText": "Choose one —\n• Destroy all Dragon creatures.\n• Destroy all non-Dragon creatures.",
     "typeLine": "Sorcery",
-    "colorIdentity": [
-      "B"
-    ]
+    "colorIdentity": ["B"]
   },
   "Crypt Ghast": {
     "name": "Crypt Ghast",
@@ -985,9 +865,7 @@
     "artist": "Chris Rahn",
     "oracleText": "Extort (Whenever you cast a spell, you may pay {W/B}. If you do, each opponent loses 1 life and you gain that much life.)\nWhenever you tap a Swamp for mana, add an additional {B}.",
     "typeLine": "Creature — Spirit",
-    "colorIdentity": [
-      "B"
-    ]
+    "colorIdentity": ["B"]
   },
   "Cultivate": {
     "name": "Cultivate",
@@ -1001,9 +879,7 @@
     "artist": "Darius Zablockis",
     "oracleText": "Search your library for up to two basic land cards, reveal those cards, put one onto the battlefield tapped and the other into your hand, then shuffle.",
     "typeLine": "Sorcery",
-    "colorIdentity": [
-      "G"
-    ]
+    "colorIdentity": ["G"]
   },
   "Cyclonic Rift": {
     "name": "Cyclonic Rift",
@@ -1017,9 +893,7 @@
     "artist": "Isis",
     "oracleText": "Return target nonland permanent you don't control to its owner's hand.\nOverload {6}{U} (You may cast this spell for its overload cost. If you do, change \"target\" in its text to \"each.\")",
     "typeLine": "Instant",
-    "colorIdentity": [
-      "U"
-    ]
+    "colorIdentity": ["U"]
   },
   "Dack's Duplicate": {
     "name": "Dack's Duplicate",
@@ -1033,10 +907,7 @@
     "artist": "Karl Kopinski",
     "oracleText": "You may have this creature enter as a copy of any creature on the battlefield, except it has haste and dethrone. (Whenever it attacks the player with the most life or tied for most life, put a +1/+1 counter on it.)",
     "typeLine": "Creature — Shapeshifter",
-    "colorIdentity": [
-      "R",
-      "U"
-    ]
+    "colorIdentity": ["R", "U"]
   },
   "Daxos the Returned": {
     "name": "Daxos the Returned",
@@ -1050,10 +921,7 @@
     "artist": "Adam Paquette",
     "oracleText": "Whenever you cast an enchantment spell, you get an experience counter.\n{1}{W}{B}: Create a white and black Spirit enchantment creature token. It has \"This creature's power and toughness are each equal to the number of experience counters you have.\"",
     "typeLine": "Legendary Creature — Zombie Soldier",
-    "colorIdentity": [
-      "B",
-      "W"
-    ]
+    "colorIdentity": ["B", "W"]
   },
   "Daxos, Blessed by the Sun": {
     "name": "Daxos, Blessed by the Sun",
@@ -1067,9 +935,7 @@
     "artist": "Lius Lasahido",
     "oracleText": "Daxos's toughness is equal to your devotion to white. (Each {W} in the mana costs of permanents you control counts toward your devotion to white.)\nWhenever another creature you control enters or dies, you gain 1 life.",
     "typeLine": "Legendary Enchantment Creature — Demigod",
-    "colorIdentity": [
-      "W"
-    ]
+    "colorIdentity": ["W"]
   },
   "Deathbringer Thoctar": {
     "name": "Deathbringer Thoctar",
@@ -1083,10 +949,7 @@
     "artist": "Karl Kopinski",
     "oracleText": "Whenever another creature dies, you may put a +1/+1 counter on this creature.\nRemove a +1/+1 counter from this creature: It deals 1 damage to any target.",
     "typeLine": "Creature — Zombie Beast",
-    "colorIdentity": [
-      "B",
-      "R"
-    ]
+    "colorIdentity": ["B", "R"]
   },
   "Debtors' Knell": {
     "name": "Debtors' Knell",
@@ -1100,10 +963,7 @@
     "artist": "Kev Walker",
     "oracleText": "({W/B} can be paid with either {W} or {B}.)\nAt the beginning of your upkeep, put target creature card from a graveyard onto the battlefield under your control.",
     "typeLine": "Enchantment",
-    "colorIdentity": [
-      "B",
-      "W"
-    ]
+    "colorIdentity": ["B", "W"]
   },
   "Decoction Module": {
     "name": "Decoction Module",
@@ -1131,9 +991,7 @@
     "artist": "Mathias Kollros",
     "oracleText": "Destroy all creatures. They can't be regenerated. Draw a card for each creature destroyed this way.\nCycling {3}{B}{B} ({3}{B}{B}, Discard this card: Draw a card.)\nWhen you cycle this card, all creatures get -2/-2 until end of turn.",
     "typeLine": "Sorcery",
-    "colorIdentity": [
-      "B"
-    ]
+    "colorIdentity": ["B"]
   },
   "Deep Analysis": {
     "name": "Deep Analysis",
@@ -1147,9 +1005,7 @@
     "artist": "Michael MacRae",
     "oracleText": "Target player draws two cards.\nFlashback—{1}{U}, Pay 3 life. (You may cast this card from your graveyard for its flashback cost. Then exile it.)",
     "typeLine": "Sorcery",
-    "colorIdentity": [
-      "U"
-    ]
+    "colorIdentity": ["U"]
   },
   "Dig Through Time": {
     "name": "Dig Through Time",
@@ -1163,9 +1019,7 @@
     "artist": "Ryan Yee",
     "oracleText": "Delve (Each card you exile from your graveyard while casting this spell pays for {1}.)\nLook at the top seven cards of your library. Put two of them into your hand and the rest on the bottom of your library in any order.",
     "typeLine": "Instant",
-    "colorIdentity": [
-      "U"
-    ]
+    "colorIdentity": ["U"]
   },
   "Diluvian Primordial": {
     "name": "Diluvian Primordial",
@@ -1179,9 +1033,7 @@
     "artist": "Stephan Martiniere",
     "oracleText": "Flying\nWhen this creature enters, for each opponent, you may cast up to one target instant or sorcery card from that player's graveyard without paying its mana cost. If a spell cast this way would be put into a graveyard, exile it instead.",
     "typeLine": "Creature — Avatar",
-    "colorIdentity": [
-      "U"
-    ]
+    "colorIdentity": ["U"]
   },
   "Dimir Aqueduct": {
     "name": "Dimir Aqueduct",
@@ -1195,10 +1047,7 @@
     "artist": "John Avon",
     "oracleText": "This land enters tapped.\nWhen this land enters, return a land you control to its owner's hand.\n{T}: Add {U}{B}.",
     "typeLine": "Land",
-    "colorIdentity": [
-      "B",
-      "U"
-    ]
+    "colorIdentity": ["B", "U"]
   },
   "Dimir Signet": {
     "name": "Dimir Signet",
@@ -1212,10 +1061,7 @@
     "artist": "Raoul Vitale",
     "oracleText": "{1}, {T}: Add {U}{B}.",
     "typeLine": "Artifact",
-    "colorIdentity": [
-      "B",
-      "U"
-    ]
+    "colorIdentity": ["B", "U"]
   },
   "Diregraf Ghoul": {
     "name": "Diregraf Ghoul",
@@ -1229,9 +1075,7 @@
     "artist": "Dave Kendall",
     "oracleText": "This creature enters tapped.",
     "typeLine": "Creature — Zombie",
-    "colorIdentity": [
-      "B"
-    ]
+    "colorIdentity": ["B"]
   },
   "Disallow": {
     "name": "Disallow",
@@ -1245,9 +1089,7 @@
     "artist": "Min Yum",
     "oracleText": "Counter target spell, activated ability, or triggered ability. (Mana abilities can't be targeted.)",
     "typeLine": "Instant",
-    "colorIdentity": [
-      "U"
-    ]
+    "colorIdentity": ["U"]
   },
   "Disciple of Bolas": {
     "name": "Disciple of Bolas",
@@ -1261,9 +1103,7 @@
     "artist": "Slawomir Maniak",
     "oracleText": "When this creature enters, sacrifice another creature. You gain X life and draw X cards, where X is that creature's power.",
     "typeLine": "Creature — Human Wizard",
-    "colorIdentity": [
-      "B"
-    ]
+    "colorIdentity": ["B"]
   },
   "Dismal Backwater": {
     "name": "Dismal Backwater",
@@ -1277,10 +1117,7 @@
     "artist": "Alayna Danner",
     "oracleText": "This land enters tapped.\nWhen this land enters, you gain 1 life.\n{T}: Add {U} or {B}.",
     "typeLine": "Land",
-    "colorIdentity": [
-      "B",
-      "U"
-    ]
+    "colorIdentity": ["B", "U"]
   },
   "Dismiss": {
     "name": "Dismiss",
@@ -1294,9 +1131,7 @@
     "artist": "Donato Giancola",
     "oracleText": "Counter target spell.\nDraw a card.",
     "typeLine": "Instant",
-    "colorIdentity": [
-      "U"
-    ]
+    "colorIdentity": ["U"]
   },
   "Dissipate": {
     "name": "Dissipate",
@@ -1310,9 +1145,7 @@
     "artist": "David Palumbo",
     "oracleText": "Counter target spell. If that spell is countered this way, exile it instead of putting it into its owner's graveyard.",
     "typeLine": "Instant",
-    "colorIdentity": [
-      "U"
-    ]
+    "colorIdentity": ["U"]
   },
   "Doom Blade": {
     "name": "Doom Blade",
@@ -1326,9 +1159,7 @@
     "artist": "Bachzim",
     "oracleText": "Destroy target nonblack creature.",
     "typeLine": "Instant",
-    "colorIdentity": [
-      "B"
-    ]
+    "colorIdentity": ["B"]
   },
   "Dr. Madison Li": {
     "name": "Dr. Madison Li",
@@ -1342,11 +1173,7 @@
     "artist": "Zuzanna Wużyk",
     "oracleText": "Whenever you cast an artifact spell, you get {E} (an energy counter).\n{T}, Pay {E}: Target creature gets +1/+0 and gains trample and haste until end of turn.\n{T}, Pay {E}{E}{E}: Draw a card.\n{T}, Pay {E}{E}{E}{E}{E}: Return target artifact card from your graveyard to the battlefield tapped.",
     "typeLine": "Legendary Creature — Human Scientist",
-    "colorIdentity": [
-      "R",
-      "U",
-      "W"
-    ]
+    "colorIdentity": ["R", "U", "W"]
   },
   "Dragon Blood": {
     "name": "Dragon Blood",
@@ -1374,10 +1201,7 @@
     "artist": "Jonas De Ro",
     "oracleText": "This land enters tapped unless you control a Swamp or a Mountain.\n{T}: Add {B} or {R}.",
     "typeLine": "Land",
-    "colorIdentity": [
-      "B",
-      "R"
-    ]
+    "colorIdentity": ["B", "R"]
   },
   "Drakuseth, Maw of Flames": {
     "name": "Drakuseth, Maw of Flames",
@@ -1391,9 +1215,7 @@
     "artist": "Grzegorz Rutkowski",
     "oracleText": "Flying\nWhenever Drakuseth attacks, Drakuseth deals 4 damage to any target and 3 damage to each of up to two other targets.",
     "typeLine": "Legendary Creature — Dragon",
-    "colorIdentity": [
-      "R"
-    ]
+    "colorIdentity": ["R"]
   },
   "Dread Return": {
     "name": "Dread Return",
@@ -1407,9 +1229,7 @@
     "artist": "Kev Walker",
     "oracleText": "Return target creature card from your graveyard to the battlefield.\nFlashback—Sacrifice three creatures. (You may cast this card from your graveyard for its flashback cost. Then exile it.)",
     "typeLine": "Sorcery",
-    "colorIdentity": [
-      "B"
-    ]
+    "colorIdentity": ["B"]
   },
   "Dreadbore": {
     "name": "Dreadbore",
@@ -1423,10 +1243,7 @@
     "artist": "Wayne Reynolds",
     "oracleText": "Destroy target creature or planeswalker.",
     "typeLine": "Sorcery",
-    "colorIdentity": [
-      "B",
-      "R"
-    ]
+    "colorIdentity": ["B", "R"]
   },
   "Drown in the Loch": {
     "name": "Drown in the Loch",
@@ -1440,10 +1257,7 @@
     "artist": "John Stanko",
     "oracleText": "Choose one —\n• Counter target spell with mana value less than or equal to the number of cards in its controller's graveyard.\n• Destroy target creature with mana value less than or equal to the number of cards in its controller's graveyard.",
     "typeLine": "Instant",
-    "colorIdentity": [
-      "B",
-      "U"
-    ]
+    "colorIdentity": ["B", "U"]
   },
   "Electrostatic Pummeler": {
     "name": "Electrostatic Pummeler",
@@ -1471,9 +1285,7 @@
     "artist": "Igor Kieryluk",
     "oracleText": "Vigilance\nOther creatures you control get +2/+2.\nCreatures your opponents control get -2/-2.",
     "typeLine": "Legendary Creature — Phyrexian Praetor",
-    "colorIdentity": [
-      "W"
-    ]
+    "colorIdentity": ["W"]
   },
   "Enthralling Victor": {
     "name": "Enthralling Victor",
@@ -1487,9 +1299,7 @@
     "artist": "Winona Nelson",
     "oracleText": "When this creature enters, gain control of target creature an opponent controls with power 2 or less until end of turn. Untap that creature. It gains haste until end of turn. (It can attack and {T} this turn.)",
     "typeLine": "Creature — Human Warrior",
-    "colorIdentity": [
-      "R"
-    ]
+    "colorIdentity": ["R"]
   },
   "Evolution Sage": {
     "name": "Evolution Sage",
@@ -1503,9 +1313,7 @@
     "artist": "Simon Dominic",
     "oracleText": "Landfall — Whenever a land you control enters, proliferate. (Choose any number of permanents and/or players, then give each another counter of each kind already there.)",
     "typeLine": "Creature — Elf Druid",
-    "colorIdentity": [
-      "G"
-    ]
+    "colorIdentity": ["G"]
   },
   "Evolving Wilds": {
     "name": "Evolving Wilds",
@@ -1533,10 +1341,7 @@
     "artist": "Aleksi Briclot",
     "oracleText": "First strike, haste\nUnleash (You may have this creature enter with a +1/+1 counter on it. It can't block as long as it has a +1/+1 counter on it.)\nEach other creature you control with a +1/+1 counter on it has haste.",
     "typeLine": "Legendary Creature — Human Cleric",
-    "colorIdentity": [
-      "B",
-      "R"
-    ]
+    "colorIdentity": ["B", "R"]
   },
   "Exotic Orchard": {
     "name": "Exotic Orchard",
@@ -1564,9 +1369,7 @@
     "artist": "Cynthia Sheppard",
     "oracleText": "Whenever an opponent loses life, you gain that much life.",
     "typeLine": "Enchantment",
-    "colorIdentity": [
-      "B"
-    ]
+    "colorIdentity": ["B"]
   },
   "Fact or Fiction": {
     "name": "Fact or Fiction",
@@ -1580,9 +1383,7 @@
     "artist": "Matt Cavotta",
     "oracleText": "Reveal the top five cards of your library. An opponent separates those cards into two piles. Put one pile into your hand and the other into your graveyard.",
     "typeLine": "Instant",
-    "colorIdentity": [
-      "U"
-    ]
+    "colorIdentity": ["U"]
   },
   "Farseek": {
     "name": "Farseek",
@@ -1596,9 +1397,7 @@
     "artist": "Rimas Valeikis",
     "oracleText": "Search your library for a Plains, Island, Swamp, or Mountain card, put it onto the battlefield tapped, then shuffle.",
     "typeLine": "Sorcery",
-    "colorIdentity": [
-      "G"
-    ]
+    "colorIdentity": ["G"]
   },
   "Feast on the Fallen": {
     "name": "Feast on the Fallen",
@@ -1612,9 +1411,7 @@
     "artist": "Dave Kendall",
     "oracleText": "At the beginning of each upkeep, if an opponent lost life last turn, put a +1/+1 counter on target creature you control.",
     "typeLine": "Enchantment",
-    "colorIdentity": [
-      "B"
-    ]
+    "colorIdentity": ["B"]
   },
   "Feed the Swarm": {
     "name": "Feed the Swarm",
@@ -1628,9 +1425,7 @@
     "artist": "Kotakan",
     "oracleText": "Destroy target creature or enchantment an opponent controls. You lose life equal to that permanent's mana value.",
     "typeLine": "Sorcery",
-    "colorIdentity": [
-      "B"
-    ]
+    "colorIdentity": ["B"]
   },
   "Feldon of the Third Path": {
     "name": "Feldon of the Third Path",
@@ -1644,9 +1439,7 @@
     "artist": "Chase Stone",
     "oracleText": "{2}{R}, {T}: Create a token that's a copy of target creature card in your graveyard, except it's an artifact in addition to its other types. It gains haste. Sacrifice it at the beginning of the next end step.",
     "typeLine": "Legendary Creature — Human Artificer",
-    "colorIdentity": [
-      "R"
-    ]
+    "colorIdentity": ["R"]
   },
   "Fellwar Stone": {
     "name": "Fellwar Stone",
@@ -1674,10 +1467,7 @@
     "artist": "Yigit Koroglu",
     "oracleText": "This creature gets +1/+1 for each creature card in your graveyard.\n{X}{B/G}, {T}, Sacrifice another creature: Search your library for a creature card with mana value X or less, put it onto the battlefield, then shuffle. Activate only as a sorcery.",
     "typeLine": "Creature — Nightmare",
-    "colorIdentity": [
-      "B",
-      "G"
-    ]
+    "colorIdentity": ["B", "G"]
   },
   "Fire Diamond": {
     "name": "Fire Diamond",
@@ -1691,9 +1481,7 @@
     "artist": "Gaboleps",
     "oracleText": "This artifact enters tapped.\n{T}: Add {R}.",
     "typeLine": "Artifact",
-    "colorIdentity": [
-      "R"
-    ]
+    "colorIdentity": ["R"]
   },
   "Flayer of the Hatebound": {
     "name": "Flayer of the Hatebound",
@@ -1707,9 +1495,7 @@
     "artist": "Jana Schirmer & Johannes Voss",
     "oracleText": "Undying (When this creature dies, if it had no +1/+1 counters on it, return it to the battlefield under its owner's control with a +1/+1 counter on it.)\nWhenever this creature or another creature enters from your graveyard, that creature deals damage equal to its power to any target.",
     "typeLine": "Creature — Devil",
-    "colorIdentity": [
-      "R"
-    ]
+    "colorIdentity": ["R"]
   },
   "Fleshbag Marauder": {
     "name": "Fleshbag Marauder",
@@ -1723,9 +1509,7 @@
     "artist": "Mark Zug",
     "oracleText": "When this creature enters, each player sacrifices a creature of their choice.",
     "typeLine": "Creature — Zombie Warrior",
-    "colorIdentity": [
-      "B"
-    ]
+    "colorIdentity": ["B"]
   },
   "Foreboding Ruins": {
     "name": "Foreboding Ruins",
@@ -1739,10 +1523,7 @@
     "artist": "Alexander Gering",
     "oracleText": "As this land enters, you may reveal a Swamp or Mountain card from your hand. If you don't, this land enters tapped.\n{T}: Add {B} or {R}.",
     "typeLine": "Land",
-    "colorIdentity": [
-      "B",
-      "R"
-    ]
+    "colorIdentity": ["B", "R"]
   },
   "Forest": {
     "name": "Forest",
@@ -1756,9 +1537,7 @@
     "artist": "Samuele Bandini",
     "oracleText": "({T}: Add {G}.)",
     "typeLine": "Basic Land — Forest",
-    "colorIdentity": [
-      "G"
-    ]
+    "colorIdentity": ["G"]
   },
   "Genesis": {
     "name": "Genesis",
@@ -1772,9 +1551,7 @@
     "artist": "Alayna Danner",
     "oracleText": "At the beginning of your upkeep, if this creature is in your graveyard, you may pay {2}{G}. If you do, return target creature card from your graveyard to your hand.",
     "typeLine": "Creature — Incarnation",
-    "colorIdentity": [
-      "G"
-    ]
+    "colorIdentity": ["G"]
   },
   "Ghoulraiser": {
     "name": "Ghoulraiser",
@@ -1788,9 +1565,7 @@
     "artist": "Steve Prescott",
     "oracleText": "When this creature enters, return a Zombie card at random from your graveyard to your hand.",
     "typeLine": "Creature — Zombie",
-    "colorIdentity": [
-      "B"
-    ]
+    "colorIdentity": ["B"]
   },
   "Ghoultree": {
     "name": "Ghoultree",
@@ -1804,9 +1579,7 @@
     "artist": "Volkan Baǵa",
     "oracleText": "This spell costs {1} less to cast for each creature card in your graveyard.",
     "typeLine": "Creature — Zombie Treefolk",
-    "colorIdentity": [
-      "G"
-    ]
+    "colorIdentity": ["G"]
   },
   "Glassblower's Puzzleknot": {
     "name": "Glassblower's Puzzleknot",
@@ -1820,9 +1593,7 @@
     "artist": "Kieran Yanner",
     "oracleText": "When this artifact enters, scry 2, then you get {E}{E}. (You get two energy counters. To scry 2, look at the top two cards of your library, then put any number of them on the bottom and the rest on top in any order.)\n{2}{U}, Sacrifice this artifact: Scry 2, then you get {E}{E}.",
     "typeLine": "Artifact",
-    "colorIdentity": [
-      "U"
-    ]
+    "colorIdentity": ["U"]
   },
   "Go for the Throat": {
     "name": "Go for the Throat",
@@ -1836,9 +1607,7 @@
     "artist": "Kristina Carroll",
     "oracleText": "Destroy target nonartifact creature.",
     "typeLine": "Instant",
-    "colorIdentity": [
-      "B"
-    ]
+    "colorIdentity": ["B"]
   },
   "Golgari Signet": {
     "name": "Golgari Signet",
@@ -1852,10 +1621,7 @@
     "artist": "Raoul Vitale",
     "oracleText": "{1}, {T}: Add {B}{G}.",
     "typeLine": "Artifact",
-    "colorIdentity": [
-      "B",
-      "G"
-    ]
+    "colorIdentity": ["B", "G"]
   },
   "Gonti's Aether Heart": {
     "name": "Gonti's Aether Heart",
@@ -1883,9 +1649,7 @@
     "artist": "Lucas Graciano",
     "oracleText": "Whenever a creature you don't control dies, return it to the battlefield under your control with an additional +1/+1 counter on it at the beginning of the next end step. That creature is a black Zombie in addition to its other colors and types.",
     "typeLine": "Enchantment",
-    "colorIdentity": [
-      "B"
-    ]
+    "colorIdentity": ["B"]
   },
   "Grave Titan": {
     "name": "Grave Titan",
@@ -1899,9 +1663,7 @@
     "artist": "Nils Hamm",
     "oracleText": "Deathtouch\nWhenever this creature enters or attacks, create two 2/2 black Zombie creature tokens.",
     "typeLine": "Creature — Giant",
-    "colorIdentity": [
-      "B"
-    ]
+    "colorIdentity": ["B"]
   },
   "Gray Merchant of Asphodel": {
     "name": "Gray Merchant of Asphodel",
@@ -1915,9 +1677,7 @@
     "artist": "Scott Murphy",
     "oracleText": "When this creature enters, each opponent loses X life, where X is your devotion to black. You gain life equal to the life lost this way. (Each {B} in the mana costs of permanents you control counts toward your devotion to black.)",
     "typeLine": "Creature — Zombie",
-    "colorIdentity": [
-      "B"
-    ]
+    "colorIdentity": ["B"]
   },
   "Grixis Panorama": {
     "name": "Grixis Panorama",
@@ -1945,9 +1705,7 @@
     "artist": "Wonchun Choi",
     "oracleText": "Each other creature you control that's a Zombie or Mutant gets +X/+X, where X is the number of counters on Hancock.\nUndying (When this creature dies, if it had no +1/+1 counters on it, return it to the battlefield under its owner's control with a +1/+1 counter on it.)",
     "typeLine": "Legendary Creature — Zombie Mutant Advisor",
-    "colorIdentity": [
-      "B"
-    ]
+    "colorIdentity": ["B"]
   },
   "Hardened Scales": {
     "name": "Hardened Scales",
@@ -1961,9 +1719,7 @@
     "artist": "Mark Winters",
     "oracleText": "If one or more +1/+1 counters would be put on a creature you control, that many plus one +1/+1 counters are put on it instead.",
     "typeLine": "Enchantment",
-    "colorIdentity": [
-      "G"
-    ]
+    "colorIdentity": ["G"]
   },
   "Harness by Force": {
     "name": "Harness by Force",
@@ -1977,9 +1733,7 @@
     "artist": "Yefim Kligerman",
     "oracleText": "Strive — This spell costs {2}{R} more to cast for each target beyond the first.\nGain control of any number of target creatures until end of turn. Untap those creatures. They gain haste until end of turn.",
     "typeLine": "Sorcery",
-    "colorIdentity": [
-      "R"
-    ]
+    "colorIdentity": ["R"]
   },
   "Hellhole Flailer": {
     "name": "Hellhole Flailer",
@@ -1993,10 +1747,7 @@
     "artist": "Steve Prescott",
     "oracleText": "Unleash (You may have this creature enter with a +1/+1 counter on it. It can't block as long as it has a +1/+1 counter on it.)\n{2}{B}{R}, Sacrifice this creature: It deals damage equal to its power to target player or planeswalker.",
     "typeLine": "Creature — Ogre Warrior",
-    "colorIdentity": [
-      "B",
-      "R"
-    ]
+    "colorIdentity": ["B", "R"]
   },
   "Hellspark Elemental": {
     "name": "Hellspark Elemental",
@@ -2010,9 +1761,7 @@
     "artist": "Justin Sweet",
     "oracleText": "Trample, haste\nAt the beginning of the end step, sacrifice this creature.\nUnearth {1}{R} ({1}{R}: Return this card from your graveyard to the battlefield. It gains haste. Exile it at the beginning of the next end step or if it would leave the battlefield. Unearth only as a sorcery.)",
     "typeLine": "Creature — Elemental",
-    "colorIdentity": [
-      "R"
-    ]
+    "colorIdentity": ["R"]
   },
   "Herald of Secret Streams": {
     "name": "Herald of Secret Streams",
@@ -2026,9 +1775,7 @@
     "artist": "Sara Winters",
     "oracleText": "Creatures you control with +1/+1 counters on them can't be blocked.",
     "typeLine": "Creature — Merfolk Warrior",
-    "colorIdentity": [
-      "U"
-    ]
+    "colorIdentity": ["U"]
   },
   "Hero's Downfall": {
     "name": "Hero's Downfall",
@@ -2042,9 +1789,7 @@
     "artist": "Chris Rallis",
     "oracleText": "Destroy target creature or planeswalker.",
     "typeLine": "Instant",
-    "colorIdentity": [
-      "B"
-    ]
+    "colorIdentity": ["B"]
   },
   "Hindering Light": {
     "name": "Hindering Light",
@@ -2058,10 +1803,7 @@
     "artist": "Chris Rahn",
     "oracleText": "Counter target spell that targets you or a permanent you control.\nDraw a card.",
     "typeLine": "Instant",
-    "colorIdentity": [
-      "U",
-      "W"
-    ]
+    "colorIdentity": ["U", "W"]
   },
   "Ichor Wellspring": {
     "name": "Ichor Wellspring",
@@ -2089,9 +1831,7 @@
     "artist": "Sam Guay",
     "oracleText": "Look at the top four cards of your library. Put one of them into your hand and the rest on the bottom of your library in any order.",
     "typeLine": "Instant",
-    "colorIdentity": [
-      "U"
-    ]
+    "colorIdentity": ["U"]
   },
   "Island": {
     "name": "Island",
@@ -2105,9 +1845,7 @@
     "artist": "Eren Arik",
     "oracleText": "({T}: Add {U}.)",
     "typeLine": "Basic Land — Island",
-    "colorIdentity": [
-      "U"
-    ]
+    "colorIdentity": ["U"]
   },
   "Karlov of the Ghost Council": {
     "name": "Karlov of the Ghost Council",
@@ -2121,10 +1859,7 @@
     "artist": "Volkan Baǵa",
     "oracleText": "Whenever you gain life, put two +1/+1 counters on Karlov.\n{W}{B}, Remove six +1/+1 counters from Karlov: Exile target creature.",
     "typeLine": "Legendary Creature — Spirit Advisor",
-    "colorIdentity": [
-      "B",
-      "W"
-    ]
+    "colorIdentity": ["B", "W"]
   },
   "Kaya, Ghost Assassin": {
     "name": "Kaya, Ghost Assassin",
@@ -2138,10 +1873,7 @@
     "artist": "Chris Rallis",
     "oracleText": "0: Exile Kaya or up to one target creature. Return that card to the battlefield under its owner's control at the beginning of your next upkeep. You lose 2 life.\n−1: Each opponent loses 2 life and you gain 2 life.\n−2: Each opponent discards a card and you draw a card.",
     "typeLine": "Legendary Planeswalker — Kaya",
-    "colorIdentity": [
-      "B",
-      "W"
-    ]
+    "colorIdentity": ["B", "W"]
   },
   "Knight of the White Orchid": {
     "name": "Knight of the White Orchid",
@@ -2155,9 +1887,7 @@
     "artist": "Mark Zug",
     "oracleText": "First strike\nWhen this creature enters, if an opponent controls more lands than you, you may search your library for a Plains card, put it onto the battlefield, then shuffle.",
     "typeLine": "Creature — Human Knight",
-    "colorIdentity": [
-      "W"
-    ]
+    "colorIdentity": ["W"]
   },
   "Lavinia of the Tenth": {
     "name": "Lavinia of the Tenth",
@@ -2171,10 +1901,7 @@
     "artist": "Willian Murai",
     "oracleText": "Protection from red\nWhen Lavinia enters, detain each nonland permanent your opponents control with mana value 4 or less. (Until your next turn, those permanents can't attack or block and their activated abilities can't be activated.)",
     "typeLine": "Legendary Creature — Human Soldier",
-    "colorIdentity": [
-      "U",
-      "W"
-    ]
+    "colorIdentity": ["U", "W"]
   },
   "Leechridden Swamp": {
     "name": "Leechridden Swamp",
@@ -2188,9 +1915,7 @@
     "artist": "Drew Tucker",
     "oracleText": "({T}: Add {B}.)\nThis land enters tapped.\n{B}, {T}: Each opponent loses 1 life. Activate only if you control two or more black permanents.",
     "typeLine": "Land — Swamp",
-    "colorIdentity": [
-      "B"
-    ]
+    "colorIdentity": ["B"]
   },
   "Lightning Bolt": {
     "name": "Lightning Bolt",
@@ -2204,9 +1929,7 @@
     "artist": "Milivoj Ćeran",
     "oracleText": "Lightning Bolt deals 3 damage to any target.",
     "typeLine": "Instant",
-    "colorIdentity": [
-      "R"
-    ]
+    "colorIdentity": ["R"]
   },
   "Lightning Greaves": {
     "name": "Lightning Greaves",
@@ -2234,9 +1957,7 @@
     "artist": "Vance Kovacs",
     "oracleText": "Flying\nWhen this creature enters, each opponent discards a card.",
     "typeLine": "Creature — Specter",
-    "colorIdentity": [
-      "B"
-    ]
+    "colorIdentity": ["B"]
   },
   "Llanowar Wastes": {
     "name": "Llanowar Wastes",
@@ -2250,10 +1971,7 @@
     "artist": "Lucas Graciano",
     "oracleText": "{T}: Add {C}.\n{T}: Add {B} or {G}. This land deals 1 damage to you.",
     "typeLine": "Land",
-    "colorIdentity": [
-      "B",
-      "G"
-    ]
+    "colorIdentity": ["B", "G"]
   },
   "Lord of the Void": {
     "name": "Lord of the Void",
@@ -2267,9 +1985,7 @@
     "artist": "Chris Rahn",
     "oracleText": "Flying\nWhenever this creature deals combat damage to a player, exile the top seven cards of that player's library, then put a creature card from among them onto the battlefield under your control.",
     "typeLine": "Creature — Demon",
-    "colorIdentity": [
-      "B"
-    ]
+    "colorIdentity": ["B"]
   },
   "Loyal Subordinate": {
     "name": "Loyal Subordinate",
@@ -2283,9 +1999,7 @@
     "artist": "Kev Walker",
     "oracleText": "Menace (This creature can't be blocked except by two or more creatures.)\nLieutenant — At the beginning of combat on your turn, if you control your commander, each opponent loses 3 life.",
     "typeLine": "Creature — Zombie",
-    "colorIdentity": [
-      "B"
-    ]
+    "colorIdentity": ["B"]
   },
   "Lumbering Megasloth": {
     "name": "Lumbering Megasloth",
@@ -2299,9 +2013,7 @@
     "artist": "Daniel Romanovsky",
     "oracleText": "This spell costs {1} less to cast for each counter among players and permanents.\nTrample\nThis creature enters tapped.",
     "typeLine": "Creature — Sloth Mutant",
-    "colorIdentity": [
-      "G"
-    ]
+    "colorIdentity": ["G"]
   },
   "Luxury Suite": {
     "name": "Luxury Suite",
@@ -2315,10 +2027,7 @@
     "artist": "Leon Tukker",
     "oracleText": "This land enters tapped unless you have two or more opponents.\n{T}: Add {B} or {R}.",
     "typeLine": "Land",
-    "colorIdentity": [
-      "B",
-      "R"
-    ]
+    "colorIdentity": ["B", "R"]
   },
   "Malicious Affliction": {
     "name": "Malicious Affliction",
@@ -2332,9 +2041,7 @@
     "artist": "Erica Yang",
     "oracleText": "Morbid — When you cast this spell, if a creature died this turn, you may copy Malicious Affliction and may choose a new target for the copy.\nDestroy target nonblack creature.",
     "typeLine": "Instant",
-    "colorIdentity": [
-      "B"
-    ]
+    "colorIdentity": ["B"]
   },
   "Mana Leak": {
     "name": "Mana Leak",
@@ -2348,9 +2055,7 @@
     "artist": "Howard Lyon",
     "oracleText": "Counter target spell unless its controller pays {3}.",
     "typeLine": "Instant",
-    "colorIdentity": [
-      "U"
-    ]
+    "colorIdentity": ["U"]
   },
   "Marble Diamond": {
     "name": "Marble Diamond",
@@ -2364,9 +2069,7 @@
     "artist": "Gaboleps",
     "oracleText": "This artifact enters tapped.\n{T}: Add {W}.",
     "typeLine": "Artifact",
-    "colorIdentity": [
-      "W"
-    ]
+    "colorIdentity": ["W"]
   },
   "Marchesa, the Black Rose": {
     "name": "Marchesa, the Black Rose",
@@ -2380,11 +2083,7 @@
     "artist": "Matt Stewart",
     "oracleText": "Dethrone (Whenever this creature attacks the player with the most life or tied for most life, put a +1/+1 counter on it.)\nOther creatures you control have dethrone.\nWhenever a creature you control with a +1/+1 counter on it dies, return that card to the battlefield under your control at the beginning of the next end step.",
     "typeLine": "Legendary Creature — Human Wizard",
-    "colorIdentity": [
-      "B",
-      "R",
-      "U"
-    ]
+    "colorIdentity": ["B", "R", "U"]
   },
   "Mark of Mutiny": {
     "name": "Mark of Mutiny",
@@ -2398,9 +2097,7 @@
     "artist": "Mike Bierek",
     "oracleText": "Gain control of target creature until end of turn. Put a +1/+1 counter on it and untap it. That creature gains haste until end of turn. (It can attack and {T} this turn.)",
     "typeLine": "Sorcery",
-    "colorIdentity": [
-      "R"
-    ]
+    "colorIdentity": ["R"]
   },
   "Meandering River": {
     "name": "Meandering River",
@@ -2414,10 +2111,7 @@
     "artist": "Cliff Childs",
     "oracleText": "This land enters tapped.\n{T}: Add {W} or {U}.",
     "typeLine": "Land",
-    "colorIdentity": [
-      "U",
-      "W"
-    ]
+    "colorIdentity": ["U", "W"]
   },
   "Memory Lapse": {
     "name": "Memory Lapse",
@@ -2431,9 +2125,7 @@
     "artist": "Greg Staples",
     "oracleText": "Counter target spell. If that spell is countered this way, put it on top of its owner's library instead of into that player's graveyard.",
     "typeLine": "Instant",
-    "colorIdentity": [
-      "U"
-    ]
+    "colorIdentity": ["U"]
   },
   "Merciless Eviction": {
     "name": "Merciless Eviction",
@@ -2447,10 +2139,7 @@
     "artist": "Richard Wright",
     "oracleText": "Choose one —\n• Exile all artifacts.\n• Exile all creatures.\n• Exile all enchantments.\n• Exile all planeswalkers.",
     "typeLine": "Sorcery",
-    "colorIdentity": [
-      "B",
-      "W"
-    ]
+    "colorIdentity": ["B", "W"]
   },
   "Mesmeric Orb": {
     "name": "Mesmeric Orb",
@@ -2520,9 +2209,7 @@
     "artist": "VEN",
     "oracleText": "({T}: Add {R}.)",
     "typeLine": "Basic Land — Mountain",
-    "colorIdentity": [
-      "R"
-    ]
+    "colorIdentity": ["R"]
   },
   "Mulldrifter": {
     "name": "Mulldrifter",
@@ -2536,9 +2223,7 @@
     "artist": "Eric Fortune",
     "oracleText": "Flying\nWhen this creature enters, draw two cards.\nEvoke {2}{U} (You may cast this spell for its evoke cost. If you do, it's sacrificed when it enters.)",
     "typeLine": "Creature — Elemental",
-    "colorIdentity": [
-      "U"
-    ]
+    "colorIdentity": ["U"]
   },
   "Murderous Cut": {
     "name": "Murderous Cut",
@@ -2552,9 +2237,7 @@
     "artist": "Yohann Schepacz",
     "oracleText": "Delve (Each card you exile from your graveyard while casting this spell pays for {1}.)\nDestroy target creature.",
     "typeLine": "Instant",
-    "colorIdentity": [
-      "B"
-    ]
+    "colorIdentity": ["B"]
   },
   "Mycosynth Wellspring": {
     "name": "Mycosynth Wellspring",
@@ -2582,9 +2265,7 @@
     "artist": "Ryan Valle",
     "oracleText": "Counter target noncreature spell.",
     "typeLine": "Instant",
-    "colorIdentity": [
-      "U"
-    ]
+    "colorIdentity": ["U"]
   },
   "Night Market Lookout": {
     "name": "Night Market Lookout",
@@ -2598,9 +2279,7 @@
     "artist": "Nils Hamm",
     "oracleText": "Whenever this creature becomes tapped, each opponent loses 1 life and you gain 1 life.",
     "typeLine": "Creature — Human Rogue",
-    "colorIdentity": [
-      "B"
-    ]
+    "colorIdentity": ["B"]
   },
   "Night's Whisper": {
     "name": "Night's Whisper",
@@ -2614,9 +2293,7 @@
     "artist": "Miranda Meeks",
     "oracleText": "You draw two cards and lose 2 life.",
     "typeLine": "Sorcery",
-    "colorIdentity": [
-      "B"
-    ]
+    "colorIdentity": ["B"]
   },
   "Nirkana Revenant": {
     "name": "Nirkana Revenant",
@@ -2630,9 +2307,7 @@
     "artist": "Livia Prima",
     "oracleText": "Whenever you tap a Swamp for mana, add an additional {B}.\n{B}: This creature gets +1/+1 until end of turn.",
     "typeLine": "Creature — Vampire Shade",
-    "colorIdentity": [
-      "B"
-    ]
+    "colorIdentity": ["B"]
   },
   "Notion Thief": {
     "name": "Notion Thief",
@@ -2646,10 +2321,7 @@
     "artist": "Clint Cearley",
     "oracleText": "Flash\nIf an opponent would draw a card except the first one they draw in each of their draw steps, instead that player skips that draw and you draw a card.",
     "typeLine": "Creature — Human Rogue",
-    "colorIdentity": [
-      "B",
-      "U"
-    ]
+    "colorIdentity": ["B", "U"]
   },
   "Nuclear Fallout": {
     "name": "Nuclear Fallout",
@@ -2663,9 +2335,7 @@
     "artist": "Jason Rainville",
     "oracleText": "Each creature gets twice -X/-X until end of turn. Each player gets X rad counters.",
     "typeLine": "Sorcery",
-    "colorIdentity": [
-      "B"
-    ]
+    "colorIdentity": ["B"]
   },
   "Ob Nixilis, Unshackled": {
     "name": "Ob Nixilis, Unshackled",
@@ -2679,9 +2349,7 @@
     "artist": "Karl Kopinski",
     "oracleText": "Flying, trample\nWhenever an opponent searches their library, that player sacrifices a creature of their choice and loses 10 life.\nWhenever another creature dies, put a +1/+1 counter on Ob Nixilis.",
     "typeLine": "Legendary Creature — Demon",
-    "colorIdentity": [
-      "B"
-    ]
+    "colorIdentity": ["B"]
   },
   "Obelisk of Grixis": {
     "name": "Obelisk of Grixis",
@@ -2695,11 +2363,7 @@
     "artist": "Nils Hamm",
     "oracleText": "{T}: Add {U}, {B}, or {R}.",
     "typeLine": "Artifact",
-    "colorIdentity": [
-      "B",
-      "R",
-      "U"
-    ]
+    "colorIdentity": ["B", "R", "U"]
   },
   "Oona, Queen of the Fae": {
     "name": "Oona, Queen of the Fae",
@@ -2713,10 +2377,7 @@
     "artist": "Adam Rex",
     "oracleText": "Flying\n{X}{U/B}: Choose a color. Target opponent exiles the top X cards of their library. For each card of the chosen color exiled this way, create a 1/1 blue and black Faerie Rogue creature token with flying.",
     "typeLine": "Legendary Creature — Faerie Wizard",
-    "colorIdentity": [
-      "B",
-      "U"
-    ]
+    "colorIdentity": ["B", "U"]
   },
   "Opal Palace": {
     "name": "Opal Palace",
@@ -2744,9 +2405,7 @@
     "artist": "Craig J Spearing",
     "oracleText": "Scry 1. (Look at the top card of your library. You may put that card on the bottom.)\nDraw a card.",
     "typeLine": "Instant",
-    "colorIdentity": [
-      "U"
-    ]
+    "colorIdentity": ["U"]
   },
   "Opulent Palace": {
     "name": "Opulent Palace",
@@ -2760,11 +2419,7 @@
     "artist": "Sergey Glushakov",
     "oracleText": "This land enters tapped.\n{T}: Add {B}, {G}, or {U}.",
     "typeLine": "Land",
-    "colorIdentity": [
-      "B",
-      "G",
-      "U"
-    ]
+    "colorIdentity": ["B", "G", "U"]
   },
   "Oracle of Bones": {
     "name": "Oracle of Bones",
@@ -2778,9 +2433,7 @@
     "artist": "Greg Staples",
     "oracleText": "Haste\nTribute 2 (As this creature enters, an opponent of your choice may put two +1/+1 counters on it.)\nWhen this creature enters, if tribute wasn't paid, you may cast an instant or sorcery spell from your hand without paying its mana cost.",
     "typeLine": "Creature — Minotaur Shaman",
-    "colorIdentity": [
-      "R"
-    ]
+    "colorIdentity": ["R"]
   },
   "Orzhov Basilica": {
     "name": "Orzhov Basilica",
@@ -2794,10 +2447,7 @@
     "artist": "John Avon",
     "oracleText": "This land enters tapped.\nWhen this land enters, return a land you control to its owner's hand.\n{T}: Add {W}{B}.",
     "typeLine": "Land",
-    "colorIdentity": [
-      "B",
-      "W"
-    ]
+    "colorIdentity": ["B", "W"]
   },
   "Orzhov Signet": {
     "name": "Orzhov Signet",
@@ -2811,10 +2461,7 @@
     "artist": "Martina Pilcerova",
     "oracleText": "{1}, {T}: Add {W}{B}.",
     "typeLine": "Artifact",
-    "colorIdentity": [
-      "B",
-      "W"
-    ]
+    "colorIdentity": ["B", "W"]
   },
   "Panharmonicon": {
     "name": "Panharmonicon",
@@ -2832,19 +2479,17 @@
   },
   "Path to Exile": {
     "name": "Path to Exile",
-    "id": "22e08a78-55b7-46b0-bd1a-a51548fc1861",
-    "scryfallUrl": "https://scryfall.com/card/frc/30/path-to-exile?utm_source=api",
-    "imageUrl": "https://cards.scryfall.io/normal/front/2/2/22e08a78-55b7-46b0-bd1a-a51548fc1861.jpg?1789599789",
-    "artUrl": "https://cards.scryfall.io/art_crop/front/2/2/22e08a78-55b7-46b0-bd1a-a51548fc1861.jpg?1789599789",
-    "set": "frc",
-    "setName": "Reality Fracture Commander",
-    "collectorNumber": "30",
-    "artist": "Todd Lockwood",
+    "id": "cba7cf86-a9e7-4022-bb46-d9b0f136f3ca",
+    "scryfallUrl": "https://scryfall.com/card/trc/425/path-to-exile?utm_source=api",
+    "imageUrl": "https://cards.scryfall.io/normal/front/c/b/cba7cf86-a9e7-4022-bb46-d9b0f136f3ca.jpg?1793197463",
+    "artUrl": "https://cards.scryfall.io/art_crop/front/c/b/cba7cf86-a9e7-4022-bb46-d9b0f136f3ca.jpg?1793197463",
+    "set": "trc",
+    "setName": "Star Trek Commander",
+    "collectorNumber": "425",
+    "artist": "Pierre Raveneau",
     "oracleText": "Exile target creature. Its controller may search their library for a basic land card, put that card onto the battlefield tapped, then shuffle.",
     "typeLine": "Instant",
-    "colorIdentity": [
-      "W"
-    ]
+    "colorIdentity": ["W"]
   },
   "Perpetual Timepiece": {
     "name": "Perpetual Timepiece",
@@ -2872,9 +2517,7 @@
     "artist": "Pete Venters",
     "oracleText": "Sacrifice a creature: This creature gets +2/+2 until end of turn.",
     "typeLine": "Creature — Phyrexian Zombie",
-    "colorIdentity": [
-      "B"
-    ]
+    "colorIdentity": ["B"]
   },
   "Phyrexian Rager": {
     "name": "Phyrexian Rager",
@@ -2888,9 +2531,7 @@
     "artist": "Brock Grossman",
     "oracleText": "When this creature enters, you draw a card and you lose 1 life.",
     "typeLine": "Creature — Phyrexian Horror",
-    "colorIdentity": [
-      "B"
-    ]
+    "colorIdentity": ["B"]
   },
   "Plains": {
     "name": "Plains",
@@ -2904,9 +2545,7 @@
     "artist": "Shahab Alizadeh",
     "oracleText": "({T}: Add {W}.)",
     "typeLine": "Basic Land — Plains",
-    "colorIdentity": [
-      "W"
-    ]
+    "colorIdentity": ["W"]
   },
   "Ponder": {
     "name": "Ponder",
@@ -2920,9 +2559,7 @@
     "artist": "Dan Murayama Scott",
     "oracleText": "Look at the top three cards of your library, then put them back in any order. You may shuffle.\nDraw a card.",
     "typeLine": "Sorcery",
-    "colorIdentity": [
-      "U"
-    ]
+    "colorIdentity": ["U"]
   },
   "Pongify": {
     "name": "Pongify",
@@ -2936,9 +2573,7 @@
     "artist": "Heather Hudson",
     "oracleText": "Destroy target creature. It can't be regenerated. Its controller creates a 3/3 green Ape creature token.",
     "typeLine": "Instant",
-    "colorIdentity": [
-      "U"
-    ]
+    "colorIdentity": ["U"]
   },
   "Pristine Talisman": {
     "name": "Pristine Talisman",
@@ -2966,9 +2601,7 @@
     "artist": "Andrew Robinson",
     "oracleText": "Whenever this creature attacks, each opponent loses 1 life.",
     "typeLine": "Creature — Vampire Rogue",
-    "colorIdentity": [
-      "B"
-    ]
+    "colorIdentity": ["B"]
   },
   "Rakdos Carnarium": {
     "name": "Rakdos Carnarium",
@@ -2982,10 +2615,7 @@
     "artist": "John Avon",
     "oracleText": "This land enters tapped.\nWhen this land enters, return a land you control to its owner's hand.\n{T}: Add {B}{R}.",
     "typeLine": "Land",
-    "colorIdentity": [
-      "B",
-      "R"
-    ]
+    "colorIdentity": ["B", "R"]
   },
   "Rakdos Signet": {
     "name": "Rakdos Signet",
@@ -2999,10 +2629,7 @@
     "artist": "Martina Pilcerova",
     "oracleText": "{1}, {T}: Add {B}{R}.",
     "typeLine": "Artifact",
-    "colorIdentity": [
-      "B",
-      "R"
-    ]
+    "colorIdentity": ["B", "R"]
   },
   "Rakdos, Lord of Riots": {
     "name": "Rakdos, Lord of Riots",
@@ -3016,10 +2643,7 @@
     "artist": "Yigit Koroglu",
     "oracleText": "You can't cast Rakdos unless an opponent lost life this turn.\nFlying, trample\nCreature spells you cast cost {1} less to cast for each 1 life your opponents have lost this turn.",
     "typeLine": "Legendary Creature — Demon",
-    "colorIdentity": [
-      "B",
-      "R"
-    ]
+    "colorIdentity": ["B", "R"]
   },
   "Rapid Hybridization": {
     "name": "Rapid Hybridization",
@@ -3033,25 +2657,21 @@
     "artist": "Jack Wang",
     "oracleText": "Destroy target creature. It can't be regenerated. That creature's controller creates a 3/3 green Frog Lizard creature token.",
     "typeLine": "Instant",
-    "colorIdentity": [
-      "U"
-    ]
+    "colorIdentity": ["U"]
   },
   "Read the Bones": {
     "name": "Read the Bones",
-    "id": "b3198f96-f9d8-494f-a556-24ce3ad3895d",
-    "scryfallUrl": "https://scryfall.com/card/dsc/154/read-the-bones?utm_source=api",
-    "imageUrl": "https://cards.scryfall.io/normal/front/b/3/b3198f96-f9d8-494f-a556-24ce3ad3895d.jpg?1783909615",
-    "artUrl": "https://cards.scryfall.io/art_crop/front/b/3/b3198f96-f9d8-494f-a556-24ce3ad3895d.jpg?1783909615",
-    "set": "dsc",
-    "setName": "Duskmourn: House of Horror Commander",
-    "collectorNumber": "154",
+    "id": "f411a143-2580-4358-b46e-d390cdba965f",
+    "scryfallUrl": "https://scryfall.com/card/j25/479/read-the-bones?utm_source=api",
+    "imageUrl": "https://cards.scryfall.io/normal/front/f/4/f411a143-2580-4358-b46e-d390cdba965f.jpg?1783908713",
+    "artUrl": "https://cards.scryfall.io/art_crop/front/f/4/f411a143-2580-4358-b46e-d390cdba965f.jpg?1783908713",
+    "set": "j25",
+    "setName": "Foundations Jumpstart",
+    "collectorNumber": "479",
     "artist": "Lars Grant-West",
     "oracleText": "Scry 2, then draw two cards. You lose 2 life. (To scry 2, look at the top two cards of your library, then put any number of them on the bottom and the rest on top in any order.)",
     "typeLine": "Sorcery",
-    "colorIdentity": [
-      "B"
-    ]
+    "colorIdentity": ["B"]
   },
   "Reality Shift": {
     "name": "Reality Shift",
@@ -3065,9 +2685,7 @@
     "artist": "Howard Lyon",
     "oracleText": "Exile target creature. Its controller manifests the top card of their library. (That player puts the top card of their library onto the battlefield face down as a 2/2 creature. If it's a creature card, it can be turned face up any time for its mana cost.)",
     "typeLine": "Instant",
-    "colorIdentity": [
-      "U"
-    ]
+    "colorIdentity": ["U"]
   },
   "Reanimate": {
     "name": "Reanimate",
@@ -3081,9 +2699,7 @@
     "artist": "Johann Bodin",
     "oracleText": "Put target creature card from a graveyard onto the battlefield under your control. You lose life equal to that card's mana value.",
     "typeLine": "Sorcery",
-    "colorIdentity": [
-      "B"
-    ]
+    "colorIdentity": ["B"]
   },
   "Reliquary Tower": {
     "name": "Reliquary Tower",
@@ -3111,10 +2727,7 @@
     "artist": "Matt Stewart",
     "oracleText": "Counter target spell. Its controller can't cast spells this turn.",
     "typeLine": "Instant",
-    "colorIdentity": [
-      "U",
-      "W"
-    ]
+    "colorIdentity": ["U", "W"]
   },
   "Rhystic Study": {
     "name": "Rhystic Study",
@@ -3128,9 +2741,7 @@
     "artist": "Tatiana Kirgetova",
     "oracleText": "Whenever an opponent casts a spell, you may draw a card unless that player pays {1}.",
     "typeLine": "Enchantment",
-    "colorIdentity": [
-      "U"
-    ]
+    "colorIdentity": ["U"]
   },
   "River Kelpie": {
     "name": "River Kelpie",
@@ -3144,9 +2755,7 @@
     "artist": "Jeff Easley",
     "oracleText": "Whenever this creature or another permanent enters from a graveyard, draw a card.\nWhenever a player casts a spell from a graveyard, draw a card.\nPersist (When this creature dies, if it had no -1/-1 counters on it, return it to the battlefield under its owner's control with a -1/-1 counter on it.)",
     "typeLine": "Creature — Beast",
-    "colorIdentity": [
-      "U"
-    ]
+    "colorIdentity": ["U"]
   },
   "Sage of Fables": {
     "name": "Sage of Fables",
@@ -3160,9 +2769,7 @@
     "artist": "Julia Metzger",
     "oracleText": "Each other Wizard creature you control enters with an additional +1/+1 counter on it.\n{2}, Remove a +1/+1 counter from a creature you control: Draw a card.",
     "typeLine": "Creature — Merfolk Wizard",
-    "colorIdentity": [
-      "U"
-    ]
+    "colorIdentity": ["U"]
   },
   "Sanctum Gargoyle": {
     "name": "Sanctum Gargoyle",
@@ -3176,9 +2783,7 @@
     "artist": "Shelly Wan",
     "oracleText": "Flying\nWhen this creature enters, you may return target artifact card from your graveyard to your hand.",
     "typeLine": "Artifact Creature — Gargoyle",
-    "colorIdentity": [
-      "W"
-    ]
+    "colorIdentity": ["W"]
   },
   "Sandstone Oracle": {
     "name": "Sandstone Oracle",
@@ -3206,9 +2811,7 @@
     "artist": "Jaime Jones",
     "oracleText": "Whenever you gain life, target opponent loses that much life.",
     "typeLine": "Enchantment",
-    "colorIdentity": [
-      "B"
-    ]
+    "colorIdentity": ["B"]
   },
   "Scoured Barrens": {
     "name": "Scoured Barrens",
@@ -3222,10 +2825,7 @@
     "artist": "Brent Hollowell",
     "oracleText": "This land enters tapped.\nWhen this land enters, you gain 1 life.\n{T}: Add {W} or {B}.",
     "typeLine": "Land",
-    "colorIdentity": [
-      "B",
-      "W"
-    ]
+    "colorIdentity": ["B", "W"]
   },
   "Serra Ascendant": {
     "name": "Serra Ascendant",
@@ -3239,9 +2839,7 @@
     "artist": "Howard Lyon",
     "oracleText": "Lifelink (Damage dealt by this creature also causes you to gain that much life.)\nAs long as you have 30 or more life, this creature gets +5/+5 and has flying.",
     "typeLine": "Creature — Human Monk",
-    "colorIdentity": [
-      "W"
-    ]
+    "colorIdentity": ["W"]
   },
   "Shadowmage Infiltrator": {
     "name": "Shadowmage Infiltrator",
@@ -3255,10 +2853,7 @@
     "artist": "Rick Farrell",
     "oracleText": "Fear (This creature can't be blocked except by artifact creatures and/or black creatures.)\nWhenever this creature deals combat damage to a player, you may draw a card.",
     "typeLine": "Creature — Human Wizard",
-    "colorIdentity": [
-      "B",
-      "U"
-    ]
+    "colorIdentity": ["B", "U"]
   },
   "Shielded Aether Thief": {
     "name": "Shielded Aether Thief",
@@ -3272,9 +2867,7 @@
     "artist": "Lake Hurwitz",
     "oracleText": "Flash (You may cast this spell any time you could cast an instant.)\nWhenever this creature blocks, you get {E} (an energy counter).\n{T}, Pay {E}{E}{E}: Draw a card.",
     "typeLine": "Creature — Vedalken Rogue",
-    "colorIdentity": [
-      "U"
-    ]
+    "colorIdentity": ["U"]
   },
   "Shriekmaw": {
     "name": "Shriekmaw",
@@ -3288,9 +2881,7 @@
     "artist": "Steve Prescott",
     "oracleText": "Fear (This creature can't be blocked except by artifact creatures and/or black creatures.)\nWhen this creature enters, destroy target nonartifact, nonblack creature.\nEvoke {1}{B} (You may cast this spell for its evoke cost. If you do, it's sacrificed when it enters.)",
     "typeLine": "Creature — Elemental",
-    "colorIdentity": [
-      "B"
-    ]
+    "colorIdentity": ["B"]
   },
   "Sifter of Skulls": {
     "name": "Sifter of Skulls",
@@ -3304,9 +2895,7 @@
     "artist": "Slawomir Maniak",
     "oracleText": "Devoid (This card has no color.)\nWhenever another nontoken creature you control dies, create a 1/1 colorless Eldrazi Scion creature token. It has \"Sacrifice this token: Add {C}.\" ({C} represents colorless mana.)",
     "typeLine": "Creature — Eldrazi",
-    "colorIdentity": [
-      "B"
-    ]
+    "colorIdentity": ["B"]
   },
   "Simic Signet": {
     "name": "Simic Signet",
@@ -3320,10 +2909,7 @@
     "artist": "Mike Sass",
     "oracleText": "{1}, {T}: Add {G}{U}.",
     "typeLine": "Artifact",
-    "colorIdentity": [
-      "G",
-      "U"
-    ]
+    "colorIdentity": ["G", "U"]
   },
   "Sky Diamond": {
     "name": "Sky Diamond",
@@ -3337,9 +2923,7 @@
     "artist": "Gaboleps",
     "oracleText": "This artifact enters tapped.\n{T}: Add {U}.",
     "typeLine": "Artifact",
-    "colorIdentity": [
-      "U"
-    ]
+    "colorIdentity": ["U"]
   },
   "Slaughter the Strong": {
     "name": "Slaughter the Strong",
@@ -3353,9 +2937,7 @@
     "artist": "Randy Vargas",
     "oracleText": "Each player chooses any number of creatures they control with total power 4 or less, then sacrifices all other creatures they control.",
     "typeLine": "Sorcery",
-    "colorIdentity": [
-      "W"
-    ]
+    "colorIdentity": ["W"]
   },
   "Smoldering Marsh": {
     "name": "Smoldering Marsh",
@@ -3369,21 +2951,18 @@
     "artist": "Shahab Alizadeh",
     "oracleText": "({T}: Add {B} or {R}.)\nThis land enters tapped unless you control two or more basic lands.",
     "typeLine": "Land — Swamp Mountain",
-    "colorIdentity": [
-      "B",
-      "R"
-    ]
+    "colorIdentity": ["B", "R"]
   },
   "Sol Ring": {
     "name": "Sol Ring",
-    "id": "8ee443cc-e17a-493b-9c93-1f9e141a30e4",
-    "scryfallUrl": "https://scryfall.com/card/frc/21/sol-ring?utm_source=api",
-    "imageUrl": "https://cards.scryfall.io/normal/front/8/e/8ee443cc-e17a-493b-9c93-1f9e141a30e4.jpg?1789644446",
-    "artUrl": "https://cards.scryfall.io/art_crop/front/8/e/8ee443cc-e17a-493b-9c93-1f9e141a30e4.jpg?1789644446",
-    "set": "frc",
-    "setName": "Reality Fracture Commander",
-    "collectorNumber": "21",
-    "artist": "Titus Lunter",
+    "id": "fc817e07-c1f3-469f-9cf7-0945dea7400f",
+    "scryfallUrl": "https://scryfall.com/card/trc/499/sol-ring?utm_source=api",
+    "imageUrl": "https://cards.scryfall.io/normal/front/f/c/fc817e07-c1f3-469f-9cf7-0945dea7400f.jpg?1793021181",
+    "artUrl": "https://cards.scryfall.io/art_crop/front/f/c/fc817e07-c1f3-469f-9cf7-0945dea7400f.jpg?1793021181",
+    "set": "trc",
+    "setName": "Star Trek Commander",
+    "collectorNumber": "499",
+    "artist": "Hector Ortiz",
     "oracleText": "{T}: Add {C}{C}.",
     "typeLine": "Artifact",
     "colorIdentity": []
@@ -3414,9 +2993,7 @@
     "artist": "Randy Gallegos",
     "oracleText": "Whenever another creature enters, you gain 1 life.",
     "typeLine": "Creature — Human Cleric",
-    "colorIdentity": [
-      "W"
-    ]
+    "colorIdentity": ["W"]
   },
   "Soul's Attendant": {
     "name": "Soul's Attendant",
@@ -3430,9 +3007,7 @@
     "artist": "Steve Prescott",
     "oracleText": "Whenever another creature enters, you may gain 1 life.",
     "typeLine": "Creature — Human Cleric",
-    "colorIdentity": [
-      "W"
-    ]
+    "colorIdentity": ["W"]
   },
   "Spear Spewer": {
     "name": "Spear Spewer",
@@ -3446,9 +3021,7 @@
     "artist": "Carl Critchlow",
     "oracleText": "Defender\n{T}: This creature deals 1 damage to each player.",
     "typeLine": "Creature — Goblin Warrior",
-    "colorIdentity": [
-      "R"
-    ]
+    "colorIdentity": ["R"]
   },
   "Spell Crumple": {
     "name": "Spell Crumple",
@@ -3462,9 +3035,7 @@
     "artist": "Dan Murayama Scott",
     "oracleText": "Counter target spell. If that spell is countered this way, put it on the bottom of its owner's library instead of into that player's graveyard. Put Spell Crumple on the bottom of its owner's library.",
     "typeLine": "Instant",
-    "colorIdentity": [
-      "U"
-    ]
+    "colorIdentity": ["U"]
   },
   "Sphinx of Uthuun": {
     "name": "Sphinx of Uthuun",
@@ -3478,9 +3049,7 @@
     "artist": "Kekai Kotaki",
     "oracleText": "Flying\nWhen this creature enters, reveal the top five cards of your library. An opponent separates those cards into two piles. Put one pile into your hand and the other into your graveyard.",
     "typeLine": "Creature — Sphinx",
-    "colorIdentity": [
-      "U"
-    ]
+    "colorIdentity": ["U"]
   },
   "Spine of Ish Sah": {
     "name": "Spine of Ish Sah",
@@ -3522,10 +3091,7 @@
     "artist": "Jason Chan",
     "oracleText": "Enchant creature\nAs long as enchanted creature is white, it gets +1/+1 and has lifelink. (Damage dealt by the creature also causes its controller to gain that much life.)\nAs long as enchanted creature is blue, it gets +1/+1 and can't be blocked.",
     "typeLine": "Enchantment — Aura",
-    "colorIdentity": [
-      "U",
-      "W"
-    ]
+    "colorIdentity": ["U", "W"]
   },
   "Stitcher's Supplier": {
     "name": "Stitcher's Supplier",
@@ -3539,9 +3105,7 @@
     "artist": "Chris Seaman",
     "oracleText": "When this creature enters or dies, mill three cards. (Put the top three cards of your library into your graveyard.)",
     "typeLine": "Creature — Zombie",
-    "colorIdentity": [
-      "B"
-    ]
+    "colorIdentity": ["B"]
   },
   "Sulfurous Springs": {
     "name": "Sulfurous Springs",
@@ -3555,10 +3119,7 @@
     "artist": "Bruce Brenneise",
     "oracleText": "{T}: Add {C}.\n{T}: Add {B} or {R}. This land deals 1 damage to you.",
     "typeLine": "Land",
-    "colorIdentity": [
-      "B",
-      "R"
-    ]
+    "colorIdentity": ["B", "R"]
   },
   "Sun Titan": {
     "name": "Sun Titan",
@@ -3572,9 +3133,7 @@
     "artist": "Todd Lockwood",
     "oracleText": "Vigilance\nWhenever this creature enters or attacks, you may return target permanent card with mana value 3 or less from your graveyard to the battlefield.",
     "typeLine": "Creature — Giant",
-    "colorIdentity": [
-      "W"
-    ]
+    "colorIdentity": ["W"]
   },
   "Sunken Hollow": {
     "name": "Sunken Hollow",
@@ -3588,10 +3147,7 @@
     "artist": "Pavel Kolomeyets",
     "oracleText": "({T}: Add {U} or {B}.)\nThis land enters tapped unless you control two or more basic lands.",
     "typeLine": "Land — Island Swamp",
-    "colorIdentity": [
-      "B",
-      "U"
-    ]
+    "colorIdentity": ["B", "U"]
   },
   "Swamp": {
     "name": "Swamp",
@@ -3605,39 +3161,35 @@
     "artist": "Maojin Lee",
     "oracleText": "({T}: Add {B}.)",
     "typeLine": "Basic Land — Swamp",
-    "colorIdentity": [
-      "B"
-    ]
+    "colorIdentity": ["B"]
   },
   "Swiftfoot Boots": {
     "name": "Swiftfoot Boots",
-    "id": "03f7e9fc-8e59-45c1-90fc-1d04d929b292",
-    "scryfallUrl": "https://scryfall.com/card/mbc/77/swiftfoot-boots?utm_source=api",
-    "imageUrl": "https://cards.scryfall.io/normal/front/0/3/03f7e9fc-8e59-45c1-90fc-1d04d929b292.jpg?1785759388",
-    "artUrl": "https://cards.scryfall.io/art_crop/front/0/3/03f7e9fc-8e59-45c1-90fc-1d04d929b292.jpg?1785759388",
-    "set": "mbc",
-    "setName": "Mystery Booster Commander Edition",
-    "collectorNumber": "77",
-    "artist": "Svetlin Velinov",
+    "id": "3b69b12e-ef29-455c-8939-eacf44c6c3f6",
+    "scryfallUrl": "https://scryfall.com/card/trc/501/swiftfoot-boots?utm_source=api",
+    "imageUrl": "https://cards.scryfall.io/normal/front/3/b/3b69b12e-ef29-455c-8939-eacf44c6c3f6.jpg?1793021194",
+    "artUrl": "https://cards.scryfall.io/art_crop/front/3/b/3b69b12e-ef29-455c-8939-eacf44c6c3f6.jpg?1793021194",
+    "set": "trc",
+    "setName": "Star Trek Commander",
+    "collectorNumber": "501",
+    "artist": "Arthur Yuan",
     "oracleText": "Equipped creature has hexproof and haste. (It can't be the target of spells or abilities your opponents control. It can attack and {T} no matter when it came under your control.)\nEquip {1} ({1}: Attach to target creature you control. Equip only as a sorcery.)",
     "typeLine": "Artifact — Equipment",
     "colorIdentity": []
   },
   "Swords to Plowshares": {
     "name": "Swords to Plowshares",
-    "id": "f7e12477-d59f-442b-a678-1be746d0b7be",
-    "scryfallUrl": "https://scryfall.com/card/frc/37/swords-to-plowshares?utm_source=api",
-    "imageUrl": "https://cards.scryfall.io/normal/front/f/7/f7e12477-d59f-442b-a678-1be746d0b7be.jpg?1789599810",
-    "artUrl": "https://cards.scryfall.io/art_crop/front/f/7/f7e12477-d59f-442b-a678-1be746d0b7be.jpg?1789599810",
-    "set": "frc",
-    "setName": "Reality Fracture Commander",
-    "collectorNumber": "37",
-    "artist": "Jesper Ejsing",
+    "id": "4645eebf-c9fc-4ee7-b646-61dc1205b4b0",
+    "scryfallUrl": "https://scryfall.com/card/trc/429/swords-to-plowshares?utm_source=api",
+    "imageUrl": "https://cards.scryfall.io/normal/front/4/6/4645eebf-c9fc-4ee7-b646-61dc1205b4b0.jpg?1793111861",
+    "artUrl": "https://cards.scryfall.io/art_crop/front/4/6/4645eebf-c9fc-4ee7-b646-61dc1205b4b0.jpg?1793111861",
+    "set": "trc",
+    "setName": "Star Trek Commander",
+    "collectorNumber": "429",
+    "artist": "Pablo Mendoza",
     "oracleText": "Exile target creature. Its controller gains life equal to its power.",
     "typeLine": "Instant",
-    "colorIdentity": [
-      "W"
-    ]
+    "colorIdentity": ["W"]
   },
   "Syr Konrad, the Grim": {
     "name": "Syr Konrad, the Grim",
@@ -3651,9 +3203,7 @@
     "artist": "Anna Steinbauer",
     "oracleText": "Whenever another creature dies, or a creature card is put into a graveyard from anywhere other than the battlefield, or a creature card leaves your graveyard, Syr Konrad deals 1 damage to each opponent.\n{1}{B}: Each player mills a card. (They each put the top card of their library into their graveyard.)",
     "typeLine": "Legendary Creature — Human Knight",
-    "colorIdentity": [
-      "B"
-    ]
+    "colorIdentity": ["B"]
   },
   "Taigam, Sidisi's Hand": {
     "name": "Taigam, Sidisi's Hand",
@@ -3667,10 +3217,7 @@
     "artist": "Simon Dominic",
     "oracleText": "Skip your draw step.\nAt the beginning of your upkeep, look at the top three cards of your library. Put one of them into your hand and the rest into your graveyard.\n{B}, {T}, Exile X cards from your graveyard: Target creature gets -X/-X until end of turn.",
     "typeLine": "Legendary Creature — Human Wizard",
-    "colorIdentity": [
-      "B",
-      "U"
-    ]
+    "colorIdentity": ["B", "U"]
   },
   "Tainted Field": {
     "name": "Tainted Field",
@@ -3684,10 +3231,7 @@
     "artist": "Alayna Danner",
     "oracleText": "{T}: Add {C}.\n{T}: Add {W} or {B}. Activate only if you control a Swamp.",
     "typeLine": "Land",
-    "colorIdentity": [
-      "B",
-      "W"
-    ]
+    "colorIdentity": ["B", "W"]
   },
   "Talisman of Dominance": {
     "name": "Talisman of Dominance",
@@ -3701,10 +3245,7 @@
     "artist": "Mike Dringenberg",
     "oracleText": "{T}: Add {C}.\n{T}: Add {U} or {B}. This artifact deals 1 damage to you.",
     "typeLine": "Artifact",
-    "colorIdentity": [
-      "B",
-      "U"
-    ]
+    "colorIdentity": ["B", "U"]
   },
   "Talisman of Hierarchy": {
     "name": "Talisman of Hierarchy",
@@ -3718,10 +3259,7 @@
     "artist": "Lindsey Look",
     "oracleText": "{T}: Add {C}.\n{T}: Add {W} or {B}. This artifact deals 1 damage to you.",
     "typeLine": "Artifact",
-    "colorIdentity": [
-      "B",
-      "W"
-    ]
+    "colorIdentity": ["B", "W"]
   },
   "Talisman of Indulgence": {
     "name": "Talisman of Indulgence",
@@ -3735,10 +3273,7 @@
     "artist": "Mike Dringenberg",
     "oracleText": "{T}: Add {C}.\n{T}: Add {B} or {R}. This artifact deals 1 damage to you.",
     "typeLine": "Artifact",
-    "colorIdentity": [
-      "B",
-      "R"
-    ]
+    "colorIdentity": ["B", "R"]
   },
   "Temple of Deceit": {
     "name": "Temple of Deceit",
@@ -3752,10 +3287,7 @@
     "artist": "Jonas De Ro",
     "oracleText": "This land enters tapped.\nWhen this land enters, scry 1. (Look at the top card of your library. You may put that card on the bottom.)\n{T}: Add {U} or {B}.",
     "typeLine": "Land",
-    "colorIdentity": [
-      "B",
-      "U"
-    ]
+    "colorIdentity": ["B", "U"]
   },
   "Temple of Epiphany": {
     "name": "Temple of Epiphany",
@@ -3769,10 +3301,7 @@
     "artist": "Adam Paquette",
     "oracleText": "This land enters tapped.\nWhen this land enters, scry 1. (Look at the top card of your library. You may put that card on the bottom.)\n{T}: Add {U} or {R}.",
     "typeLine": "Land",
-    "colorIdentity": [
-      "R",
-      "U"
-    ]
+    "colorIdentity": ["R", "U"]
   },
   "Temple of Silence": {
     "name": "Temple of Silence",
@@ -3786,10 +3315,7 @@
     "artist": "Karl Kopinski",
     "oracleText": "This land enters tapped.\nWhen this land enters, scry 1. (Look at the top card of your library. You may put that card on the bottom.)\n{T}: Add {W} or {B}.",
     "typeLine": "Land",
-    "colorIdentity": [
-      "B",
-      "W"
-    ]
+    "colorIdentity": ["B", "W"]
   },
   "Terminate": {
     "name": "Terminate",
@@ -3803,10 +3329,7 @@
     "artist": "Lordigan",
     "oracleText": "Destroy target creature. It can't be regenerated.",
     "typeLine": "Instant",
-    "colorIdentity": [
-      "B",
-      "R"
-    ]
+    "colorIdentity": ["B", "R"]
   },
   "Terramorphic Expanse": {
     "name": "Terramorphic Expanse",
@@ -3834,9 +3357,7 @@
     "artist": "Adam Rex",
     "oracleText": "Destroy target nonartifact, nonblack creature. It can't be regenerated.",
     "typeLine": "Instant",
-    "colorIdentity": [
-      "B"
-    ]
+    "colorIdentity": ["B"]
   },
   "The Wise Mothman": {
     "name": "The Wise Mothman",
@@ -3850,11 +3371,7 @@
     "artist": "Chris Seaman",
     "oracleText": "Flying\nWhenever The Wise Mothman enters or attacks, each player gets a rad counter.\nWhenever one or more nonland cards are milled, put a +1/+1 counter on each of up to X target creatures, where X is the number of nonland cards milled this way.",
     "typeLine": "Legendary Creature — Insect Mutant",
-    "colorIdentity": [
-      "B",
-      "G",
-      "U"
-    ]
+    "colorIdentity": ["B", "G", "U"]
   },
   "Thermo-Alchemist": {
     "name": "Thermo-Alchemist",
@@ -3868,9 +3385,7 @@
     "artist": "Raymond Swanland",
     "oracleText": "Defender\n{T}: This creature deals 1 damage to each opponent.\nWhenever you cast an instant or sorcery spell, untap this creature.",
     "typeLine": "Creature — Human Shaman",
-    "colorIdentity": [
-      "R"
-    ]
+    "colorIdentity": ["R"]
   },
   "Thought Vessel": {
     "name": "Thought Vessel",
@@ -3898,9 +3413,7 @@
     "artist": "José Parodi",
     "oracleText": "Flying\nWhenever this creature deals combat damage to a player, proliferate. (Choose any number of permanents and/or players, then give each another counter of each kind already there.)",
     "typeLine": "Creature — Phyrexian Bird Horror",
-    "colorIdentity": [
-      "U"
-    ]
+    "colorIdentity": ["U"]
   },
   "Toxic Deluge": {
     "name": "Toxic Deluge",
@@ -3914,9 +3427,7 @@
     "artist": "Anthony Devine",
     "oracleText": "As an additional cost to cast this spell, pay X life.\nAll creatures get -X/-X until end of turn.",
     "typeLine": "Sorcery",
-    "colorIdentity": [
-      "B"
-    ]
+    "colorIdentity": ["B"]
   },
   "Underground River": {
     "name": "Underground River",
@@ -3930,10 +3441,7 @@
     "artist": "Volkan Baǵa",
     "oracleText": "{T}: Add {C}.\n{T}: Add {U} or {B}. This land deals 1 damage to you.",
     "typeLine": "Land",
-    "colorIdentity": [
-      "B",
-      "U"
-    ]
+    "colorIdentity": ["B", "U"]
   },
   "Unspeakable Symbol": {
     "name": "Unspeakable Symbol",
@@ -3947,9 +3455,7 @@
     "artist": "Arnie Swekel",
     "oracleText": "Pay 3 life: Put a +1/+1 counter on target creature.",
     "typeLine": "Enchantment",
-    "colorIdentity": [
-      "B"
-    ]
+    "colorIdentity": ["B"]
   },
   "Utter End": {
     "name": "Utter End",
@@ -3963,10 +3469,7 @@
     "artist": "Nicholas Gregory",
     "oracleText": "Exile target nonland permanent.",
     "typeLine": "Instant",
-    "colorIdentity": [
-      "B",
-      "W"
-    ]
+    "colorIdentity": ["B", "W"]
   },
   "Utvara Hellkite": {
     "name": "Utvara Hellkite",
@@ -3980,9 +3483,7 @@
     "artist": "Mark Zug",
     "oracleText": "Flying\nWhenever a Dragon you control attacks, create a 6/6 red Dragon creature token with flying.",
     "typeLine": "Creature — Dragon",
-    "colorIdentity": [
-      "R"
-    ]
+    "colorIdentity": ["R"]
   },
   "Vault of Champions": {
     "name": "Vault of Champions",
@@ -3996,10 +3497,7 @@
     "artist": "Cliff Childs",
     "oracleText": "This land enters tapped unless you have two or more opponents.\n{T}: Add {W} or {B}.",
     "typeLine": "Land",
-    "colorIdentity": [
-      "B",
-      "W"
-    ]
+    "colorIdentity": ["B", "W"]
   },
   "Victim of Night": {
     "name": "Victim of Night",
@@ -4013,9 +3511,7 @@
     "artist": "Winona Nelson",
     "oracleText": "Destroy target non-Vampire, non-Werewolf, non-Zombie creature.",
     "typeLine": "Instant",
-    "colorIdentity": [
-      "B"
-    ]
+    "colorIdentity": ["B"]
   },
   "Victimize": {
     "name": "Victimize",
@@ -4029,9 +3525,7 @@
     "artist": "Craig J Spearing",
     "oracleText": "Choose two target creature cards in your graveyard. Sacrifice a creature. If you do, return the chosen cards to the battlefield tapped.",
     "typeLine": "Sorcery",
-    "colorIdentity": [
-      "B"
-    ]
+    "colorIdentity": ["B"]
   },
   "Vindicate": {
     "name": "Vindicate",
@@ -4045,10 +3539,7 @@
     "artist": "Brian Snõddy",
     "oracleText": "Destroy target permanent.",
     "typeLine": "Sorcery",
-    "colorIdentity": [
-      "B",
-      "W"
-    ]
+    "colorIdentity": ["B", "W"]
   },
   "Viscera Seer": {
     "name": "Viscera Seer",
@@ -4062,9 +3553,7 @@
     "artist": "John Stanko",
     "oracleText": "Sacrifice a creature: Scry 1. (Look at the top card of your library. You may put that card on the bottom.)",
     "typeLine": "Creature — Vampire Wizard",
-    "colorIdentity": [
-      "B"
-    ]
+    "colorIdentity": ["B"]
   },
   "Vito, Thorn of the Dusk Rose": {
     "name": "Vito, Thorn of the Dusk Rose",
@@ -4078,9 +3567,7 @@
     "artist": "Lie Setiawan",
     "oracleText": "Whenever you gain life, target opponent loses that much life.\n{3}{B}{B}: Creatures you control gain lifelink until end of turn.",
     "typeLine": "Legendary Creature — Vampire Cleric",
-    "colorIdentity": [
-      "B"
-    ]
+    "colorIdentity": ["B"]
   },
   "Voice of the Blessed": {
     "name": "Voice of the Blessed",
@@ -4094,9 +3581,7 @@
     "artist": "Anastasia Ovchinnikova",
     "oracleText": "Whenever you gain life, put a +1/+1 counter on this creature.\nAs long as this creature has four or more +1/+1 counters on it, it has flying and vigilance.\nAs long as this creature has ten or more +1/+1 counters on it, it has indestructible.",
     "typeLine": "Creature — Spirit Cleric",
-    "colorIdentity": [
-      "W"
-    ]
+    "colorIdentity": ["W"]
   },
   "Volt Charge": {
     "name": "Volt Charge",
@@ -4110,9 +3595,7 @@
     "artist": "Deruchenko Alexander",
     "oracleText": "Volt Charge deals 3 damage to any target. Proliferate. (Choose any number of permanents and/or players, then give each another counter of each kind already there.)",
     "typeLine": "Instant",
-    "colorIdentity": [
-      "R"
-    ]
+    "colorIdentity": ["R"]
   },
   "Vona, Butcher of Magan": {
     "name": "Vona, Butcher of Magan",
@@ -4126,10 +3609,7 @@
     "artist": "Volkan Baǵa",
     "oracleText": "Vigilance, lifelink\n{T}, Pay 7 life: Destroy target nonland permanent. Activate only during your turn.",
     "typeLine": "Legendary Creature — Vampire Knight",
-    "colorIdentity": [
-      "B",
-      "W"
-    ]
+    "colorIdentity": ["B", "W"]
   },
   "Watchful Radstag": {
     "name": "Watchful Radstag",
@@ -4143,9 +3623,7 @@
     "artist": "Alexander Ostrowski",
     "oracleText": "Evolve (Whenever a creature you control enters, if that creature has greater power or toughness than this creature, put a +1/+1 counter on this creature.)\nWhenever this creature evolves, create a token that's a copy of it.",
     "typeLine": "Creature — Elk Mutant",
-    "colorIdentity": [
-      "G"
-    ]
+    "colorIdentity": ["G"]
   },
   "Wayfarer's Bauble": {
     "name": "Wayfarer's Bauble",
@@ -4187,9 +3665,7 @@
     "artist": "J.P. Targete",
     "oracleText": "Each player secretly chooses a number 0 or greater, then all players reveal those numbers simultaneously and determine the highest and lowest numbers revealed this way. Wheel of Misfortune deals damage equal to the highest number to each player who chose that number. Each player who didn't choose the lowest number discards their hand, then draws seven cards.",
     "typeLine": "Sorcery",
-    "colorIdentity": [
-      "R"
-    ]
+    "colorIdentity": ["R"]
   },
   "Whispersilk Cloak": {
     "name": "Whispersilk Cloak",
@@ -4217,9 +3693,7 @@
     "artist": "Dan Murayama Scott",
     "oracleText": "Whenever a creature an opponent controls becomes the target of a spell or ability you control, gain control of that creature for as long as you control this creature.",
     "typeLine": "Creature — Human Wizard",
-    "colorIdentity": [
-      "U"
-    ]
+    "colorIdentity": ["U"]
   },
   "Wonder": {
     "name": "Wonder",
@@ -4233,9 +3707,7 @@
     "artist": "Rebecca Guay",
     "oracleText": "Flying\nAs long as this card is in your graveyard and you control an Island, creatures you control have flying.",
     "typeLine": "Creature — Incarnation",
-    "colorIdentity": [
-      "U"
-    ]
+    "colorIdentity": ["U"]
   },
   "Worn Powerstone": {
     "name": "Worn Powerstone",
@@ -4263,10 +3735,7 @@
     "artist": "Jesper Ejsing",
     "oracleText": "{T}: Add {C}.\n{T}: Add {G} or {U}. This land deals 1 damage to you.",
     "typeLine": "Land",
-    "colorIdentity": [
-      "G",
-      "U"
-    ]
+    "colorIdentity": ["G", "U"]
   },
   "Fathom Mage": {
     "name": "Fathom Mage",
@@ -4280,10 +3749,7 @@
     "artist": "Ryan Pancoast",
     "oracleText": "Evolve (Whenever a creature you control enters, if that creature has greater power or toughness than this creature, put a +1/+1 counter on this creature.)\nWhenever a +1/+1 counter is put on this creature, you may draw a card.",
     "typeLine": "Creature — Human Wizard",
-    "colorIdentity": [
-      "G",
-      "U"
-    ]
+    "colorIdentity": ["G", "U"]
   },
   "Inspiring Call": {
     "name": "Inspiring Call",
@@ -4297,9 +3763,7 @@
     "artist": "Alexander Forssberg",
     "oracleText": "Draw a card for each creature you control with a +1/+1 counter on it. Those creatures gain indestructible until end of turn. (Damage and effects that say \"destroy\" don't destroy them.)",
     "typeLine": "Instant",
-    "colorIdentity": [
-      "G"
-    ]
+    "colorIdentity": ["G"]
   },
   "Harold and Bob, First Numens": {
     "name": "Harold and Bob, First Numens",
@@ -4313,9 +3777,7 @@
     "artist": "Andrea Piparo",
     "oracleText": "Reach, vigilance\nWhen Harold and Bob dies, if it was a creature, return it to the battlefield. It's an Aura enchantment with enchant Forest you control and \"Enchanted Forest has '{T}: Add three mana of any one color. You get two rad counters.'\" Harold and Bob loses all other abilities.",
     "typeLine": "Legendary Creature — Treefolk Mutant",
-    "colorIdentity": [
-      "G"
-    ]
+    "colorIdentity": ["G"]
   },
   "Strong, the Brutish Thespian": {
     "name": "Strong, the Brutish Thespian",
@@ -4329,9 +3791,7 @@
     "artist": "Jason Rainville",
     "oracleText": "Ward {2}\nEnrage — Whenever Strong is dealt damage, you get three rad counters and put three +1/+1 counters on Strong.\nYou gain life rather than lose life from radiation.",
     "typeLine": "Legendary Creature — Mutant Berserker",
-    "colorIdentity": [
-      "G"
-    ]
+    "colorIdentity": ["G"]
   },
   "Piper Wright, Publick Reporter": {
     "name": "Piper Wright, Publick Reporter",
@@ -4345,8 +3805,958 @@
     "artist": "Rafater",
     "oracleText": "Whenever Piper Wright deals combat damage to a player, investigate that many times. (To investigate, create a Clue token. It's an artifact with \"{2}, Sacrifice this token: Draw a card.\")\nWhenever you sacrifice a Clue, put a +1/+1 counter on target creature you control.",
     "typeLine": "Legendary Creature — Human Detective",
-    "colorIdentity": [
-      "U"
-    ]
+    "colorIdentity": ["U"]
+  },
+  "Nahiri, the Lithomancer": {
+    "name": "Nahiri, the Lithomancer",
+    "id": "b074e60a-6f9b-4679-9617-261e2e15e1e8",
+    "scryfallUrl": "https://scryfall.com/card/cmm/45/nahiri-the-lithomancer?utm_source=api",
+    "imageUrl": "https://cards.scryfall.io/normal/front/b/0/b074e60a-6f9b-4679-9617-261e2e15e1e8.jpg?1783915716",
+    "artUrl": "https://cards.scryfall.io/art_crop/front/b/0/b074e60a-6f9b-4679-9617-261e2e15e1e8.jpg?1783915716",
+    "set": "cmm",
+    "setName": "Commander Masters",
+    "collectorNumber": "45",
+    "artist": "Eric Deschamps",
+    "oracleText": "+2: Create a 1/1 white Kor Soldier creature token. You may attach an Equipment you control to it.\n−2: You may put an Equipment card from your hand or graveyard onto the battlefield.\n−10: Create a colorless Equipment artifact token named Stoneforged Blade. It has indestructible, \"Equipped creature gets +5/+5 and has double strike,\" and equip {0}.\nNahiri, the Lithomancer can be your commander.",
+    "typeLine": "Legendary Planeswalker — Nahiri",
+    "colorIdentity": ["W"]
+  },
+  "Stoneforge Mystic": {
+    "name": "Stoneforge Mystic",
+    "id": "4d3473d0-b46f-41f5-ac1e-ba217f7747d4",
+    "scryfallUrl": "https://scryfall.com/card/2xm/31/stoneforge-mystic?utm_source=api",
+    "imageUrl": "https://cards.scryfall.io/normal/front/4/d/4d3473d0-b46f-41f5-ac1e-ba217f7747d4.jpg?1783930209",
+    "artUrl": "https://cards.scryfall.io/art_crop/front/4/d/4d3473d0-b46f-41f5-ac1e-ba217f7747d4.jpg?1783930209",
+    "set": "2xm",
+    "setName": "Double Masters",
+    "collectorNumber": "31",
+    "artist": "Mike Bierek",
+    "oracleText": "When this creature enters, you may search your library for an Equipment card, reveal it, put it into your hand, then shuffle.\n{1}{W}, {T}: You may put an Equipment card from your hand onto the battlefield.",
+    "typeLine": "Creature — Kor Artificer",
+    "colorIdentity": ["W"]
+  },
+  "Puresteel Paladin": {
+    "name": "Puresteel Paladin",
+    "id": "d8f8a324-006d-4cb8-9816-620a603b4229",
+    "scryfallUrl": "https://scryfall.com/card/cmm/51/puresteel-paladin?utm_source=api",
+    "imageUrl": "https://cards.scryfall.io/normal/front/d/8/d8f8a324-006d-4cb8-9816-620a603b4229.jpg?1783915714",
+    "artUrl": "https://cards.scryfall.io/art_crop/front/d/8/d8f8a324-006d-4cb8-9816-620a603b4229.jpg?1783915714",
+    "set": "cmm",
+    "setName": "Commander Masters",
+    "collectorNumber": "51",
+    "artist": "Jason Chan",
+    "oracleText": "Whenever an Equipment you control enters, you may draw a card.\nMetalcraft — Equipment you control have equip {0} as long as you control three or more artifacts.",
+    "typeLine": "Creature — Human Knight",
+    "colorIdentity": ["W"]
+  },
+  "Sigarda's Aid": {
+    "name": "Sigarda's Aid",
+    "id": "531da950-dc96-4050-94a8-e01b73ddd965",
+    "scryfallUrl": "https://scryfall.com/card/cmr/384/sigardas-aid?utm_source=api",
+    "imageUrl": "https://cards.scryfall.io/normal/front/5/3/531da950-dc96-4050-94a8-e01b73ddd965.jpg?1783928726",
+    "artUrl": "https://cards.scryfall.io/art_crop/front/5/3/531da950-dc96-4050-94a8-e01b73ddd965.jpg?1783928726",
+    "set": "cmr",
+    "setName": "Commander Legends",
+    "collectorNumber": "384",
+    "artist": "Howard Lyon",
+    "oracleText": "You may cast Aura and Equipment spells as though they had flash.\nWhenever an Equipment you control enters, you may attach it to target creature you control.",
+    "typeLine": "Enchantment",
+    "colorIdentity": ["W"]
+  },
+  "Danitha, New Benalia's Light": {
+    "name": "Danitha, New Benalia's Light",
+    "id": "039e43f2-cf3b-4c60-ac55-d2aafb20eb34",
+    "scryfallUrl": "https://scryfall.com/card/mat/29/danitha-new-benalias-light?utm_source=api",
+    "imageUrl": "https://cards.scryfall.io/normal/front/0/3/039e43f2-cf3b-4c60-ac55-d2aafb20eb34.jpg?1783916517",
+    "artUrl": "https://cards.scryfall.io/art_crop/front/0/3/039e43f2-cf3b-4c60-ac55-d2aafb20eb34.jpg?1783916517",
+    "set": "mat",
+    "setName": "March of the Machine: The Aftermath",
+    "collectorNumber": "29",
+    "artist": "Randy Vargas",
+    "oracleText": "Vigilance, trample, lifelink\nOnce during each of your turns, you may cast an Aura or Equipment spell from your graveyard.",
+    "typeLine": "Legendary Creature — Human Knight",
+    "colorIdentity": ["G", "W"]
+  },
+  "Kaldra Compleat": {
+    "name": "Kaldra Compleat",
+    "id": "572fb0dc-d876-4e1b-91d1-9c595f6f6f04",
+    "scryfallUrl": "https://scryfall.com/card/cmm/958/kaldra-compleat?utm_source=api",
+    "imageUrl": "https://cards.scryfall.io/normal/front/5/7/572fb0dc-d876-4e1b-91d1-9c595f6f6f04.jpg?1783915404",
+    "artUrl": "https://cards.scryfall.io/art_crop/front/5/7/572fb0dc-d876-4e1b-91d1-9c595f6f6f04.jpg?1783915404",
+    "set": "cmm",
+    "setName": "Commander Masters",
+    "collectorNumber": "958",
+    "artist": "Vincent Proce",
+    "oracleText": "Living weapon\nIndestructible\nEquipped creature gets +5/+5 and has first strike, trample, indestructible, haste, and \"Whenever this creature deals combat damage to a creature, exile that creature.\"\nEquip {7}",
+    "typeLine": "Legendary Artifact — Equipment",
+    "colorIdentity": []
+  },
+  "Nettlecyst": {
+    "name": "Nettlecyst",
+    "id": "0a7cb0f8-2946-4b00-a192-0b31c8e1ec5c",
+    "scryfallUrl": "https://scryfall.com/card/mkc/233/nettlecyst?utm_source=api",
+    "imageUrl": "https://cards.scryfall.io/normal/front/0/a/0a7cb0f8-2946-4b00-a192-0b31c8e1ec5c.jpg?1783912971",
+    "artUrl": "https://cards.scryfall.io/art_crop/front/0/a/0a7cb0f8-2946-4b00-a192-0b31c8e1ec5c.jpg?1783912971",
+    "set": "mkc",
+    "setName": "Murders at Karlov Manor Commander",
+    "collectorNumber": "233",
+    "artist": "Vincent Proce",
+    "oracleText": "Living weapon (When this Equipment enters, create a 0/0 black Phyrexian Germ creature token, then attach this to it.)\nEquipped creature gets +1/+1 for each artifact and/or enchantment you control.\nEquip {2}",
+    "typeLine": "Artifact — Equipment",
+    "colorIdentity": []
+  },
+  "Maul of the Skyclaves": {
+    "name": "Maul of the Skyclaves",
+    "id": "213dd8d4-4be1-40ce-88a2-962056903282",
+    "scryfallUrl": "https://scryfall.com/card/j25/223/maul-of-the-skyclaves?utm_source=api",
+    "imageUrl": "https://cards.scryfall.io/normal/front/2/1/213dd8d4-4be1-40ce-88a2-962056903282.jpg?1783908800",
+    "artUrl": "https://cards.scryfall.io/art_crop/front/2/1/213dd8d4-4be1-40ce-88a2-962056903282.jpg?1783908800",
+    "set": "j25",
+    "setName": "Foundations Jumpstart",
+    "collectorNumber": "223",
+    "artist": "Joseph Meehan",
+    "oracleText": "When this Equipment enters, attach it to target creature you control.\nEquipped creature gets +2/+2 and has flying and first strike.(It deals combat damage before creatures without first strike.)\nEquip {2}{W}{W}",
+    "typeLine": "Artifact — Equipment",
+    "colorIdentity": ["W"]
+  },
+  "Unstable Molecule Suit": {
+    "name": "Unstable Molecule Suit",
+    "id": "5e24bfd5-1bc1-4c4b-9268-8e3b9829784d",
+    "scryfallUrl": "https://scryfall.com/card/msc/116/unstable-molecule-suit?utm_source=api",
+    "imageUrl": "https://cards.scryfall.io/normal/front/5/e/5e24bfd5-1bc1-4c4b-9268-8e3b9829784d.jpg?1783903254",
+    "artUrl": "https://cards.scryfall.io/art_crop/front/5/e/5e24bfd5-1bc1-4c4b-9268-8e3b9829784d.jpg?1783903254",
+    "set": "msc",
+    "setName": "Marvel Super Heroes Commander",
+    "collectorNumber": "116",
+    "artist": "Jurijus Chitrovas",
+    "oracleText": "Equipped creature gets +2/+2 and has indestructible.\nEquip commander {2}\nEquip {4}",
+    "typeLine": "Artifact — Equipment",
+    "colorIdentity": []
+  },
+  "Forge Anew": {
+    "name": "Forge Anew",
+    "id": "56274b88-6e3f-4538-bb0c-eb5e52a58ef3",
+    "scryfallUrl": "https://scryfall.com/card/ltr/17/forge-anew?utm_source=api",
+    "imageUrl": "https://cards.scryfall.io/normal/front/5/6/56274b88-6e3f-4538-bb0c-eb5e52a58ef3.jpg?1783916332",
+    "artUrl": "https://cards.scryfall.io/art_crop/front/5/6/56274b88-6e3f-4538-bb0c-eb5e52a58ef3.jpg?1783916332",
+    "set": "ltr",
+    "setName": "The Lord of the Rings: Tales of Middle-earth",
+    "collectorNumber": "17",
+    "artist": "Craig J Spearing",
+    "oracleText": "When this enchantment enters, return target Equipment card from your graveyard to the battlefield.\nDuring your turn, you may activate equip abilities any time you could cast an instant.\nYou may pay {0} rather than pay the equip cost of the first equip ability you activate during each of your turns.",
+    "typeLine": "Enchantment",
+    "colorIdentity": ["W"]
+  },
+  "Get Lost": {
+    "name": "Get Lost",
+    "id": "522aa72b-2b8c-484c-872b-f082101cee35",
+    "scryfallUrl": "https://scryfall.com/card/lci/14/get-lost?utm_source=api",
+    "imageUrl": "https://cards.scryfall.io/normal/front/5/2/522aa72b-2b8c-484c-872b-f082101cee35.jpg?1783913812",
+    "artUrl": "https://cards.scryfall.io/art_crop/front/5/2/522aa72b-2b8c-484c-872b-f082101cee35.jpg?1783913812",
+    "set": "lci",
+    "setName": "The Lost Caverns of Ixalan",
+    "collectorNumber": "14",
+    "artist": "Eli Minaya",
+    "oracleText": "Destroy target creature, enchantment, or planeswalker. Its controller creates two Map tokens. (They're artifacts with \"{1}, {T}, Sacrifice this token: Target creature you control explores. Activate only as a sorcery.\")",
+    "typeLine": "Instant",
+    "colorIdentity": ["W"]
+  },
+  "Skullclamp": {
+    "name": "Skullclamp",
+    "id": "e1da8b79-249b-439a-a0ad-c8784bd716df",
+    "scryfallUrl": "https://scryfall.com/card/trc/498/skullclamp?utm_source=api",
+    "imageUrl": "https://cards.scryfall.io/normal/front/e/1/e1da8b79-249b-439a-a0ad-c8784bd716df.jpg?1793021175",
+    "artUrl": "https://cards.scryfall.io/art_crop/front/e/1/e1da8b79-249b-439a-a0ad-c8784bd716df.jpg?1793021175",
+    "set": "trc",
+    "setName": "Star Trek Commander",
+    "collectorNumber": "498",
+    "artist": "Anna Pavleeva",
+    "oracleText": "Equipped creature gets +1/-1.\nWhenever equipped creature dies, draw two cards.\nEquip {1}",
+    "typeLine": "Artifact — Equipment",
+    "colorIdentity": []
+  },
+  "Masterwork of Ingenuity": {
+    "name": "Masterwork of Ingenuity",
+    "id": "80b38b13-fc19-4ffc-8100-249f9eb8cca6",
+    "scryfallUrl": "https://scryfall.com/card/afc/209/masterwork-of-ingenuity?utm_source=api",
+    "imageUrl": "https://cards.scryfall.io/normal/front/8/0/80b38b13-fc19-4ffc-8100-249f9eb8cca6.jpg?1783926169",
+    "artUrl": "https://cards.scryfall.io/art_crop/front/8/0/80b38b13-fc19-4ffc-8100-249f9eb8cca6.jpg?1783926169",
+    "set": "afc",
+    "setName": "Forgotten Realms Commander",
+    "collectorNumber": "209",
+    "artist": "Ulrich Brunin",
+    "oracleText": "You may have this Equipment enter as a copy of any Equipment on the battlefield.",
+    "typeLine": "Artifact — Equipment",
+    "colorIdentity": []
+  },
+  "Sword of Vengeance": {
+    "name": "Sword of Vengeance",
+    "id": "f21b5fc1-7611-44ac-ad8d-1f0c6d4fc9a3",
+    "scryfallUrl": "https://scryfall.com/card/blb/395/sword-of-vengeance?utm_source=api",
+    "imageUrl": "https://cards.scryfall.io/normal/front/f/2/f21b5fc1-7611-44ac-ad8d-1f0c6d4fc9a3.jpg?1783910739",
+    "artUrl": "https://cards.scryfall.io/art_crop/front/f/2/f21b5fc1-7611-44ac-ad8d-1f0c6d4fc9a3.jpg?1783910739",
+    "set": "blb",
+    "setName": "Bloomburrow",
+    "collectorNumber": "395",
+    "artist": "Dan Murayama Scott",
+    "oracleText": "Equipped creature gets +2/+0 and has first strike, vigilance, trample, and haste.\nEquip {3}",
+    "typeLine": "Artifact — Equipment",
+    "colorIdentity": []
+  },
+  "Bonehoard": {
+    "name": "Bonehoard",
+    "id": "57c0258f-f464-4f52-b234-ba44a76d932a",
+    "scryfallUrl": "https://scryfall.com/card/nec/147/bonehoard?utm_source=api",
+    "imageUrl": "https://cards.scryfall.io/normal/front/5/7/57c0258f-f464-4f52-b234-ba44a76d932a.jpg?1783923942",
+    "artUrl": "https://cards.scryfall.io/art_crop/front/5/7/57c0258f-f464-4f52-b234-ba44a76d932a.jpg?1783923942",
+    "set": "nec",
+    "setName": "Neon Dynasty Commander",
+    "collectorNumber": "147",
+    "artist": "Chippy",
+    "oracleText": "Living weapon (When this Equipment enters, create a 0/0 black Phyrexian Germ creature token, then attach this to it.)\nEquipped creature gets +X/+X, where X is the number of creature cards in all graveyards.\nEquip {2}",
+    "typeLine": "Artifact — Equipment",
+    "colorIdentity": []
+  },
+  "Loxodon Warhammer": {
+    "name": "Loxodon Warhammer",
+    "id": "13eeff85-9e4a-46c9-841f-f3b1c556ef18",
+    "scryfallUrl": "https://scryfall.com/card/c21/249/loxodon-warhammer?utm_source=api",
+    "imageUrl": "https://cards.scryfall.io/normal/front/1/3/13eeff85-9e4a-46c9-841f-f3b1c556ef18.jpg?1783927510",
+    "artUrl": "https://cards.scryfall.io/art_crop/front/1/3/13eeff85-9e4a-46c9-841f-f3b1c556ef18.jpg?1783927510",
+    "set": "c21",
+    "setName": "Commander 2021",
+    "collectorNumber": "249",
+    "artist": "Jeremy Jarvis",
+    "oracleText": "Equipped creature gets +3/+0 and has trample and lifelink.\nEquip {3}",
+    "typeLine": "Artifact — Equipment",
+    "colorIdentity": []
+  },
+  "Strata Scythe": {
+    "name": "Strata Scythe",
+    "id": "4d623951-3896-494d-bcc5-6caf3cc74bc6",
+    "scryfallUrl": "https://scryfall.com/card/c14/274/strata-scythe?utm_source=api",
+    "imageUrl": "https://cards.scryfall.io/normal/front/4/d/4d623951-3896-494d-bcc5-6caf3cc74bc6.jpg?1783938814",
+    "artUrl": "https://cards.scryfall.io/art_crop/front/4/d/4d623951-3896-494d-bcc5-6caf3cc74bc6.jpg?1783938814",
+    "set": "c14",
+    "setName": "Commander 2014",
+    "collectorNumber": "274",
+    "artist": "Scott Chou",
+    "oracleText": "Imprint — When this Equipment enters, search your library for a land card, exile it, then shuffle.\nEquipped creature gets +1/+1 for each land on the battlefield with the same name as the exiled card.\nEquip {3}",
+    "typeLine": "Artifact — Equipment",
+    "colorIdentity": []
+  },
+  "Argentum Armor": {
+    "name": "Argentum Armor",
+    "id": "fb1b7468-85f9-472e-9f7c-b268f84aea1c",
+    "scryfallUrl": "https://scryfall.com/card/afc/198/argentum-armor?utm_source=api",
+    "imageUrl": "https://cards.scryfall.io/normal/front/f/b/fb1b7468-85f9-472e-9f7c-b268f84aea1c.jpg?1783926176",
+    "artUrl": "https://cards.scryfall.io/art_crop/front/f/b/fb1b7468-85f9-472e-9f7c-b268f84aea1c.jpg?1783926176",
+    "set": "afc",
+    "setName": "Forgotten Realms Commander",
+    "collectorNumber": "198",
+    "artist": "Matt Cavotta",
+    "oracleText": "Equipped creature gets +6/+6.\nWhenever equipped creature attacks, destroy target permanent.\nEquip {6}",
+    "typeLine": "Artifact — Equipment",
+    "colorIdentity": []
+  },
+  "Kemba, Kha Regent": {
+    "name": "Kemba, Kha Regent",
+    "id": "dacc4290-6a72-4c00-8bdd-e40ae28885a8",
+    "scryfallUrl": "https://scryfall.com/card/cmm/34/kemba-kha-regent?utm_source=api",
+    "imageUrl": "https://cards.scryfall.io/normal/front/d/a/dacc4290-6a72-4c00-8bdd-e40ae28885a8.jpg?1783915719",
+    "artUrl": "https://cards.scryfall.io/art_crop/front/d/a/dacc4290-6a72-4c00-8bdd-e40ae28885a8.jpg?1783915719",
+    "set": "cmm",
+    "setName": "Commander Masters",
+    "collectorNumber": "34",
+    "artist": "Ernanda Souza",
+    "oracleText": "At the beginning of your upkeep, create a 2/2 white Cat creature token for each Equipment attached to Kemba.",
+    "typeLine": "Legendary Creature — Cat Cleric",
+    "colorIdentity": ["W"]
+  },
+  "Silverblade Paladin": {
+    "name": "Silverblade Paladin",
+    "id": "79c43502-5b82-43b6-a62d-162b49667f39",
+    "scryfallUrl": "https://scryfall.com/card/c14/88/silverblade-paladin?utm_source=api",
+    "imageUrl": "https://cards.scryfall.io/normal/front/7/9/79c43502-5b82-43b6-a62d-162b49667f39.jpg?1783938855",
+    "artUrl": "https://cards.scryfall.io/art_crop/front/7/9/79c43502-5b82-43b6-a62d-162b49667f39.jpg?1783938855",
+    "set": "c14",
+    "setName": "Commander 2014",
+    "collectorNumber": "88",
+    "artist": "Jason Chan",
+    "oracleText": "Soulbond (You may pair this creature with another unpaired creature when either enters. They remain paired for as long as you control both of them.)\nAs long as this creature is paired with another creature, both creatures have double strike.",
+    "typeLine": "Creature — Human Knight",
+    "colorIdentity": ["W"]
+  },
+  "Mentor of the Meek": {
+    "name": "Mentor of the Meek",
+    "id": "05b6a101-4d12-4f50-8f02-5c778e08b149",
+    "scryfallUrl": "https://scryfall.com/card/hoc/170/mentor-of-the-meek?utm_source=api",
+    "imageUrl": "https://cards.scryfall.io/normal/front/0/5/05b6a101-4d12-4f50-8f02-5c778e08b149.jpg?1785497406",
+    "artUrl": "https://cards.scryfall.io/art_crop/front/0/5/05b6a101-4d12-4f50-8f02-5c778e08b149.jpg?1785497406",
+    "set": "hoc",
+    "setName": "The Hobbit Eternal",
+    "collectorNumber": "170",
+    "artist": "Wei Guan",
+    "oracleText": "Whenever another creature you control with power 2 or less enters, you may pay {1}. If you do, draw a card.",
+    "typeLine": "Creature — Human Soldier",
+    "colorIdentity": ["W"]
+  },
+  "Kor Sanctifiers": {
+    "name": "Kor Sanctifiers",
+    "id": "850bef24-98b9-40e2-9326-7d1c1f32522c",
+    "scryfallUrl": "https://scryfall.com/card/c15/73/kor-sanctifiers?utm_source=api",
+    "imageUrl": "https://cards.scryfall.io/normal/front/8/5/850bef24-98b9-40e2-9326-7d1c1f32522c.jpg?1783938099",
+    "artUrl": "https://cards.scryfall.io/art_crop/front/8/5/850bef24-98b9-40e2-9326-7d1c1f32522c.jpg?1783938099",
+    "set": "c15",
+    "setName": "Commander 2015",
+    "collectorNumber": "73",
+    "artist": "Dan Murayama Scott",
+    "oracleText": "Kicker {W} (You may pay an additional {W} as you cast this spell.)\nWhen this creature enters, if it was kicked, destroy target artifact or enchantment.",
+    "typeLine": "Creature — Kor Cleric",
+    "colorIdentity": ["W"]
+  },
+  "Flickerwisp": {
+    "name": "Flickerwisp",
+    "id": "f6cccf30-2025-49bb-9b1e-240bbef03f27",
+    "scryfallUrl": "https://scryfall.com/card/2x2/11/flickerwisp?utm_source=api",
+    "imageUrl": "https://cards.scryfall.io/normal/front/f/6/f6cccf30-2025-49bb-9b1e-240bbef03f27.jpg?1783921935",
+    "artUrl": "https://cards.scryfall.io/art_crop/front/f/6/f6cccf30-2025-49bb-9b1e-240bbef03f27.jpg?1783921935",
+    "set": "2x2",
+    "setName": "Double Masters 2022",
+    "collectorNumber": "11",
+    "artist": "Jeremy Enecio",
+    "oracleText": "Flying\nWhen this creature enters, exile another target permanent. Return that card to the battlefield under its owner's control at the beginning of the next end step.",
+    "typeLine": "Creature — Elemental",
+    "colorIdentity": ["W"]
+  },
+  "Whitemane Lion": {
+    "name": "Whitemane Lion",
+    "id": "a358def9-65a0-4741-896c-b2a8c8947768",
+    "scryfallUrl": "https://scryfall.com/card/dmr/35/whitemane-lion?utm_source=api",
+    "imageUrl": "https://cards.scryfall.io/normal/front/a/3/a358def9-65a0-4741-896c-b2a8c8947768.jpg?1783918502",
+    "artUrl": "https://cards.scryfall.io/art_crop/front/a/3/a358def9-65a0-4741-896c-b2a8c8947768.jpg?1783918502",
+    "set": "dmr",
+    "setName": "Dominaria Remastered",
+    "collectorNumber": "35",
+    "artist": "Zoltan Boros & Gabor Szikszai",
+    "oracleText": "Flash\nWhen this creature enters, return a creature you control to its owner's hand.",
+    "typeLine": "Creature — Cat",
+    "colorIdentity": ["W"]
+  },
+  "Geist-Honored Monk": {
+    "name": "Geist-Honored Monk",
+    "id": "4d09ef1d-3552-43a3-91c7-0d14c0f06780",
+    "scryfallUrl": "https://scryfall.com/card/khc/25/geist-honored-monk?utm_source=api",
+    "imageUrl": "https://cards.scryfall.io/normal/front/4/d/4d09ef1d-3552-43a3-91c7-0d14c0f06780.jpg?1783928331",
+    "artUrl": "https://cards.scryfall.io/art_crop/front/4/d/4d09ef1d-3552-43a3-91c7-0d14c0f06780.jpg?1783928331",
+    "set": "khc",
+    "setName": "Kaldheim Commander",
+    "collectorNumber": "25",
+    "artist": "Clint Cearley",
+    "oracleText": "Vigilance\nGeist-Honored Monk's power and toughness are each equal to the number of creatures you control.\nWhen this creature enters, create two 1/1 white Spirit creature tokens with flying.",
+    "typeLine": "Creature — Human Monk",
+    "colorIdentity": ["W"]
+  },
+  "Jazal Goldmane": {
+    "name": "Jazal Goldmane",
+    "id": "616d54a1-33f7-47c9-852f-4f3a07309f27",
+    "scryfallUrl": "https://scryfall.com/card/cmm/32/jazal-goldmane?utm_source=api",
+    "imageUrl": "https://cards.scryfall.io/normal/front/6/1/616d54a1-33f7-47c9-852f-4f3a07309f27.jpg?1783915721",
+    "artUrl": "https://cards.scryfall.io/art_crop/front/6/1/616d54a1-33f7-47c9-852f-4f3a07309f27.jpg?1783915721",
+    "set": "cmm",
+    "setName": "Commander Masters",
+    "collectorNumber": "32",
+    "artist": "Aaron Miller",
+    "oracleText": "First strike (This creature deals combat damage before creatures without first strike.)\n{3}{W}{W}: Attacking creatures you control get +X/+X until end of turn, where X is the number of attacking creatures.",
+    "typeLine": "Legendary Creature — Cat Warrior",
+    "colorIdentity": ["W"]
+  },
+  "Angelic Field Marshal": {
+    "name": "Angelic Field Marshal",
+    "id": "496e9fe2-843c-4dfe-b94a-b542a2ddaae4",
+    "scryfallUrl": "https://scryfall.com/card/cmm/13/angelic-field-marshal?utm_source=api",
+    "imageUrl": "https://cards.scryfall.io/normal/front/4/9/496e9fe2-843c-4dfe-b94a-b542a2ddaae4.jpg?1783915727",
+    "artUrl": "https://cards.scryfall.io/art_crop/front/4/9/496e9fe2-843c-4dfe-b94a-b542a2ddaae4.jpg?1783915727",
+    "set": "cmm",
+    "setName": "Commander Masters",
+    "collectorNumber": "13",
+    "artist": "Scott Murphy",
+    "oracleText": "Flying\nLieutenant — As long as you control your commander, this creature gets +2/+2 and creatures you control have vigilance.",
+    "typeLine": "Creature — Angel",
+    "colorIdentity": ["W"]
+  },
+  "True Conviction": {
+    "name": "True Conviction",
+    "id": "9e5dc58b-f486-4b9f-9138-33efa31a05e4",
+    "scryfallUrl": "https://scryfall.com/card/c14/93/true-conviction?utm_source=api",
+    "imageUrl": "https://cards.scryfall.io/normal/front/9/e/9e5dc58b-f486-4b9f-9138-33efa31a05e4.jpg?1783938854",
+    "artUrl": "https://cards.scryfall.io/art_crop/front/9/e/9e5dc58b-f486-4b9f-9138-33efa31a05e4.jpg?1783938854",
+    "set": "c14",
+    "setName": "Commander 2014",
+    "collectorNumber": "93",
+    "artist": "Svetlin Velinov",
+    "oracleText": "Creatures you control have double strike and lifelink.",
+    "typeLine": "Enchantment",
+    "colorIdentity": ["W"]
+  },
+  "Condemn": {
+    "name": "Condemn",
+    "id": "0c93201b-7664-4bfd-a462-f1c684ebedf6",
+    "scryfallUrl": "https://scryfall.com/card/rvr/14/condemn?utm_source=api",
+    "imageUrl": "https://cards.scryfall.io/normal/front/0/c/0c93201b-7664-4bfd-a462-f1c684ebedf6.jpg?1783913348",
+    "artUrl": "https://cards.scryfall.io/art_crop/front/0/c/0c93201b-7664-4bfd-a462-f1c684ebedf6.jpg?1783913348",
+    "set": "rvr",
+    "setName": "Ravnica Remastered",
+    "collectorNumber": "14",
+    "artist": "Daren Bader",
+    "oracleText": "Put target attacking creature on the bottom of its owner's library. Its controller gains life equal to its toughness.",
+    "typeLine": "Instant",
+    "colorIdentity": ["W"]
+  },
+  "Oblation": {
+    "name": "Oblation",
+    "id": "dcfdea72-4736-4442-987b-173f6885528a",
+    "scryfallUrl": "https://scryfall.com/card/c21/97/oblation?utm_source=api",
+    "imageUrl": "https://cards.scryfall.io/normal/front/d/c/dcfdea72-4736-4442-987b-173f6885528a.jpg?1783927576",
+    "artUrl": "https://cards.scryfall.io/art_crop/front/d/c/dcfdea72-4736-4442-987b-173f6885528a.jpg?1783927576",
+    "set": "c21",
+    "setName": "Commander 2021",
+    "collectorNumber": "97",
+    "artist": "Doug Chaffee",
+    "oracleText": "The owner of target nonland permanent shuffles it into their library, then draws two cards.",
+    "typeLine": "Instant",
+    "colorIdentity": ["W"]
+  },
+  "Wing Shards": {
+    "name": "Wing Shards",
+    "id": "f8326bd2-83a8-4600-b12a-0bda47168f7b",
+    "scryfallUrl": "https://scryfall.com/card/mh1/38/wing-shards?utm_source=api",
+    "imageUrl": "https://cards.scryfall.io/normal/front/f/8/f8326bd2-83a8-4600-b12a-0bda47168f7b.jpg?1783933151",
+    "artUrl": "https://cards.scryfall.io/art_crop/front/f/8/f8326bd2-83a8-4600-b12a-0bda47168f7b.jpg?1783933151",
+    "set": "mh1",
+    "setName": "Modern Horizons",
+    "collectorNumber": "38",
+    "artist": "Daren Bader",
+    "oracleText": "Target player sacrifices an attacking creature of their choice.\nStorm (When you cast this spell, copy it for each spell cast before it this turn. You may choose new targets for the copies.)",
+    "typeLine": "Instant",
+    "colorIdentity": ["W"]
+  },
+  "Eiganjo, Seat of the Empire": {
+    "name": "Eiganjo, Seat of the Empire",
+    "id": "c375a022-5b57-496d-a802-e4ea8376e9e4",
+    "scryfallUrl": "https://scryfall.com/card/neo/268/eiganjo-seat-of-the-empire?utm_source=api",
+    "imageUrl": "https://cards.scryfall.io/normal/front/c/3/c375a022-5b57-496d-a802-e4ea8376e9e4.jpg?1783923818",
+    "artUrl": "https://cards.scryfall.io/art_crop/front/c/3/c375a022-5b57-496d-a802-e4ea8376e9e4.jpg?1783923818",
+    "set": "neo",
+    "setName": "Kamigawa: Neon Dynasty",
+    "collectorNumber": "268",
+    "artist": "Julian Kok Joon Wen",
+    "oracleText": "{T}: Add {W}.\nChannel — {2}{W}, Discard this card: It deals 4 damage to target attacking or blocking creature. This ability costs {1} less to activate for each legendary creature you control.",
+    "typeLine": "Legendary Land",
+    "colorIdentity": ["W"]
+  },
+  "Minas Tirith": {
+    "name": "Minas Tirith",
+    "id": "b38b6760-616f-4b11-8ce7-ac1223c7fd53",
+    "scryfallUrl": "https://scryfall.com/card/ltr/256/minas-tirith?utm_source=api",
+    "imageUrl": "https://cards.scryfall.io/normal/front/b/3/b38b6760-616f-4b11-8ce7-ac1223c7fd53.jpg?1783916236",
+    "artUrl": "https://cards.scryfall.io/art_crop/front/b/3/b38b6760-616f-4b11-8ce7-ac1223c7fd53.jpg?1783916236",
+    "set": "ltr",
+    "setName": "The Lord of the Rings: Tales of Middle-earth",
+    "collectorNumber": "256",
+    "artist": "Arthur Yuan",
+    "oracleText": "Minas Tirith enters tapped unless you control a legendary creature.\n{T}: Add {W}.\n{1}{W}, {T}: Draw a card. Activate only if you attacked with two or more creatures this turn.",
+    "typeLine": "Legendary Land",
+    "colorIdentity": ["W"]
+  },
+  "Rogue's Passage": {
+    "name": "Rogue's Passage",
+    "id": "c84f49bb-3780-4f92-8db2-b27605ceefed",
+    "scryfallUrl": "https://scryfall.com/card/trc/552/rogues-passage?utm_source=api",
+    "imageUrl": "https://cards.scryfall.io/normal/front/c/8/c84f49bb-3780-4f92-8db2-b27605ceefed.jpg?1793021355",
+    "artUrl": "https://cards.scryfall.io/art_crop/front/c/8/c84f49bb-3780-4f92-8db2-b27605ceefed.jpg?1793021355",
+    "set": "trc",
+    "setName": "Star Trek Commander",
+    "collectorNumber": "552",
+    "artist": "John Thacker",
+    "oracleText": "{T}: Add {C}.\n{4}, {T}: Target creature can't be blocked this turn.",
+    "typeLine": "Land",
+    "colorIdentity": []
+  },
+  "Ghost Quarter": {
+    "name": "Ghost Quarter",
+    "id": "12f8071c-8955-4aa2-889c-6043df047223",
+    "scryfallUrl": "https://scryfall.com/card/cm2/253/ghost-quarter?utm_source=api",
+    "imageUrl": "https://cards.scryfall.io/normal/front/1/2/12f8071c-8955-4aa2-889c-6043df047223.jpg?1783934685",
+    "artUrl": "https://cards.scryfall.io/art_crop/front/1/2/12f8071c-8955-4aa2-889c-6043df047223.jpg?1783934685",
+    "set": "cm2",
+    "setName": "Commander Anthology Volume II",
+    "collectorNumber": "253",
+    "artist": "Peter Mohrbacher",
+    "oracleText": "{T}: Add {C}.\n{T}, Sacrifice this land: Destroy target land. Its controller may search their library for a basic land card, put it onto the battlefield, then shuffle.",
+    "typeLine": "Land",
+    "colorIdentity": []
+  },
+  "Secluded Steppe": {
+    "name": "Secluded Steppe",
+    "id": "aaa5bee9-3f6a-45b0-a282-6b23222e948f",
+    "scryfallUrl": "https://scryfall.com/card/eoc/177/secluded-steppe?utm_source=api",
+    "imageUrl": "https://cards.scryfall.io/normal/front/a/a/aaa5bee9-3f6a-45b0-a282-6b23222e948f.jpg?1783906007",
+    "artUrl": "https://cards.scryfall.io/art_crop/front/a/a/aaa5bee9-3f6a-45b0-a282-6b23222e948f.jpg?1783906007",
+    "set": "eoc",
+    "setName": "Edge of Eternities Commander",
+    "collectorNumber": "177",
+    "artist": "Heather Hudson",
+    "oracleText": "This land enters tapped.\n{T}: Add {W}.\nCycling {W} ({W}, Discard this card: Draw a card.)",
+    "typeLine": "Land",
+    "colorIdentity": ["W"]
+  },
+  "Drifting Meadow": {
+    "name": "Drifting Meadow",
+    "id": "8cb024fa-2df1-4414-b0d7-6f700d152c51",
+    "scryfallUrl": "https://scryfall.com/card/dmr/245/drifting-meadow?utm_source=api",
+    "imageUrl": "https://cards.scryfall.io/normal/front/8/c/8cb024fa-2df1-4414-b0d7-6f700d152c51.jpg?1783918407",
+    "artUrl": "https://cards.scryfall.io/art_crop/front/8/c/8cb024fa-2df1-4414-b0d7-6f700d152c51.jpg?1783918407",
+    "set": "dmr",
+    "setName": "Dominaria Remastered",
+    "collectorNumber": "245",
+    "artist": "Jonas De Ro",
+    "oracleText": "This land enters tapped.\n{T}: Add {W}.\nCycling {2} ({2}, Discard this card: Draw a card.)",
+    "typeLine": "Land",
+    "colorIdentity": ["W"]
+  },
+  "Ob Nixilis of the Black Oath": {
+    "name": "Ob Nixilis of the Black Oath",
+    "id": "fb4e4509-ffd8-4fd0-a678-19c9975d571b",
+    "scryfallUrl": "https://scryfall.com/card/cmm/176/ob-nixilis-of-the-black-oath?utm_source=api",
+    "imageUrl": "https://cards.scryfall.io/normal/front/f/b/fb4e4509-ffd8-4fd0-a678-19c9975d571b.jpg?1783915669",
+    "artUrl": "https://cards.scryfall.io/art_crop/front/f/b/fb4e4509-ffd8-4fd0-a678-19c9975d571b.jpg?1783915669",
+    "set": "cmm",
+    "setName": "Commander Masters",
+    "collectorNumber": "176",
+    "artist": "Daarken",
+    "oracleText": "+2: Each opponent loses 1 life. You gain life equal to the life lost this way.\n−2: Create a 5/5 black Demon creature token with flying. You lose 2 life.\n−8: You get an emblem with \"{1}{B}, Sacrifice a creature: You gain X life and draw X cards, where X is the sacrificed creature's power.\"\nOb Nixilis of the Black Oath can be your commander.",
+    "typeLine": "Legendary Planeswalker — Nixilis",
+    "colorIdentity": ["B"]
+  },
+  "Archfiend of Ifnir": {
+    "name": "Archfiend of Ifnir",
+    "id": "83057af6-cb88-4401-92ef-5b5d10463140",
+    "scryfallUrl": "https://scryfall.com/card/ecc/70/archfiend-of-ifnir?utm_source=api",
+    "imageUrl": "https://cards.scryfall.io/normal/front/8/3/83057af6-cb88-4401-92ef-5b5d10463140.jpg?1788460948",
+    "artUrl": "https://cards.scryfall.io/art_crop/front/8/3/83057af6-cb88-4401-92ef-5b5d10463140.jpg?1788460948",
+    "set": "ecc",
+    "setName": "Lorwyn Eclipsed Commander",
+    "collectorNumber": "70",
+    "artist": "Seb McKinnon",
+    "oracleText": "Flying\nWhenever you cycle or discard another card, put a -1/-1 counter on each creature your opponents control.\nCycling {2} ({2}, Discard this card: Draw a card.)",
+    "typeLine": "Creature — Demon",
+    "colorIdentity": ["B"]
+  },
+  "Doom's Time Platform": {
+    "name": "Doom's Time Platform",
+    "id": "6f7935d1-d588-40ca-804f-bac56d986d74",
+    "scryfallUrl": "https://scryfall.com/card/msc/103/dooms-time-platform?utm_source=api",
+    "imageUrl": "https://cards.scryfall.io/normal/front/6/f/6f7935d1-d588-40ca-804f-bac56d986d74.jpg?1783903262",
+    "artUrl": "https://cards.scryfall.io/art_crop/front/6/f/6f7935d1-d588-40ca-804f-bac56d986d74.jpg?1783903262",
+    "set": "msc",
+    "setName": "Marvel Super Heroes Commander",
+    "collectorNumber": "103",
+    "artist": "L J Koh",
+    "oracleText": "Whenever you attack, exile target nonland card from your graveyard with two time counters on it. If it doesn't have suspend, it gains suspend. (At the beginning of your upkeep, remove a time counter. When the last is removed, you may cast it without paying its mana cost. If it's a creature, it has haste.)",
+    "typeLine": "Artifact",
+    "colorIdentity": []
+  },
+  "Sheoldred's Edict": {
+    "name": "Sheoldred's Edict",
+    "id": "a9225cc3-90f0-448f-a8d9-7c6c2796d077",
+    "scryfallUrl": "https://scryfall.com/card/one/108/sheoldreds-edict?utm_source=api",
+    "imageUrl": "https://cards.scryfall.io/normal/front/a/9/a9225cc3-90f0-448f-a8d9-7c6c2796d077.jpg?1783918041",
+    "artUrl": "https://cards.scryfall.io/art_crop/front/a/9/a9225cc3-90f0-448f-a8d9-7c6c2796d077.jpg?1783918041",
+    "set": "one",
+    "setName": "Phyrexia: All Will Be One",
+    "collectorNumber": "108",
+    "artist": "Helge C. Balzer",
+    "oracleText": "Choose one —\n• Each opponent sacrifices a nontoken creature of their choice.\n• Each opponent sacrifices a creature token of their choice.\n• Each opponent sacrifices a planeswalker of their choice.",
+    "typeLine": "Instant",
+    "colorIdentity": ["B"]
+  },
+  "Deadly Dispute": {
+    "name": "Deadly Dispute",
+    "id": "d86fa72c-25c1-43ef-9cb0-fe76f7568ed3",
+    "scryfallUrl": "https://scryfall.com/card/msc/794/deadly-dispute?utm_source=api",
+    "imageUrl": "https://cards.scryfall.io/normal/front/d/8/d86fa72c-25c1-43ef-9cb0-fe76f7568ed3.jpg?1783903013",
+    "artUrl": "https://cards.scryfall.io/art_crop/front/d/8/d86fa72c-25c1-43ef-9cb0-fe76f7568ed3.jpg?1783903013",
+    "set": "msc",
+    "setName": "Marvel Super Heroes Commander",
+    "collectorNumber": "794",
+    "artist": "John Thacker",
+    "oracleText": "As an additional cost to cast this spell, sacrifice an artifact or creature.\nDraw two cards and create a Treasure token. (It's an artifact with \"{T}, Sacrifice this token: Add one mana of any color.\")",
+    "typeLine": "Instant",
+    "colorIdentity": ["B"]
+  },
+  "Village Rites": {
+    "name": "Village Rites",
+    "id": "42ed35e9-51cd-468a-86a9-9412553cf50d",
+    "scryfallUrl": "https://scryfall.com/card/inr/137/village-rites?utm_source=api",
+    "imageUrl": "https://cards.scryfall.io/normal/front/4/2/42ed35e9-51cd-468a-86a9-9412553cf50d.jpg?1783908135",
+    "artUrl": "https://cards.scryfall.io/art_crop/front/4/2/42ed35e9-51cd-468a-86a9-9412553cf50d.jpg?1783908135",
+    "set": "inr",
+    "setName": "Innistrad Remastered",
+    "collectorNumber": "137",
+    "artist": "Bud Cook",
+    "oracleText": "As an additional cost to cast this spell, sacrifice a creature.\nDraw two cards.",
+    "typeLine": "Instant",
+    "colorIdentity": ["B"]
+  },
+  "Malakir Rebirth": {
+    "name": "Malakir Rebirth // Malakir Mire",
+    "id": "609d3ecf-f88d-4268-a8d3-4bf2bcf5df60",
+    "scryfallUrl": "https://scryfall.com/card/znr/111/malakir-rebirth-malakir-mire?utm_source=api",
+    "imageUrl": "https://cards.scryfall.io/normal/front/6/0/609d3ecf-f88d-4268-a8d3-4bf2bcf5df60.jpg?1783929378",
+    "artUrl": "https://cards.scryfall.io/art_crop/front/6/0/609d3ecf-f88d-4268-a8d3-4bf2bcf5df60.jpg?1783929378",
+    "set": "znr",
+    "setName": "Zendikar Rising",
+    "collectorNumber": "111",
+    "artist": "Marta Nael",
+    "oracleText": "",
+    "typeLine": "Instant // Land",
+    "colorIdentity": ["B"]
+  },
+  "Gifted Aetherborn": {
+    "name": "Gifted Aetherborn",
+    "id": "8644d4d1-8499-40a8-a01f-68172c82bf58",
+    "scryfallUrl": "https://scryfall.com/card/jmp/239/gifted-aetherborn?utm_source=api",
+    "imageUrl": "https://cards.scryfall.io/normal/front/8/6/8644d4d1-8499-40a8-a01f-68172c82bf58.jpg?1783930423",
+    "artUrl": "https://cards.scryfall.io/art_crop/front/8/6/8644d4d1-8499-40a8-a01f-68172c82bf58.jpg?1783930423",
+    "set": "jmp",
+    "setName": "Jumpstart",
+    "collectorNumber": "239",
+    "artist": "Ryan Yee",
+    "oracleText": "Deathtouch, lifelink",
+    "typeLine": "Creature — Aetherborn Vampire",
+    "colorIdentity": ["B"]
+  },
+  "Ayara, First of Locthwain": {
+    "name": "Ayara, First of Locthwain",
+    "id": "ed0ace28-9a33-4f0d-b8c8-f5517f20ccf1",
+    "scryfallUrl": "https://scryfall.com/card/eld/75/ayara-first-of-locthwain?utm_source=api",
+    "imageUrl": "https://cards.scryfall.io/normal/front/e/d/ed0ace28-9a33-4f0d-b8c8-f5517f20ccf1.jpg?1783932644",
+    "artUrl": "https://cards.scryfall.io/art_crop/front/e/d/ed0ace28-9a33-4f0d-b8c8-f5517f20ccf1.jpg?1783932644",
+    "set": "eld",
+    "setName": "Throne of Eldraine",
+    "collectorNumber": "75",
+    "artist": "Ryan Pancoast",
+    "oracleText": "Whenever Ayara or another black creature you control enters, each opponent loses 1 life and you gain 1 life.\n{T}, Sacrifice another black creature: Draw a card.",
+    "typeLine": "Legendary Creature — Elf Noble",
+    "colorIdentity": ["B"]
+  },
+  "Bloodletter of Aclazotz": {
+    "name": "Bloodletter of Aclazotz",
+    "id": "d4f6027a-003a-4f9d-929a-0b6da1fa42c9",
+    "scryfallUrl": "https://scryfall.com/card/lci/92/bloodletter-of-aclazotz?utm_source=api",
+    "imageUrl": "https://cards.scryfall.io/normal/front/d/4/d4f6027a-003a-4f9d-929a-0b6da1fa42c9.jpg?1783913782",
+    "artUrl": "https://cards.scryfall.io/art_crop/front/d/4/d4f6027a-003a-4f9d-929a-0b6da1fa42c9.jpg?1783913782",
+    "set": "lci",
+    "setName": "The Lost Caverns of Ixalan",
+    "collectorNumber": "92",
+    "artist": "Antonio José Manzanedo",
+    "oracleText": "Flying\nIf an opponent would lose life during your turn, they lose twice that much life instead. (Damage causes loss of life.)",
+    "typeLine": "Creature — Vampire Demon",
+    "colorIdentity": ["B"]
+  },
+  "Black Market Connections": {
+    "name": "Black Market Connections",
+    "id": "9d9ca869-e68a-4f53-9f52-85c714dac6f3",
+    "scryfallUrl": "https://scryfall.com/card/msc/155/black-market-connections?utm_source=api",
+    "imageUrl": "https://cards.scryfall.io/normal/front/9/d/9d9ca869-e68a-4f53-9f52-85c714dac6f3.jpg?1783903238",
+    "artUrl": "https://cards.scryfall.io/art_crop/front/9/d/9d9ca869-e68a-4f53-9f52-85c714dac6f3.jpg?1783903238",
+    "set": "msc",
+    "setName": "Marvel Super Heroes Commander",
+    "collectorNumber": "155",
+    "artist": "Xabi Gaztelua",
+    "oracleText": "At the beginning of your first main phase, choose one or more —\n• Sell Contraband — Create a Treasure token. You lose 1 life.\n• Buy Information — Draw a card. You lose 2 life.\n• Hire a Mercenary — Create a 3/2 colorless Shapeshifter creature token with changeling. You lose 3 life. (It is every creature type.)",
+    "typeLine": "Enchantment",
+    "colorIdentity": ["B"]
+  },
+  "Ghoulcaller Gisa": {
+    "name": "Ghoulcaller Gisa",
+    "id": "44d7906e-8a89-4644-acb5-46fbe97ab39f",
+    "scryfallUrl": "https://scryfall.com/card/cmm/161/ghoulcaller-gisa?utm_source=api",
+    "imageUrl": "https://cards.scryfall.io/normal/front/4/4/44d7906e-8a89-4644-acb5-46fbe97ab39f.jpg?1783915675",
+    "artUrl": "https://cards.scryfall.io/art_crop/front/4/4/44d7906e-8a89-4644-acb5-46fbe97ab39f.jpg?1783915675",
+    "set": "cmm",
+    "setName": "Commander Masters",
+    "collectorNumber": "161",
+    "artist": "Karla Ortiz",
+    "oracleText": "{B}, {T}, Sacrifice another creature: Create X 2/2 black Zombie creature tokens, where X is the sacrificed creature's power.",
+    "typeLine": "Legendary Creature — Human Wizard",
+    "colorIdentity": ["B"]
+  },
+  "Abyssal Persecutor": {
+    "name": "Abyssal Persecutor",
+    "id": "9f2b9f27-459c-4585-9051-b83ffe053a74",
+    "scryfallUrl": "https://scryfall.com/card/ima/78/abyssal-persecutor?utm_source=api",
+    "imageUrl": "https://cards.scryfall.io/normal/front/9/f/9f2b9f27-459c-4585-9051-b83ffe053a74.jpg?1783935542",
+    "artUrl": "https://cards.scryfall.io/art_crop/front/9/f/9f2b9f27-459c-4585-9051-b83ffe053a74.jpg?1783935542",
+    "set": "ima",
+    "setName": "Iconic Masters",
+    "collectorNumber": "78",
+    "artist": "Chippy",
+    "oracleText": "Flying, trample\nYou can't win the game and your opponents can't lose the game.",
+    "typeLine": "Creature — Demon",
+    "colorIdentity": ["B"]
+  },
+  "Bloodgift Demon": {
+    "name": "Bloodgift Demon",
+    "id": "04151a78-eb5a-4cb2-aa1f-e4835f3124c1",
+    "scryfallUrl": "https://scryfall.com/card/j25/408/bloodgift-demon?utm_source=api",
+    "imageUrl": "https://cards.scryfall.io/normal/front/0/4/04151a78-eb5a-4cb2-aa1f-e4835f3124c1.jpg?1783908739",
+    "artUrl": "https://cards.scryfall.io/art_crop/front/0/4/04151a78-eb5a-4cb2-aa1f-e4835f3124c1.jpg?1783908739",
+    "set": "j25",
+    "setName": "Foundations Jumpstart",
+    "collectorNumber": "408",
+    "artist": "Chris Rahn",
+    "oracleText": "Flying\nAt the beginning of your upkeep, target player draws a card and loses 1 life.",
+    "typeLine": "Creature — Demon",
+    "colorIdentity": ["B"]
+  },
+  "Demon of Wailing Agonies": {
+    "name": "Demon of Wailing Agonies",
+    "id": "ace249fc-0d05-4132-8c0c-4abdc3b42119",
+    "scryfallUrl": "https://scryfall.com/card/c14/21/demon-of-wailing-agonies?utm_source=api",
+    "imageUrl": "https://cards.scryfall.io/normal/front/a/c/ace249fc-0d05-4132-8c0c-4abdc3b42119.jpg?1783938871",
+    "artUrl": "https://cards.scryfall.io/art_crop/front/a/c/ace249fc-0d05-4132-8c0c-4abdc3b42119.jpg?1783938871",
+    "set": "c14",
+    "setName": "Commander 2014",
+    "collectorNumber": "21",
+    "artist": "Dave Kendall",
+    "oracleText": "Flying\nLieutenant — As long as you control your commander, this creature gets +2/+2 and has \"Whenever this creature deals combat damage to a player, that player sacrifices a creature of their choice.\"",
+    "typeLine": "Creature — Demon",
+    "colorIdentity": ["B"]
+  },
+  "Overseer of the Damned": {
+    "name": "Overseer of the Damned",
+    "id": "0a1a06a4-af73-43e3-a2cd-3a2f0f9b18f0",
+    "scryfallUrl": "https://scryfall.com/card/mkc/132/overseer-of-the-damned?utm_source=api",
+    "imageUrl": "https://cards.scryfall.io/normal/front/0/a/0a1a06a4-af73-43e3-a2cd-3a2f0f9b18f0.jpg?1783913005",
+    "artUrl": "https://cards.scryfall.io/art_crop/front/0/a/0a1a06a4-af73-43e3-a2cd-3a2f0f9b18f0.jpg?1783913005",
+    "set": "mkc",
+    "setName": "Murders at Karlov Manor Commander",
+    "collectorNumber": "132",
+    "artist": "rk post",
+    "oracleText": "Flying\nWhen this creature enters, you may destroy target creature.\nWhenever a nontoken creature an opponent controls dies, create a tapped 2/2 black Zombie creature token.",
+    "typeLine": "Creature — Demon",
+    "colorIdentity": ["B"]
+  },
+  "Reaper from the Abyss": {
+    "name": "Reaper from the Abyss",
+    "id": "1465dbbf-d34f-4e07-8b24-15f0f4875957",
+    "scryfallUrl": "https://scryfall.com/card/j25/480/reaper-from-the-abyss?utm_source=api",
+    "imageUrl": "https://cards.scryfall.io/normal/front/1/4/1465dbbf-d34f-4e07-8b24-15f0f4875957.jpg?1783908713",
+    "artUrl": "https://cards.scryfall.io/art_crop/front/1/4/1465dbbf-d34f-4e07-8b24-15f0f4875957.jpg?1783908713",
+    "set": "j25",
+    "setName": "Foundations Jumpstart",
+    "collectorNumber": "480",
+    "artist": "Matt Stewart",
+    "oracleText": "Flying\nMorbid — At the beginning of each end step, if a creature died this turn, destroy target non-Demon creature.",
+    "typeLine": "Creature — Demon",
+    "colorIdentity": ["B"]
+  },
+  "Drana, Kalastria Bloodchief": {
+    "name": "Drana, Kalastria Bloodchief",
+    "id": "2c58ce5e-b038-4376-a5f4-9849baa255b9",
+    "scryfallUrl": "https://scryfall.com/card/c17/112/drana-kalastria-bloodchief?utm_source=api",
+    "imageUrl": "https://cards.scryfall.io/normal/front/2/c/2c58ce5e-b038-4376-a5f4-9849baa255b9.jpg?1783935907",
+    "artUrl": "https://cards.scryfall.io/art_crop/front/2/c/2c58ce5e-b038-4376-a5f4-9849baa255b9.jpg?1783935907",
+    "set": "c17",
+    "setName": "Commander 2017",
+    "collectorNumber": "112",
+    "artist": "Mike Bierek",
+    "oracleText": "Flying\n{X}{B}{B}: Target creature gets -0/-X until end of turn and Drana gets +X/+0 until end of turn.",
+    "typeLine": "Legendary Creature — Vampire Shaman",
+    "colorIdentity": ["B"]
+  },
+  "Flesh Carver": {
+    "name": "Flesh Carver",
+    "id": "cf0f88d9-681c-4152-bb45-628850717430",
+    "scryfallUrl": "https://scryfall.com/card/c14/22/flesh-carver?utm_source=api",
+    "imageUrl": "https://cards.scryfall.io/normal/front/c/f/cf0f88d9-681c-4152-bb45-628850717430.jpg?1783938870",
+    "artUrl": "https://cards.scryfall.io/art_crop/front/c/f/cf0f88d9-681c-4152-bb45-628850717430.jpg?1783938870",
+    "set": "c14",
+    "setName": "Commander 2014",
+    "collectorNumber": "22",
+    "artist": "Jesper Ejsing",
+    "oracleText": "Intimidate (This creature can't be blocked except by artifact creatures and/or creatures that share a color with it.)\n{1}{B}, Sacrifice another creature: Put two +1/+1 counters on this creature.\nWhen this creature dies, create an X/X black Horror creature token, where X is this creature's power.",
+    "typeLine": "Creature — Human Wizard",
+    "colorIdentity": ["B"]
+  },
+  "Nekrataal": {
+    "name": "Nekrataal",
+    "id": "5b3a4f2a-57ea-4fa0-a76f-3e215a36d1f4",
+    "scryfallUrl": "https://scryfall.com/card/ema/99/nekrataal?utm_source=api",
+    "imageUrl": "https://cards.scryfall.io/normal/front/5/b/5b3a4f2a-57ea-4fa0-a76f-3e215a36d1f4.jpg?1783937594",
+    "artUrl": "https://cards.scryfall.io/art_crop/front/5/b/5b3a4f2a-57ea-4fa0-a76f-3e215a36d1f4.jpg?1783937594",
+    "set": "ema",
+    "setName": "Eternal Masters",
+    "collectorNumber": "99",
+    "artist": "Christopher Moeller",
+    "oracleText": "First strike\nWhen this creature enters, destroy target nonartifact, nonblack creature. That creature can't be regenerated.",
+    "typeLine": "Creature — Human Assassin",
+    "colorIdentity": ["B"]
+  },
+  "Liliana's Reaver": {
+    "name": "Liliana's Reaver",
+    "id": "fa9396f3-a93c-47ee-91da-78af864c86c3",
+    "scryfallUrl": "https://scryfall.com/card/jmp/251/lilianas-reaver?utm_source=api",
+    "imageUrl": "https://cards.scryfall.io/normal/front/f/a/fa9396f3-a93c-47ee-91da-78af864c86c3.jpg?1783930417",
+    "artUrl": "https://cards.scryfall.io/art_crop/front/f/a/fa9396f3-a93c-47ee-91da-78af864c86c3.jpg?1783930417",
+    "set": "jmp",
+    "setName": "Jumpstart",
+    "collectorNumber": "251",
+    "artist": "Karl Kopinski",
+    "oracleText": "Deathtouch\nWhenever this creature deals combat damage to a player, that player discards a card and you create a tapped 2/2 black Zombie creature token.",
+    "typeLine": "Creature — Zombie",
+    "colorIdentity": ["B"]
+  },
+  "Sign in Blood": {
+    "name": "Sign in Blood",
+    "id": "b89d9372-8682-4a61-a003-8bccfbb6cbb4",
+    "scryfallUrl": "https://scryfall.com/card/dsc/156/sign-in-blood?utm_source=api",
+    "imageUrl": "https://cards.scryfall.io/normal/front/b/8/b89d9372-8682-4a61-a003-8bccfbb6cbb4.jpg?1783909613",
+    "artUrl": "https://cards.scryfall.io/art_crop/front/b/8/b89d9372-8682-4a61-a003-8bccfbb6cbb4.jpg?1783909613",
+    "set": "dsc",
+    "setName": "Duskmourn: House of Horror Commander",
+    "collectorNumber": "156",
+    "artist": "Howard Lyon",
+    "oracleText": "Target player draws two cards and loses 2 life.",
+    "typeLine": "Sorcery",
+    "colorIdentity": ["B"]
+  },
+  "Promise of Power": {
+    "name": "Promise of Power",
+    "id": "b1b54b37-69f4-46bd-8ee7-216e65507478",
+    "scryfallUrl": "https://scryfall.com/card/dvd/54/promise-of-power?utm_source=api",
+    "imageUrl": "https://cards.scryfall.io/normal/front/b/1/b1b54b37-69f4-46bd-8ee7-216e65507478.jpg?1783938777",
+    "artUrl": "https://cards.scryfall.io/art_crop/front/b/1/b1b54b37-69f4-46bd-8ee7-216e65507478.jpg?1783938777",
+    "set": "dvd",
+    "setName": "Duel Decks Anthology: Divine vs. Demonic",
+    "collectorNumber": "54",
+    "artist": "Kev Walker",
+    "oracleText": "Choose one —\n• You draw five cards and you lose 5 life.\n• Create an X/X black Demon creature token with flying, where X is the number of cards in your hand.\nEntwine {4} (Choose both if you pay the entwine cost.)",
+    "typeLine": "Sorcery",
+    "colorIdentity": ["B"]
+  },
+  "Tragic Slip": {
+    "name": "Tragic Slip",
+    "id": "132ccc20-cb42-4474-b747-7e41a661060e",
+    "scryfallUrl": "https://scryfall.com/card/inr/134/tragic-slip?utm_source=api",
+    "imageUrl": "https://cards.scryfall.io/normal/front/1/3/132ccc20-cb42-4474-b747-7e41a661060e.jpg?1783908131",
+    "artUrl": "https://cards.scryfall.io/art_crop/front/1/3/132ccc20-cb42-4474-b747-7e41a661060e.jpg?1783908131",
+    "set": "inr",
+    "setName": "Innistrad Remastered",
+    "collectorNumber": "134",
+    "artist": "Christopher Moeller",
+    "oracleText": "Target creature gets -1/-1 until end of turn.\nMorbid — That creature gets -13/-13 until end of turn instead if a creature died this turn.",
+    "typeLine": "Instant",
+    "colorIdentity": ["B"]
+  },
+  "Sudden Spoiling": {
+    "name": "Sudden Spoiling",
+    "id": "73514b51-6c19-4b3c-9cf9-2cf5028d7708",
+    "scryfallUrl": "https://scryfall.com/card/tsr/144/sudden-spoiling?utm_source=api",
+    "imageUrl": "https://cards.scryfall.io/normal/front/7/3/73514b51-6c19-4b3c-9cf9-2cf5028d7708.jpg?1783927806",
+    "artUrl": "https://cards.scryfall.io/art_crop/front/7/3/73514b51-6c19-4b3c-9cf9-2cf5028d7708.jpg?1783927806",
+    "set": "tsr",
+    "setName": "Time Spiral Remastered",
+    "collectorNumber": "144",
+    "artist": "Alan Pollack",
+    "oracleText": "Split second (As long as this spell is on the stack, players can't cast spells or activate abilities that aren't mana abilities.)\nUntil end of turn, creatures target player controls lose all abilities and have base power and toughness 0/2.",
+    "typeLine": "Instant",
+    "colorIdentity": ["B"]
+  },
+  "Mutilate": {
+    "name": "Mutilate",
+    "id": "04587192-e5a6-46f6-98b5-3b349d618880",
+    "scryfallUrl": "https://scryfall.com/card/gvl/55/mutilate?utm_source=api",
+    "imageUrl": "https://cards.scryfall.io/normal/front/0/4/04587192-e5a6-46f6-98b5-3b349d618880.jpg?1783938750",
+    "artUrl": "https://cards.scryfall.io/art_crop/front/0/4/04587192-e5a6-46f6-98b5-3b349d618880.jpg?1783938750",
+    "set": "gvl",
+    "setName": "Duel Decks Anthology: Garruk vs. Liliana",
+    "collectorNumber": "55",
+    "artist": "Zoltan Boros & Gabor Szikszai",
+    "oracleText": "All creatures get -1/-1 until end of turn for each Swamp you control.",
+    "typeLine": "Sorcery",
+    "colorIdentity": ["B"]
+  },
+  "Tendrils of Corruption": {
+    "name": "Tendrils of Corruption",
+    "id": "c338b459-6bb8-4bc7-a6b5-945a09589c05",
+    "scryfallUrl": "https://scryfall.com/card/tsr/145/tendrils-of-corruption?utm_source=api",
+    "imageUrl": "https://cards.scryfall.io/normal/front/c/3/c338b459-6bb8-4bc7-a6b5-945a09589c05.jpg?1783927806",
+    "artUrl": "https://cards.scryfall.io/art_crop/front/c/3/c338b459-6bb8-4bc7-a6b5-945a09589c05.jpg?1783927806",
+    "set": "tsr",
+    "setName": "Time Spiral Remastered",
+    "collectorNumber": "145",
+    "artist": "Mike Dringenberg",
+    "oracleText": "Tendrils of Corruption deals X damage to target creature and you gain X life, where X is the number of Swamps you control.",
+    "typeLine": "Instant",
+    "colorIdentity": ["B"]
+  },
+  "Takenuma, Abandoned Mire": {
+    "name": "Takenuma, Abandoned Mire",
+    "id": "499037cc-a577-41cb-8ca2-5e117945634f",
+    "scryfallUrl": "https://scryfall.com/card/neo/278/takenuma-abandoned-mire?utm_source=api",
+    "imageUrl": "https://cards.scryfall.io/normal/front/4/9/499037cc-a577-41cb-8ca2-5e117945634f.jpg?1783923812",
+    "artUrl": "https://cards.scryfall.io/art_crop/front/4/9/499037cc-a577-41cb-8ca2-5e117945634f.jpg?1783923812",
+    "set": "neo",
+    "setName": "Kamigawa: Neon Dynasty",
+    "collectorNumber": "278",
+    "artist": "Sam Burley",
+    "oracleText": "{T}: Add {B}.\nChannel — {3}{B}, Discard this card: Mill three cards, then return a creature or planeswalker card from your graveyard to your hand. This ability costs {1} less to activate for each legendary creature you control.",
+    "typeLine": "Legendary Land",
+    "colorIdentity": ["B"]
+  },
+  "Cabal Stronghold": {
+    "name": "Cabal Stronghold",
+    "id": "0bda51ef-ee3e-48d4-92e2-c9083bbe0f80",
+    "scryfallUrl": "https://scryfall.com/card/dom/238/cabal-stronghold?utm_source=api",
+    "imageUrl": "https://cards.scryfall.io/normal/front/0/b/0bda51ef-ee3e-48d4-92e2-c9083bbe0f80.jpg?1783934950",
+    "artUrl": "https://cards.scryfall.io/art_crop/front/0/b/0bda51ef-ee3e-48d4-92e2-c9083bbe0f80.jpg?1783934950",
+    "set": "dom",
+    "setName": "Dominaria",
+    "collectorNumber": "238",
+    "artist": "Dimitar Marinski",
+    "oracleText": "{T}: Add {C}.\n{3}, {T}: Add {B} for each basic Swamp you control.",
+    "typeLine": "Land",
+    "colorIdentity": ["B"]
+  },
+  "Polluted Mire": {
+    "name": "Polluted Mire",
+    "id": "bb724bec-3509-4f5f-84c0-b1b54063d06f",
+    "scryfallUrl": "https://scryfall.com/card/dmr/253/polluted-mire?utm_source=api",
+    "imageUrl": "https://cards.scryfall.io/normal/front/b/b/bb724bec-3509-4f5f-84c0-b1b54063d06f.jpg?1783918403",
+    "artUrl": "https://cards.scryfall.io/art_crop/front/b/b/bb724bec-3509-4f5f-84c0-b1b54063d06f.jpg?1783918403",
+    "set": "dmr",
+    "setName": "Dominaria Remastered",
+    "collectorNumber": "253",
+    "artist": "Stephen Daniele",
+    "oracleText": "This land enters tapped.\n{T}: Add {B}.\nCycling {2} ({2}, Discard this card: Draw a card.)",
+    "typeLine": "Land",
+    "colorIdentity": ["B"]
+  },
+  "Barren Moor": {
+    "name": "Barren Moor",
+    "id": "380eb7fd-bc79-4cad-9c2b-9b2b10761a72",
+    "scryfallUrl": "https://scryfall.com/card/dsc/262/barren-moor?utm_source=api",
+    "imageUrl": "https://cards.scryfall.io/normal/front/3/8/380eb7fd-bc79-4cad-9c2b-9b2b10761a72.jpg?1783909580",
+    "artUrl": "https://cards.scryfall.io/art_crop/front/3/8/380eb7fd-bc79-4cad-9c2b-9b2b10761a72.jpg?1783909580",
+    "set": "dsc",
+    "setName": "Duskmourn: House of Horror Commander",
+    "collectorNumber": "262",
+    "artist": "Heather Hudson",
+    "oracleText": "This land enters tapped.\n{T}: Add {B}.\nCycling {B} ({B}, Discard this card: Draw a card.)",
+    "typeLine": "Land",
+    "colorIdentity": ["B"]
   }
 }
