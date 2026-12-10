@@ -13,6 +13,7 @@ import {
 } from "@/lib/deckGalleryRoles";
 import type { DeckGalleryEntry } from "@/lib/deckGallery";
 import { getMarketCardImageUrls } from "@/lib/marketCardArtLookup";
+import { type MakeItHumPick, getMakesItHumMap, resolveMakesItHum } from "@/lib/makesItHum";
 
 type DeckSourceView = Pick<
   DeckGalleryEntry,
@@ -22,10 +23,10 @@ type ViewMode = "categories" | "saved-order";
 
 function CardGrid({
   cards,
-  view,
+  view, makesItHumMap,
 }: {
   cards: DeckGalleryCategoryCard[];
-  view: "category" | "remainder";
+  view: "category" | "remainder"; makesItHumMap: Map<string, MakeItHumPick>;
 }) {
   const [liveImages, setLiveImages] = useState<Record<string, string>>({});
   useEffect(() => {
@@ -44,14 +45,14 @@ function CardGrid({
     return () => { cancelled = true; };
     }, [cards]);
     if (!cards.length) return null;
-  return (
+  return( 
     <ul className="mt-4 grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-4 xl:grid-cols-5">
-      {cards.map(card => (
+      {cards.map(card => { const humPick = makesItHumMap.get(card.name.trim().toLowerCase()); return (
         <li
           key={card.name}
           data-gallery-card-name={card.name}
           data-gallery-card-view={view}
-          className="min-w-0 border border-border bg-background p-2"
+          className={`min-w-0 border p-2 ${humPick ? "border-primary ring-2 ring-primary/60 bg-primary/5" : "border-border bg-background"}`}
         >
           <div className="aspect-[488/680] overflow-hidden bg-muted">
               <CardImageZoom
@@ -67,14 +68,14 @@ function CardGrid({
             <span className="shrink-0 font-mono tabular-nums text-muted-foreground">
               {card.quantity}×
             </span>
-          </div>
+          </div> {humPick ? (<div className="mt-1"><span title={humPick.reason} className="inline-block bg-primary px-1.5 py-0.5 font-mono text-[9px] font-black uppercase tracking-wider text-primary-foreground">Makes it hum</span></div>) : null}
         </li>
-      ))}
+      ); })}
     </ul>
   );
 }
 
-function CategoryGroup({ category }: { category: DeckGalleryCategory }) {
+function CategoryGroup({ category, makesItHumMap }: { category: DeckGalleryCategory; makesItHumMap: Map<string, MakeItHumPick> }) {
   return (
     <article className="min-w-0 border-2 border-border bg-card p-4 sm:p-5">
       <div className="flex flex-wrap items-start justify-between gap-2">
@@ -86,17 +87,17 @@ function CategoryGroup({ category }: { category: DeckGalleryCategory }) {
       <p className="mt-2 text-xs leading-5 text-muted-foreground">
         {category.description}
       </p>
-      <CardGrid cards={category.cards} view="category" />
+      <CardGrid cards={category.cards} view="category" makesItHumMap={makesItHumMap} />
     </article>
   );
 }
 
 function CategorySection({
   title,
-  categories,
+  categories, makesItHumMap,
 }: {
   title: string;
-  categories: DeckGalleryCategory[];
+  categories: DeckGalleryCategory[]; makesItHumMap: Map<string, MakeItHumPick>;
 }) {
   if (!categories.length) return null;
   return (
@@ -106,7 +107,7 @@ function CategorySection({
       </h3>
       <div className="mt-4 grid gap-4 lg:grid-cols-2">
         {categories.map(category => (
-          <CategoryGroup key={category.id} category={category} />
+          <CategoryGroup key={category.id} category={category} makesItHumMap={makesItHumMap} />
         ))}
       </div>
     </section>
@@ -116,11 +117,11 @@ function CategorySection({
 function RemainderSection({
   title,
   sourceRows,
-  categories,
+  categories, makesItHumMap,
 }: {
   title: string;
   sourceRows: DeckSourceView["main"];
-  categories: DeckGalleryCategory[];
+  categories: DeckGalleryCategory[]; makesItHumMap: Map<string, MakeItHumPick>;
 }) {
   const cards = getDeckGalleryRemainderCards(sourceRows, categories);
   if (!cards.length) return null;
@@ -133,7 +134,7 @@ function RemainderSection({
           {copies} remaining copies · {cards.length} cards
         </p>
       </div>
-      <CardGrid cards={cards} view="remainder" />
+      <CardGrid cards={cards} view="remainder" makesItHumMap={makesItHumMap} />
     </section>
   );
 }
@@ -170,7 +171,7 @@ function SectionCountReconciliation({
   );
 }
 
-function ExactSavedOrderList({ entry }: { entry: DeckSourceView }) {
+function ExactSavedOrderList({ entry, makesItHumMap }: { entry: DeckSourceView ; makesItHumMap: Map<string, MakeItHumPick>}) {
   const rows = (title: string, cards: DeckSourceView["main"]) => (
     <section aria-label={title}>
       <div className="flex flex-wrap items-end justify-between gap-2 border-b border-border pb-2">
@@ -183,17 +184,17 @@ function ExactSavedOrderList({ entry }: { entry: DeckSourceView }) {
       </div>
       {cards.length ? (
         <ol className="mt-2 divide-y divide-border border-2 border-border bg-background">
-          {cards.map((card, index) => (
+          {cards.map((card, index) => { const humPick = makesItHumMap.get(card.name.trim().toLowerCase()); return (
             <li
               key={`${card.name}-${index}`}
-              className="flex items-start justify-between gap-4 px-3 py-2 text-sm"
+              className={`flex items-start justify-between gap-4 px-3 py-2 text-sm ${humPick ? "border-primary ring-2 ring-primary/60 bg-primary/5" : ""}`}
             >
-              <span className="min-w-0 break-words">{card.name}</span>
+              <span className="min-w-0 break-words">{card.name} {humPick ? (<span title={humPick.reason} className="ml-2 inline-block bg-primary px-1.5 py-0.5 font-mono text-[9px] font-black uppercase tracking-wider text-primary-foreground">Makes it hum</span>) : null}</span>
               <span className="shrink-0 font-mono text-xs tabular-nums text-muted-foreground">
                 {card.quantity}×
               </span>
             </li>
-          ))}
+          ); })}
         </ol>
       ) : (
         <p className="mt-2 border-2 border-dashed border-border p-4 text-sm text-muted-foreground">
@@ -219,12 +220,14 @@ export function DeckGalleryCardPresentation({
   entry,
   reading,
   view,
+  makesItHumMap = new Map(),
 }: {
   entry: DeckSourceView;
   reading?: Reading;
   view: ViewMode;
+  makesItHumMap?: Map<string, MakeItHumPick>;
 }) {
-  if (view === "saved-order") return <ExactSavedOrderList entry={entry} />;
+  if (view === "saved-order") return <ExactSavedOrderList entry={entry} makesItHumMap={makesItHumMap} />;
 
   const mainCategories = reading?.main ?? [];
   const sideboardCategories = reading?.sideboard ?? [];
@@ -240,30 +243,34 @@ export function DeckGalleryCardPresentation({
         sourceRows={entry.main}
         categories={mainCategories}
       />
-      <CategorySection title="Main deck categories" categories={mainCategories} />
+      <CategorySection title="Main deck categories" categories={mainCategories}  makesItHumMap={makesItHumMap}/>
       <RemainderSection
         title="Main (functional fallback)"
         sourceRows={entry.main}
         categories={mainCategories}
+          makesItHumMap={makesItHumMap}
       />
       <SectionCountReconciliation
         section="Sideboard"
         sourceRows={entry.sideboard}
         categories={sideboardCategories}
       />
-      <CategorySection title="Sideboard categories" categories={sideboardCategories} />
+      <CategorySection title="Sideboard categories" categories={sideboardCategories} makesItHumMap={makesItHumMap} />
       <RemainderSection
         title="Sideboard (functional fallback)"
         sourceRows={entry.sideboard}
         categories={sideboardCategories}
+makesItHumMap={makesItHumMap}
       />
     </>
   );
 }
 
-export function DeckGalleryRoleReading({ entry }: { entry: DeckGalleryEntry }) {
+export function DeckGalleryRoleReading({ entry, makesItHumPicks }: { entry: DeckGalleryEntry; makesItHumPicks?: MakeItHumPick[] }) {
   const [view, setView] = useState<ViewMode>("categories");
   const reading = getDeckGalleryRoleReading(entry.id);
+const effectivePicks = makesItHumPicks ?? resolveMakesItHum({ roleReading: reading });
+const makesItHumMap = getMakesItHumMap(effectivePicks);
   const commanderNames = entry.helm.commanders.map(card => card.name);
 
   return (
@@ -313,7 +320,7 @@ export function DeckGalleryRoleReading({ entry }: { entry: DeckGalleryEntry }) {
           </p>
         </div>
       )}
-      <DeckGalleryCardPresentation entry={entry} reading={reading} view={view} />
+      <DeckGalleryCardPresentation entry={entry} reading={reading} view={view} makesItHumMap={makesItHumMap} />
     </section>
   );
 }
