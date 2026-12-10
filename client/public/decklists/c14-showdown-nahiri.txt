@@ -1,0 +1,90 @@
+// COMMANDER
+1 Nahiri, the Lithomancer
+
+// CREATURES
+1 Puresteel Paladin
+1 Stoneforge Mystic
+1 Sram, Senior Edificer
+1 Mother of Runes
+1 Giver of Runes
+1 Esper Sentinel
+1 Stonehewer Giant
+1 Kemba, Kha Regent
+1 Ardenn, Intrepid Archaeologist
+1 Danitha Capashen, Paragon
+1 Danitha, Benalia's Hope
+1 Astor, Bearer of Blades
+1 Halvar, God of Battle
+1 Sun Titan
+1 Kor Spiritdancer
+1 Leonin Shikari
+1 Leonin Abunas
+1 Auriok Steelshaper
+1 Mentor of the Meek
+1 Welcoming Vampire
+1 Mangara, the Diplomat
+1 Grand Abolisher
+1 Serra Ascendant
+1 Jazal Goldmane
+
+// INSTANTS
+1 Swords to Plowshares
+1 Path to Exile
+1 Generous Gift
+1 Stroke of Midnight
+1 Dispatch
+1 Teferi's Protection
+1 Flawless Maneuver
+1 Unbreakable Formation
+1 Akroma's Will
+1 Dawn Charm
+
+// SORCERIES
+1 Steelshaper's Gift
+1 Open the Armory
+1 Wrath of God
+1 Cleansing Nova
+1 Austere Command
+1 Farewell
+
+// ARTIFACTS
+1 Sol Ring
+1 Arcane Signet
+1 Mind Stone
+1 Pearl Medallion
+1 Marble Diamond
+1 Skullclamp
+1 Lightning Greaves
+1 Swiftfoot Boots
+1 Hammer of Nazahn
+1 Sword of Feast and Famine
+1 Sword of Fire and Ice
+1 Sword of Hearth and Home
+1 Sword of the Animist
+1 Shadowspear
+1 Loxodon Warhammer
+1 Batterskull
+1 Kaldra Compleat
+1 Argentum Armor
+1 Masterwork of Ingenuity
+1 Nettlecyst
+
+// ENCHANTMENTS
+1 Sigarda's Aid
+1 Fighter Class
+1 Land Tax
+1 Smothering Tithe
+
+// LANDS
+1 Ancient Tomb
+1 Emeria, the Sky Ruin
+1 Nykthos, Shrine to Nyx
+1 Buried Ruin
+1 Inventors' Fair
+1 Rogue's Passage
+1 War Room
+1 Eiganjo, Seat of the Empire
+1 Minas Tirith
+1 Karoo
+1 Myriad Landscape
+24 Plains
