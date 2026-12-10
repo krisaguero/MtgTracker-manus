@@ -1,0 +1,118 @@
+// COMMANDER
+1 Breya, Etherium Shaper
+
+// CREATURES
+1 Shorikai, Genesis Engine
+1 Cyberdrive Awakener
+1 Emry, Lurker of the Loch
+1 Sai, Master Thopterist
+1 Urza, Lord High Artificer
+1 Etherium Sculptor
+1 Foundry Inspector
+1 Jhoira, Weatherlight Captain
+1 Parnesse, the Subtle Brush
+1 Losheel, Clockwork Scholar
+1 Kappa Cannoneer
+1 Master Transmuter
+1 Goblin Welder
+1 Goblin Engineer
+1 Oswald Fiddlebender
+1 Bronze Guardian
+1 Jan Jansen, Chaos Crafter
+1 Esper Sentinel
+1 Baleful Strix
+1 Displacer Kitten
+1 Eldrazi Displacer
+1 Thought Monitor
+1 Vedalken Archmage
+
+// VEHICLES & SPACECRAFT
+1 Parhelion II
+1 Nautiloid Ship
+1 Smuggler's Copter
+1 Reckoner Bankbuster
+1 Mechtitan Core
+1 Weatherlight
+1 Skysovereign, Consul Flagship
+1 Unlicensed Hearse
+1 Cultivator's Caravan
+
+// INSTANTS
+1 Cyclonic Rift
+1 Swords to Plowshares
+1 Path to Exile
+1 Despark
+1 Counterspell
+1 Dovin's Veto
+1 Fierce Guardianship
+1 Deflecting Swat
+1 Metallic Rebuke
+1 Dispatch
+1 Mystical Tutor
+1 Boros Charm
+
+// SORCERIES
+1 Thoughtcast
+1 Fabricate
+1 Reshape
+1 Supreme Verdict
+1 Blasphemous Act
+1 Dance of the Manse
+1 Vindicate
+1 Demonic Tutor
+
+// ARTIFACTS
+1 Sol Ring
+1 Arcane Signet
+1 Talisman of Progress
+1 Talisman of Dominance
+1 Talisman of Hierarchy
+1 Talisman of Indulgence
+1 Talisman of Creativity
+1 Talisman of Conviction
+1 Mind Stone
+1 Thought Vessel
+1 Skullclamp
+1 Swiftfoot Boots
+1 Lightning Greaves
+1 Unwinding Clock
+1 Mirage Mirror
+1 Teleportation Circle
+
+// ENCHANTMENTS
+1 Mirrodin Besieged
+1 Mechanized Production
+1 Rhystic Study
+1 Smothering Tithe
+
+// LANDS
+1 Command Tower
+1 Spire of Industry
+1 Academy Ruins
+1 Buried Ruin
+1 Inventors' Fair
+1 Hallowed Fountain
+1 Watery Grave
+1 Blood Crypt
+1 Steam Vents
+1 Godless Shrine
+1 Sacred Foundry
+1 Flooded Strand
+1 Polluted Delta
+1 Bloodstained Mire
+1 Scalding Tarn
+1 Arid Mesa
+1 Marsh Flats
+1 Seachrome Coast
+1 Darkslick Shores
+1 Blackcleave Cliffs
+1 Shivan Reef
+1 Caves of Koilos
+1 Battlefield Forge
+1 Sulfurous Springs
+1 Underground River
+1 Adarkar Wastes
+2 Plains
+2 Island
+2 Swamp
+2 Mountain
