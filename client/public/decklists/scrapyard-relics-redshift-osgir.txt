@@ -1,0 +1,119 @@
+// COMMANDER
+1 Osgir, the Reconstructor
+
+// PLANESWALKERS
+1 Daretti, Scrap Savant
+1 Karn, Living Legacy
+
+// CREATURES
+1 Goblin Welder
+1 Goblin Engineer
+1 Oswald Fiddlebender
+1 Esper Sentinel
+1 Combustible Gearhulk
+1 Triplicate Titan
+1 Wurmcoil Engine
+1 Phyrexian Triniform
+1 Bronze Guardian
+1 Scrap Trawler
+1 Myr Retriever
+1 Junk Diver
+1 Workshop Assistant
+1 Solemn Simulacrum
+1 Alibou, Ancient Witness
+1 Brudiclad, Telchor Engineer
+1 Audacious Reshapers
+1 Steel Hellkite
+1 Duplicant
+1 Meteor Golem
+1 Bosh, Iron Golem
+1 Ruin Grinder
+1 Hellkite Tyrant
+1 Digsite Engineer
+1 Losheel, Clockwork Scholar
+
+// INSTANTS
+1 Swords to Plowshares
+1 Path to Exile
+1 Boros Charm
+1 Chaos Warp
+1 Dispatch
+1 Deflecting Swat
+1 Flawless Maneuver
+1 Excavation Technique
+1 Return to Dust
+1 Wild Magic Surge
+
+// SORCERIES
+1 Scrap Mastery
+1 Faithless Looting
+1 Thrilling Discovery
+1 Cathartic Reunion
+1 Rip Apart
+1 Cleansing Nova
+1 Blasphemous Act
+1 Wrath of God
+1 Secret Rendezvous
+1 Tormenting Voice
+1 Brass's Bounty
+
+// ARTIFACTS
+1 Sol Ring
+1 Arcane Signet
+1 Boros Signet
+1 Talisman of Conviction
+1 Mind Stone
+1 Commander's Sphere
+1 Thought Vessel
+1 Cursed Mirror
+1 Ichor Wellspring
+1 Mycosynth Wellspring
+1 Spine of Ish Sah
+1 Sculpting Steel
+1 Key to the City
+1 Mesmeric Orb
+1 Basalt Monolith
+1 Thousand-Year Elixir
+1 Lightning Greaves
+1 Swiftfoot Boots
+1 Sunforger
+1 Panharmonicon
+1 Krark-Clan Ironworks
+1 Altar of Dementia
+
+// ENCHANTMENTS
+1 Anointed Procession
+1 Smothering Tithe
+1 Monologue Tax
+1 Outpost Siege
+
+// LANDS
+1 Command Tower
+1 Sacred Foundry
+1 Arid Mesa
+1 Spectator Seating
+1 Clifftop Retreat
+1 Rugged Prairie
+1 Sunbaked Canyon
+1 Battlefield Forge
+1 Rustvale Bridge
+1 Darksteel Citadel
+1 Ancient Den
+1 Great Furnace
+1 Buried Ruin
+1 Inventors' Fair
+1 Forgotten Cave
+1 Secluded Steppe
+5 Mountain
+4 Plains
+1 Karplusan Verge
+1 Blasted Landscape
+1 Scavenger Grounds
+1 Rogue's Passage
+1 War Room
+1 High Market
+1 Slayers' Stronghold
+1 Sunhome, Fortress of the Legion
+1 Temple of Triumph
+1 Fabled Passage
+1 Prismatic Vista
