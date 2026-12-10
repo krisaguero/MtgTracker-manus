@@ -2,6 +2,9 @@ import React, { useEffect, useState } from "react";
 import { ArrowLeft, ArrowRight } from "lucide-react";
 import { Link } from "wouter";
 import { CommanderHelmPanel } from "@/components/CommanderHelmPanel";
+import { MakesItHumSection } from "@/components/MakesItHumSection";
+import { getDeckGalleryRoleReading } from "@/lib/deckGalleryRoles";
+import { resolveMakesItHum } from "@/lib/makesItHum";
 import { DeckGalleryRoleReading } from "@/components/DeckGalleryRoleReading";
 import { getDeckGalleryCardImageUri } from "@/lib/deckGalleryImageUris";
 import {
@@ -33,6 +36,8 @@ export function DeckGalleryDetailView({
   tunedChildren?: DeckGalleryTunedChild[];
 }) {
   const meta = getDeckGalleryDisplayMeta(entry);
+const roleReading = getDeckGalleryRoleReading(entry.id);
+const makesItHum = resolveMakesItHum({ deckId: entry.id, roleReading, cards: entry.main });
   const isRobert = entry.group === "robert_title_credit";
   const backHref = galleryIndexHref(entry);
   const browseState = readPublicBrowseState(
@@ -215,8 +220,8 @@ Read Full Article
 </div>
 </section>
 )}
-        
-        <DeckGalleryRoleReading entry={entry} />
+             <div className="mb-6"><MakesItHumSection picks={makesItHum} /></div> 
+        <DeckGalleryRoleReading entry={entry} makesItHumPicks={makesItHum} />
 
         {tunedChildren.length > 0 && (
           <section
