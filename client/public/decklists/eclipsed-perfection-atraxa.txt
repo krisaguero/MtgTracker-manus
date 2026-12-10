@@ -1,0 +1,116 @@
+// COMMANDER
+1 Atraxa, Praetors' Voice
+
+// CREATURES
+1 Fume Spitter
+1 Skinrender
+1 Necroskitter
+1 Midnight Banshee
+1 Carnifex Demon
+1 Dusk Urchins
+1 Puppeteer Clique
+1 Woodfall Primus
+1 Devoted Druid
+1 Flourishing Defenses
+1 Hapahtra, Grasp of the Underworld
+1 Yawgmoth, Thran Physician
+1 Blighted Agent
+1 Viral Drake
+1 Thrummingbird
+1 Flux Channeler
+1 Evolution Sage
+1 Core Prowler
+1 Glen Elendra Archmage
+1 Melira, Sylvok Outcast
+1 Vorel of the Hull Clade
+1 Roalesk, Apex Hybrid
+1 Sun Titan
+1 Eternal Witness
+1 Birds of Paradise
+1 Noble Hierarch
+1 Deathrite Shaman
+1 Coiling Oracle
+
+// INSTANTS
+1 Swords to Plowshares
+1 Path to Exile
+1 Anguished Unmaking
+1 Assassin's Trophy
+1 Counterspell
+1 Dovin's Veto
+1 Cyclonic Rift
+1 Heroic Intervention
+1 Vampiric Tutor
+1 Worldly Tutor
+1 Tear Asunder
+1 Putrefy
+
+// SORCERIES
+1 Toxic Deluge
+1 Damnation
+1 Supreme Verdict
+1 Demonic Tutor
+1 Cultivate
+1 Kodama's Reach
+1 Farseek
+1 Nature's Lore
+1 Black Sun's Zenith
+1 Grim Affliction
+1 Tezzeret's Gambit
+
+// ARTIFACTS
+1 Sol Ring
+1 Arcane Signet
+1 Fellwar Stone
+1 Thought Vessel
+1 Chromatic Lantern
+1 Golgari Signet
+1 Dimir Signet
+1 Simic Signet
+1 Orzhov Signet
+1 Contagion Clasp
+1 Contagion Engine
+1 Lightning Greaves
+
+// ENCHANTMENTS
+1 Blowfly Infestation
+1 Crumbling Ashes
+1 Nest of Scarabs
+1 Hardened Scales
+1 Inexorable Tide
+1 Rhystic Study
+1 Sylvan Library
+1 Phyrexian Arena
+
+// LANDS
+1 Command Tower
+1 Overgrown Tomb
+1 Watery Grave
+1 Temple Garden
+1 Godless Shrine
+1 Breeding Pool
+1 Hallowed Fountain
+1 Zagoth Triome
+1 Indatha Triome
+1 Raffine's Tower
+1 Spara's HQ
+1 Verdant Catacombs
+1 Misty Rainforest
+1 Polluted Delta
+1 Flooded Strand
+1 Marsh Flats
+1 Windswept Heath
+1 Reflecting Pool
+1 City of Brass
+1 Mana Confluence
+1 Exotic Orchard
+1 Llanowar Wastes
+1 Yavimaya Coast
+1 Underground River
+1 Caves of Koilos
+1 Karn's Bastion
+1 Nesting Grounds
+2 Forest
+2 Swamp
+2 Island
+2 Plains
