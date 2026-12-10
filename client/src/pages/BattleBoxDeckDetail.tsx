@@ -4,6 +4,8 @@ import { Link } from "wouter";
 import { CardImageZoom } from "@/components/CardImageZoom";
 import { DeckExportPanel } from "@/components/DeckExportPanel";
 import { BuyOnlinePanel } from "@/components/BuyOnlinePanel";
+import { MakesItHumSection } from "@/components/MakesItHumSection";
+import { getMakesItHumMap } from "@/lib/makesItHum";
 import {
   deckListText,
   getRetroBattleBoxStats,
@@ -50,6 +52,7 @@ export default function BattleBoxDeckDetail({
         </Link>
       </main>
     );
+  const makesItHumMap = getMakesItHumMap(deck.engines);
   const strategy = battleBoxStrategy(deck);
   const total = deck.groups
     .flatMap(group => group.cards)
@@ -218,6 +221,7 @@ export default function BattleBoxDeckDetail({
               </div>
             </section>
           )}
+      <MakesItHumSection picks={deck.engines} />
           <div className="border-b border-border p-4 sm:p-6">
             <BuyOnlinePanel cards={deck.groups.flatMap(group => group.cards)} sourceLabel="Shared Battle Box source list." proxyHelpHref="/battle-box-proxy-print" />
             <DeckExportPanel
@@ -324,14 +328,15 @@ export default function BattleBoxDeckDetail({
                       const image =
                         ref?.image_uris?.normal ??
                         ref?.card_faces?.[0]?.image_uris?.normal;
-                      return (
+              const humPick = makesItHumMap.get(card.name.trim().toLowerCase());
+                    return (
                         <article
                           key={card.sourceKey}
                           data-source-row={card.sourceKey}
                           className={
                             view === "visual"
-                              ? "min-w-0 border border-border bg-background"
-                              : "min-w-0 border-t border-border py-4"
+              ? (humPick ? "min-w-0 border border-primary ring-2 ring-primary/60 bg-primary/5" : "min-w-0 border border-border bg-background")
+              : (humPick ? "min-w-0 border-t border-primary ring-2 ring-primary/60 bg-primary/5 py-4" : "min-w-0 border-t border-border py-4")
                           }
                         >
                           {view === "visual" && (
@@ -353,6 +358,7 @@ export default function BattleBoxDeckDetail({
                                   Source proxy
                                 </span>
                               )}
+                       {humPick && (<span title={humPick.reason} className="inline-block bg-primary px-1.5 py-0.5 font-mono text-[9px] font-black uppercase tracking-wider text-primary-foreground">Makes it hum</span>)}
                             </div>
                             <h3 className="mt-2 break-words text-sm font-black leading-5">
                               {card.name}
