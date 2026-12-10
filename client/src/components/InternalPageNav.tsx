@@ -212,7 +212,7 @@ export function InternalPageNav({ active: _legacyActive }: { active?: string } =
               return <Link key={item.href} href={item.href} onClick={closeMenus} aria-current={selected ? 'page' : undefined} className={linkClass(selected)}>{item.label}</Link>;
             }
 
-            const selected = item.sections.some((section) => section.links.some((link) => routeIsActive(location, link.href)));
+            item.sections.some((section) => section.links.some((link) => link.href !== '/' && routeIsActive(location, link.href)))((section) => section.links.some((link) => routeIsActive(location, link.href)));
             const isOpen = openDesktopMenu === item.id;
             return (
               <div key={item.id} className="relative">
@@ -255,7 +255,7 @@ export function InternalPageNav({ active: _legacyActive }: { active?: string } =
                 return <Link key={item.href} href={item.href} onClick={closeMenus} aria-current={selected ? 'page' : undefined} className={linkClass(selected, true)}>{item.label}</Link>;
               }
 
-              const selected = item.sections.some((section) => section.links.some((link) => routeIsActive(location, link.href)));
+              item.sections.some((section) => section.links.some((link) => link.href !== '/' && routeIsActive(location, link.href)))((section) => section.links.some((link) => routeIsActive(location, link.href)));
               const isOpen = openMobileGroup === item.id;
               return (
                 <div key={item.id} className="border border-border bg-card/30">
