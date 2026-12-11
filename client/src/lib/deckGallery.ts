@@ -1,3 +1,5 @@
+import { PRECON_SWERVE_DECK_GALLERY_ENTRIES } from "@/data/preconSwerveDecks";
+
 export type DeckGalleryCard = {
   name: string;
   quantity: number;
@@ -83,7 +85,11 @@ export async function loadDeckGallery(
   const payload = (await response.json()) as DeckGalleryPayload;
   if (!payload || !Array.isArray(payload.entries))
     throw new Error("Deck Gallery data is not in the expected format.");
-  return payload;
+  const swerveIds = new Set(PRECON_SWERVE_DECK_GALLERY_ENTRIES.map((e) => e.id));  const mergedEntries = [
+    ...PRECON_SWERVE_DECK_GALLERY_ENTRIES,
+    ...payload.entries.filter((e) => !swerveIds.has(e.id)),
+  ];
+  return { ...payload, entries: mergedEntries };
 }
 
 /**
