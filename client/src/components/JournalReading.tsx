@@ -150,9 +150,9 @@ export function articleSections(body: string) {
   return Array.from(body.matchAll(/^## (.+)$/gm)).map(match => ({ title: match[1], id: headingId(match[1]) }));
 }
 
-export function ArticleCover({ slug, compact = false }: { slug: string; compact?: boolean }) {
+export function ArticleCover({ slug, compact = false, article }: { slug: string; compact?: boolean; article?: ReadingArticle }) {
   const feature = readingFeature(slug);
-  if (!feature) return null;
+  if (!feature) { const primaryCommander = article?.commander?.split(/\s+vs\.?\s+/i)[0]?.trim(); if (!primaryCommander) return null; const imageUrl = `https://api.scryfall.com/cards/named?exact=${encodeURIComponent(primaryCommander)}&format=image&version=normal`; const cardHref = `/card/${encodeURIComponent(primaryCommander)}`; const image = <img src={imageUrl} alt={primaryCommander} width="488" height="680" loading={compact ? 'lazy' : 'eager'} />; return <figure className={`journal-cover ${compact ? 'journal-cover--compact' : ''} journal-cover--commander`}><Link href={cardHref} aria-label={`Explore ${primaryCommander}`} className="journal-cover-link">{image}</Link><figcaption><span>Primary commander · full card</span><Link href={cardHref}>{primaryCommander} <ArrowRight size={14} aria-hidden="true" /></Link>{cardReference(primaryCommander)?.oracleText && <p className="journal-cover-oracle"><strong>Oracle text</strong><br />{cardReference(primaryCommander)!.oracleText}</p>}<small>Card art and Oracle text via Scryfall · © Wizards of the Coast</small></figcaption></figure>; }
   const ref = journalCardImage(slug);
   if (!ref?.imageUrl) return null;
   const artOnly = slug === 'battle-box-october-17-recap' || slug.startsWith('star-trek-');
@@ -370,9 +370,9 @@ const editorialSpotlights: Record<string, { heading: string; description: string
 
 type SpotlightCard = { name: string; label: string; reason: string; imageUrl?: string; scryfallUri?: string; usd?: string | null; usdFoil?: string | null };
 
-export function CardSpotlightGallery({ slug }: { slug: string }) {
+export function CardSpotlightGallery({ slug, article }: { slug: string; article?: ReadingArticle }) {
   const [cards, setCards] = useState<SpotlightCard[]>([]);
-  const spotlightSet = editorialSpotlights[slug];
+  const curatedSpotlight = editorialSpotlights[slug]; const fallbackNames = article?.decklists?.[0]?.makesItHumCards; const fallbackKey = fallbackNames?.join('|') ?? ''; const spotlightSet = curatedSpotlight ?? (fallbackNames?.length ? { heading: 'Key Decklist Cards', description: 'Standout cards that make this build hum.', cards: fallbackNames.map(name => ({ name, label: 'Makes it hum', reason: '' })) } : undefined);
   useEffect(() => {
     if (!spotlightSet) return;
     const localCards = spotlightSet.cards.map(spotlight => ({ ...spotlight, imageUrl: cardReference(spotlight.name)?.imageUrl ?? undefined }));
@@ -393,7 +393,7 @@ export function CardSpotlightGallery({ slug }: { slug: string }) {
     };
     void load();
     return () => { cancelled = true; };
-  }, [slug, spotlightSet]);
+  }, [slug, curatedSpotlight, fallbackKey]);
   if (!spotlightSet || !cards.length) return null;
   return <section className="journal-card-gallery" aria-label={`${spotlightSet.heading} card imagery`}>
     <div className="journal-card-gallery-heading"><div><p className="journal-eyebrow">Card desk · featurettes</p><h2>{spotlightSet.heading}</h2></div><p>{spotlightSet.description}</p></div>
@@ -433,7 +433,7 @@ function InlineDeck({ name, href, text }: typeof spotlights[number]) {
 function CommanderHighlightModule({ article }: { article: ReadingArticle }) { const fromDecklists = (article.decklists ?? []).map((deck) => { const match = deck.text.match(/\/\/\s*COMMANDER\s*\r?\n\s*1\s+([^\r\n]+)/i); return match ? { name: match[1].trim(), deckLabel: deck.label } : null; }).filter((item): item is { name: string; deckLabel: string } => item !== null); const commanders = fromDecklists.length > 0 ? fromDecklists : (article.commander?.split(/\s+vs\.?\s+/i) ?? []).map((name) => name.trim()).filter(Boolean).map((name) => ({ name, deckLabel: article.title })); if (commanders.length === 0) return null; return (<section aria-label="Commander Highlight Module" className="my-6 border-2 border-primary/40 bg-primary/5 p-4 sm:p-5"><p className="journal-eyebrow">COMMANDER · DECK HELM</p><h2 className="mt-1 font-serif text-xl font-bold tracking-tight">{commanders.length >= 2 ? 'Showdown Commanders' : 'Featured Commander'}</h2><div className="grid grid-cols-1 sm:grid-cols-2 gap-4 mt-3">{commanders.map((cmd) => (<div key={cmd.name} className="flex items-start gap-4 border border-border/60 bg-background/80 p-3"><Link href={`/card/${encodeURIComponent(cmd.name)}`} className="shrink-0"><img src={`https://api.scryfall.${'com'}/cards/named?exact=${encodeURIComponent(cmd.name)}&format=image&version=normal`} alt={cmd.name} width={120} height={168} loading="lazy" className="w-24 sm:w-28 rounded border border-border/50" /></Link><div className="min-w-0 flex flex-col justify-between gap-2"><div><h3 className="font-serif text-base font-bold leading-snug">{cmd.name}</h3><p className="text-xs text-muted-foreground mt-1">{cmd.deckLabel}</p></div><Link href={`/card/${encodeURIComponent(cmd.name)}`} className="journal-text-link text-sm font-medium">View Card &amp; Pricing →</Link></div></div>))}</div></section>); }
 
 export function ReadingBody({ article }: { article: ReadingArticle }) {
-  const body = article.body.replace(/^```yaml\n---\n[\s\S]*?\n---\n```\n*/, '').replace(/^# [^\n]*\n+/, '').replace(/```mtg-card\n[\s\S]*?```\n*/g, '');
+  const body = article.body.replace(/^---\n[\s\S]*?\n---\n*/, '').replace(/^```yaml\n---\n[\s\S]*?\n---\n```\n*/, '').replace(/^# [^\n]*\n+/, '').replace(/```mtg-card\n[\s\S]*?```\n*/g, '');
   if (article.slug.startsWith('market-watch-')) {
     const sourceDate = article.slug.slice('market-watch-'.length);
     return <article className="journal-prose" aria-label="Article text"><MarketPostMarkdown body={marketJournalWithEmbeds(body, sourceDate)} sourceDate={sourceDate} /></article>;
@@ -451,7 +451,7 @@ export function ReadingBody({ article }: { article: ReadingArticle }) {
       {article.slug === 'brawlternative-shelf-roundup' && subsection.startsWith('### ') && spotlights.filter(item => subsection.split('\n')[0].includes(item.href)).map(item => <InlineDeck key={item.href} {...item} />)}
       </React.Fragment>)}
     </section>;
-  })}{article.decklists?.map((deck) => <JournalDecklistBlock key={deck.downloadUrl} title={deck.label} downloadUrl={deck.downloadUrl} text={deck.text} makesItHumCards={deck.makesItHumCards} />)}{article.series === "Commander Precon Swerve" ? <PreconSwerveSeriesNav currentPart={article.part} /> : null}</article>;
+  })}{article.decklists && article.decklists.length > 0 ? <div id="decklists" className="scroll-mt-24 space-y-6">{article.decklists.map((deck) => <JournalDecklistBlock key={deck.downloadUrl} title={deck.label} downloadUrl={deck.downloadUrl} text={deck.text} makesItHumCards={deck.makesItHumCards} />)}</div> : null}{article.series === "Commander Precon Swerve" ? <PreconSwerveSeriesNav currentPart={article.part} /> : null}</article>;
 }
 
 export function ReadingMeta({ body }: { body: string }) {
