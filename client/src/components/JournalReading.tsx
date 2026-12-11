@@ -439,7 +439,7 @@ export function ReadingBody({ article }: { article: ReadingArticle }) {
     return <article className="journal-prose" aria-label="Article text"><MarketPostMarkdown body={marketJournalWithEmbeds(body, sourceDate)} sourceDate={sourceDate} /></article>;
   }
   const sections = body.split(/(?=^## )/m);
-  return <article className="journal-prose" aria-label="Article text">{article.series === "Commander Precon Swerve" ? <PreconSwerveSeriesNav currentPart={article.part} /> : null<CommanderHighlightModule article={article} />}{sections.map((section, index) => {
+  return <article className="journal-prose" aria-label="Article text">{article.series === "Commander Precon Swerve" ? <PreconSwerveSeriesNav currentPart={article.part} /> : null}<CommanderHighlightModule article={article} />}{sections.map((section, index) => {
     const title = section.match(/^## (.+)/)?.[1];
     return <section className={title ? 'journal-section' : 'journal-intro'} key={index} aria-label={title}>
       {section.split(/(?=^### )/m).map((subsection, subIndex) => <React.Fragment key={subIndex}>
