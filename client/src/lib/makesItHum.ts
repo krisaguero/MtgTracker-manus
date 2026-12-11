@@ -31,6 +31,42 @@ export const CURATED_MAKES_IT_HUM: Record<string, MakeItHumPick[]> = {
         "Turns every sacrificed or dying token into a table-wide drain to close out stalled boards.",
     },
   ],
+"precon-swerve-part-1-atraxa-eclipsed-perfection": [
+  { card: "Midnight Banshee", role: "Wither Sweeper", reason: "Places -1/-1 counters on all nonblack creatures each upkeep, fueling proliferate and attrition." },
+{ card: "Necroskitter", role: "Counter Theft", reason: "Steals opposing creatures that die with -1/-1 counters on them, turning removal into board presence." },
+{ card: "Puppeteer Clique", role: "Graveyard Recursion", reason: "Reanimates opposing threats with haste and returns via persist when paired with counter manipulation." },
+{ card: "Contagion Engine", role: "Proliferate Engine", reason: "Spreads -1/-1 counters across an opponent's board and double-proliferates every turn." },
+],
+"precon-swerve-part-2-breya-warp-drive-superiority": [
+  { card: "Parhelion II", role: "Vehicle Finisher", reason: "Crews into a massive flying threat that generates attacking Angel tokens every combat." },
+{ card: "Shorikai, Genesis Engine", role: "Draw & Token Engine", reason: "Draws two cards and creates Pilot tokens every turn while dodging creature sweepers." },
+{ card: "Displacer Kitten", role: "Blink Engine", reason: "Flickers artifacts and creatures whenever you cast noncreature spells for repeated ETB value." },
+{ card: "Cyberdrive Awakener", role: "Artifact Overrun", reason: "Turns your entire board of noncreature artifacts into flying 4/4s for an explosive finish." },
+],
+"precon-swerve-part-3-osgir-scrapyard-relics-redshift": [
+  { card: "Cursed Mirror", role: "Clone & Ramp", reason: "Taps for red mana and enters as a hasty copy of the best creature on the battlefield." },
+{ card: "Daretti, Scrap Savant", role: "Artifact Recursion", reason: "Filters your hand into the graveyard and welds small tokens into high-impact artifacts." },
+{ card: "Goblin Welder", role: "Graveyard Cheat", reason: "Swaps cheap artifact tokens for powerhouse threats in your graveyard at instant speed." },
+{ card: "Alibou, Ancient Witness", role: "Combat Payoff", reason: "Turns tapped artifact creatures into direct damage and deep scry triggers every combat." },
+],
+"precon-swerve-part-4-marath-brawlternative-frontier": [
+  { card: "Hardened Scales", role: "Counter Amplifier", reason: "Adds an extra +1/+1 counter to every counter placement, supercharging Marath's activations." },
+{ card: "Basilisk Collar", role: "Deathtouch Ping", reason: "Gives Marath deathtouch and lifelink so every 1-damage ping removes any creature on sight." },
+{ card: "Conclave Mentor", role: "Counter Multiplier", reason: "Boosts +1/+1 counter generation on your creatures while padding your life total." },
+{ card: "Bloom Tender", role: "Mana Accelerator", reason: "Taps for three mana with Marath on board, funding huge X-spells and repeated activations." },
+],
+"precon-swerve-part-5-nahiri-forged-in-stone": [
+  { card: "Puresteel Paladin", role: "Draw & Free Equip", reason: "Draws a card on every equipment ETB and makes all equip costs free once metalcraft is active." },
+{ card: "Stoneforge Mystic", role: "Equipment Tutor", reason: "Finds the exact sword or hammer needed and cheats it onto the battlefield at instant speed." },
+{ card: "Hammer of Nazahn", role: "Free Equip & Indestructible", reason: "Auto-attaches incoming equipment and protects your primary threat from destruction." },
+{ card: "Sword of Feast and Famine", role: "Mana & Disruption", reason: "Protects your attacker, strips an opponent's hand, and untaps all your lands on combat damage." },
+],
+"precon-swerve-part-5-ob-nixilis-sworn-to-darkness": [
+  { card: "K'rrik, Son of Yawgmoth", role: "Life-as-Mana", reason: "Lets you pay black mana costs with life, enabling explosive turns and rapid board development." },
+{ card: "Bolas's Citadel", role: "Topdeck Engine", reason: "Casts spells directly off the top of your library using life and threatens a massive drain finish." },
+{ card: "Smallpox", role: "Symmetrical Attrition", reason: "Strips resources from every player early while feeding your graveyard and sacrifice synergies." },
+{ card: "Gray Merchant of Asphodel", role: "Devotion Finisher", reason: "Drains the entire table based on your black devotion to stabilize your life total and close the game." },
+],
 };
 
 const BASIC_LANDS = new Set([
