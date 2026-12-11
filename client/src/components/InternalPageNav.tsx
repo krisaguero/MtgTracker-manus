@@ -1,6 +1,7 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { Link, useLocation } from 'wouter';
 import { ChevronDown, Menu, Search, X } from 'lucide-react';
+import { loadDeckGallery } from '@/lib/deckGallery';
 
 type SiteLink = { href: string; label: string };
 type SiteSection = { title: string; links: SiteLink[] };
@@ -168,7 +169,7 @@ export function InternalPageNav({ active: _legacyActive }: { active?: string } =
   const [dynamicSearchItems, setDynamicSearchItems] = useState<Array<{ id: string; title: string; subtitle: string; href: string; category: string; keywords: string }>>([]);
   const loadedRef = useRef(false);
   useEffect(() => { if (!searchOpen || loadedRef.current) return; loadedRef.current = true; (async () => { try {
-    const [articlesMod, battleBoxMod, galleryRes] = await Promise.all([import('@/data/journalArticles.json').catch(() => null), import('@/data/retroBattleBox2026.json').catch(() => null), fetch('/data/deck-gallery.json').then((r) => (r.ok ? r.json() : null)).catch(() => null)]);
+    const [articlesMod, battleBoxMod, galleryRes] = await Promise.all([import('@/data/journalArticles.json').catch(() => null), import('@/data/retroBattleBox2026.json').catch(() => null), loadDeckGallery().catch(() => null)]);
     const items: Array<{ id: string; title: string; subtitle: string; href: string; category: string; keywords: string }> = [];
     const articles = ((articlesMod as { default?: unknown } | null)?.default ?? articlesMod ?? []) as unknown as Array<Record<string, unknown>>; if (Array.isArray(articles)) articles.forEach((a) => items.push({ id: `blog-${String(a.slug ?? '')}`, title: String(a.title ?? ''), subtitle: `${String(a.category ?? '')} · ${String(a.dateLabel ?? '')}`, href: `/blog/${String(a.slug ?? '')}`, category: 'Blog', keywords: String(a.summary ?? '') }));
     const battleBox = ((battleBoxMod as { default?: unknown } | null)?.default ?? battleBoxMod ?? []) as unknown as Array<Record<string, unknown>>; if (Array.isArray(battleBox)) battleBox.forEach((d) => items.push({ id: `deck-${String(d.id ?? '')}`, title: String(d.name ?? ''), subtitle: `${String(d.subtitle ?? '')} · ${String(d.colorLabel ?? '')}`, href: `/battle-box/${encodeURIComponent(String(d.id ?? ''))}`, category: 'Battle Box', keywords: `${String(d.archetype ?? '')} ${String(d.era ?? '')}` }));
