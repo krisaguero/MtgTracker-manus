@@ -8,6 +8,15 @@ export interface JournalDecklistBlockProps {
   makesItHumCards?: string[];
 }
 
+const DECK_GALLERY_BY_DOWNLOAD: Record<string, string> = {
+  "/decklists/eclipsed-perfection-atraxa.txt": "/deck-gallery/precon-swerve-part-1-atraxa-eclipsed-perfection",
+"/decklists/warp-drive-superiority-breya.txt": "/deck-gallery/precon-swerve-part-2-breya-warp-drive-superiority",
+"/decklists/scrapyard-relics-redshift-osgir.txt": "/deck-gallery/precon-swerve-part-3-osgir-scrapyard-relics-redshift",
+"/decklists/brawlternative-frontier-marath.txt": "/deck-gallery/precon-swerve-part-4-marath-brawlternative-frontier",
+"/decklists/c14-showdown-nahiri.txt": "/deck-gallery/precon-swerve-part-5-nahiri-forged-in-stone",
+"/decklists/c14-showdown-ob-nixilis.txt": "/deck-gallery/precon-swerve-part-5-ob-nixilis-sworn-to-darkness",
+};
+
 export function JournalDecklistBlock({
   title,
   downloadUrl,
@@ -30,6 +39,7 @@ export function JournalDecklistBlock({
   };
 
   const lines = text.split(/\r?\n/);
+const galleryHref = DECK_GALLERY_BY_DOWNLOAD[downloadUrl];
 
   return (
     <div className="relative border-2 border-border bg-card p-4 sm:p-5">
@@ -52,6 +62,7 @@ export function JournalDecklistBlock({
           >
             Download .txt
           </a>
+{galleryHref && (<Link href={galleryHref} className="rounded border border-border bg-background px-3 py-1.5 text-xs font-medium text-foreground transition-colors hover:bg-muted">Open in Deck Archive →</Link>)}
         </div>
       </div>
 
