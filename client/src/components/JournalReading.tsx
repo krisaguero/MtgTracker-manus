@@ -8,8 +8,10 @@ import { battleBoxReferences } from '@/lib/battleBoxStrategy';
 import { MarketPostMarkdown } from './MarketPostMarkdown';
 import { marketJournalWithEmbeds } from '@/lib/marketJournalEmbeds';
 import './journal-reading.css';
+import { JournalDecklistBlock } from '@/components/JournalDecklistBlock';
+import { PreconSwerveSeriesNav } from '@/components/PreconSwerveSeriesNav';
 
-export type ReadingArticle = { slug: string; title: string; body: string; summary: string };
+export type ReadingArticle = { slug: string; title: string; body: string; summary: string ; series?: string; part?: number; commander?: string; tags?: string[]; decklists?: Array<{ label: string; downloadUrl: string; text: string; makesItHumCards?: string[] }>};
 const features = {
   'remote-play-shuffle-tests': {
     label: 'Choose your table', icon: MonitorPlay, card: 'The Wise Mothman',
@@ -426,7 +428,7 @@ export function ReadingBody({ article }: { article: ReadingArticle }) {
     return <article className="journal-prose" aria-label="Article text"><MarketPostMarkdown body={marketJournalWithEmbeds(body, sourceDate)} sourceDate={sourceDate} /></article>;
   }
   const sections = body.split(/(?=^## )/m);
-  return <article className="journal-prose" aria-label="Article text">{sections.map((section, index) => {
+  return <article className="journal-prose" aria-label="Article text">{article.series === "Commander Precon Swerve" ? <PreconSwerveSeriesNav currentPart={article.part} /> : null}{sections.map((section, index) => {
     const title = section.match(/^## (.+)/)?.[1];
     return <section className={title ? 'journal-section' : 'journal-intro'} key={index} aria-label={title}>
       {section.split(/(?=^### )/m).map((subsection, subIndex) => <React.Fragment key={subIndex}>
@@ -438,7 +440,7 @@ export function ReadingBody({ article }: { article: ReadingArticle }) {
       {article.slug === 'brawlternative-shelf-roundup' && subsection.startsWith('### ') && spotlights.filter(item => subsection.split('\n')[0].includes(item.href)).map(item => <InlineDeck key={item.href} {...item} />)}
       </React.Fragment>)}
     </section>;
-  })}</article>;
+  })}{article.decklists?.map((deck) => <JournalDecklistBlock key={deck.downloadUrl} title={deck.label} downloadUrl={deck.downloadUrl} text={deck.text} makesItHumCards={deck.makesItHumCards} />)}{article.series === "Commander Precon Swerve" ? <PreconSwerveSeriesNav currentPart={article.part} /> : null}</article>;
 }
 
 export function ReadingMeta({ body }: { body: string }) {
