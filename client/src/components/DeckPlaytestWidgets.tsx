@@ -1,6 +1,18 @@
-import { useMemo, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 import { Link } from "wouter";
-import { Printer, RotateCcw, Shuffle, X } from "lucide-react";
+import {
+  Check,
+  ChevronDown,
+  ChevronUp,
+  Copy,
+  Dices,
+  Minus,
+  Plus,
+  Printer,
+  RotateCcw,
+  Shuffle,
+  X,
+} from "lucide-react";
 
 function shuffleDeck(deck: string[]): string[] {
   const arr = [...deck];
@@ -11,14 +23,50 @@ function shuffleDeck(deck: string[]): string[] {
   return arr;
 }
 
+function toDeckSlug(value: string): string {
+  return (
+    value
+      .toLowerCase()
+      .trim()
+      .replace(/[^a-z0-9]+/g, "-")
+      .replace(/^-+|-+$/g, "") || "deck"
+  );
+}
+
+function readStorage(key: string): string {
+  try {
+    return typeof window !== "undefined" ? window.localStorage.getItem(key) || "" : "";
+  } catch {
+    return "";
+  }
+}
+
+function writeStorage(key: string, value: string): void {
+  try {
+    if (typeof window !== "undefined") {
+      window.localStorage.setItem(key, value);
+    }
+  } catch {
+    // ignore storage errors
+  }
+}
+
 export function DeckPlaytestWidgets({
   deckTitle,
   cards,
   makesItHumCount,
+  deckSlug,
+  commander,
+  colors,
+  format,
 }: {
   deckTitle: string;
   cards: Array<{ name: string; quantity: number }>;
   makesItHumCount?: number;
+  deckSlug?: string;
+  commander?: string;
+  colors?: string;
+  format?: string;
 }) {
   const flatCards = useMemo(() => {
     const list: string[] = [];
@@ -31,21 +79,117 @@ export function DeckPlaytestWidgets({
     return list;
   }, [cards]);
 
+  const slug = useMemo(
+    () => toDeckSlug(deckSlug || deckTitle),
+    [deckSlug, deckTitle]
+  );
+
+  // Goldfish Curve Simulator state
   const [hand, setHand] = useState<string[]>([]);
+  const [library, setLibrary] = useState<string[]>([]);
+  const [drawnCards, setDrawnCards] = useState<Array<{ turn: number; name: string }>>([]);
+  const [turn, setTurn] = useState<number>(0);
   const [mulligans, setMulligans] = useState<number>(0);
 
+  // Tabletop Companion state
+  const [companionOpen, setCompanionOpen] = useState<boolean>(false);
+  const [life, setLife] = useState<number>(40);
+  const [cmdDamage, setCmdDamage] = useState<number>(0);
+  const [cmdTax, setCmdTax] = useState<number>(0);
+  const [d20Result, setD20Result] = useState<number | null>(null);
+  const [coinResult, setCoinResult] = useState<"Heads" | "Tails" | null>(null);
+
+  // Deck Surgery & Local Tools state
+  const lentKey = `mtgtracker-lent-${slug}`;
+  const notesKey = `mtgtracker-notes-${slug}`;
+  const [lentTo, setLentTo] = useState<string>(() => readStorage(lentKey));
+  const [sandboxNotes, setSandboxNotes] = useState<string>(() => readStorage(notesKey));
+  const [copiedPitch, setCopiedPitch] = useState<boolean>(false);
+  const [copiedPlaintext, setCopiedPlaintext] = useState<boolean>(false);
+
+  useEffect(() => {
+    setLentTo(readStorage(lentKey));
+  }, [lentKey]);
+
+  useEffect(() => {
+    setSandboxNotes(readStorage(notesKey));
+  }, [notesKey]);
+
+  const totalCount = flatCards.length;
+
+  const validatorBadge = useMemo(() => {
+    if (totalCount === 100) {
+      return {
+        label: "100/100 Legal",
+        className: "border-emerald-600/40 bg-emerald-500/10 text-emerald-700 dark:text-emerald-300",
+      };
+    }
+    if (totalCount === 60) {
+      return {
+        label: "60/60",
+        className: "border-emerald-600/40 bg-emerald-500/10 text-emerald-700 dark:text-emerald-300",
+      };
+    }
+    return {
+      label: `${totalCount} cards`,
+      className: "border-amber-600/40 bg-amber-500/10 text-amber-700 dark:text-amber-300",
+    };
+  }, [totalCount]);
+
+  const ruleZeroPitch = useMemo(() => {
+    const line1 = commander ? `${deckTitle} — Commander: ${commander}` : deckTitle;
+    const inferredFormat =
+      format || (totalCount === 100 ? "Commander" : totalCount === 60 ? "60-Card" : "Custom");
+    const parts = [
+      inferredFormat,
+      colors ? `Colors: ${colors}` : null,
+      `${totalCount} cards`,
+    ].filter(Boolean);
+    const line2 = parts.join(" · ");
+    return `${line1}\n${line2}`;
+  }, [deckTitle, commander, format, colors, totalCount]);
+
+  const plaintextDecklist = useMemo(
+    () =>
+      cards
+        .map((c) => `${Math.max(0, Math.floor(c.quantity || 0))} ${c.name}`)
+        .join("\n"),
+    [cards]
+  );
+
   const handleDeal = () => {
-    setHand(shuffleDeck(flatCards).slice(0, 7));
+    const shuffled = shuffleDeck(flatCards);
+    setHand(shuffled.slice(0, 7));
+    setLibrary(shuffled.slice(7));
+    setDrawnCards([]);
+    setTurn(0);
     setMulligans(0);
+    writeStorage("mtgtracker-ach-hand", "1");
   };
 
   const handleMulligan = () => {
-    setHand(shuffleDeck(flatCards).slice(0, 7));
+    const shuffled = shuffleDeck(flatCards);
+    setHand(shuffled.slice(0, 7));
+    setLibrary(shuffled.slice(7));
+    setDrawnCards([]);
+    setTurn(0);
     setMulligans((prev) => prev + 1);
+  };
+
+  const handleDrawTurn = () => {
+    if (library.length === 0) return;
+    const nextCard = library[0];
+    const nextTurn = turn + 1;
+    setLibrary((prev) => prev.slice(1));
+    setTurn(nextTurn);
+    setDrawnCards((prev) => [...prev, { turn: nextTurn, name: nextCard }]);
   };
 
   const handleClear = () => {
     setHand([]);
+    setLibrary([]);
+    setDrawnCards([]);
+    setTurn(0);
     setMulligans(0);
   };
 
@@ -53,17 +197,52 @@ export function DeckPlaytestWidgets({
     window.print();
   };
 
+  const handleCopyPitch = async () => {
+    try {
+      await navigator.clipboard.writeText(ruleZeroPitch);
+      setCopiedPitch(true);
+      setTimeout(() => setCopiedPitch(false), 2000);
+    } catch {
+      // ignore clipboard errors
+    }
+  };
+
+  const handleCopyPlaintext = async () => {
+    try {
+      await navigator.clipboard.writeText(plaintextDecklist);
+      setCopiedPlaintext(true);
+      setTimeout(() => setCopiedPlaintext(false), 2000);
+    } catch {
+      // ignore clipboard errors
+    }
+  };
+
+  const handleLentChange = (value: string) => {
+    setLentTo(value);
+    writeStorage(lentKey, value);
+  };
+
+  const handleNotesChange = (value: string) => {
+    setSandboxNotes(value);
+    writeStorage(notesKey, value);
+  };
+
   return (
     <section
       aria-label={`Playtest workbench for ${deckTitle}`}
-      className="bg-card border-2 border-border p-4 shadow-sm"
+      className="bg-card border-2 border-border p-4 shadow-sm space-y-4"
     >
       <div className="flex flex-wrap items-center justify-between gap-3">
         <div className="flex flex-wrap items-center gap-4 font-mono text-xs tabular-nums">
           <div>
             <span className="text-muted-foreground">Total Cards: </span>
-            <span className="font-bold">{flatCards.length}</span>
+            <span className="font-bold">{totalCount}</span>
           </div>
+          <span
+            className={`inline-flex items-center border px-2 py-0.5 text-[11px] font-bold ${validatorBadge.className}`}
+          >
+            {validatorBadge.label}
+          </span>
           <div>
             <span className="text-muted-foreground">Unique Slots: </span>
             <span className="font-bold">{cards.length}</span>
@@ -73,10 +252,16 @@ export function DeckPlaytestWidgets({
             <span className="font-bold">{makesItHumCount ?? 0}</span>
           </div>
           {hand.length > 0 && (
-            <div>
-              <span className="text-muted-foreground">Mulligans: </span>
-              <span className="font-bold">{mulligans}</span>
-            </div>
+            <>
+              <div>
+                <span className="text-muted-foreground">Mulligans: </span>
+                <span className="font-bold">{mulligans}</span>
+              </div>
+              <div>
+                <span className="text-muted-foreground">Turn: </span>
+                <span className="font-bold">Turn {turn}</span>
+              </div>
+            </>
           )}
         </div>
 
@@ -90,6 +275,17 @@ export function DeckPlaytestWidgets({
             <Shuffle className="h-3.5 w-3.5" aria-hidden="true" />
             Deal 7
           </button>
+          {hand.length > 0 && (
+            <button
+              type="button"
+              onClick={handleDrawTurn}
+              disabled={library.length === 0}
+              className="inline-flex min-h-9 items-center gap-1.5 border-2 border-primary bg-background px-3 text-xs font-bold text-primary hover:bg-primary/10 disabled:opacity-50"
+            >
+              <Plus className="h-3.5 w-3.5" aria-hidden="true" />
+              Draw Turn
+            </button>
+          )}
           <button
             type="button"
             onClick={handleMulligan}
@@ -111,6 +307,24 @@ export function DeckPlaytestWidgets({
           )}
           <button
             type="button"
+            onClick={handleCopyPlaintext}
+            disabled={cards.length === 0}
+            className="inline-flex min-h-9 items-center gap-1.5 border border-border bg-background px-3 text-xs font-semibold hover:border-primary hover:text-primary disabled:opacity-50"
+          >
+            {copiedPlaintext ? (
+              <>
+                <Check className="h-3.5 w-3.5 text-emerald-600" aria-hidden="true" />
+                Copied!
+              </>
+            ) : (
+              <>
+                <Copy className="h-3.5 w-3.5" aria-hidden="true" />
+                Copy Plaintext
+              </>
+            )}
+          </button>
+          <button
+            type="button"
             onClick={handlePrint}
             className="inline-flex min-h-9 items-center gap-1.5 border border-border bg-background px-3 text-xs font-semibold hover:border-primary hover:text-primary"
           >
@@ -121,23 +335,305 @@ export function DeckPlaytestWidgets({
       </div>
 
       {hand.length > 0 && (
-        <div className="mt-3 border-t border-border pt-3 print:hidden">
-          <div className="mb-2 text-[11px] font-bold uppercase tracking-wider text-muted-foreground">
-            Opening Hand ({hand.length})
-          </div>
-          <div className="flex flex-wrap gap-2">
-            {hand.map((name, idx) => (
-              <Link
-                key={`${name}-${idx}`}
-                href={`/card/${encodeURIComponent(name)}`}
-                className="inline-flex items-center border border-border bg-background px-2.5 py-1 text-xs font-medium hover:border-primary hover:text-primary"
-              >
-                {name}
-              </Link>
-            ))}
+        <div className="border-t border-border pt-3 print:hidden">
+          <div className="grid gap-4 md:grid-cols-2">
+            <div>
+              <div className="mb-2 text-[11px] font-bold uppercase tracking-wider text-muted-foreground">
+                Opening Hand ({hand.length})
+              </div>
+              <div className="flex flex-wrap gap-2">
+                {hand.map((name, idx) => (
+                  <Link
+                    key={`${name}-${idx}`}
+                    href={`/card/${encodeURIComponent(name)}`}
+                    className="inline-flex items-center border border-border bg-background px-2.5 py-1 text-xs font-medium hover:border-primary hover:text-primary"
+                  >
+                    {name}
+                  </Link>
+                ))}
+              </div>
+            </div>
+
+            <div>
+              <div className="mb-2 flex items-center justify-between text-[11px] font-bold uppercase tracking-wider text-muted-foreground">
+                <span>
+                  Drawn Cards ({drawnCards.length}) · Turn {turn}
+                </span>
+                <span className="font-mono">{library.length} left</span>
+              </div>
+              {drawnCards.length === 0 ? (
+                <p className="text-xs text-muted-foreground">
+                  Click &ldquo;Draw Turn&rdquo; to goldfish Turn 1, Turn 2, Turn 3, Turn 4+.
+                </p>
+              ) : (
+                <div className="flex flex-wrap gap-2">
+                  {drawnCards.map((entry, idx) => (
+                    <Link
+                      key={`${entry.turn}-${entry.name}-${idx}`}
+                      href={`/card/${encodeURIComponent(entry.name)}`}
+                      className="inline-flex items-center gap-1.5 border border-primary/40 bg-background px-2.5 py-1 text-xs font-medium hover:border-primary hover:text-primary"
+                    >
+                      <span className="font-mono text-[10px] font-bold text-primary">
+                        T{entry.turn}
+                      </span>
+                      <span>{entry.name}</span>
+                    </Link>
+                  ))}
+                </div>
+              )}
+            </div>
           </div>
         </div>
       )}
+
+      {/* Tabletop Companion Drawer */}
+      <div className="border-t border-border pt-3 print:hidden">
+        <button
+          type="button"
+          onClick={() => setCompanionOpen((prev) => !prev)}
+          aria-expanded={companionOpen}
+          className="flex w-full items-center justify-between text-left text-xs font-bold uppercase tracking-wider text-muted-foreground hover:text-foreground"
+        >
+          <span>Tabletop Companion</span>
+          {companionOpen ? (
+            <ChevronUp className="h-4 w-4" aria-hidden="true" />
+          ) : (
+            <ChevronDown className="h-4 w-4" aria-hidden="true" />
+          )}
+        </button>
+
+        {companionOpen && (
+          <div className="mt-3 grid gap-4 md:grid-cols-3">
+            {/* Life Total */}
+            <div className="border border-border bg-background p-3 space-y-2">
+              <div className="flex items-center justify-between">
+                <span className="text-[11px] font-bold uppercase tracking-wider text-muted-foreground">
+                  Life Total
+                </span>
+                <span className="font-mono text-lg font-bold tabular-nums">{life}</span>
+              </div>
+              <div className="flex flex-wrap gap-1.5">
+                <button
+                  type="button"
+                  onClick={() => setLife(40)}
+                  className="border border-border px-2 py-1 text-[11px] font-semibold hover:border-primary hover:text-primary"
+                >
+                  40 Commander
+                </button>
+                <button
+                  type="button"
+                  onClick={() => setLife(25)}
+                  className="border border-border px-2 py-1 text-[11px] font-semibold hover:border-primary hover:text-primary"
+                >
+                  25 Brawl
+                </button>
+                <button
+                  type="button"
+                  onClick={() => setLife(20)}
+                  className="border border-border px-2 py-1 text-[11px] font-semibold hover:border-primary hover:text-primary"
+                >
+                  20 60-Card
+                </button>
+              </div>
+              <div className="flex flex-wrap gap-1.5 font-mono text-xs">
+                <button
+                  type="button"
+                  onClick={() => setLife((l) => l - 5)}
+                  className="border border-border px-2.5 py-1 font-bold hover:border-primary hover:text-primary"
+                >
+                  -5
+                </button>
+                <button
+                  type="button"
+                  onClick={() => setLife((l) => l - 1)}
+                  className="border border-border px-2.5 py-1 font-bold hover:border-primary hover:text-primary"
+                >
+                  -1
+                </button>
+                <button
+                  type="button"
+                  onClick={() => setLife((l) => l + 1)}
+                  className="border border-border px-2.5 py-1 font-bold hover:border-primary hover:text-primary"
+                >
+                  +1
+                </button>
+                <button
+                  type="button"
+                  onClick={() => setLife((l) => l + 5)}
+                  className="border border-border px-2.5 py-1 font-bold hover:border-primary hover:text-primary"
+                >
+                  +5
+                </button>
+              </div>
+            </div>
+
+            {/* Commander Damage & Tax */}
+            <div className="border border-border bg-background p-3 space-y-3">
+              <div className="flex items-center justify-between gap-2">
+                <div>
+                  <div className="text-[11px] font-bold uppercase tracking-wider text-muted-foreground">
+                    Commander Damage
+                  </div>
+                  <div className="font-mono text-base font-bold tabular-nums">{cmdDamage}</div>
+                </div>
+                <div className="flex items-center gap-1.5 font-mono text-xs">
+                  <button
+                    type="button"
+                    onClick={() => setCmdDamage((d) => Math.max(0, d - 1))}
+                    aria-label="Decrease Commander Damage"
+                    className="inline-flex h-8 w-8 items-center justify-center border border-border font-bold hover:border-primary hover:text-primary"
+                  >
+                    <Minus className="h-3.5 w-3.5" aria-hidden="true" />
+                  </button>
+                  <button
+                    type="button"
+                    onClick={() => setCmdDamage((d) => d + 1)}
+                    aria-label="Increase Commander Damage"
+                    className="inline-flex h-8 w-8 items-center justify-center border border-border font-bold hover:border-primary hover:text-primary"
+                  >
+                    <Plus className="h-3.5 w-3.5" aria-hidden="true" />
+                  </button>
+                </div>
+              </div>
+
+              <div className="flex items-center justify-between gap-2 border-t border-border pt-2">
+                <div>
+                  <div className="text-[11px] font-bold uppercase tracking-wider text-muted-foreground">
+                    Commander Tax
+                  </div>
+                  <div className="font-mono text-base font-bold tabular-nums">
+                    {cmdTax === 0 ? "0" : `+${cmdTax}`}
+                  </div>
+                </div>
+                <div className="flex items-center gap-1.5 font-mono text-xs">
+                  <button
+                    type="button"
+                    onClick={() => setCmdTax((t) => Math.max(0, t - 2))}
+                    className="border border-border px-2.5 py-1 font-bold hover:border-primary hover:text-primary"
+                  >
+                    -2
+                  </button>
+                  <button
+                    type="button"
+                    onClick={() => setCmdTax((t) => t + 2)}
+                    className="border border-border px-2.5 py-1 font-bold hover:border-primary hover:text-primary"
+                  >
+                    +2
+                  </button>
+                </div>
+              </div>
+            </div>
+
+            {/* Quick D20 & Coin Flip */}
+            <div className="border border-border bg-background p-3 space-y-3">
+              <div className="text-[11px] font-bold uppercase tracking-wider text-muted-foreground">
+                Quick Randomizers
+              </div>
+              <div className="flex flex-wrap items-center gap-2">
+                <button
+                  type="button"
+                  onClick={() => setD20Result(Math.floor(Math.random() * 20) + 1)}
+                  className="inline-flex min-h-8 items-center gap-1.5 border border-border px-2.5 text-xs font-semibold hover:border-primary hover:text-primary"
+                >
+                  <Dices className="h-3.5 w-3.5" aria-hidden="true" />
+                  Roll D20
+                </button>
+                {d20Result !== null && (
+                  <span className="font-mono text-xs font-bold tabular-nums">
+                    D20: {d20Result}
+                  </span>
+                )}
+              </div>
+              <div className="flex flex-wrap items-center gap-2">
+                <button
+                  type="button"
+                  onClick={() => setCoinResult(Math.random() < 0.5 ? "Heads" : "Tails")}
+                  className="inline-flex min-h-8 items-center gap-1.5 border border-border px-2.5 text-xs font-semibold hover:border-primary hover:text-primary"
+                >
+                  Flip Coin
+                </button>
+                {coinResult !== null && (
+                  <span className="font-mono text-xs font-bold">{coinResult}</span>
+                )}
+              </div>
+            </div>
+          </div>
+        )}
+      </div>
+
+      {/* Deck Surgery & Local Tools */}
+      <div className="border-t border-border pt-3 space-y-3 print:hidden">
+        <div className="text-[11px] font-bold uppercase tracking-wider text-muted-foreground">
+          Deck Surgery &amp; Local Tools
+        </div>
+
+        <div className="grid gap-3 md:grid-cols-2">
+          {/* Rule-Zero Pitch */}
+          <div className="border border-border bg-background p-3 space-y-2">
+            <div className="flex items-center justify-between gap-2">
+              <span className="text-[11px] font-bold uppercase tracking-wider text-muted-foreground">
+                Rule-Zero Pitch
+              </span>
+              <button
+                type="button"
+                onClick={handleCopyPitch}
+                className="inline-flex items-center gap-1 border border-border px-2 py-0.5 text-[11px] font-semibold hover:border-primary hover:text-primary"
+              >
+                {copiedPitch ? (
+                  <>
+                    <Check className="h-3 w-3 text-emerald-600" aria-hidden="true" />
+                    Copied!
+                  </>
+                ) : (
+                  <>
+                    <Copy className="h-3 w-3" aria-hidden="true" />
+                    Copy Pitch
+                  </>
+                )}
+              </button>
+            </div>
+            <pre className="whitespace-pre-line font-mono text-xs text-foreground">
+              {ruleZeroPitch}
+            </pre>
+          </div>
+
+          {/* Lent To */}
+          <div className="border border-border bg-background p-3 space-y-2">
+            <label
+              htmlFor={`lent-to-${slug}`}
+              className="block text-[11px] font-bold uppercase tracking-wider text-muted-foreground"
+            >
+              Lent To
+            </label>
+            <input
+              id={`lent-to-${slug}`}
+              type="text"
+              value={lentTo}
+              onChange={(e) => handleLentChange(e.target.value)}
+              placeholder="e.g. Alex (Friday night pod)"
+              className="w-full border border-border bg-card px-2.5 py-1.5 text-xs focus:border-primary focus:outline-none"
+            />
+          </div>
+        </div>
+
+        {/* Cut / Swap Sandbox Notes */}
+        <div className="border border-border bg-background p-3 space-y-2">
+          <label
+            htmlFor={`sandbox-notes-${slug}`}
+            className="block text-[11px] font-bold uppercase tracking-wider text-muted-foreground"
+          >
+            Cut / Swap Sandbox Notes
+          </label>
+          <textarea
+            id={`sandbox-notes-${slug}`}
+            rows={3}
+            value={sandboxNotes}
+            onChange={(e) => handleNotesChange(e.target.value)}
+            placeholder="Track potential cuts, swaps, or testing notes for this deck..."
+            className="w-full border border-border bg-card px-2.5 py-1.5 text-xs focus:border-primary focus:outline-none"
+          />
+        </div>
+      </div>
     </section>
   );
 }
