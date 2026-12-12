@@ -477,11 +477,68 @@ export default function Home() {
     () => getCatalogPage(filteredPrecons, preconsPage),
     [filteredPrecons, preconsPage]
   );
+  const [spoilerRadar, setSpoilerRadar] = useState<{ updatedAt?: string; quietDay?: boolean; highlights?: Array<{ name: string; set: string; set_name: string; mana_cost?: string; type_line?: string; colors?: string[]; usd?: string | null }> } | null>(null);
 
+  useEffect(() => {
+    let cancelled = false;
+    fetch("/data/spoiler-radar.json")
+      .then((res) => (res.ok ? res.json() : null))
+      .then((data) => {
+        if (!cancelled && data && !data.quietDay && Array.isArray(data.highlights) && data.highlights.length > 0) {
+          setSpoilerRadar(data);
+        }
+      })
+      .catch(() => {});
+    return () => {
+      cancelled = true;
+    };
+  }, []);
   return (
     <div className="min-h-screen bg-background text-foreground">
 
       <main className="container py-4 sm:py-6">
+        {spoilerRadar && !spoilerRadar.quietDay && (spoilerRadar.highlights?.length ?? 0) > 0 && (
+          <section
+            aria-label="New for Your Shelf"
+            className="mb-4 border-2 border-border bg-card p-3 shadow-sm"
+          >
+            <div className="flex flex-wrap items-center justify-between gap-2 border-b border-border pb-2">
+              <div className="flex items-center gap-2">
+                <span className="font-mono text-[10px] font-black uppercase tracking-[0.18em] text-primary">
+                  New for Your Shelf
+                </span>
+                {spoilerRadar.updatedAt && (
+                  <span className="font-mono text-[10px] text-muted-foreground">
+                    {spoilerRadar.updatedAt}
+                  </span>
+                )}
+              </div>
+              <span className="font-mono text-[10px] uppercase text-muted-foreground">
+                Commander Spoiler Radar
+              </span>
+            </div>
+            <div className="mt-2 grid gap-2 sm:grid-cols-2 lg:grid-cols-3">
+              {spoilerRadar.highlights!.slice(0, 6).map((card) => (
+                <div
+                  key={`${card.set}-${card.name}`}
+                  className="flex items-baseline justify-between gap-2 border border-border/70 bg-background px-2.5 py-1.5 text-xs"
+                >
+                  <div className="min-w-0">
+                    <div className="truncate font-bold">{card.name}</div>
+                    <div className="truncate font-mono text-[10px] text-muted-foreground">
+                      {card.set?.toUpperCase()} · {card.type_line}
+                    </div>
+                  </div>
+                  {card.usd && (
+                    <span className="shrink-0 font-mono text-[11px] font-bold text-primary">
+                      ${card.usd}
+                    </span>
+                  )}
+                </div>
+              ))}
+            </div>
+          </section>
+        )}
         <div className="mb-3 flex flex-wrap items-baseline gap-2.5 border-b-2 border-border pb-2.5">
           <div>
             <p className="font-mono text-[10px] font-black uppercase tracking-[0.18em] text-primary">
