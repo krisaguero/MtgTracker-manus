@@ -5,6 +5,7 @@ import { CardImageZoom } from "@/components/CardImageZoom";
 import { DeckExportPanel } from "@/components/DeckExportPanel";
 import { BuyOnlinePanel } from "@/components/BuyOnlinePanel";
 import { MakesItHumSection } from "@/components/MakesItHumSection";
+import { DeckPlaytestWidgets } from "@/components/DeckPlaytestWidgets";
 import { getMakesItHumMap } from "@/lib/makesItHum";
 import {
   deckListText,
@@ -221,7 +222,8 @@ export default function BattleBoxDeckDetail({
               </div>
             </section>
           )}
-      <MakesItHumSection picks={deck.engines} />
+      <DeckPlaytestWidgets deckTitle={deck.name} cards={deck.groups.flatMap(group => group.cards)} makesItHumCount={deck.engines.length} />
+          <MakesItHumSection picks={deck.engines} />
           <div className="border-b border-border p-4 sm:p-6">
             <BuyOnlinePanel cards={deck.groups.flatMap(group => group.cards)} sourceLabel="Shared Battle Box source list." proxyHelpHref="/battle-box-proxy-print" />
             <DeckExportPanel
