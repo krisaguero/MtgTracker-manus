@@ -15,12 +15,12 @@ import {
 } from "@/lib/deckGallery";
 
 type GalleryMode = "catalog" | "wip" | "robogles";
-type QuickFilter = "all" | "precon-swerve" | "featured" | "commander" | "brawlternative";
+type QuickFilter = "all" | "ready-to-play" | "precon-swerve" | "featured" | "commander" | "brawlternative";
 type GalleryDensity = "cozy" | "compact";
 const DENSITY_STORAGE_KEY = "mtgtracker-gallery-density";
 const PAGE_SIZE = 24;
 const QUICK_FILTERS: { id: QuickFilter; label: string }[] = [
-  { id: "all", label: "All" },
+  { id: "all", label: "All" }, { id: "ready-to-play", label: "Ready to Play" },
   { id: "precon-swerve", label: "Precon Swerve" },
   { id: "featured", label: "Featured" },
   { id: "commander", label: "Commander" },
@@ -300,7 +300,7 @@ function CardRows({
   );
 }
 
-function DeckCard({
+function getDeckStatusSignal(entry: DeckGalleryEntry): "THEORYCRAFT" | "PRECON STOCK" | "READY TO PLAY" { if (isDeckGalleryWip(entry)) return "THEORYCRAFT"; const text = `${entry.id} ${entry.title} ${entry.creditLine ?? ""} ${entry.savedFormat ?? ""}`; if (/precon|\b(c1[3-8]|otc|tdc|fic|ecc|msc)\b/i.test(text)) return "PRECON STOCK"; return "READY TO PLAY"; } function DeckCard({
   entry,
   detailHref,
   open,
@@ -321,7 +321,7 @@ function DeckCard({
 }) {
   const meta = getDeckGalleryDisplayMeta(entry);
   const isRobert = isRobertEntry(entry);
-  const compact = density === "compact";
+  const compact = density === "compact"; const statusSignal = getDeckStatusSignal(entry);
   return (
     <article
       id={entry.id}
@@ -338,7 +338,7 @@ function DeckCard({
               {isRobert ? "Robogles title credit" : "Kris archive"}
             </span>
             <span className="border border-border bg-background px-2 py-1">
-              {meta.displayStatus}
+              {meta.displayStatus}</span><span className={`border px-2 py-1 font-mono uppercase tracking-wider ${statusSignal === "THEORYCRAFT" ? "border-amber-500/60 bg-amber-500/10 text-amber-800 dark:text-amber-200" : statusSignal === "PRECON STOCK" ? "border-sky-500/60 bg-sky-500/10 text-sky-800 dark:text-sky-200" : "border-emerald-500/60 bg-emerald-500/10 text-emerald-800 dark:text-emerald-200"}`}>{statusSignal}
             </span>
             <span className="border border-border bg-background px-2 py-1">
               {meta.formatLabel}
@@ -723,11 +723,11 @@ function DeckGalleryPage({ mode }: { mode: GalleryMode }) {
       const meta = getDeckGalleryDisplayMeta(entry);
       if (statusFilter !== "all" && meta.displayStatus !== statusFilter)
         return false;
-      if (quickFilter === "precon-swerve") {
-        const text = `${entry.id} ${entry.title} ${meta.displayStatus}`.toLowerCase();
+      if (quickFilter === "ready-to-play") { if (isDeckGalleryWip(entry)) return false; } else if (quickFilter === "precon-swerve") {
+        const text = `${entry.id} ${entry.title} ${meta.displayStatus}</span><span className={`border px-2 py-1 font-mono uppercase tracking-wider ${statusSignal === "THEORYCRAFT" ? "border-amber-500/60 bg-amber-500/10 text-amber-800 dark:text-amber-200" : statusSignal === "PRECON STOCK" ? "border-sky-500/60 bg-sky-500/10 text-sky-800 dark:text-sky-200" : "border-emerald-500/60 bg-emerald-500/10 text-emerald-800 dark:text-emerald-200"}`}>{statusSignal}`.toLowerCase();
         if (!text.includes("precon-swerve") && !text.includes("precon swerve")) return false;
       } else if (quickFilter === "featured") {
-        const text = `${entry.id} ${entry.title} ${meta.displayStatus}`.toLowerCase();
+        const text = `${entry.id} ${entry.title} ${meta.displayStatus}</span><span className={`border px-2 py-1 font-mono uppercase tracking-wider ${statusSignal === "THEORYCRAFT" ? "border-amber-500/60 bg-amber-500/10 text-amber-800 dark:text-amber-200" : statusSignal === "PRECON STOCK" ? "border-sky-500/60 bg-sky-500/10 text-sky-800 dark:text-sky-200" : "border-emerald-500/60 bg-emerald-500/10 text-emerald-800 dark:text-emerald-200"}`}>{statusSignal}`.toLowerCase();
         if (
           entry.id !== "borg-cube-zero-dollar-collective" &&
           !text.includes("star-trek") &&
