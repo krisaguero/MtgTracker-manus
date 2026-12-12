@@ -17,6 +17,37 @@ import {
 type GalleryMode = "catalog" | "wip" | "robogles";
 type QuickFilter = "all" | "ready-to-play" | "precon-swerve" | "featured" | "commander" | "brawlternative";
 type GalleryDensity = "cozy" | "compact";
+type SortOrder = "default" | "oldest" | "newest";
+const SET_ERA_ORDER: Array<{ code: string; year: number; label: string }> = [
+  { code: "C13", year: 2013, label: "C13 · 2013" },
+  { code: "C14", year: 2014, label: "C14 · 2014" },
+  { code: "C15", year: 2015, label: "C15 · 2015" },
+  { code: "C16", year: 2016, label: "C16 · 2016" },
+  { code: "C17", year: 2017, label: "C17 · 2017" },
+  { code: "C18", year: 2018, label: "C18 · 2018" },
+  { code: "OTC", year: 2024, label: "OTC · 2024" },
+  { code: "TDC", year: 2025, label: "TDC · 2025" },
+  { code: "FIC", year: 2025, label: "FIC · 2025" },
+  { code: "ECC", year: 2026, label: "ECC · 2026" },
+  { code: "MSC", year: 2026, label: "MSC · 2026" },
+]
+function getEntryEraMeta(entry: DeckGalleryEntry): { order: number; year: number; label: string } {
+  const text = `${entry.id} ${entry.title} ${entry.creditLine ?? ""} ${entry.savedFormat ?? ""}`.toUpperCase();
+  for (let i = 0; i < SET_ERA_ORDER.length; i++) {
+    const item = SET_ERA_ORDER[i];
+    if (new RegExp(`\\b${item.code}\\b`, "i").test(text)) {
+      return { order: i, year: item.year, label: item.label };
+    }
+  }
+  const yearMatch = text.match(/\b(201\d|202\d)\b/);
+  if (yearMatch) {
+    const yr = Number(yearMatch[1]);
+    return { order: yr >= 2024 ? 100 + yr : yr - 2013, year: yr, label: String(yr) };
+  }
+  return { order: 9999, year: 9999, label: "Archive" };
+}
+;
+
 const DENSITY_STORAGE_KEY = "mtgtracker-gallery-density";
 const PAGE_SIZE = 24;
 const QUICK_FILTERS: { id: QuickFilter; label: string }[] = [
@@ -343,6 +374,9 @@ function getDeckStatusSignal(entry: DeckGalleryEntry): "THEORYCRAFT" | "PRECON S
             <span className="border border-border bg-background px-2 py-1">
               {meta.formatLabel}
             </span>
+            <span className="border border-border bg-background px-2 py-1 font-mono text-[10px] uppercase tracking-wider">
+              {getEntryEraMeta(entry).label}
+            </span>
             {entry.helm?.evidence?.[0]?.url?.startsWith("/blog/") && (
               <Link
                 href={entry.helm.evidence[0].url}
@@ -645,6 +679,7 @@ function DeckGalleryPage({ mode }: { mode: GalleryMode }) {
   const [expandedIds, setExpandedIds] = useState<Set<string>>(() => new Set());
   const [quickFilter, setQuickFilter] = useState<QuickFilter>("all");
   const [page, setPage] = useState(1);
+  const [sortOrder, setSortOrder] = useState<SortOrder>("default");
   const [density, setDensity] = useState<GalleryDensity>(() => {
     try {
       return localStorage.getItem(DENSITY_STORAGE_KEY) === "compact" ? "compact" : "cozy";
@@ -760,6 +795,21 @@ function DeckGalleryPage({ mode }: { mode: GalleryMode }) {
         .toLowerCase()
         .includes(query);
     }).sort((a, b) => {
+      if (sortOrder === "oldest") {
+        const ea = getEntryEraMeta(a);
+        const eb = getEntryEraMeta(b);
+        if (ea.order !== eb.order) return ea.order - eb.order;
+        return a.title.localeCompare(b.title);
+      }
+      if (sortOrder === "newest") {
+        const ea = getEntryEraMeta(a);
+        const eb = getEntryEraMeta(b);
+        const aKnown = ea.order < 9999;
+        const bKnown = eb.order < 9999;
+        if (aKnown !== bKnown) return aKnown ? -1 : 1;
+        if (ea.order !== eb.order) return eb.order - ea.order;
+        return a.title.localeCompare(b.title);
+      }
       if (statusFilter !== "all") return 0;
       const rank = (e: (typeof baseEntries)[number]) => {
         if (e.id === "borg-cube-zero-dollar-collective") return 0;
@@ -769,7 +819,7 @@ function DeckGalleryPage({ mode }: { mode: GalleryMode }) {
       };
       return rank(a) - rank(b);
     });
-  }, [baseEntries, search, statusFilter, quickFilter]);
+  }, [baseEntries, search, statusFilter, quickFilter, sortOrder]);
 
   useEffect(() => {
     setPage(1);
@@ -887,6 +937,16 @@ function DeckGalleryPage({ mode }: { mode: GalleryMode }) {
                 Compact
               </button>
             </div>
+                <select
+                  aria-label="Sort decks chronologically"
+                  value={sortOrder}
+                  onChange={e => setSortOrder(e.target.value as SortOrder)}
+                  className="min-h-9 border-2 border-border bg-background px-3 text-xs font-bold text-foreground focus:border-primary focus:outline-none"
+                >
+                  <option value="default">Sort: Featured</option>
+                  <option value="oldest">Sort: Oldest (C13 → 2026)</option>
+                  <option value="newest">Sort: Newest (2026 → C13)</option>
+                </select>
           </div>
         </div>
         <div className="mb-4 grid gap-3 border-2 border-border bg-muted/40 p-3 sm:grid-cols-[minmax(0,1fr)_auto] sm:p-4">
