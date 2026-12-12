@@ -5,6 +5,8 @@ import {
   CircleDashed,
   Cloud,
   Database,
+Download,
+Upload,
   FileSpreadsheet,
   GitBranch,
   HardDrive,
@@ -15,7 +17,7 @@ import {
   Trophy,
   Users,
 } from "lucide-react";
-import { useEffect, useState } from "react";
+import { useEffect, useState, type ChangeEvent } from "react";
 import { Link } from "wouter";
 import { isDeckGalleryWip, loadDeckGallery, type DeckGalleryEntry } from "@/lib/deckGallery";
 
@@ -225,6 +227,7 @@ const ecosystemBuildQueue = [
   { title: "Import interoperability test harness", detail: "Show parsed, resolved, ambiguous, rejected, duplicate, and metadata-lost records for every supported source before the user commits an import." },
 ];
 const majorFeaturesTimeline = [
+{ title: "v1.3 Period Battle Boxes (5+2), Clancey Remote Care Package, 32-Identity Color Pie Map, Deck Builder Persona, Skip-the-Box Tracker & Nightly Spoiler Sync", links: [{ href: "/battle-box", label: "Battle Box (/battle-box)" }, { href: "/roadmap", label: "Roadmap (/roadmap)" }] },
   { title: "Homepage Catalog-First Redesign", links: [{ href: "/", label: "Homepage (/)" }] },
   { title: "v1.2 Ink & Grit + Midnight Playmat + Cross-Site Intelligence & Tabletop Workbench", links: [{ href: "/", label: "Explore v1.2 (/)" }] },
   { title: "Site-Wide SEARCH ⌘K (Sets, Blog, Commanders, Cards & Recent History)", links: [{ href: "/deck-gallery", label: "Deck Gallery (/deck-gallery)" }] },
@@ -238,6 +241,16 @@ const majorFeaturesTimeline = [
 ];
 
 const buildTimeline = [
+  {
+    date: "Dec 12, 2026",
+    commit: "v1.3",
+    title: "v1.3 Period Battle Boxes (5+2), Clancey Remote Care Package & Collection Telemetry",
+    detail:
+      "Shipped 5+2 Period Battle Boxes (Jank Tank & Clancey Remote Care Package with Era/Vibe filters and Copy Remote Kit), 32-Identity Color Pie Map, Deck Builder Persona, Skip-the-Box Tracker, Nightly Spoiler Sync, and 1-Click localStorage Backup JSON export/restore.",
+    status: "Major Milestone",
+    href: "/battle-box",
+    label: "Explore v1.3 Battle Boxes",
+  },
   {
     date: "Dec 11, 2026",
     commit: "v1.2",
@@ -318,7 +331,59 @@ const COMMANDER_IDENTITIES: ReadonlyArray<{ code: string; name: string; group: s
   );
   const [hallOfFame, setHallOfFame] = useState<HallOfFameCard[]>([]);
   const [hallLoading, setHallLoading] = useState(true); const [identityCounts, setIdentityCounts] = useState<Record<string, number>>({}); const [readyToPlayCount, setReadyToPlayCount] = useState(0); const [theorycraftCount, setTheorycraftCount] = useState(0); const [boxSaved, setBoxSaved] = useState<number>(() => { try { const raw = typeof window !== "undefined" ? localStorage.getItem("mtgtracker-box-saved") : null; const n = raw ? Number(raw) : 0; return Number.isFinite(n) && n >= 0 ? n : 0; } catch { return 0; } }); const handleSkipBox = () => { setBoxSaved((prev) => { const next = prev + 140; try { localStorage.setItem("mtgtracker-box-saved", String(next)); } catch { /* ignore */ } return next; }); };
+  const [backupJsonInput, setBackupJsonInput] = useState("");
+  const [backupStatus, setBackupStatus] = useState<string | null>(null);
 
+  const handleExportBackup = () => {
+    if (typeof window === "undefined" || !window.localStorage) return;
+    const keys: Record<string, string> = {};
+    for (let i = 0; i < window.localStorage.length; i += 1) {
+      const k = window.localStorage.key(i);
+      if (k && k.startsWith("mtgtracker-")) {
+        const v = window.localStorage.getItem(k);
+        if (v !== null) keys[k] = v;
+      }
+    }
+    const payload = { exportedAt: new Date().toISOString(), keys };
+    const blob = new Blob([JSON.stringify(payload, null, 2)], { type: "application/json;charset=utf-8" });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement("a");
+    a.href = url;
+    a.download = `mtgtracker-backup-${new Date().toISOString().slice(0, 10)}.json`;
+    a.click();
+    URL.revokeObjectURL(url);
+    setBackupStatus(`Exported ${Object.keys(keys).length} mtgtracker-* keys to JSON.`);
+  };
+
+  const handleRestoreBackup = (rawJson: string) => {
+    if (typeof window === "undefined" || !window.localStorage) return;
+    try {
+      const parsed = JSON.parse(rawJson);
+      const source = parsed && typeof parsed === "object" && parsed.keys && typeof parsed.keys === "object" ? parsed.keys : parsed;
+      if (!source || typeof source !== "object") {
+        setBackupStatus("Invalid backup JSON format.");
+        return;
+      }
+      let restored = 0;
+      for (const [k, v] of Object.entries(source)) {
+        if (k.startsWith("mtgtracker-") && typeof v === "string") {
+          window.localStorage.setItem(k, v);
+          restored += 1;
+        }
+      }
+      setBackupStatus(`Restored ${restored} mtgtracker-* keys to localStorage.`);
+    } catch {
+      setBackupStatus("Could not parse JSON backup. Please check the syntax.");
+    }
+  };
+
+  const handleUploadBackupFile = async (e: ChangeEvent<HTMLInputElement>) => {
+    const file = e.target.files?.[0];
+    if (!file) return;
+    const text = await file.text();
+    setBackupJsonInput(text);
+    handleRestoreBackup(text);
+  };
   useEffect(() => {
     setBadges(readLocalAchievements());
   }, []);
@@ -855,6 +920,65 @@ const COMMANDER_IDENTITIES: ReadonlyArray<{ code: string; name: string; group: s
           </div>
         </section>
 
+        <section aria-labelledby="local-backup-heading" className="border-2 border-primary/40 bg-card p-4 sm:p-8">
+          <div className="flex flex-wrap items-center justify-between gap-3 border-b border-border pb-4">
+            <div>
+              <SectionLabel>Local-first safety · mtgtracker-* keys</SectionLabel>
+              <h2 id="local-backup-heading" className="mt-1 text-2xl font-black">
+                1-Click Export / Import localStorage Backup JSON
+              </h2>
+            </div>
+            <button
+              type="button"
+              onClick={handleExportBackup}
+              className="inline-flex min-h-10 items-center gap-2 border-2 border-primary bg-primary px-4 py-2 font-mono text-xs font-black uppercase text-primary-foreground hover:opacity-90"
+            >
+              <Download className="h-4 w-4" /> Export Backup (.json)
+            </button>
+          </div>
+          <p className="mt-3 text-sm leading-6 text-muted-foreground">
+            Export all <code>mtgtracker-*</code> workspace keys (pull sheets, box-saved tracker, watchlist, achievements, and notes) to a portable JSON file, or restore from a saved backup below.
+          </p>
+          <div className="mt-4 grid gap-4 md:grid-cols-2">
+            <div className="border border-border bg-background p-4">
+              <label htmlFor="backup-file-upload" className="block font-mono text-[10px] font-black uppercase tracking-widest text-primary">
+                Upload .json Backup File
+              </label>
+              <input
+                id="backup-file-upload"
+                type="file"
+                accept=".json,application/json"
+                onChange={handleUploadBackupFile}
+                className="mt-2 block w-full text-xs file:mr-3 file:border file:border-primary/40 file:bg-primary/10 file:px-3 file:py-1.5 file:font-mono file:text-[10px] file:font-black file:uppercase file:text-primary"
+              />
+            </div>
+            <div className="border border-border bg-background p-4">
+              <label htmlFor="backup-json-paste" className="block font-mono text-[10px] font-black uppercase tracking-widest text-primary">
+                Or Paste Backup JSON
+              </label>
+              <textarea
+                id="backup-json-paste"
+                rows={3}
+                value={backupJsonInput}
+                onChange={(e) => setBackupJsonInput(e.target.value)}
+                placeholder='{"keys": {"mtgtracker-box-saved": "140"}}'
+                className="mt-2 w-full border border-border bg-card p-2 font-mono text-xs"
+              />
+              <button
+                type="button"
+                onClick={() => handleRestoreBackup(backupJsonInput)}
+                className="mt-2 inline-flex items-center gap-1.5 border border-primary/50 bg-primary/10 px-3 py-1.5 font-mono text-[10px] font-black uppercase text-primary hover:bg-primary hover:text-primary-foreground"
+              >
+                <Upload className="h-3.5 w-3.5" /> Restore from JSON
+              </button>
+            </div>
+          </div>
+          {backupStatus && (
+            <p aria-live="polite" className="mt-3 font-mono text-xs font-bold text-primary">
+              {backupStatus}
+            </p>
+          )}
+        </section>
         <footer className="border-t border-border pt-5 text-xs leading-5 text-muted-foreground">
           Roadmap status is a snapshot, not a delivery promise. Current
           production functionality is separated from private-data handling,
