@@ -112,6 +112,38 @@
   --sidebar-border: oklch(1 0 0 / 10%);
   --sidebar-ring: oklch(0.488 0.243 264.376);
 }
+[data-theme="v1.2"] {
+  --background: oklch(0.96 0.01 82);
+--foreground: oklch(0.13 0.015 280);
+--card: oklch(0.995 0 0);
+--card-foreground: oklch(0.13 0.015 280);
+--muted: oklch(0.91 0.012 82);
+--muted-foreground: oklch(0.36 0.015 280);
+--border: oklch(0.18 0.015 280);
+--primary: oklch(0.38 0.2 280);
+--ring: oklch(0.18 0.015 280);
+  }
+
+[data-theme="v1.2"] body {
+background-image: radial-gradient(oklch(0.18 0.015 280 / 0.07) 1px, transparent 1px);
+background-size: 18px 18px;
+}
+
+[data-theme="v1.2"] .bg-card.border-2 {
+box-shadow: 4px 4px 0 0 oklch(0.16 0.015 280);
+}
+
+[data-theme="v1.2"] button:active {
+transform: translate(1px, 1px);
+}
+
+@media print {
+nav,
+header button,
+footer {
+display: none !important;
+}
+}
 
 @layer base {
   * {
