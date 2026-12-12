@@ -1,5 +1,6 @@
 import {
   ArrowRight,
+  Award,
   CheckCircle2,
   CircleDashed,
   Cloud,
@@ -7,12 +8,16 @@ import {
   FileSpreadsheet,
   GitBranch,
   HardDrive,
+  Lock,
   LockKeyhole,
   ShieldCheck,
   Sparkles,
+  Trophy,
   Users,
 } from "lucide-react";
+import { useEffect, useState } from "react";
 import { Link } from "wouter";
+import { loadDeckGallery } from "@/lib/deckGallery";
 
 declare const __PRODUCTION_GIT_COMMIT_SHA__: string;
 
@@ -20,6 +25,93 @@ const productionCommitSha =
   typeof __PRODUCTION_GIT_COMMIT_SHA__ === "string"
     ? __PRODUCTION_GIT_COMMIT_SHA__
     : "";
+
+const BASIC_LAND_NAMES = new Set([
+  "Plains",
+  "Island",
+  "Swamp",
+  "Mountain",
+  "Forest",
+  "Wastes",
+]);
+
+type AchievementBadge = {
+  id: string;
+  title: string;
+  description: string;
+  storageHint: string;
+  unlocked: boolean;
+};
+
+type HallOfFameCard = {
+  name: string;
+  deckCount: number;
+};
+
+function readLocalAchievements(): AchievementBadge[] {
+  let hasTheme = false;
+  let hasHand = false;
+  let hasWatchlist = false;
+  let hasSurgeon = false;
+
+  try {
+    if (typeof window !== "undefined" && window.localStorage) {
+      hasTheme = Boolean(window.localStorage.getItem("mtgtracker-ach-theme"));
+      hasHand = Boolean(window.localStorage.getItem("mtgtracker-ach-hand"));
+      hasWatchlist = Boolean(
+        window.localStorage.getItem("mtgtracker-ach-watchlist")
+      );
+      for (let i = 0; i < window.localStorage.length; i += 1) {
+        const key = window.localStorage.key(i);
+        if (
+          key &&
+          (key.startsWith("mtgtracker-notes-") ||
+            key.startsWith("mtgtracker-lent-"))
+        ) {
+          hasSurgeon = true;
+          break;
+        }
+      }
+    }
+  } catch {
+    // Ignore localStorage access errors in restricted environments
+  }
+
+  return [
+    {
+      id: "theme",
+      title: "Theme Explorer",
+      description:
+        "Switched between Ink & Grit and Midnight Playmat themes.",
+      storageHint: "mtgtracker-ach-theme",
+      unlocked: hasTheme,
+    },
+    {
+      id: "hand",
+      title: "Opening Hand Goldfisher",
+      description:
+        "Tested a 7-card opening hand in the Deck Playtest Workbench.",
+      storageHint: "mtgtracker-ach-hand",
+      unlocked: hasHand,
+    },
+    {
+      id: "watchlist",
+      title: "Price Drop Watcher",
+      description:
+        "Starred a card in your browser-local Market Watch watchlist.",
+      storageHint: "mtgtracker-ach-watchlist",
+      unlocked: hasWatchlist,
+    },
+    {
+      id: "surgeon",
+      title: "Deck Surgeon",
+      description:
+        "Saved custom deck notes or tracked lent-out cards locally.",
+      storageHint: "mtgtracker-notes-* / mtgtracker-lent-*",
+      unlocked: hasSurgeon,
+    },
+  ];
+}
 
 const shippedItems = [
   // Keep the key storage terminology explicit for the roadmap contract: browser-dependent quotas.
@@ -132,10 +224,30 @@ const ecosystemBuildQueue = [
   { title: "Three-ledger portfolio views", detail: "Keep acquisition cost, estimated current value, and deck/precon replacement cost visibly separate, with exact versus unresolved printing filters." },
   { title: "Import interoperability test harness", detail: "Show parsed, resolved, ambiguous, rejected, duplicate, and metadata-lost records for every supported source before the user commits an import." },
 ];
-const majorFeaturesTimeline = [{ title: "Homepage Catalog-First Redesign", links: [{ href: "/", label: "Homepage (/)" }] }, { title: "Dual v1 / v1.2 Ink & Grit Theme & Keyboard Shortcuts", links: [{ href: "/", label: "Theme Toggle (/)" }] }, { title: "Site-Wide SEARCH ⌘K (Sets, Blog, Commanders, Cards & Recent History)", links: [{ href: "/deck-gallery", label: "Deck Gallery (/deck-gallery)" }] }, { title: "Site-Wide Makes It Hum · Engine Cards & Decklist Flags", links: [{ href: "/battle-box", label: "Battle Box (/battle-box)" }] }, { title: "5-Part Commander Precon Swerve Blog Series + .txt Exports", links: [{ href: "/blog", label: "Blog Series (/blog)" }] }, { title: "Precon Swerve Part 1–5 Deck Archive Indexing & DeckPlaytestWidgets", links: [{ href: "/deck-gallery?q=Precon+Swerve", label: "Precon Swerve Decks" }] }, { title: "Borg Cube Zero-Dollar 100-Card Commander Build", links: [{ href: "/deck-gallery/borg-cube-zero-dollar-collective", label: "Borg Cube Build" }] }, { title: "Star Trek Zero-Cut Battle Box", links: [{ href: "/battle-box/star-trek-zero-cut", label: "Star Trek Battle Box" }] }, { title: "Brawlternatives 1v1 Grid & Mazirek Fixes", links: [{ href: "/brawl-box", label: "Brawlternatives (/brawl-box)" }] }, { title: "Market Watch, Movers & Precon Studio Cleanup", links: [{ href: "/market-watch", label: "Market Watch (/market-watch)" }, { href: "/precon-studio", label: "Precon Studio (/precon-studio)" }] }];
+const majorFeaturesTimeline = [
+  { title: "Homepage Catalog-First Redesign", links: [{ href: "/", label: "Homepage (/)" }] },
+  { title: "v1.2 Ink & Grit + Midnight Playmat + Cross-Site Intelligence & Tabletop Workbench", links: [{ href: "/", label: "Explore v1.2 (/)" }] },
+  { title: "Site-Wide SEARCH ⌘K (Sets, Blog, Commanders, Cards & Recent History)", links: [{ href: "/deck-gallery", label: "Deck Gallery (/deck-gallery)" }] },
+  { title: "Site-Wide Makes It Hum · Engine Cards & Decklist Flags", links: [{ href: "/battle-box", label: "Battle Box (/battle-box)" }] },
+  { title: "5-Part Commander Precon Swerve Blog Series + .txt Exports", links: [{ href: "/blog", label: "Blog Series (/blog)" }] },
+  { title: "Precon Swerve Part 1–5 Deck Archive Indexing & DeckPlaytestWidgets", links: [{ href: "/deck-gallery?q=Precon+Swerve", label: "Precon Swerve Decks" }] },
+  { title: "Borg Cube Zero-Dollar 100-Card Commander Build", links: [{ href: "/deck-gallery/borg-cube-zero-dollar-collective", label: "Borg Cube Build" }] },
+  { title: "Star Trek Zero-Cut Battle Box", links: [{ href: "/battle-box/star-trek-zero-cut", label: "Star Trek Battle Box" }] },
+  { title: "Brawlternatives 1v1 Grid & Mazirek Fixes", links: [{ href: "/brawl-box", label: "Brawlternatives (/brawl-box)" }] },
+  { title: "Market Watch, Movers & Precon Studio Cleanup", links: [{ href: "/market-watch", label: "Market Watch (/market-watch)" }, { href: "/precon-studio", label: "Precon Studio (/precon-studio)" }] },
+];
 
 const buildTimeline = [
-  { date: 'Dec 11, 2026', commit: 'v1.2', title: 'v1.2 Ink & Grit Theme + Site-Wide Crossover Architecture', detail: 'Shipped dual v1 / v1.2 Ink & Grit theme toggle, site-wide Makes it hum engine flags, DeckPlaytestWidgets (7-card Opening Hand tester & Print Pull-List), expanded SEARCH ⌘K (Sets, Blog, Commanders, Cards & Recent History), homepage catalog-first overhaul, and the 5-part Commander Precon Swerve blog + Deck Archive integration.', status: 'Major Milestone', href: '/', label: 'Explore v1.2 Live' },
+  {
+    date: "Dec 11, 2026",
+    commit: "v1.2",
+    title: "v1.2 Ink & Grit + Midnight Playmat + Cross-Site Intelligence & Tabletop Workbench",
+    detail:
+      "Full v1.2 expansion: dual v1.2 Ink & Grit & Midnight Playmat themes, Cross-Site Intelligence (expanded SEARCH ⌘K across Sets, Blog, Commanders, Cards & Recent History, Market Watch, and Deck Archive Hall of Fame), and the Tabletop Workbench (DeckPlaytestWidgets 7-card Opening Hand tester & Print Pull-List, Makes It Hum engine flags, local deck notes/lending tracking, and the Commander Precon Swerve series).",
+    status: "Major Milestone",
+    href: "/",
+    label: "Explore v1.2 Live",
+  },
   {
     date: "Oct 31",
     commit: "94820ec → 00f97a1",
@@ -201,6 +313,69 @@ function SectionLabel({ children }: { children: React.ReactNode }) {
 }
 
 export default function Roadmap() {
+  const [badges, setBadges] = useState<AchievementBadge[]>(() =>
+    readLocalAchievements()
+  );
+  const [hallOfFame, setHallOfFame] = useState<HallOfFameCard[]>([]);
+  const [hallLoading, setHallLoading] = useState(true);
+
+  useEffect(() => {
+    setBadges(readLocalAchievements());
+  }, []);
+
+  useEffect(() => {
+    let cancelled = false;
+    loadDeckGallery()
+      .then((res) => {
+        if (cancelled) return;
+        const entries = Array.isArray(res) ? res : res?.entries ?? [];
+        const counts = new Map<string, number>();
+
+        for (const entry of entries) {
+          const seenInDeck = new Set<string>();
+          const mainCards = Array.isArray(entry.main) ? entry.main : [];
+          const sideCards = Array.isArray(entry.sideboard)
+            ? entry.sideboard
+            : [];
+          const commanders = Array.isArray(entry.helm?.commanders)
+            ? entry.helm.commanders
+            : [];
+
+          for (const card of [...mainCards, ...sideCards, ...commanders]) {
+            const name = card?.name?.trim();
+            if (!name || BASIC_LAND_NAMES.has(name)) continue;
+            seenInDeck.add(name);
+          }
+
+          for (const name of seenInDeck) {
+            counts.set(name, (counts.get(name) ?? 0) + 1);
+          }
+        }
+
+        const topTen = Array.from(counts.entries())
+          .map(([name, deckCount]) => ({ name, deckCount }))
+          .sort(
+            (a, b) =>
+              b.deckCount - a.deckCount || a.name.localeCompare(b.name)
+          )
+          .slice(0, 10);
+
+        setHallOfFame(topTen);
+      })
+      .catch(() => {
+        if (!cancelled) setHallOfFame([]);
+      })
+      .finally(() => {
+        if (!cancelled) setHallLoading(false);
+      });
+
+    return () => {
+      cancelled = true;
+    };
+  }, []);
+
+  const unlockedCount = badges.filter((badge) => badge.unlocked).length;
+
   return (
     <div className="min-h-screen bg-background text-foreground">
       <header className="border-b-2 border-border bg-card">
@@ -282,7 +457,136 @@ export default function Roadmap() {
             {buildTimeline.map(item => <article key={`${item.date}-${item.title}`} className="relative border border-border bg-card p-4 sm:p-5"><span className="absolute -left-[29px] top-5 h-3 w-3 border-2 border-primary bg-background sm:-left-[37px]" aria-hidden="true" /><div className="flex flex-wrap items-center gap-2 font-mono text-[10px] font-black uppercase tracking-widest"><span className="text-primary">{item.date}</span><span className="text-muted-foreground">{item.commit}</span><span className={`border px-2 py-1 ${item.status === 'Shipped' ? 'border-emerald-600/40 bg-emerald-600/5 text-emerald-700' : 'border-amber-600/40 bg-amber-600/5 text-amber-700'}`}>{item.status}</span></div><h3 className="mt-3 text-lg font-black sm:text-xl">{item.title}</h3><p className="mt-2 text-sm leading-6 text-muted-foreground">{item.detail}</p><Link href={item.href} className="mt-4 inline-flex items-center gap-2 border border-primary px-3 py-2 font-mono text-[10px] font-black uppercase text-primary hover:bg-primary hover:text-primary-foreground">{item.label} <ArrowRight className="h-3.5 w-3.5" /></Link></article>)}
           </div>
         </section>
-<section aria-labelledby="achievements-heading" className="border-2 border-border bg-card p-4 sm:p-8"><div className="mb-5 flex items-center gap-3"><Sparkles className="h-5 w-5 text-primary" /><div><SectionLabel>Achievements &amp; Major Features Backlog</SectionLabel><h2 id="achievements-heading" className="mt-1 text-2xl font-black sm:text-3xl">Major Features &amp; Achievements Timeline</h2></div></div><div className="grid gap-3 md:grid-cols-2">{majorFeaturesTimeline.map((feature, index) => (<article key={feature.title} className="border border-border bg-background p-4"><p className="font-mono text-[10px] font-black uppercase tracking-widest text-primary">Milestone {String(index + 1).padStart(2, "0")} · Shipped</p><h3 className="mt-2 text-base font-black">{feature.title}</h3><div className="mt-3 flex flex-wrap gap-2">{feature.links.map(link => (<Link key={link.href + link.label} href={link.href} className="inline-flex items-center gap-1.5 border border-primary px-3 py-1.5 font-mono text-[10px] font-black uppercase text-primary hover:bg-primary hover:text-primary-foreground">{link.label} <ArrowRight className="h-3 w-3" /></Link>))}</div></article>))}</div></section>
+
+        <section aria-labelledby="achievements-heading" className="border-2 border-border bg-card p-4 sm:p-8">
+          <div className="mb-5 flex items-center gap-3">
+            <Sparkles className="h-5 w-5 text-primary" />
+            <div>
+              <SectionLabel>Achievements &amp; Major Features Backlog</SectionLabel>
+              <h2 id="achievements-heading" className="mt-1 text-2xl font-black sm:text-3xl">Major Features &amp; Achievements Timeline</h2>
+            </div>
+          </div>
+          <div className="grid gap-3 md:grid-cols-2">
+            {majorFeaturesTimeline.map((feature, index) => (
+              <article key={feature.title} className="border border-border bg-background p-4">
+                <p className="font-mono text-[10px] font-black uppercase tracking-widest text-primary">Milestone {String(index + 1).padStart(2, "0")} · Shipped</p>
+                <h3 className="mt-2 text-base font-black">{feature.title}</h3>
+                <div className="mt-3 flex flex-wrap gap-2">
+                  {feature.links.map(link => (
+                    <Link key={link.href + link.label} href={link.href} className="inline-flex items-center gap-1.5 border border-primary px-3 py-1.5 font-mono text-[10px] font-black uppercase text-primary hover:bg-primary hover:text-primary-foreground">
+                      {link.label} <ArrowRight className="h-3 w-3" />
+                    </Link>
+                  ))}
+                </div>
+              </article>
+            ))}
+          </div>
+        </section>
+
+        <section aria-labelledby="local-badges-heading" className="border-2 border-primary/40 bg-card p-4 sm:p-8">
+          <div className="mb-5 flex flex-wrap items-center justify-between gap-4">
+            <div className="flex items-center gap-3">
+              <Award className="h-5 w-5 text-primary" />
+              <div>
+                <SectionLabel>Local Workbench · Browser Progress</SectionLabel>
+                <h2 id="local-badges-heading" className="mt-1 text-2xl font-black sm:text-3xl">
+                  Unlockable Local Achievement Badges
+                </h2>
+              </div>
+            </div>
+            <div className="border border-primary/40 bg-primary/10 px-3 py-2 font-mono text-xs font-black uppercase tracking-wider text-primary">
+              {unlockedCount} / {badges.length} Unlocked
+            </div>
+          </div>
+          <div className="grid gap-3 sm:grid-cols-2">
+            {badges.map((badge) => (
+              <article
+                key={badge.id}
+                className={`border p-4 transition-colors ${
+                  badge.unlocked
+                    ? "border-emerald-600/50 bg-emerald-600/5"
+                    : "border-border bg-background/60 opacity-80"
+                }`}
+              >
+                <div className="flex items-center justify-between gap-2">
+                  <span
+                    className={`inline-flex items-center gap-1.5 font-mono text-[10px] font-black uppercase tracking-widest ${
+                      badge.unlocked
+                        ? "text-emerald-700 dark:text-emerald-400"
+                        : "text-muted-foreground"
+                    }`}
+                  >
+                    {badge.unlocked ? (
+                      <>
+                        <CheckCircle2 className="h-3.5 w-3.5" /> Unlocked
+                      </>
+                    ) : (
+                      <>
+                        <Lock className="h-3.5 w-3.5" /> Locked
+                      </>
+                    )}
+                  </span>
+                  <code className="font-mono text-[10px] text-muted-foreground">
+                    {badge.storageHint}
+                  </code>
+                </div>
+                <h3 className="mt-2 text-base font-black">{badge.title}</h3>
+                <p className="mt-1 text-sm text-muted-foreground">
+                  {badge.description}
+                </p>
+              </article>
+            ))}
+          </div>
+        </section>
+
+        <section aria-labelledby="hall-of-fame-heading" className="border-2 border-border bg-card p-4 sm:p-8">
+          <div className="mb-5 flex items-center gap-3">
+            <Trophy className="h-5 w-5 text-amber-600 dark:text-amber-400" />
+            <div>
+              <SectionLabel>Deck Archive · Cross-Site Intelligence</SectionLabel>
+              <h2 id="hall-of-fame-heading" className="mt-1 text-2xl font-black sm:text-3xl">
+                Hall of Fame: Top 10 Most-Used Cards
+              </h2>
+            </div>
+          </div>
+          <p className="mb-5 max-w-3xl text-sm leading-6 text-muted-foreground">
+            Most frequently included non-basic cards across the Deck Archive (excluding Plains, Island, Swamp, Mountain, Forest, and Wastes).
+          </p>
+          {hallLoading ? (
+            <p className="font-mono text-xs uppercase tracking-wider text-muted-foreground">
+              Calculating Deck Archive Hall of Fame...
+            </p>
+          ) : hallOfFame.length === 0 ? (
+            <p className="font-mono text-xs uppercase tracking-wider text-muted-foreground">
+              Deck Archive card counts are currently unavailable.
+            </p>
+          ) : (
+            <ol className="grid gap-3 sm:grid-cols-2">
+              {hallOfFame.map((card, index) => (
+                <li
+                  key={card.name}
+                  className="flex items-center justify-between gap-3 border border-border bg-background p-3.5"
+                >
+                  <div className="flex min-w-0 items-center gap-3">
+                    <span className="font-mono text-sm font-black text-primary">
+                      #{String(index + 1).padStart(2, "0")}
+                    </span>
+                    <Link
+                      href={`/card/${encodeURIComponent(card.name)}`}
+                      className="truncate text-sm font-bold text-foreground underline-offset-4 hover:text-primary hover:underline"
+                    >
+                      {card.name}
+                    </Link>
+                  </div>
+                  <span className="shrink-0 border border-border bg-card px-2.5 py-1 font-mono text-[10px] font-black uppercase tracking-wider text-muted-foreground">
+                    {card.deckCount} {card.deckCount === 1 ? "deck" : "decks"}
+                  </span>
+                </li>
+              ))}
+            </ol>
+          )}
+        </section>
+
         <section aria-labelledby="implemented-heading">
           <div className="mb-4 flex items-center gap-3">
             <CheckCircle2 className="h-5 w-5 text-emerald-600" />
