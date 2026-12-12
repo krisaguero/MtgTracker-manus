@@ -724,10 +724,10 @@ function DeckGalleryPage({ mode }: { mode: GalleryMode }) {
       if (statusFilter !== "all" && meta.displayStatus !== statusFilter)
         return false;
       if (quickFilter === "ready-to-play") { if (isDeckGalleryWip(entry)) return false; } else if (quickFilter === "precon-swerve") {
-        const text = `${entry.id} ${entry.title} ${meta.displayStatus}</span><span className={`border px-2 py-1 font-mono uppercase tracking-wider ${statusSignal === "THEORYCRAFT" ? "border-amber-500/60 bg-amber-500/10 text-amber-800 dark:text-amber-200" : statusSignal === "PRECON STOCK" ? "border-sky-500/60 bg-sky-500/10 text-sky-800 dark:text-sky-200" : "border-emerald-500/60 bg-emerald-500/10 text-emerald-800 dark:text-emerald-200"}`}>{statusSignal}`.toLowerCase();
+        const text = `${entry.id} ${entry.title} ${meta.displayStatus}`.toLowerCase();
         if (!text.includes("precon-swerve") && !text.includes("precon swerve")) return false;
       } else if (quickFilter === "featured") {
-        const text = `${entry.id} ${entry.title} ${meta.displayStatus}</span><span className={`border px-2 py-1 font-mono uppercase tracking-wider ${statusSignal === "THEORYCRAFT" ? "border-amber-500/60 bg-amber-500/10 text-amber-800 dark:text-amber-200" : statusSignal === "PRECON STOCK" ? "border-sky-500/60 bg-sky-500/10 text-sky-800 dark:text-sky-200" : "border-emerald-500/60 bg-emerald-500/10 text-emerald-800 dark:text-emerald-200"}`}>{statusSignal}`.toLowerCase();
+        const text = `${entry.id} ${entry.title} ${meta.displayStatus}`.toLowerCase();
         if (
           entry.id !== "borg-cube-zero-dollar-collective" &&
           !text.includes("star-trek") &&
