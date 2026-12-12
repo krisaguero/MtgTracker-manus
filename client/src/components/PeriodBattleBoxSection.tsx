@@ -77,7 +77,7 @@ if (filter === "clancey-remote") return box.id === "clancey-remote-duel-box";
 return true;
 }
 
-export function PeriodBattleBoxSection() 
+export function PeriodBattleBoxSection(){ 
 const [eraFilter, setEraFilter] = useState<EraVibeFilter>("all");
 const filteredBoxes = useMemo(
   () => PERIOD_BATTLE_BOXES.filter((box) => matchesEraFilter(box, eraFilter)),
@@ -92,8 +92,7 @@ const handleSelectEraFilter = (nextFilter: EraVibeFilter) => {
     setActiveBoxId(nextBoxes[0].id);
     setActiveDeckId(nextBoxes[0].decks[0]?.id ?? "");
   }
-};{
-  const [activeBoxId, setActiveBoxId] = useState<string>(
+}; const [activeBoxId, setActiveBoxId] = useState<string>(
     PERIOD_BATTLE_BOXES[0]?.id ?? ""
   );
   const activeBox = useMemo(
