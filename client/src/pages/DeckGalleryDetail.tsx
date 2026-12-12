@@ -3,6 +3,7 @@ import { ArrowLeft, ArrowRight } from "lucide-react";
 import { Link } from "wouter";
 import { CommanderHelmPanel } from "@/components/CommanderHelmPanel";
 import { MakesItHumSection } from "@/components/MakesItHumSection";
+import { DeckPlaytestWidgets } from "@/components/DeckPlaytestWidgets";
 import { getDeckGalleryRoleReading } from "@/lib/deckGalleryRoles";
 import { resolveMakesItHum } from "@/lib/makesItHum";
 import { DeckGalleryRoleReading } from "@/components/DeckGalleryRoleReading";
@@ -110,6 +111,16 @@ const makesItHum = resolveMakesItHum({ deckId: entry.id, roleReading, cards: ent
               the source is complete. Card names, quantities, order, and
               main/sideboard separation stay as saved.
             </p>
+            {entry.helm?.evidence?.[0]?.url?.startsWith("/blog/") && (
+              <div className="mt-4">
+                <Link
+                  href={entry.helm.evidence[0].url}
+                  className="inline-flex min-h-10 items-center gap-2 border-2 border-primary bg-primary px-4 py-2 text-xs font-bold text-primary-foreground hover:opacity-90"
+                >
+                  Read Companion Article →
+                </Link>
+              </div>
+            )}
             <div className="mt-6 grid gap-3 sm:grid-cols-2 xl:grid-cols-4">
               <Stat
                 label="Main deck"
@@ -220,6 +231,7 @@ Read Full Article
 </div>
 </section>
 )}
+             <div className="mt-6 mb-6"><DeckPlaytestWidgets deckTitle={entry.title} cards={entry.main} makesItHumCount={makesItHum.length} /></div>
              <div className="mb-6"><MakesItHumSection picks={makesItHum} /></div> 
         <DeckGalleryRoleReading entry={entry} makesItHumPicks={makesItHum} />
 
