@@ -15,6 +15,15 @@ import {
 } from "@/lib/deckGallery";
 
 type GalleryMode = "catalog" | "wip" | "robogles";
+type QuickFilter = "all" | "precon-swerve" | "featured" | "commander" | "brawlternative";
+const PAGE_SIZE = 24;
+const QUICK_FILTERS: { id: QuickFilter; label: string }[] = [
+  { id: "all", label: "All" },
+  { id: "precon-swerve", label: "Precon Swerve" },
+  { id: "featured", label: "Featured" },
+  { id: "commander", label: "Commander" },
+  { id: "brawlternative", label: "Brawlternative" },
+];
 type Spotlight = {
   deckTitle: string;
   sourceFacts: string;
@@ -482,6 +491,8 @@ function DeckGalleryPage({ mode }: { mode: GalleryMode }) {
     ).filter
   );
   const [expandedIds, setExpandedIds] = useState<Set<string>>(() => new Set());
+  const [quickFilter, setQuickFilter] = useState<QuickFilter>("all");
+  const [page, setPage] = useState(1);
 
   useEffect(() => {
     const title =
@@ -543,6 +554,27 @@ function DeckGalleryPage({ mode }: { mode: GalleryMode }) {
       const meta = getDeckGalleryDisplayMeta(entry);
       if (statusFilter !== "all" && meta.displayStatus !== statusFilter)
         return false;
+      if (quickFilter === "precon-swerve") {
+        const text = `${entry.id} ${entry.title} ${meta.displayStatus}`.toLowerCase();
+        if (!text.includes("precon-swerve") && !text.includes("precon swerve")) return false;
+      } else if (quickFilter === "featured") {
+        const text = `${entry.id} ${entry.title} ${meta.displayStatus}`.toLowerCase();
+        if (
+          entry.id !== "borg-cube-zero-dollar-collective" &&
+          !text.includes("star-trek") &&
+          !text.includes("star trek") &&
+          !text.includes("zero-cut") &&
+          !text.includes("zero cut") &&
+          !text.includes("precon-swerve") &&
+          !text.includes("precon swerve")
+        ) {
+          return false;
+        }
+      } else if (quickFilter === "commander") {
+        if (!meta.formatLabel.toLowerCase().includes("commander")) return false;
+      } else if (quickFilter === "brawlternative") {
+        if (!meta.formatLabel.toLowerCase().includes("brawl")) return false;
+      }
       if (!query) return true;
       return [
         entry.id, entry.title,
@@ -568,7 +600,18 @@ function DeckGalleryPage({ mode }: { mode: GalleryMode }) {
       };
       return rank(a) - rank(b);
     });
-  }, [baseEntries, search, statusFilter]);
+  }, [baseEntries, search, statusFilter, quickFilter]);
+
+  useEffect(() => {
+    setPage(1);
+  }, [search, statusFilter, quickFilter, mode]);
+
+  const totalPages = Math.max(1, Math.ceil(visibleEntries.length / PAGE_SIZE));
+  const currentPage = Math.min(page, totalPages);
+  const pagedEntries = useMemo(() => {
+    const start = (currentPage - 1) * PAGE_SIZE;
+    return visibleEntries.slice(start, start + PAGE_SIZE);
+  }, [visibleEntries, currentPage]);
 
   function toggleExpanded(id: string) {
     setExpandedIds(current => {
@@ -597,6 +640,26 @@ function DeckGalleryPage({ mode }: { mode: GalleryMode }) {
         aria-label={listLabel}
         aria-live="polite"
       >
+        <div className="mb-3 flex flex-wrap gap-2" role="group" aria-label="Quick filters">
+          {QUICK_FILTERS.map(filter => {
+            const active = quickFilter === filter.id;
+            return (
+              <button
+                key={filter.id}
+                type="button"
+                onClick={() => setQuickFilter(filter.id)}
+                aria-pressed={active}
+                className={`border-2 px-3 py-1.5 text-xs font-bold transition-colors ${
+                  active
+                    ? "border-primary bg-primary text-primary-foreground"
+                    : "border-border bg-background text-foreground hover:border-primary"
+                }`}
+              >
+                {filter.label}
+              </button>
+            );
+          })}
+        </div>
         <div className="mb-4 grid gap-3 border-2 border-border bg-muted/40 p-3 sm:grid-cols-[minmax(0,1fr)_auto] sm:p-4">
           <label className="flex min-h-11 items-center gap-2 border-2 border-border bg-background px-3 focus-within:border-primary">
             <Search
@@ -656,8 +719,9 @@ function DeckGalleryPage({ mode }: { mode: GalleryMode }) {
           </div>
         )}
         {payload && visibleEntries.length > 0 && (
+          <>
           <div className="grid gap-4 xl:grid-cols-2">
-            {visibleEntries.map(entry => (
+            {pagedEntries.map(entry => (
               <DeckCard
                 key={entry.id}
                 entry={entry}
@@ -671,6 +735,30 @@ function DeckGalleryPage({ mode }: { mode: GalleryMode }) {
               />
             ))}
           </div>
+            {totalPages > 1 && (
+              <div className="mt-6 flex flex-wrap items-center justify-between gap-3 border-t-2 border-border pt-4">
+                <button
+                  type="button"
+                  onClick={() => setPage(p => Math.max(1, p - 1))}
+                  disabled={currentPage <= 1}
+                  className="inline-flex min-h-10 items-center border-2 border-border bg-background px-4 text-xs font-bold disabled:opacity-40 hover:border-primary"
+                >
+                  Previous
+                </button>
+                <span className="font-mono text-xs font-bold text-muted-foreground">
+                  Page {currentPage} of {totalPages}
+                </span>
+                <button
+                  type="button"
+                  onClick={() => setPage(p => Math.min(totalPages, p + 1))}
+                  disabled={currentPage >= totalPages}
+                  className="inline-flex min-h-10 items-center border-2 border-border bg-background px-4 text-xs font-bold disabled:opacity-40 hover:border-primary"
+                >
+                  Next
+                </button>
+              </div>
+            )}
+          </>
         )}
       </section>
 
