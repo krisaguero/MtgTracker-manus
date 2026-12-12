@@ -88,6 +88,7 @@ const MarketHub = lazy(() => import('@/pages/MarketHub'));
 const MarketDesk = lazy(() => import('@/pages/MarketDesk'));
 const TabletopPaperSpotlight = lazy(() => import('@/pages/TabletopPaperSpotlight'));
 const BlogJournal = lazy(() => import('@/pages/BlogJournal'));
+const AccountShelf = lazy(() => import('@/pages/AccountShelf'));
 
 function Router() {
   return (
@@ -128,6 +129,7 @@ function Router() {
         <Route path="/market-report" component={MarketReport} />
         <Route path="/blog/:slug" component={BlogJournal} />
         <Route path="/blog" component={BlogJournal} />
+      <Route path="/shelf" component={AccountShelf} />
         <Route path="/dupe-decks" component={DupeDecks} />
         <Route path="/duel-battle-box" component={DuelBattleBoxArticle} />
         <Route path="/battle-box" component={RetroBattleBox} />
