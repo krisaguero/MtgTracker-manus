@@ -1,0 +1,499 @@
+export type MtgColor = "W" | "U" | "B" | "R" | "G";
+
+export type CardRole = "spell" | "land";
+
+export interface PeriodDeckCard {
+  name: string;
+  count: number;
+  role: CardRole;
+}
+
+export interface RivalDeckLink {
+  label: string;
+  path: string;
+}
+
+export interface PeriodBattleBoxDeck {
+  id: string;
+  name: string;
+  colors: MtgColor[];
+  colorIdentity: string;
+  rpgClass: string;
+  /** "Makes It Hum" — RPG Supercharge synergy */
+  rpgSupercharge: string;
+  rareSeasoning: string;
+  rivalDecks: RivalDeckLink[];
+  /** Must sum to exactly 60 cards (36 spells + 24 lands) */
+  cards: PeriodDeckCard[];
+}
+
+export interface PeriodBattleBox {
+  id: string;
+  title: string;
+  sets: string[];
+  drawerId: string;
+  blogSlug: string;
+  boosterMemory: string;
+  rareSeasoning: string;
+  decks: PeriodBattleBoxDeck[];
+}
+
+export const PERIOD_BATTLE_BOXES: PeriodBattleBox[] = [
+  {
+    id: "khans-of-tarkir",
+    title: "Khans of Tarkir — Five Banners Over the Steppe",
+    sets: ["KTK", "FRF", "DTK"],
+    drawerId: "Drawer B-01 · KTK",
+    blogSlug: "khans-tarkir-battle-box",
+    boosterMemory:
+      "Cracking KTK packs for fetchlands, finding stacks of clan charms, gain-lands, and morphs.",
+    rareSeasoning:
+      "1-2x Wedge Khans, Ascendancies, or Siege Rhinos tucked into the binder to season the common/uncommon clan cores.",
+    decks: [
+      {
+        id: "abzan-scales-endurance",
+        name: "Abzan — Scales of the Endurance",
+        colors: ["W", "B", "G"],
+        colorIdentity: "WBG",
+        rpgClass: "Paladin Shield-Wall",
+        rpgSupercharge:
+          "Outlast lords (Ainok Bond-Kin, Abzan Falconer, Abzan Battle Priest) turn every +1/+1 counter into first strike, flying, and lifelink across the whole wall.",
+        rareSeasoning: "1x Siege Rhino or 1x Anafenza, the Foremost",
+        rivalDecks: [
+          { label: "Growing Pains", path: "/battle-box" },
+          {
+            label: "mono-white-lifegain-sunbond-heroic",
+            path: "/deck-gallery/mono-white-lifegain-sunbond-heroic",
+          },
+        ],
+        cards: [
+          { name: "Ainok Bond-Kin", count: 4, role: "spell" },
+          { name: "Abzan Falconer", count: 4, role: "spell" },
+          { name: "Abzan Battle Priest", count: 3, role: "spell" },
+          { name: "Disowned Ancestor", count: 3, role: "spell" },
+          { name: "Salt Road Patrol", count: 4, role: "spell" },
+          { name: "Armament Corps", count: 3, role: "spell" },
+          { name: "Chief of the Scale", count: 3, role: "spell" },
+          { name: "Feat of Resistance", count: 4, role: "spell" },
+          { name: "Kill Shot", count: 4, role: "spell" },
+          { name: "Abzan Charm", count: 2, role: "spell" },
+          { name: "Abzan Banner", count: 2, role: "spell" },
+          { name: "Sandsteppe Citadel", count: 4, role: "land" },
+          { name: "Scoured Barrens", count: 3, role: "land" },
+          { name: "Blossoming Sands", count: 3, role: "land" },
+          { name: "Jungle Hollow", count: 2, role: "land" },
+          { name: "Plains", count: 5, role: "land" },
+          { name: "Forest", count: 4, role: "land" },
+          { name: "Swamp", count: 3, role: "land" },
+        ],
+      },
+      {
+        id: "jeskai-eye-whirlwind",
+        name: "Jeskai — Eye of the Whirlwind",
+        colors: ["U", "R", "W"],
+        colorIdentity: "URW",
+        rpgClass: "Spellblade Monk",
+        rpgSupercharge:
+          "Prowess triggers paired with Defiant Strike and Force Away let monks punch above their weight while cycling into fresh tempo spells.",
+        rareSeasoning: "1x Mantis Rider or 1x Jeskai Ascendancy",
+        rivalDecks: [
+          { label: "Spell-Fu", path: "/battle-box" },
+          { label: "azorius-control", path: "/deck-gallery/azorius-control" },
+        ],
+        cards: [
+          { name: "Jeskai Student", count: 4, role: "spell" },
+          { name: "Seeker of the Way", count: 4, role: "spell" },
+          { name: "Jeskai Windscout", count: 4, role: "spell" },
+          { name: "Mystic of the Hidden Way", count: 3, role: "spell" },
+          { name: "Warden of the Eye", count: 3, role: "spell" },
+          { name: "Defiant Strike", count: 4, role: "spell" },
+          { name: "Force Away", count: 4, role: "spell" },
+          { name: "Winterflame", count: 4, role: "spell" },
+          { name: "Jeskai Charm", count: 3, role: "spell" },
+          { name: "Jeskai Banner", count: 3, role: "spell" },
+          { name: "Mystic Monastery", count: 4, role: "land" },
+          { name: "Tranquil Cove", count: 3, role: "land" },
+          { name: "Swiftwater Cliffs", count: 3, role: "land" },
+          { name: "Wind-Scarred Crag", count: 2, role: "land" },
+          { name: "Island", count: 4, role: "land" },
+          { name: "Plains", count: 4, role: "land" },
+          { name: "Mountain", count: 4, role: "land" },
+        ],
+      },
+      {
+        id: "mardu-thunder-wing",
+        name: "Mardu — Thunder of the Wing",
+        colors: ["R", "W", "B"],
+        colorIdentity: "RWB",
+        rpgClass: "Warband Siege Party",
+        rpgSupercharge:
+          "Raid triggers on Mardu Skullhunter and Mardu Hordechief plus Hordeling Outburst tokens turn Chief of the Edge and Ride Down into relentless combat math.",
+        rareSeasoning: "1x Butcher of the Horde or 1x Crackling Doom",
+        rivalDecks: [
+          {
+            label: "theros-boros-soldiers",
+            path: "/deck-gallery/theros-boros-soldiers",
+          },
+          {
+            label: "goblin-cavalcade",
+            path: "/deck-gallery/goblin-cavalcade",
+          },
+        ],
+        cards: [
+          { name: "Mardu Hateblade", count: 4, role: "spell" },
+          { name: "Firehoof Cavalry", count: 4, role: "spell" },
+          { name: "Mardu Skullhunter", count: 4, role: "spell" },
+          { name: "Mardu Hordechief", count: 4, role: "spell" },
+          { name: "Ponyback Brigade", count: 3, role: "spell" },
+          { name: "Mardu Roughrider", count: 3, role: "spell" },
+          { name: "Chief of the Edge", count: 3, role: "spell" },
+          { name: "Hordeling Outburst", count: 4, role: "spell" },
+          { name: "Ride Down", count: 4, role: "spell" },
+          { name: "Mardu Charm", count: 3, role: "spell" },
+          { name: "Nomad Outpost", count: 4, role: "land" },
+          { name: "Bloodfell Caves", count: 3, role: "land" },
+          { name: "Scoured Barrens", count: 3, role: "land" },
+          { name: "Wind-Scarred Crag", count: 2, role: "land" },
+          { name: "Mountain", count: 5, role: "land" },
+          { name: "Swamp", count: 4, role: "land" },
+          { name: "Plains", count: 3, role: "land" },
+        ],
+      },
+    ],
+  },
+  {
+    id: "invasion-block",
+    title: "Invasion / Planeshift / Apocalypse — The Split-Card War",
+    sets: ["INV", "PLS", "APC"],
+    drawerId: "Drawer A-04 · INV-PLS-APC",
+    blogSlug: "invasion-block-battle-box",
+    boosterMemory:
+      "Nostalgic 2000-2001 multicolor pack cracking, split cards, kicker blowouts, and enemy-color wedges.",
+    rareSeasoning:
+      "Classic Invasion-block rares like Pernicious Deed, Mystic Snake, or Lightning Angel to punctuate the split-card skirmishes.",
+    decks: [
+      {
+        id: "weatherlight-coalition",
+        name: "Weatherlight Coalition",
+        colors: ["W", "U", "R"],
+        colorIdentity: "WUR",
+        rpgClass: "Skyship Party",
+        rpgSupercharge:
+          "Flexible split cards (Fire // Ice, Night // Day) and kicked Dismantling Blow / Orim's Thunder give the skyship crew an answer at every mana curve.",
+        rareSeasoning: "1x Lightning Angel or 1x Gerrard Capashen",
+        rivalDecks: [],
+        cards: [
+          { name: "Goblin Legionnaire", count: 4, role: "spell" },
+          { name: "Coalition Honor Guard", count: 4, role: "spell" },
+          { name: "Razorfin Hunter", count: 4, role: "spell" },
+          { name: "Fire // Ice", count: 4, role: "spell" },
+          { name: "Jilt", count: 4, role: "spell" },
+          { name: "Orim's Thunder", count: 4, role: "spell" },
+          { name: "Night // Day", count: 4, role: "spell" },
+          { name: "Power Armor", count: 4, role: "spell" },
+          { name: "Dismantling Blow", count: 4, role: "spell" },
+          { name: "Coastal Tower", count: 4, role: "land" },
+          { name: "Shivan Reef", count: 4, role: "land" },
+          { name: "Battlefield Forge", count: 4, role: "land" },
+          { name: "Island", count: 4, role: "land" },
+          { name: "Mountain", count: 4, role: "land" },
+          { name: "Plains", count: 4, role: "land" },
+        ],
+      },
+      {
+        id: "gaea-domain-volvers",
+        name: "Gaea's Domain & Volvers",
+        colors: ["G", "U", "B"],
+        colorIdentity: "GUB",
+        rpgClass: "Wilds & Shapeshifter",
+        rpgSupercharge:
+          "Harrow accelerates into full Domain for Tribal Flames and Allied Strategies while Anavolver stacks dual-kicker keywords.",
+        rareSeasoning: "1x Mystic Snake or 1x Spiritmonger",
+        rivalDecks: [
+          {
+            label: "deck-green-blue-black-ipa",
+            path: "/deck-gallery/deck-green-blue-black-ipa",
+          },
+          {
+            label: "deck-kavu-pauper",
+            path: "/deck-gallery/deck-kavu-pauper",
+          },
+        ],
+        cards: [
+          { name: "Anavolver", count: 4, role: "spell" },
+          { name: "Ebony Treefolk", count: 4, role: "spell" },
+          { name: "Quicksilver Dagger", count: 4, role: "spell" },
+          { name: "Tribal Flames", count: 4, role: "spell" },
+          { name: "Harrow", count: 4, role: "spell" },
+          { name: "Consume Strength", count: 4, role: "spell" },
+          { name: "Recoil", count: 4, role: "spell" },
+          { name: "Kavu Titan", count: 4, role: "spell" },
+          { name: "Allied Strategies", count: 4, role: "spell" },
+          { name: "Llanowar Wastes", count: 4, role: "land" },
+          { name: "Yavimaya Coast", count: 4, role: "land" },
+          { name: "Salt Marsh", count: 4, role: "land" },
+          { name: "Forest", count: 5, role: "land" },
+          { name: "Island", count: 4, role: "land" },
+          { name: "Swamp", count: 3, role: "land" },
+        ],
+      },
+      {
+        id: "yawgmoth-invasion",
+        name: "Yawgmoth's Invasion",
+        colors: ["U", "B", "R"],
+        colorIdentity: "UBR",
+        rpgClass: "Siege Necromancer",
+        rpgSupercharge:
+          "Bouncing threats with Recoil into Ravenous Rats discard and chaining Flametongue Kavu with Lava Zombie creates ruthless 2-for-1 attrition.",
+        rareSeasoning: "1x Tsabo's Decree or 1x Crosis, the Purger",
+        rivalDecks: [
+          {
+            label: "deck-black-grave-delrach-sac",
+            path: "/deck-gallery/deck-black-grave-delrach-sac",
+          },
+          {
+            label: "deck-the-slivers-modified-precon",
+            path: "/deck-gallery/deck-the-slivers-modified-precon",
+          },
+        ],
+        cards: [
+          { name: "Flametongue Kavu", count: 4, role: "spell" },
+          { name: "Phyrexian Rager", count: 4, role: "spell" },
+          { name: "Terminate", count: 4, role: "spell" },
+          { name: "Recoil", count: 4, role: "spell" },
+          { name: "Spite // Malice", count: 4, role: "spell" },
+          { name: "Urborg Emissary", count: 4, role: "spell" },
+          { name: "Ravenous Rats", count: 4, role: "spell" },
+          { name: "Lava Zombie", count: 4, role: "spell" },
+          { name: "Undermine", count: 4, role: "spell" },
+          { name: "Urborg Volcano", count: 4, role: "land" },
+          { name: "Sulfurous Springs", count: 4, role: "land" },
+          { name: "Salt Marsh", count: 4, role: "land" },
+          { name: "Swamp", count: 5, role: "land" },
+          { name: "Mountain", count: 4, role: "land" },
+          { name: "Island", count: 3, role: "land" },
+        ],
+      },
+    ],
+  },
+  {
+    id: "magic-origins",
+    title: "Magic Origins — The Spark Ignites",
+    sets: ["ORI"],
+    drawerId: "Drawer C-02 · ORI",
+    blogSlug: "magic-origins-battle-box",
+    boosterMemory:
+      "Cracking an Origins box, hunting Hangarback Walker and Jace, and stacking piles of Topan Freeblade and Thopter Engineer.",
+    rareSeasoning:
+      "1x Hangarback Walker or 1x Kytheon, Hero of Akros / Pia and Kiran Nalaar as the signature Origin spark.",
+    decks: [
+      {
+        id: "bant-renown-paladins",
+        name: "Bant Renown Paladins",
+        colors: ["G", "W"],
+        colorIdentity: "GW",
+        rpgClass: "Paladin Party",
+        rpgSupercharge:
+          "Enshrouding Mist and Mighty Leap force Topan Freeblade and Citadel Castellan through early blockers to lock in permanent Renown counters.",
+        rareSeasoning: "1x Kytheon, Hero of Akros or 1x Managorger Hydra",
+        rivalDecks: [
+          {
+            label: "theros-boros-soldiers",
+            path: "/deck-gallery/theros-boros-soldiers",
+          },
+        ],
+        cards: [
+          { name: "Topan Freeblade", count: 4, role: "spell" },
+          { name: "Citadel Castellan", count: 4, role: "spell" },
+          { name: "Anointer of Champions", count: 4, role: "spell" },
+          { name: "Undercity Troll", count: 4, role: "spell" },
+          { name: "Rhox Maulers", count: 4, role: "spell" },
+          { name: "Enshrouding Mist", count: 4, role: "spell" },
+          { name: "Suppression Bonds", count: 4, role: "spell" },
+          { name: "Mighty Leap", count: 4, role: "spell" },
+          { name: "Wild Instincts", count: 4, role: "spell" },
+          { name: "Evolving Wilds", count: 4, role: "land" },
+          { name: "Plains", count: 10, role: "land" },
+          { name: "Forest", count: 10, role: "land" },
+        ],
+      },
+      {
+        id: "kaladesh-thopter-workshop",
+        name: "Kaladesh Thopter Workshop",
+        colors: ["U", "R"],
+        colorIdentity: "UR",
+        rpgClass: "Artificer Tinker",
+        rpgSupercharge:
+          "Thopter Engineer gives an entire swarm of Whirler Rogue and Ghirapur Gearcrafter tokens haste while Chief of the Foundry pumps the airforce.",
+        rareSeasoning: "1x Pia and Kiran Nalaar or 1x Hangarback Walker",
+        rivalDecks: [
+          {
+            label: "star-trek-zero-cut-starfleet-command",
+            path: "/deck-gallery/star-trek-zero-cut-starfleet-command",
+          },
+        ],
+        cards: [
+          { name: "Thopter Engineer", count: 4, role: "spell" },
+          { name: "Whirler Rogue", count: 4, role: "spell" },
+          { name: "Ghirapur Gearcrafter", count: 4, role: "spell" },
+          { name: "Reclusive Artificer", count: 4, role: "spell" },
+          { name: "Chief of the Foundry", count: 4, role: "spell" },
+          { name: "Fiery Impulse", count: 4, role: "spell" },
+          { name: "Artificer's Epiphany", count: 4, role: "spell" },
+          { name: "Guardian Automaton", count: 4, role: "spell" },
+          { name: "Bonded Construct", count: 4, role: "spell" },
+          { name: "Evolving Wilds", count: 4, role: "land" },
+          { name: "Island", count: 10, role: "land" },
+          { name: "Mountain", count: 10, role: "land" },
+        ],
+      },
+    ],
+  },
+  {
+    id: "masters-25",
+    title: "Masters 25 — 25th Anniversary Time Capsule",
+    sets: ["A25"],
+    drawerId: "Drawer D-01 · A25",
+    blogSlug: "masters-25-battle-box",
+    boosterMemory:
+      "Cracking A25 packs for watermark nostalgia—Squadron Hawks, Man-o'-War, Unearth, and Horseshoe Crab.",
+    rareSeasoning:
+      "Iconic watermarked Masters 25 rares like Vendilion Clique, Phyrexian Obliterator, or Pernicious Deed as anniversary headliners.",
+    decks: [
+      {
+        id: "azorius-blink-squads",
+        name: "Azorius Blink & Squads",
+        colors: ["W", "U"],
+        colorIdentity: "WU",
+        rpgClass: "Sky-Knight Patrol",
+        rpgSupercharge:
+          "Cloudshift and Whitemane Lion repeatedly reset Man-o'-War, Court Hussar, and Cloudblazer while Squadron Hawk keeps the hand stocked.",
+        rareSeasoning: "1x Restoration Angel or 1x Vendilion Clique",
+        rivalDecks: [
+          { label: "azorius-control", path: "/deck-gallery/azorius-control" },
+        ],
+        cards: [
+          { name: "Squadron Hawk", count: 4, role: "spell" },
+          { name: "Whitemane Lion", count: 4, role: "spell" },
+          { name: "Man-o'-War", count: 4, role: "spell" },
+          { name: "Court Hussar", count: 4, role: "spell" },
+          { name: "Cloudblazer", count: 4, role: "spell" },
+          { name: "Cloudshift", count: 4, role: "spell" },
+          { name: "Swords to Plowshares", count: 4, role: "spell" },
+          { name: "Gods Willing", count: 4, role: "spell" },
+          { name: "Phantasmal Bear", count: 4, role: "spell" },
+          { name: "Evolving Wilds", count: 4, role: "land" },
+          { name: "Plains", count: 10, role: "land" },
+          { name: "Island", count: 10, role: "land" },
+        ],
+      },
+      {
+        id: "golgari-graveyard-feeders",
+        name: "Golgari Graveyard & Feeders",
+        colors: ["B", "G"],
+        colorIdentity: "BG",
+        rpgClass: "Tomb Delver",
+        rpgSupercharge:
+          "Cycling Krosan Tusker early and buying back Baloth Null or Zulaport Cutthroat with Unearth, Zombify, and Haunted Fengraf creates an endless graveyard loop.",
+        rareSeasoning: "1x Living Death or 1x Vraska the Unseen",
+        rivalDecks: [
+          {
+            label: "oldschool-zombie-tribal",
+            path: "/deck-gallery/oldschool-zombie-tribal",
+          },
+          {
+            label: "star-trek-zero-cut-borg-section-31",
+            path: "/deck-gallery/star-trek-zero-cut-borg-section-31",
+          },
+        ],
+        cards: [
+          { name: "Arbor Elf", count: 4, role: "spell" },
+          { name: "Krosan Tusker", count: 4, role: "spell" },
+          { name: "Zulaport Cutthroat", count: 4, role: "spell" },
+          { name: "Baloth Null", count: 4, role: "spell" },
+          { name: "Unearth", count: 4, role: "spell" },
+          { name: "Zombify", count: 4, role: "spell" },
+          { name: "Ancient Stirrings", count: 4, role: "spell" },
+          { name: "Vampire Lacerator", count: 4, role: "spell" },
+          { name: "Plummet", count: 4, role: "spell" },
+          { name: "Haunted Fengraf", count: 4, role: "land" },
+          { name: "Swamp", count: 10, role: "land" },
+          { name: "Forest", count: 10, role: "land" },
+        ],
+      },
+    ],
+  },
+  {
+    id: "wilds-of-eldraine",
+    title: "Wilds of Eldraine — Storybook Roles & Adventures",
+    sets: ["WOE"],
+    drawerId: "Drawer E-03 · WOE",
+    blogSlug: "wilds-of-eldraine-battle-box",
+    boosterMemory:
+      "Cracking WOE boosters for Enchanting Tales, Role tokens, and stacking Imodane's Recruiter and Hopeless Nightmare.",
+    rareSeasoning:
+      "1x Goddric, Cloaked Reveler or 1x Lord Skitter, Sewer King plus an Enchanting Tales guest card for storybook flair.",
+    decks: [
+      {
+        id: "boros-heroic-celebration",
+        name: "Boros Heroic Celebration",
+        colors: ["R", "W"],
+        colorIdentity: "RW",
+        rpgClass: "Young Hero Party",
+        rpgSupercharge:
+          "Hopeful Vigil and Train Troops trigger Celebration on Armory Mice and Tattered Ratter before Imodane's Recruiter gives the whole board a hasty alpha strike.",
+        rareSeasoning: "1x Goddric, Cloaked Reveler or 1x Heartflame Duelist (showcase)",
+        rivalDecks: [
+          {
+            label: "theros-boros-soldiers",
+            path: "/deck-gallery/theros-boros-soldiers",
+          },
+        ],
+        cards: [
+          { name: "Imodane's Recruiter // Train Troops", count: 4, role: "spell" },
+          { name: "Heartflame Duelist", count: 4, role: "spell" },
+          { name: "Harried Spearguard", count: 4, role: "spell" },
+          { name: "Tattered Ratter", count: 4, role: "spell" },
+          { name: "Torch the Tower", count: 4, role: "spell" },
+          { name: "Hopeful Vigil", count: 4, role: "spell" },
+          { name: "Archon's Glory", count: 4, role: "spell" },
+          { name: "Armory Mice", count: 4, role: "spell" },
+          { name: "Cut In", count: 4, role: "spell" },
+          { name: "Evolving Wilds", count: 4, role: "land" },
+          { name: "Plains", count: 10, role: "land" },
+          { name: "Mountain", count: 10, role: "land" },
+        ],
+      },
+      {
+        id: "rakdos-wicked-rats",
+        name: "Rakdos Wicked Rats & Bargain",
+        colors: ["B", "R"],
+        colorIdentity: "BR",
+        rpgClass: "Sewer Rogue",
+        rpgSupercharge:
+          "Token rats and spent Hopeless Nightmares feed Bargain on Torch the Tower and Feed the Cauldron while Twisted Sewer-Witch turns every rat into a Wicked burn bomb.",
+        rareSeasoning: "1x Lord Skitter, Sewer King or 1x Totentanz, Swarm Piper",
+        rivalDecks: [
+          {
+            label: "star-trek-zero-cut-klingon-vanguard",
+            path: "/deck-gallery/star-trek-zero-cut-klingon-vanguard",
+          },
+        ],
+        cards: [
+          { name: "Hopeless Nightmare", count: 4, role: "spell" },
+          { name: "Tangled Colony", count: 4, role: "spell" },
+          { name: "Twisted Sewer-Witch", count: 4, role: "spell" },
+          { name: "Torch the Tower", count: 4, role: "spell" },
+          { name: "Gumdrop Poisoner", count: 4, role: "spell" },
+          { name: "Twisted Fealty", count: 4, role: "spell" },
+          { name: "Rat Out", count: 4, role: "spell" },
+          { name: "Mintstrosity", count: 4, role: "spell" },
+          { name: "Feed the Cauldron", count: 4, role: "spell" },
+          { name: "Evolving Wilds", count: 4, role: "land" },
+          { name: "Swamp", count: 10, role: "land" },
+          { name: "Mountain", count: 10, role: "land" },
+        ],
+      },
+    ],
+  },
+];
