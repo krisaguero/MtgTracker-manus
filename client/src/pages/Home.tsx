@@ -1,4 +1,5 @@
 import { useEffect, useMemo, useRef, useState } from "react";
+import { Link } from "wouter";
 import {
   AlertCircle,
   ArrowRight,
@@ -497,6 +498,77 @@ export default function Home() {
     <div className="min-h-screen bg-background text-foreground">
 
       <main className="container py-4 sm:py-6">
+        <section aria-label="Start here" className="mb-5 border-2 border-border bg-card p-3 shadow-sm sm:p-4">
+          <div className="mb-3 flex flex-wrap items-baseline justify-between gap-2 border-b border-border pb-2">
+            <div>
+              <p className="font-mono text-[10px] font-black uppercase tracking-[0.18em] text-primary">
+                Welcome to the table
+              </p>
+              <p className="mt-0.5 text-xs text-muted-foreground">
+                No hype, no ad clutter — just honest decklists, 60-card battle boxes, and field notes from real games.
+              </p>
+            </div>
+          </div>
+          <div className="grid gap-3 md:grid-cols-3">
+            <Link
+              href="/deck-gallery"
+              className="group flex flex-col justify-between border border-border bg-background p-3 transition-colors hover:border-primary"
+            >
+              <div>
+                <div className="font-mono text-[10px] font-black uppercase tracking-wider text-primary">
+                  01 · Deck Archive
+                </div>
+                <h2 className="mt-1 text-sm font-black tracking-tight text-foreground group-hover:text-primary">
+                  1. Browse Chronological Precons &amp; Sets
+                </h2>
+                <p className="mt-1 text-xs leading-relaxed text-muted-foreground">
+                  Walk through Commander precons and Magic sets in release order — see what aged well and what belongs on your shelf.
+                </p>
+              </div>
+              <span className="mt-3 inline-flex items-center gap-1 font-mono text-[10px] font-bold uppercase tracking-wider text-primary">
+                Open Deck Archive <ArrowRight className="h-3 w-3" />
+              </span>
+            </Link>
+            <Link
+              href="/battle-box"
+              className="group flex flex-col justify-between border border-border bg-background p-3 transition-colors hover:border-primary"
+            >
+              <div>
+                <div className="font-mono text-[10px] font-black uppercase tracking-wider text-primary">
+                  02 · Kitchen Table Ready
+                </div>
+                <h2 className="mt-1 text-sm font-black tracking-tight text-foreground group-hover:text-primary">
+                  2. Pull 60-Card Battle Boxes
+                </h2>
+                <p className="mt-1 text-xs leading-relaxed text-muted-foreground">
+                  Grab balanced, sleeve-ready 60-card pods built to play straight out of the box with zero prep.
+                </p>
+              </div>
+              <span className="mt-3 inline-flex items-center gap-1 font-mono text-[10px] font-bold uppercase tracking-wider text-primary">
+                Open Battle Box <ArrowRight className="h-3 w-3" />
+              </span>
+            </Link>
+            <Link
+              href="/blog"
+              className="group flex flex-col justify-between border border-border bg-background p-3 transition-colors hover:border-primary"
+            >
+              <div>
+                <div className="font-mono text-[10px] font-black uppercase tracking-wider text-primary">
+                  03 · Field Notes
+                </div>
+                <h2 className="mt-1 text-sm font-black tracking-tight text-foreground group-hover:text-primary">
+                  3. Deep Thoughts With Kris
+                </h2>
+                <p className="mt-1 text-xs leading-relaxed text-muted-foreground">
+                  Candid essays on deckbuilding, reprints, and why certain cards actually feel great to cast.
+                </p>
+              </div>
+              <span className="mt-3 inline-flex items-center gap-1 font-mono text-[10px] font-bold uppercase tracking-wider text-primary">
+                Read Deep Thoughts <ArrowRight className="h-3 w-3" />
+              </span>
+            </Link>
+          </div>
+        </section>
         {spoilerRadar && !spoilerRadar.quietDay && (spoilerRadar.highlights?.length ?? 0) > 0 && (
           <section
             aria-label="New for Your Shelf"
