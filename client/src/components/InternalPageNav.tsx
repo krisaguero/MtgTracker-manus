@@ -251,6 +251,7 @@ setShortcutsOpen((prev) => !prev);
 
   return (
     <header className="sticky top-0 z-40 border-b-2 border-border bg-card/95 backdrop-blur supports-[backdrop-filter]:bg-card/85">
+      <a href="#main-content" className="skip-to-content">Skip to main content</a>
       <div className="mx-auto flex max-w-7xl items-center justify-between gap-3 px-4 py-2.5 sm:px-6">
         <Link href="/" onClick={closeMenus} className="group flex min-w-0 items-center gap-2.5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary">
           <div className="flex h-8 w-8 shrink-0 items-center justify-center border-2 border-primary bg-primary text-primary-foreground">
@@ -468,6 +469,7 @@ Keyboard Shortcuts
 <button
 type="button"
 onClick={() => setShortcutsOpen(false)}
+aria-label="Close keyboard shortcuts"
 className="border border-border px-1.5 py-0.5 font-mono text-[10px] font-bold text-muted-foreground hover:text-foreground"
 >
 ESC
