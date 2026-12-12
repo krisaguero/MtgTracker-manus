@@ -2,6 +2,7 @@ import React, { useMemo, useRef, useState } from "react";
 import { Link } from "wouter";
 import { battleBoxDeckPath } from "@/lib/battleBoxPaths";
 import "./battleBoxPrint.css";
+import PeriodBattleBoxSection from "@/components/PeriodBattleBoxSection";
 import {
   ArrowDownToLine,
   ArrowRight,
@@ -557,6 +558,8 @@ export default function RetroBattleBox() {
         </section>
 
         <DeckboxBattleBoxLibrary />
+        <PeriodBattleBoxSection />
+        
 
         <section
           id="inventory-queue"
