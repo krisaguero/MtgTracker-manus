@@ -6,6 +6,7 @@ import {
   ChevronUp,
   Download,
   Printer,
+Copy,
   RotateCcw,
   Sparkles,
   Swords,
@@ -57,8 +58,41 @@ function savePullState(deckId: string, state: Record<string, boolean>): void {
     // ignore storage errors
   }
 }
+type EraVibeFilter = "all" | "old-school" | "modern" | "weird" | "clancey-remote";
 
-export function PeriodBattleBoxSection() {
+const ERA_VIBE_FILTERS: { id: EraVibeFilter; label: string }[] = [
+{ id: "all", label: "All Boxes" },
+{ id: "old-school", label: "Old-School" },
+{ id: "modern", label: "Modern" },
+{ id: "weird", label: "Weird & Off-Kilter" },
+{ id: "clancey-remote", label: "Clancey Remote" },
+];
+
+function matchesEraFilter(box: PeriodBattleBox, filter: EraVibeFilter): boolean {
+if (filter === "all") return true;
+if (filter === "old-school") return box.id === "invasion-block";
+if (filter === "modern") return ["khans-of-tarkir", "magic-origins", "masters-25", "wilds-of-eldraine"].includes(box.id);
+if (filter === "weird") return box.id === "jank-tank-time-warp";
+if (filter === "clancey-remote") return box.id === "clancey-remote-duel-box";
+return true;
+}
+
+export function PeriodBattleBoxSection() 
+const [eraFilter, setEraFilter] = useState<EraVibeFilter>("all");
+const filteredBoxes = useMemo(
+  () => PERIOD_BATTLE_BOXES.filter((box) => matchesEraFilter(box, eraFilter)),
+  [eraFilter]
+);
+const [copiedRemoteKit, setCopiedRemoteKit] = useState(false);
+const [remoteAnnouncement, setRemoteAnnouncement] = useState("");
+const handleSelectEraFilter = (nextFilter: EraVibeFilter) => {
+  setEraFilter(nextFilter);
+  const nextBoxes = PERIOD_BATTLE_BOXES.filter((box) => matchesEraFilter(box, nextFilter));
+  if (nextBoxes.length > 0 && !nextBoxes.some((b) => b.id === activeBoxId)) {
+    setActiveBoxId(nextBoxes[0].id);
+    setActiveDeckId(nextBoxes[0].decks[0]?.id ?? "");
+  }
+};{
   const [activeBoxId, setActiveBoxId] = useState<string>(
     PERIOD_BATTLE_BOXES[0]?.id ?? ""
   );
@@ -128,6 +162,34 @@ export function PeriodBattleBoxSection() {
       window.print();
     }
   };
+const handleCopyRemoteKit = async () => {
+  if (!activeBox) return;
+  const deckSections = activeBox.decks
+    .map((deck) => {
+      const cardLines = deck.cards.map((c) => `${c.count} ${c.name}`).join("\n");
+      return `=== ${deck.name} (${deck.colorIdentity} · ${deck.rpgClass}) ===\n${cardLines}`;
+    })
+    .join("\n\n");
+  const rulesText = [
+    "--- QUICK REMOTE & BULK-PLAY RULES ---",
+    "• SpellTable Webcam Duels: Pull matching 60-card lists from your mailer box, aim overhead camera, and track life/poison in SpellTable.",
+    "• Type 4 (Infinite Mana): Use the same stack with infinite mana of all colors, max 1 spell cast per turn (cycling/activated abilities unlimited).",
+    "• Pai Gow Magic: Deal 15 random non-land cards face-down, split into 5 three-card piles, infinite mana, 5 starting life, best-of-5 micro-hands.",
+  ].join("\n");
+  const kitText = `${activeBox.title} (${activeBox.drawerId})\nSets: ${activeBox.sets.join(", ")}\n\n${deckSections}\n\n${rulesText}`;
+  try {
+    if (typeof navigator !== "undefined" && navigator.clipboard) {
+      await navigator.clipboard.writeText(kitText);
+    }
+    setCopiedRemoteKit(true);
+    setRemoteAnnouncement("Copied Remote Kit!");
+    setTimeout(() => setCopiedRemoteKit(false), 2500);
+  } catch {
+    setCopiedRemoteKit(true);
+    setRemoteAnnouncement("Copied Remote Kit!");
+    setTimeout(() => setCopiedRemoteKit(false), 2500);
+  }
+};
 
   const standoutPulls = useMemo(() => {
     if (!activeBox) return [];
@@ -215,13 +277,34 @@ export function PeriodBattleBoxSection() {
         </p>
       </div>
 
-      {/* Box Selector Tabs */}
+      
+{/* Era & Vibe Filter Bar */}
+<div className="mt-5 flex flex-wrap items-center gap-2" role="group" aria-label="Filter Battle Boxes by Era and Vibe">
+  {ERA_VIBE_FILTERS.map((filter) => {
+    const isSelected = eraFilter === filter.id;
+    return (
+      <button
+        key={filter.id}
+        type="button"
+        aria-pressed={isSelected}
+        onClick={() => handleSelectEraFilter(filter.id)}
+        className={`border px-3 py-1.5 font-mono text-[11px] font-black uppercase tracking-wider transition-colors ${
+          isSelected
+            ? "border-primary bg-primary text-primary-foreground"
+            : "border-border bg-background text-muted-foreground hover:border-primary hover:text-foreground"
+        }`}
+      >
+        {filter.label}
+      </button>
+    );
+  })}
+</div>{/* Box Selector Tabs */}
       <div
         className="mt-5 grid gap-2.5 sm:grid-cols-2 lg:grid-cols-5"
         role="tablist"
         aria-label="Period Battle Boxes"
       >
-        {PERIOD_BATTLE_BOXES.map((box) => {
+        {filteredBoxes.map((box) => {
           const isActive = box.id === activeBox.id;
           return (
             <button
@@ -264,6 +347,26 @@ export function PeriodBattleBoxSection() {
           <span className="font-mono text-[10px] font-bold uppercase text-muted-foreground">
             {activeBox.decks.length} 60-Card Decks
           </span>
+<div className="flex flex-wrap items-center gap-2">
+  <button
+    type="button"
+    onClick={handleCopyRemoteKit}
+    className="inline-flex items-center gap-1.5 border border-primary/50 bg-primary/10 px-2.5 py-1 font-mono text-[10px] font-black uppercase text-primary hover:bg-primary hover:text-primary-foreground"
+  >
+    {copiedRemoteKit ? (
+      <>
+        <Check className="h-3.5 w-3.5" /> Copied Remote Kit!
+      </>
+    ) : (
+      <>
+        <Copy className="h-3.5 w-3.5" /> Copy Remote Kit for Clancey
+      </>
+    )}
+  </button>
+  <span className="sr-only" aria-live="polite">
+    {remoteAnnouncement}
+  </span>
+</div>
         </div>
         <h3 className="mt-1 text-lg font-black">{activeBox.title}</h3>
         <p className="mt-1.5 text-sm leading-6 text-muted-foreground">
