@@ -449,8 +449,8 @@ export function ReadingBody({ article }: { article: ReadingArticle }) {
       <ReactMarkdown remarkPlugins={[remarkGfm]} components={{
         h2: ({ children }) => <h2 id={headingId(String(children))}><span className="journal-section-number" aria-hidden="true">{String(index).padStart(2, '0')}</span>{children}</h2>,
         h3: ({ children }) => <h3>{children}</h3>,
-        a: ({ href, children }) => href?.startsWith('/') ? <Link href={href}> className={href.startsWith('/card/') ? 'underline decoration-primary/40 underline-offset-4 hover:decoration-primary transition-colors' : undefined}{children}</Link> : <a href={href} {...(href?.startsWith('https://') ? { target: '_blank', rel: 'noopener noreferrer' } : {})}>{children}</a>,
-      }}>{autoLinkLegacyCardMentions(subsection)}</R)eactMarkdown>
+        a: ({ href, children }) => href?.startsWith('/') ? <Link href={href} className={href.startsWith('/card/') ? 'underline decoration-primary/40 underline-offset-4 hover:decoration-primary transition-colors' : undefined}>{children}</Link> : <a href={href} {...(href?.startsWith('https://') ? { target: '_blank', rel: 'noopener noreferrer' } : {})}>{children}</a>,
+      }}>{autoLinkLegacyCardMentions(subsection)}</ReactMarkdown>
       {article.slug === 'brawlternative-shelf-roundup' && subsection.startsWith('### ') && spotlights.filter(item => subsection.split('\n')[0].includes(item.href)).map(item => <InlineDeck key={item.href} {...item} />)}
       </React.Fragment>)}
     </section>;
