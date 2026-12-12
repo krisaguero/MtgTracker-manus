@@ -1,6 +1,6 @@
 import { useEffect, useMemo, useState } from "react";
-import { ArrowRight, ChevronDown, Search } from "lucide-react";
-import { Link } from "wouter";
+import { ArrowRight, ChevronDown, Search, Shuffle, Columns2, X, LayoutGrid } from "lucide-react";
+import { Link, useLocation } from "wouter";
 import {
   buildPublicBrowseHref,
   readPublicBrowseState,
@@ -16,6 +16,8 @@ import {
 
 type GalleryMode = "catalog" | "wip" | "robogles";
 type QuickFilter = "all" | "precon-swerve" | "featured" | "commander" | "brawlternative";
+type GalleryDensity = "cozy" | "compact";
+const DENSITY_STORAGE_KEY = "mtgtracker-gallery-density";
 const PAGE_SIZE = 24;
 const QUICK_FILTERS: { id: QuickFilter; label: string }[] = [
   { id: "all", label: "All" },
@@ -303,18 +305,29 @@ function DeckCard({
   detailHref,
   open,
   onToggle,
+  density,
+  isCompared,
+  compareDisabled,
+  onToggleCompare,
 }: {
   entry: DeckGalleryEntry;
   detailHref: string;
   open: boolean;
   onToggle: () => void;
+  density: GalleryDensity;
+  isCompared: boolean;
+  compareDisabled: boolean;
+  onToggleCompare: () => void;
 }) {
   const meta = getDeckGalleryDisplayMeta(entry);
   const isRobert = isRobertEntry(entry);
+  const compact = density === "compact";
   return (
     <article
       id={entry.id}
-      className="scroll-mt-24 border-2 border-border bg-card p-4 shadow-sm sm:p-5"
+      className={`scroll-mt-24 border-2 bg-card shadow-sm transition-colors ${
+        isCompared ? "border-primary ring-2 ring-primary/20" : "border-border"
+      } ${compact ? "p-3" : "p-4 sm:p-5"}`}
     >
       <div className="flex flex-wrap items-start justify-between gap-3">
         <div className="min-w-0">
@@ -339,11 +352,24 @@ function DeckCard({
               </Link>
             )}
           </div>
-          <h3 className="mt-3 break-words text-xl font-bold tracking-tight">
+          <h3 className={`${compact ? "mt-2 text-base" : "mt-3 text-xl"} break-words font-bold tracking-tight`}>
             {entry.title}
           </h3>
         </div>
         <div className="flex flex-wrap items-center gap-2">
+          <button
+            type="button"
+            onClick={onToggleCompare}
+            disabled={compareDisabled}
+            aria-pressed={isCompared}
+            className={`inline-flex min-h-9 items-center gap-1 border-2 px-2.5 text-xs font-bold transition-colors disabled:opacity-40 ${
+              isCompared
+                ? "border-primary bg-primary text-primary-foreground"
+                : "border-border bg-background text-foreground hover:border-primary hover:text-primary"
+            }`}
+          >
+            {isCompared ? "✓ Comparing" : "+ Compare"}
+          </button>
           <Link
             href={detailHref}
             className="inline-flex min-h-10 items-center gap-2 border-2 border-primary bg-primary px-3 text-xs font-bold text-primary-foreground hover:opacity-90"
@@ -372,26 +398,28 @@ function DeckCard({
           <span>Contextual target: {meta.contextualTarget} main copies</span>
         )}
       </div>
-      {meta.formatNote && (
+      {!compact && meta.formatNote && (
         <p className="mt-3 border-l-4 border-amber-500 bg-amber-50 px-3 py-2 text-xs leading-5 text-amber-950 dark:bg-amber-950/20 dark:text-amber-100">
           {meta.formatNote}
         </p>
       )}
-      {entry.sourceSectionsOmitted && (
+      {!compact && entry.sourceSectionsOmitted && (
         <p className="mt-3 border-l-4 border-amber-500 bg-amber-50 px-3 py-2 text-xs leading-5 text-amber-950 dark:bg-amber-950/20 dark:text-amber-100">
           One or more source sections were unavailable in the export and are
           omitted here. This is not the complete Deckbox record.
         </p>
       )}
-      <p className="mt-3 text-xs leading-5 text-muted-foreground">
-        {entry.creditLine}
-      </p>
+      {!compact && (
+        <p className="mt-3 text-xs leading-5 text-muted-foreground">
+          {entry.creditLine}
+        </p>
+      )}
       <button
         type="button"
         onClick={onToggle}
         aria-expanded={open}
         aria-controls={`list-${entry.id}`}
-        className="mt-4 inline-flex min-h-10 items-center gap-2 border-2 border-primary bg-primary px-4 text-sm font-semibold text-primary-foreground transition-opacity hover:opacity-90 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2"
+        className={`${compact ? "mt-3 min-h-9 px-3 text-xs" : "mt-4 min-h-10 px-4 text-sm"} inline-flex items-center gap-2 border-2 border-primary bg-primary font-semibold text-primary-foreground transition-opacity hover:opacity-90 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2`}
       >
         {open
           ? "Hide exact card list"
@@ -421,6 +449,121 @@ function DeckCard({
         </div>
       )}
     </article>
+  );
+}
+
+function getDeckCardNameMap(entry: DeckGalleryEntry): Map<string, string> {
+  const map = new Map<string, string>();
+  for (const card of [...(entry.main ?? []), ...(entry.sideboard ?? [])]) {
+    const name = card.name.trim();
+    const lower = name.toLowerCase();
+    if (name && !map.has(lower)) map.set(lower, name);
+  }
+  return map;
+}
+
+function getMakesItHumCount(entry: DeckGalleryEntry): number {
+  const anyEntry = entry as any;
+  if (Array.isArray(anyEntry.makesItHum)) return anyEntry.makesItHum.length;
+  if (Array.isArray(anyEntry.helm?.cards)) return anyEntry.helm.cards.length;
+  if (Array.isArray(anyEntry.helm?.evidence)) return anyEntry.helm.evidence.length;
+  return anyEntry.helm ? 1 : 0;
+}
+
+function CompareDecksModal({
+  deckA,
+  deckB,
+  onClose,
+}: {
+  deckA: DeckGalleryEntry;
+  deckB: DeckGalleryEntry;
+  onClose: () => void;
+}) {
+  const mapA = getDeckCardNameMap(deckA);
+  const mapB = getDeckCardNameMap(deckB);
+  const sharedCards = Array.from(mapA.entries())
+    .filter(([lower]) => mapB.has(lower))
+    .map(([, name]) => name)
+    .sort((a, b) => a.localeCompare(b));
+  const uniqueACount = Array.from(mapA.keys()).filter(k => !mapB.has(k)).length;
+  const uniqueBCount = Array.from(mapB.keys()).filter(k => !mapA.has(k)).length;
+  const metaA = getDeckGalleryDisplayMeta(deckA);
+  const metaB = getDeckGalleryDisplayMeta(deckB);
+  const colorsA = Array.isArray((deckA as any).colors) && (deckA as any).colors.length ? (deckA as any).colors.join(", ") : "—";
+  const colorsB = Array.isArray((deckB as any).colors) && (deckB as any).colors.length ? (deckB as any).colors.join(", ") : "—";
+  const humA = getMakesItHumCount(deckA);
+  const humB = getMakesItHumCount(deckB);
+
+  return (
+    <div
+      className="fixed inset-0 z-50 flex items-center justify-center bg-black/70 p-4"
+      role="dialog"
+      aria-modal="true"
+      aria-label="Compare Two Decks"
+    >
+      <div className="max-h-[90vh] w-full max-w-4xl overflow-y-auto border-2 border-primary bg-card p-5 shadow-2xl sm:p-6">
+        <div className="flex items-center justify-between gap-3 border-b-2 border-border pb-3">
+          <h2 className="flex items-center gap-2 text-lg font-black uppercase tracking-wider">
+            <Columns2 className="h-5 w-5 text-primary" aria-hidden="true" />
+            Side-by-Side Deck Comparison
+          </h2>
+          <button
+            type="button"
+            onClick={onClose}
+            aria-label="Close comparison modal"
+            className="inline-flex h-8 w-8 items-center justify-center border border-border bg-background hover:border-primary"
+          >
+            <X className="h-4 w-4" />
+          </button>
+        </div>
+
+        <div className="mt-4 grid gap-4 sm:grid-cols-2">
+          {[
+            { deck: deckA, meta: metaA, colors: colorsA, uniqueCount: uniqueACount, humCount: humA },
+            { deck: deckB, meta: metaB, colors: colorsB, uniqueCount: uniqueBCount, humCount: humB },
+          ].map(({ deck, meta, colors, uniqueCount, humCount }) => (
+            <div key={deck.id} className="border-2 border-border bg-background p-4 space-y-2">
+              <h3 className="text-base font-bold">{deck.title}</h3>
+              <dl className="grid grid-cols-2 gap-2 font-mono text-xs">
+                <div>
+                  <dt className="text-muted-foreground">Format</dt>
+                  <dd className="font-bold">{meta.formatLabel}</dd>
+                </div>
+                <div>
+                  <dt className="text-muted-foreground">Colors</dt>
+                  <dd className="font-bold">{colors}</dd>
+                </div>
+                <div>
+                  <dt className="text-muted-foreground">Unique cards</dt>
+                  <dd className="font-bold text-primary">{uniqueCount}</dd>
+                </div>
+                <div>
+                  <dt className="text-muted-foreground">Makes It Hum</dt>
+                  <dd className="font-bold">{humCount}</dd>
+                </div>
+              </dl>
+            </div>
+          ))}
+        </div>
+
+        <div className="mt-5 border-2 border-border bg-background p-4">
+          <h3 className="font-mono text-xs font-black uppercase tracking-wider text-primary">
+            Shared Cards ({sharedCards.length})
+          </h3>
+          {sharedCards.length === 0 ? (
+            <p className="mt-2 text-xs text-muted-foreground">No shared cards between these two decks.</p>
+          ) : (
+            <ul className="mt-3 grid max-h-64 grid-cols-1 gap-1.5 overflow-y-auto sm:grid-cols-2">
+              {sharedCards.map(name => (
+                <li key={name} className="border border-border bg-card px-2.5 py-1 text-xs font-medium">
+                  {name}
+                </li>
+              ))}
+            </ul>
+          )}
+        </div>
+      </div>
+    </div>
   );
 }
 
@@ -484,6 +627,7 @@ function SpotlightCards({ payload }: { payload: DeckGalleryPayload | null }) {
 }
 
 function DeckGalleryPage({ mode }: { mode: GalleryMode }) {
+  const [, navigate] = useLocation();
   const [payload, setPayload] = useState<DeckGalleryPayload | null>(null);
   const [loadError, setLoadError] = useState("");
   const [search, setSearch] = useState(() =>
@@ -501,6 +645,23 @@ function DeckGalleryPage({ mode }: { mode: GalleryMode }) {
   const [expandedIds, setExpandedIds] = useState<Set<string>>(() => new Set());
   const [quickFilter, setQuickFilter] = useState<QuickFilter>("all");
   const [page, setPage] = useState(1);
+  const [density, setDensity] = useState<GalleryDensity>(() => {
+    try {
+      return localStorage.getItem(DENSITY_STORAGE_KEY) === "compact" ? "compact" : "cozy";
+    } catch {
+      return "cozy";
+    }
+  });
+  const [compareIds, setCompareIds] = useState<string[]>([]);
+  const [compareModalOpen, setCompareModalOpen] = useState(false);
+
+  useEffect(() => {
+    try {
+      localStorage.setItem(DENSITY_STORAGE_KEY, density);
+    } catch {
+      // ignore storage errors
+    }
+  }, [density]);
 
   useEffect(() => {
     const title =
@@ -621,6 +782,14 @@ function DeckGalleryPage({ mode }: { mode: GalleryMode }) {
     return visibleEntries.slice(start, start + PAGE_SIZE);
   }, [visibleEntries, currentPage]);
 
+  const compareDecks = useMemo(
+    () =>
+      compareIds
+        .map(id => (payload?.entries ?? []).find(e => e.id === id))
+        .filter((e): e is DeckGalleryEntry => Boolean(e)),
+    [compareIds, payload]
+  );
+
   function toggleExpanded(id: string) {
     setExpandedIds(current => {
       const next = new Set(current);
@@ -628,6 +797,22 @@ function DeckGalleryPage({ mode }: { mode: GalleryMode }) {
       else next.add(id);
       return next;
     });
+  }
+
+  function toggleCompare(id: string) {
+    setCompareIds(current => {
+      if (current.includes(id)) return current.filter(item => item !== id);
+      if (current.length >= 2) return current;
+      return [...current, id];
+    });
+  }
+
+  function handleShufflePick() {
+    const pool = visibleEntries.length > 0 ? visibleEntries : baseEntries;
+    if (!pool.length) return;
+    const pick = pool[Math.floor(Math.random() * pool.length)];
+    const slug = (pick as any).slug || pick.id;
+    navigate(`/deck-gallery/${slug}`);
   }
 
   const listLabel =
@@ -648,25 +833,61 @@ function DeckGalleryPage({ mode }: { mode: GalleryMode }) {
         aria-label={listLabel}
         aria-live="polite"
       >
-        <div className="mb-3 flex flex-wrap gap-2" role="group" aria-label="Quick filters">
-          {QUICK_FILTERS.map(filter => {
-            const active = quickFilter === filter.id;
-            return (
+        <div className="mb-3 flex flex-wrap items-center justify-between gap-2">
+          <div className="flex flex-wrap gap-2" role="group" aria-label="Quick filters">
+            {QUICK_FILTERS.map(filter => {
+              const active = quickFilter === filter.id;
+              return (
+                <button
+                  key={filter.id}
+                  type="button"
+                  onClick={() => setQuickFilter(filter.id)}
+                  aria-pressed={active}
+                  className={`border-2 px-3 py-1.5 text-xs font-bold transition-colors ${
+                    active
+                      ? "border-primary bg-primary text-primary-foreground"
+                      : "border-border bg-background text-foreground hover:border-primary"
+                  }`}
+                >
+                  {filter.label}
+                </button>
+              );
+            })}
+          </div>
+          <div className="flex flex-wrap items-center gap-2">
+            <button
+              type="button"
+              onClick={handleShufflePick}
+              disabled={!baseEntries.length}
+              className="inline-flex min-h-9 items-center gap-2 border-2 border-primary bg-primary/10 px-3 text-xs font-bold text-primary transition-colors hover:bg-primary hover:text-primary-foreground disabled:opacity-40"
+            >
+              <Shuffle className="h-3.5 w-3.5" aria-hidden="true" />
+              Shuffle &amp; Pick Random Deck
+            </button>
+            <div className="inline-flex border-2 border-border bg-background" role="group" aria-label="Gallery density">
               <button
-                key={filter.id}
                 type="button"
-                onClick={() => setQuickFilter(filter.id)}
-                aria-pressed={active}
-                className={`border-2 px-3 py-1.5 text-xs font-bold transition-colors ${
-                  active
-                    ? "border-primary bg-primary text-primary-foreground"
-                    : "border-border bg-background text-foreground hover:border-primary"
+                onClick={() => setDensity("cozy")}
+                aria-pressed={density === "cozy"}
+                className={`inline-flex min-h-9 items-center gap-1.5 px-3 text-xs font-bold transition-colors ${
+                  density === "cozy" ? "bg-primary text-primary-foreground" : "text-foreground hover:text-primary"
                 }`}
               >
-                {filter.label}
+                <LayoutGrid className="h-3.5 w-3.5" aria-hidden="true" />
+                Cozy
               </button>
-            );
-          })}
+              <button
+                type="button"
+                onClick={() => setDensity("compact")}
+                aria-pressed={density === "compact"}
+                className={`inline-flex min-h-9 items-center border-l-2 border-border px-3 text-xs font-bold transition-colors ${
+                  density === "compact" ? "bg-primary text-primary-foreground" : "text-foreground hover:text-primary"
+                }`}
+              >
+                Compact
+              </button>
+            </div>
+          </div>
         </div>
         <div className="mb-4 grid gap-3 border-2 border-border bg-muted/40 p-3 sm:grid-cols-[minmax(0,1fr)_auto] sm:p-4">
           <label className="flex min-h-11 items-center gap-2 border-2 border-border bg-background px-3 focus-within:border-primary">
@@ -728,20 +949,27 @@ function DeckGalleryPage({ mode }: { mode: GalleryMode }) {
         )}
         {payload && visibleEntries.length > 0 && (
           <>
-          <div className="grid gap-4 xl:grid-cols-2">
-            {pagedEntries.map(entry => (
-              <DeckCard
-                key={entry.id}
-                entry={entry}
-                detailHref={buildPublicBrowseHref(
-                  `/deck-gallery/${entry.id}`,
-                  { query: search, filter: statusFilter },
-                  "status"
-                )}
-                open={expandedIds.has(entry.id)}
-                onToggle={() => toggleExpanded(entry.id)}
-              />
-            ))}
+          <div className={density === "compact" ? "grid gap-3 md:grid-cols-2 xl:grid-cols-3" : "grid gap-4 xl:grid-cols-2"}>
+            {pagedEntries.map(entry => {
+              const isCompared = compareIds.includes(entry.id);
+              return (
+                <DeckCard
+                  key={entry.id}
+                  entry={entry}
+                  detailHref={buildPublicBrowseHref(
+                    `/deck-gallery/${entry.id}`,
+                    { query: search, filter: statusFilter },
+                    "status"
+                  )}
+                  open={expandedIds.has(entry.id)}
+                  onToggle={() => toggleExpanded(entry.id)}
+                  density={density}
+                  isCompared={isCompared}
+                  compareDisabled={compareIds.length >= 2 && !isCompared}
+                  onToggleCompare={() => toggleCompare(entry.id)}
+                />
+              );
+            })}
           </div>
             {totalPages > 1 && (
               <div className="mt-6 flex flex-wrap items-center justify-between gap-3 border-t-2 border-border pt-4">
@@ -769,6 +997,57 @@ function DeckGalleryPage({ mode }: { mode: GalleryMode }) {
           </>
         )}
       </section>
+
+      {compareDecks.length >= 1 && (
+        <div
+          className="sticky bottom-4 z-40 mx-auto mt-6 flex max-w-4xl flex-wrap items-center justify-between gap-3 border-2 border-primary bg-card p-3 shadow-lg sm:px-5"
+          role="region"
+          aria-label="Deck comparison bar"
+        >
+          <div className="flex flex-wrap items-center gap-2 text-xs font-bold">
+            <Columns2 className="h-4 w-4 text-primary" aria-hidden="true" />
+            <span>Compare ({compareDecks.length}/2):</span>
+            {compareDecks.map(d => (
+              <span key={d.id} className="inline-flex items-center gap-1 border border-border bg-background px-2 py-1">
+                <span className="max-w-[180px] truncate">{d.title}</span>
+                <button
+                  type="button"
+                  onClick={() => toggleCompare(d.id)}
+                  aria-label={`Remove ${d.title} from compare`}
+                  className="text-muted-foreground hover:text-foreground"
+                >
+                  <X className="h-3 w-3" />
+                </button>
+              </span>
+            ))}
+          </div>
+          <div className="flex items-center gap-2">
+            <button
+              type="button"
+              onClick={() => setCompareIds([])}
+              className="border border-border bg-background px-3 py-1.5 text-xs font-bold text-muted-foreground hover:border-primary hover:text-foreground"
+            >
+              Clear
+            </button>
+            <button
+              type="button"
+              disabled={compareDecks.length < 2}
+              onClick={() => setCompareModalOpen(true)}
+              className="border-2 border-primary bg-primary px-3 py-1.5 text-xs font-bold text-primary-foreground disabled:opacity-40"
+            >
+              Compare Side-by-Side
+            </button>
+          </div>
+        </div>
+      )}
+
+      {compareModalOpen && compareDecks.length === 2 && (
+        <CompareDecksModal
+          deckA={compareDecks[0]}
+          deckB={compareDecks[1]}
+          onClose={() => setCompareModalOpen(false)}
+        />
+      )}
 
       <footer className="mx-auto mt-9 max-w-7xl border-t-2 border-border pt-4 text-xs leading-5 text-muted-foreground">
         Counts and target labels are structural context only. A count-compatible
