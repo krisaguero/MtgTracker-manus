@@ -330,6 +330,14 @@ function DeckCard({
             <span className="border border-border bg-background px-2 py-1">
               {meta.formatLabel}
             </span>
+            {entry.helm?.evidence?.[0]?.url?.startsWith("/blog/") && (
+              <Link
+                href={entry.helm.evidence[0].url}
+                className="border border-primary bg-primary/10 px-2 py-1 text-primary transition-colors hover:bg-primary hover:text-primary-foreground"
+              >
+                READ ARTICLE →
+              </Link>
+            )}
           </div>
           <h3 className="mt-3 break-words text-xl font-bold tracking-tight">
             {entry.title}
