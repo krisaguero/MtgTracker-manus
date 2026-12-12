@@ -135,8 +135,8 @@ export function InternalPageNav({ active: _legacyActive }: { active?: string } =
   const [searchOpen, setSearchOpen] = useState(false);
   const [searchQuery, setSearchQuery] = useState('');
   const searchInputRef = useRef<HTMLInputElement>(null);
-const [uiTheme, setUiTheme] = useState<'v1' | 'v1.2'>(() =>
-typeof window !== 'undefined' && localStorage.getItem('mtgtracker-ui-theme') === 'v1.2' ? 'v1.2' : 'v1'
+const [uiTheme, setUiTheme] = useState<'v1' | 'v1.2' | 'v1.2-dark'>(() =>
+typeof window !== 'undefined' ? (localStorage.getItem('mtgtracker-ui-theme') === 'v1.2-dark' ? 'v1.2-dark' : localStorage.getItem('mtgtracker-ui-theme') === 'v1.2' ? 'v1.2' : 'v1') : 'v1'
 );
 const [shortcutsOpen, setShortcutsOpen] = useState(false);
 const [recentPages, setRecentPages] = useState<{ title: string; href: string }[]>(() => {
@@ -151,13 +151,13 @@ return [];
 
 useEffect(() => {
 if (typeof document === 'undefined') return;
-if (uiTheme === 'v1.2') {
-document.documentElement.dataset.theme = 'v1.2';
+if (uiTheme === 'v1.2' || uiTheme === 'v1.2-dark') {
+document.documentElement.dataset.theme = uiTheme;
 } else {
 delete document.documentElement.dataset.theme;
 }
 try {
-localStorage.setItem('mtgtracker-ui-theme', uiTheme);
+localStorage.setItem('mtgtracker-ui-theme', uiTheme); if (uiTheme !== 'v1') localStorage.setItem('mtgtracker-ach-theme', '1');
 } catch {
 // ignore storage errors
 }
@@ -204,7 +204,7 @@ const isTyping = target && (target.tagName === 'INPUT' || target.tagName === 'TE
 if (!isTyping) {
 if (event.key.toLowerCase() === 't') {
 event.preventDefault();
-setUiTheme((prev) => (prev === 'v1.2' ? 'v1' : 'v1.2'));
+setUiTheme((prev) => (prev === 'v1' ? 'v1.2' : prev === 'v1.2' ? 'v1.2-dark' : 'v1'));
 } else if (event.key === '?') {
 event.preventDefault();
 setShortcutsOpen((prev) => !prev);
@@ -240,7 +240,7 @@ setShortcutsOpen((prev) => !prev);
       : n.sections.forEach((s) => s.links.forEach((l) => add(`nav-${l.href}`, l.label, `${n.label} · ${s.title}`, l.href, 'Page', n.label))));
      dynamicSearchItems.forEach((d) => add(d.id, d.title, d.subtitle, d.href, d.category, d.keywords));
   return items; }, [dynamicSearchItems]); 
-   const  filteredSearchItems = useMemo(() => { const q = searchQuery.trim(); if (!q) return searchItems.slice(0, 12); const ql = q.toLowerCase(); const matches = searchItems.filter((i) => `${i.title} ${i.subtitle} ${i.href} ${i.keywords}`.toLowerCase().includes(ql)); return q.length >= 2 ? [...matches.slice(0, 23), { id: 'card-lookup', title: `Look up Card: ${q}`, subtitle: 'Open MTG Card Profile & Live Pricing', href: `/card/${encodeURIComponent(q)}`, category: 'Card Search', keywords: q }] : matches.slice(0, 24); }, [searchItems, searchQuery]);
+   const  filteredSearchItems = useMemo(() => { const q = searchQuery.trim(); if (!q) return searchItems.slice(0, 12); const ql = q.toLowerCase(); const matches = searchItems.filter((i) => `${i.title} ${i.subtitle} ${i.href} ${i.keywords}`.toLowerCase().includes(ql)); const results = q.length >= 2 ? [...matches.slice(0, 23), { id: 'card-lookup', title: `Look up Card: ${q}`, subtitle: 'Open MTG Card Profile & Live Pricing', href: `/card/${encodeURIComponent(q)}`, category: 'Card Search', keywords: q }] : matches.slice(0, 24); return ql === 'fblthp' ? [{ id: 'easter-fblthp', title: 'Fblthp, the Lost', subtitle: 'Totally Lost in the Blind Eternities — Easter Egg', href: '/card/Fblthp%2C%20the%20Lost', category: 'Easter Egg', keywords: 'fblthp' }, ...results] : results; }, [searchItems, searchQuery]);
   // Pages migrated to the app-level shell still pass their old active prop; suppress those duplicates.
   if (_legacyActive !== undefined) return null;
 
@@ -297,12 +297,12 @@ setShortcutsOpen((prev) => !prev);
         <div className="flex items-center gap-2">
 <button
 type="button"
-onClick={() => setUiTheme((prev) => (prev === 'v1.2' ? 'v1' : 'v1.2'))}
+onClick={() => setUiTheme((prev) => (prev === 'v1' ? 'v1.2' : prev === 'v1.2' ? 'v1.2-dark' : 'v1'))}
 aria-label="Toggle UI theme"
-title="Toggle v1 / v1.2 Ink & Grit (T)"
+title="Cycle Theme v1 / v1.2 GRIT / v1.2 DARK (T)"
 className="inline-flex h-8 items-center gap-1.5 border border-border bg-card px-2.5 font-mono text-[10px] font-bold uppercase tracking-wider text-foreground transition-colors hover:border-primary/40 hover:bg-muted/40"
 >
-{uiTheme === 'v1.2' ? 'v1.2 GRIT' : 'v1'}
+{uiTheme === 'v1.2-dark' ? 'v1.2 DARK' : uiTheme === 'v1.2' ? 'v1.2 GRIT' : 'v1'}
 </button>
 <button
 type="button"
@@ -475,11 +475,11 @@ ESC
 </div>
 <div className="flex flex-col gap-2 font-mono text-xs">
 <div className="flex items-center justify-between">
-<span className="text-muted-foreground">Search</span>
+<span className="text-muted-foreground">Global Search</span>
 <kbd className="border border-border bg-muted px-1.5 py-0.5 text-[10px] font-bold text-foreground">⌘K</kbd>
 </div>
 <div className="flex items-center justify-between">
-<span className="text-muted-foreground">Theme Toggle</span>
+<span className="text-muted-foreground">Cycle Theme v1 / v1.2 / Dark</span>
 <kbd className="border border-border bg-muted px-1.5 py-0.5 text-[10px] font-bold text-foreground">T</kbd>
 </div>
 <div className="flex items-center justify-between">
