@@ -67,9 +67,14 @@ export function PreconSwerveSeriesNav({ currentPart }: PreconSwerveSeriesNavProp
           <p className="text-xs font-semibold uppercase tracking-wider text-muted-foreground">
             Series Navigation
           </p>
-          <h3 className="text-base font-bold text-foreground">
-            Commander Precon Swerve
-          </h3>
+          <div className="flex flex-wrap items-center gap-2">
+            <h3 className="text-base font-bold text-foreground">
+              Commander Precon Swerve
+            </h3>
+            <span className="inline-flex items-center rounded-full border border-amber-500/30 bg-amber-500/10 px-2.5 py-0.5 text-[11px] font-medium text-amber-600 dark:text-amber-400">
+              Up Next · Issue #06: Latverian Revival (Doctor Doom)
+            </span>
+          </div>
         </div>
         {(prevPart || nextPart) && (
           <div className="flex items-center gap-2 text-xs font-medium">
