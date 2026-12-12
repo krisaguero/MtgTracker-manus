@@ -10,7 +10,15 @@ type SiteItem =
   | ({ type: 'link' } & SiteLink)
   | { type: 'group'; id: string; label: string; sections: SiteSection[] };
 
-const navigation: SiteItem[] = [
+const  navigation: SiteItem[] = [
+  { type: 'link', href: '/', label: 'Home' },
+  { type: 'link', href: '/deck-gallery', label: 'Deck Archive' },
+  { type: 'link', href: '/battle-box', label: 'Battle Box' },
+  { type: 'link', href: '/blog', label: 'Deep Thoughts' },
+  { type: 'link', href: '/shelf', label: 'My Shelf' },
+];
+
+const tucked_navigation: SiteItem[] = [
   {
     type: 'group',
     id: 'markets',
@@ -240,7 +248,7 @@ setShortcutsOpen((prev) => !prev);
       : n.sections.forEach((s) => s.links.forEach((l) => add(`nav-${l.href}`, l.label, `${n.label} · ${s.title}`, l.href, 'Page', n.label))));
      dynamicSearchItems.forEach((d) => add(d.id, d.title, d.subtitle, d.href, d.category, d.keywords));
   return items; }, [dynamicSearchItems]); 
-   const  filteredSearchItems = useMemo(() => { const q = searchQuery.trim(); if (!q) return searchItems.slice(0, 12); const ql = q.toLowerCase(); const matches = searchItems.filter((i) => `${i.title} ${i.subtitle} ${i.href} ${i.keywords}`.toLowerCase().includes(ql)); const results = q.length >= 2 ? [...matches.slice(0, 23), { id: 'card-lookup', title: `Look up Card: ${q}`, subtitle: 'Open MTG Card Profile & Live Pricing', href: `/card/${encodeURIComponent(q)}`, category: 'Card Search', keywords: q }] : matches.slice(0, 24); return ql === 'fblthp' ? [{ id: 'easter-fblthp', title: 'Fblthp, the Lost', subtitle: 'Totally Lost in the Blind Eternities — Easter Egg', href: '/card/Fblthp%2C%20the%20Lost', category: 'Easter Egg', keywords: 'fblthp' }, ...results] : results; }, [searchItems, searchQuery]);
+  tucked_navigation.forEach((n) => n.type === 'link' ? add(`nav-${n.href}`, n.label, 'Page', n.href, 'Page') : n.sections.forEach((s) => s.links.forEach((l) => add(`nav-${l.href}`, l.label, `${n.label} · ${s.title}`, l.href, 'Page', n.label)))); add('nav-/roadmap', 'Roadmap', 'Secondary', '/roadmap', 'Page');  const  filteredSearchItems = useMemo(() => { const q = searchQuery.trim(); if (!q) return searchItems.slice(0, 12); const ql = q.toLowerCase(); const matches = searchItems.filter((i) => `${i.title} ${i.subtitle} ${i.href} ${i.keywords}`.toLowerCase().includes(ql)); const results = q.length >= 2 ? [...matches.slice(0, 23), { id: 'card-lookup', title: `Look up Card: ${q}`, subtitle: 'Open MTG Card Profile & Live Pricing', href: `/card/${encodeURIComponent(q)}`, category: 'Card Search', keywords: q }] : matches.slice(0, 24); return ql === 'fblthp' ? [{ id: 'easter-fblthp', title: 'Fblthp, the Lost', subtitle: 'Totally Lost in the Blind Eternities — Easter Egg', href: '/card/Fblthp%2C%20the%20Lost', category: 'Easter Egg', keywords: 'fblthp' }, ...results] : results; }, [searchItems, searchQuery]);
   // Pages migrated to the app-level shell still pass their old active prop; suppress those duplicates.
   if (_legacyActive !== undefined) return null;
 
@@ -314,6 +322,7 @@ className="inline-flex h-8 w-8 items-center justify-center border border-border 
 >
 ?
 </button>
+          <Link href="/roadmap" onClick={closeMenus} aria-current={routeIsActive(location, '/roadmap') ? 'page' : undefined} className="hidden h-8 items-center border border-border bg-card px-2.5 font-mono text-[10px] font-bold uppercase tracking-wider text-muted-foreground transition-colors hover:border-primary/40 hover:text-foreground sm:inline-flex">Roadmap</Link>
           <button type="button" onClick={() => setSearchOpen(true)} aria-label="Open search" className="inline-flex h-9 items-center gap-2 border border-border bg-card px-2.5 font-mono text-[10px] font-black uppercase tracking-wider text-muted-foreground transition-colors hover:border-primary/40 hover:text-foreground"><Search className="h-3.5 w-3.5" /><span>Search</span><kbd className="hidden border border-border bg-background px-1.5 py-0.5 text-[9px] text-muted-foreground lg:inline-block">⌘K</kbd></button>
         <button type="button" onClick={() => setOpenMobileMenu((v) => !v)} aria-expanded={openMobileMenu} aria-controls="mobile-site-nav" aria-label={openMobileMenu ? 'Close navigation menu' : 'Open navigation menu'} className="inline-flex h-11 items-center gap-1.5 border border-border bg-background px-3 font-mono text-[10px] font-black uppercase tracking-wider text-foreground hover:border-primary lg:hidden">
           {openMobileMenu ? <X className="h-4 w-4" /> : <Menu className="h-4 w-4" />}
@@ -357,6 +366,9 @@ className="inline-flex h-8 w-8 items-center justify-center border border-border 
                 </div>
               );
             })}
+            <div className="mt-1 flex items-center justify-between border-t border-border pt-2">
+              <Link href="/roadmap" onClick={closeMenus} aria-current={routeIsActive(location, '/roadmap') ? 'page' : undefined} className="font-mono text-[10px] font-bold uppercase tracking-wider text-muted-foreground hover:text-primary">Roadmap →</Link>
+            </div>
           </div>
         </div>
       )}
