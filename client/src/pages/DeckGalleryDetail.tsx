@@ -1,5 +1,5 @@
-import React, { useEffect, useState } from "react";
-import { ArrowLeft, ArrowRight } from "lucide-react";
+import React, { useEffect, useMemo, useState } from "react";
+import { ArrowLeft, ArrowRight, Wrench } from "lucide-react";
 import { Link } from "wouter";
 import { CommanderHelmPanel } from "@/components/CommanderHelmPanel";
 import { MakesItHumSection } from "@/components/MakesItHumSection";
@@ -37,8 +37,8 @@ export function DeckGalleryDetailView({
   tunedChildren?: DeckGalleryTunedChild[];
 }) {
   const meta = getDeckGalleryDisplayMeta(entry);
-const roleReading = getDeckGalleryRoleReading(entry.id);
-const makesItHum = resolveMakesItHum({ deckId: entry.id, roleReading, cards: entry.main });
+  const roleReading = getDeckGalleryRoleReading(entry.id);
+  const makesItHum = resolveMakesItHum({ deckId: entry.id, roleReading, cards: entry.main });
   const isRobert = entry.group === "robert_title_credit";
   const backHref = galleryIndexHref(entry);
   const browseState = readPublicBrowseState(
@@ -51,6 +51,62 @@ const makesItHum = resolveMakesItHum({ deckId: entry.id, roleReading, cards: ent
     browseState,
     "status"
   );
+
+  const entryAny = entry as any;
+  const [galleryEntries, setGalleryEntries] = useState<DeckGalleryEntry[]>([]);
+
+  useEffect(() => {
+    let active = true;
+    loadDeckGallery()
+      .then((res) => {
+        if (active) {
+          setGalleryEntries(Array.isArray(res) ? res : (res?.entries ?? []));
+        }
+      })
+      .catch(() => {
+        if (active) setGalleryEntries([]);
+      });
+    return () => {
+      active = false;
+    };
+  }, [entry.id]);
+
+  const similarDecks = useMemo(() => {
+    const baseColors = new Set<string>(
+      Array.isArray(entryAny.colors) ? entryAny.colors.map((c: string) => String(c).toUpperCase()) : []
+    );
+    const baseTags = new Set<string>(
+      Array.isArray(entryAny.tags) ? entryAny.tags.map((t: string) => String(t).toLowerCase()) : []
+    );
+    const baseFormat = String(entryAny.format || entry.savedFormat || meta.formatLabel || "").trim().toLowerCase();
+
+    return galleryEntries
+      .filter((candidate) => candidate.id !== entry.id)
+      .map((candidate) => {
+        const candAny = candidate as any;
+        const candMeta = getDeckGalleryDisplayMeta(candidate);
+        let score = 0;
+
+        if (baseColors.size > 0 && Array.isArray(candAny.colors)) {
+          for (const c of candAny.colors) {
+            if (baseColors.has(String(c).toUpperCase())) score += 3;
+          }
+        }
+        if (baseTags.size > 0 && Array.isArray(candAny.tags)) {
+          for (const t of candAny.tags) {
+            if (baseTags.has(String(t).toLowerCase())) score += 2;
+          }
+        }
+        const candFormat = String(candAny.format || candidate.savedFormat || candMeta.formatLabel || "").trim().toLowerCase();
+        if (baseFormat && candFormat && baseFormat === candFormat) {
+          score += 2;
+        }
+        return { candidate, candMeta, score };
+      })
+      .filter((item) => item.score > 0)
+      .sort((a, b) => b.score - a.score || a.candidate.title.localeCompare(b.candidate.title))
+      .slice(0, 3);
+  }, [galleryEntries, entry.id, entry.savedFormat, entryAny.colors, entryAny.tags, entryAny.format, meta.formatLabel]);
 
   return (
     <main className="container min-h-[75vh] py-8 sm:py-12">
@@ -111,16 +167,23 @@ const makesItHum = resolveMakesItHum({ deckId: entry.id, roleReading, cards: ent
               the source is complete. Card names, quantities, order, and
               main/sideboard separation stay as saved.
             </p>
-            {entry.helm?.evidence?.[0]?.url?.startsWith("/blog/") && (
-              <div className="mt-4">
+            <div className="mt-4 flex flex-wrap gap-3">
+              {entry.helm?.evidence?.[0]?.url?.startsWith("/blog/") && (
                 <Link
                   href={entry.helm.evidence[0].url}
                   className="inline-flex min-h-10 items-center gap-2 border-2 border-primary bg-primary px-4 py-2 text-xs font-bold text-primary-foreground hover:opacity-90"
                 >
                   Read Companion Article →
                 </Link>
-              </div>
-            )}
+              )}
+              <Link
+                href="/deck-workshop"
+                className="inline-flex min-h-10 items-center gap-2 border-2 border-border bg-background px-4 py-2 text-xs font-bold text-foreground transition-colors hover:border-primary hover:text-primary"
+              >
+                <Wrench className="h-3.5 w-3.5" aria-hidden="true" />
+                Open in Workshop
+              </Link>
+            </div>
             <div className="mt-6 grid gap-3 sm:grid-cols-2 xl:grid-cols-4">
               <Stat
                 label="Main deck"
@@ -231,7 +294,17 @@ Read Full Article
 </div>
 </section>
 )}
-             <div className="mt-6 mb-6"><DeckPlaytestWidgets deckTitle={entry.title} cards={entry.main} makesItHumCount={makesItHum.length} /></div>
+             <div className="mt-6 mb-6">
+               <DeckPlaytestWidgets
+                 deckTitle={entry.title}
+                 cards={entry.main}
+                 makesItHumCount={makesItHum.length}
+                 {...(entryAny.slug ? { deckSlug: entryAny.slug } : {})}
+                 {...(entryAny.commander ? { commander: entryAny.commander } : {})}
+                 {...(entryAny.colors ? { colors: entryAny.colors } : {})}
+                 {...(entryAny.format ? { format: entryAny.format } : {})}
+               />
+             </div>
              <div className="mb-6"><MakesItHumSection picks={makesItHum} /></div> 
         <DeckGalleryRoleReading entry={entry} makesItHumPicks={makesItHum} />
 
@@ -263,6 +336,45 @@ Read Full Article
                 </li>
               ))}
             </ul>
+          </section>
+        )}
+
+        {similarDecks.length > 0 && (
+          <section
+            aria-label="Similar Decks"
+            className="mt-8 border-2 border-border bg-card p-5 sm:p-7"
+          >
+            <div className="flex flex-wrap items-center justify-between gap-2 border-b border-border pb-3">
+              <h2 className="text-xl font-black tracking-tight">Similar Decks</h2>
+              <span className="font-mono text-[10px] font-bold uppercase tracking-wider text-muted-foreground">
+                Matched by shared colors, format, or tags
+              </span>
+            </div>
+            <div className="mt-4 grid gap-3 sm:grid-cols-3">
+              {similarDecks.map(({ candidate, candMeta }) => {
+                const slug = (candidate as any).slug || candidate.id;
+                return (
+                  <Link
+                    key={candidate.id}
+                    href={`/deck-gallery/${slug}`}
+                    className="flex flex-col justify-between border-2 border-border bg-background p-4 transition-colors hover:border-primary"
+                  >
+                    <div>
+                      <span className="font-mono text-[10px] font-bold uppercase text-primary">
+                        {candMeta.formatLabel}
+                      </span>
+                      <h3 className="mt-1.5 text-sm font-bold leading-snug">
+                        {candidate.title}
+                      </h3>
+                    </div>
+                    <div className="mt-3 flex items-center justify-between border-t border-border pt-2 font-mono text-[11px] text-muted-foreground">
+                      <span>{candidate.mainCopies} main</span>
+                      <span className="font-bold text-primary">View deck →</span>
+                    </div>
+                  </Link>
+                );
+              })}
+            </div>
           </section>
         )}
 
@@ -303,6 +415,13 @@ Read Full Article
           >
             Browse all decks{" "}
             <ArrowRight className="h-4 w-4" aria-hidden="true" />
+          </Link>
+          <Link
+            href="/deck-workshop"
+            className="inline-flex min-h-11 items-center gap-2 border-2 border-primary bg-primary/10 px-4 py-2 text-xs font-bold text-primary hover:bg-primary hover:text-primary-foreground"
+          >
+            <Wrench className="h-4 w-4" aria-hidden="true" />
+            Open in Workshop
           </Link>
         </nav>
       </div>
