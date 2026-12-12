@@ -1,6 +1,6 @@
 import React, { useMemo, useState, useEffect } from 'react';
 import { Link, useParams, useLocation } from 'wouter';
-import { ArrowLeft, ExternalLink, ShieldCheck, ShoppingBag, Sparkles, TrendingUp, Users, Layers, Zap, Plus, Check } from 'lucide-react';
+import { ArrowLeft, ExternalLink, ShieldCheck, ShoppingBag, Sparkles, TrendingUp, Users, Layers, Zap, Plus, Check, Star, Palette } from 'lucide-react';
 import { loadOwnedPrecons } from '@/lib/preconInventory';
 import { loadOwnedCollection, saveOwnedCollection, type OwnedCard } from '@/lib/manaboxParser';
 import { moversForCard, suppliedSignalsForCard } from '@/lib/marketMoverLinks';
@@ -13,6 +13,33 @@ import { loadDeckGallery, type DeckGalleryEntry } from '@/lib/deckGallery';
 
 type JournalCardArticle = { slug: string; title: string; category: string; dateLabel: string; summary: string; body: string };
 const journalCardArticles = journalArticles as JournalCardArticle[];
+
+const WATCHLIST_STORAGE_KEY = 'mtgtracker-watchlist';
+const BASIC_LAND_NAMES = new Set(['plains', 'island', 'swamp', 'mountain', 'forest', 'wastes']);
+
+type WatchlistEntry = {
+  targetUsd?: number;
+  addedAt: string;
+};
+
+function loadWatchlist(): Record<string, WatchlistEntry> {
+  try {
+    const raw = localStorage.getItem(WATCHLIST_STORAGE_KEY);
+    if (!raw) return {};
+    const parsed = JSON.parse(raw);
+    return parsed && typeof parsed === 'object' && !Array.isArray(parsed) ? parsed : {};
+  } catch {
+    return {};
+  }
+}
+
+function saveWatchlist(entries: Record<string, WatchlistEntry>) {
+  try {
+    localStorage.setItem(WATCHLIST_STORAGE_KEY, JSON.stringify(entries));
+  } catch {
+    // ignore storage errors
+  }
+}
 
 function articleMentionsCard(article: JournalCardArticle, cardName: string) {
   const normalized = cardName.trim().toLocaleLowerCase();
@@ -37,6 +64,9 @@ interface PrintingVersion {
   rarity: string;
   imageUrl: string;
   priceUsd: number | null;
+  priceNonfoilUsd?: number | null;
+  priceFoilUsd?: number | null;
+  artist?: string;
   releasedAt: string;
 }
 
@@ -63,6 +93,9 @@ export default function CardDetail() {
     oracleText: string;
     imageUrl: string;
     price: number | null;
+    priceNonfoilUsd?: number | null;
+    priceFoilUsd?: number | null;
+    artist?: string;
     moverCategory?: string;
     percentageChange?: number;
     isBrandNewCard?: boolean;
@@ -77,6 +110,9 @@ export default function CardDetail() {
     oracleText: 'Lightning Bolt deals 3 damage to any target.',
     imageUrl: '',
     price: null,
+    priceNonfoilUsd: null,
+    priceFoilUsd: null,
+    artist: '',
     moverCategory: 'High Value Spikes',
     percentageChange: 18.5,
     isBrandNewCard: true,
@@ -87,6 +123,24 @@ export default function CardDetail() {
   const [selectedPrinting, setSelectedPrinting] = useState<PrintingVersion | null>(null);
   const [loadingPrintings, setLoadingPrintings] = useState(true);
   const [addedSuccess, setAddedSuccess] = useState(false);
+
+  const [watchlist, setWatchlist] = useState<Record<string, WatchlistEntry>>(() => loadWatchlist());
+  const existingWatchKey = useMemo(
+    () => Object.keys(watchlist).find((k) => k.toLowerCase() === cardNameParam.toLowerCase()),
+    [watchlist, cardNameParam]
+  );
+  const currentWatchEntry = existingWatchKey ? watchlist[existingWatchKey] : undefined;
+  const isWatchlisted = Boolean(currentWatchEntry);
+  const [targetPriceInput, setTargetPriceInput] = useState<string>(() =>
+    currentWatchEntry?.targetUsd !== undefined ? String(currentWatchEntry.targetUsd) : ''
+  );
+
+  useEffect(() => {
+    const fresh = loadWatchlist();
+    setWatchlist(fresh);
+    const key = Object.keys(fresh).find((k) => k.toLowerCase() === cardNameParam.toLowerCase());
+    setTargetPriceInput(key && fresh[key]?.targetUsd !== undefined ? String(fresh[key].targetUsd) : '');
+  }, [cardNameParam]);
 
   // Fetch alternate printings from Scryfall search API and analyze mechanics
   useEffect(() => {
@@ -108,6 +162,9 @@ export default function CardDetail() {
             rarity: card.rarity || 'common',
             imageUrl: scryfallFullResolutionImage(card),
             priceUsd: card.prices?.usd ? Number(card.prices.usd) : (card.prices?.usd_foil ? Number(card.prices.usd_foil) : null),
+            priceNonfoilUsd: card.prices?.usd ? Number(card.prices.usd) : null,
+            priceFoilUsd: card.prices?.usd_foil ? Number(card.prices.usd_foil) : null,
+            artist: card.artist || '',
             releasedAt: card.released_at || '2024-01-01',
           }));
 
@@ -148,6 +205,9 @@ export default function CardDetail() {
               oracleText: oracle,
               imageUrl: directPrimaryImage || prev.imageUrl,
               price: preferredPrinting.priceUsd ?? prev.price,
+              priceNonfoilUsd: preferredPrinting.priceNonfoilUsd ?? null,
+              priceFoilUsd: preferredPrinting.priceFoilUsd ?? null,
+              artist: primaryCard.artist || preferredPrinting.artist || '',
               isBrandNewCard: isBrandNew,
               mechanicDescription: mechanicDesc,
             }));
@@ -216,6 +276,68 @@ export default function CardDetail() {
       : activePrice === null
         ? 'No price available for this printing'
         : 'Scryfall USD for current printing';
+
+  const activeNonfoilPrice = selectedPrinting ? selectedPrinting.priceNonfoilUsd ?? null : cardData.priceNonfoilUsd ?? null;
+  const activeFoilPrice = selectedPrinting ? selectedPrinting.priceFoilUsd ?? null : cardData.priceFoilUsd ?? null;
+  const foilSpread = useMemo(() => {
+    if (activeNonfoilPrice === null || activeFoilPrice === null || !Number.isFinite(activeNonfoilPrice) || !Number.isFinite(activeFoilPrice)) {
+      return null;
+    }
+    const diff = activeFoilPrice - activeNonfoilPrice;
+    const pct = activeNonfoilPrice > 0 ? Math.round((diff / activeNonfoilPrice) * 100) : null;
+    return { diff, pct };
+  }, [activeNonfoilPrice, activeFoilPrice]);
+
+  const activeArtist = selectedPrinting?.artist || cardData.artist || '';
+
+  const handleToggleWatchlist = () => {
+    const current = loadWatchlist();
+    const matchKey = Object.keys(current).find((k) => k.toLowerCase() === cardNameParam.toLowerCase());
+    if (matchKey) {
+      const next = { ...current };
+      delete next[matchKey];
+      saveWatchlist(next);
+      setWatchlist(next);
+    } else {
+      const parsed = Number(targetPriceInput);
+      const entry: WatchlistEntry = {
+        ...(targetPriceInput.trim() !== '' && Number.isFinite(parsed) && parsed > 0 ? { targetUsd: parsed } : {}),
+        addedAt: new Date().toISOString(),
+      };
+      const next = { ...current, [cardNameParam]: entry };
+      saveWatchlist(next);
+      setWatchlist(next);
+      try {
+        localStorage.setItem('mtgtracker-ach-watchlist', '1');
+      } catch {
+        // ignore storage errors
+      }
+    }
+  };
+
+  const handleTargetPriceChange = (val: string) => {
+    setTargetPriceInput(val);
+    if (isWatchlisted) {
+      const current = loadWatchlist();
+      const matchKey = Object.keys(current).find((k) => k.toLowerCase() === cardNameParam.toLowerCase()) || cardNameParam;
+      const parsed = Number(val);
+      const prevEntry = current[matchKey] || { addedAt: new Date().toISOString() };
+      const updatedEntry: WatchlistEntry = {
+        addedAt: prevEntry.addedAt,
+        ...(val.trim() !== '' && Number.isFinite(parsed) && parsed > 0 ? { targetUsd: parsed } : {}),
+      };
+      const next = { ...current, [matchKey]: updatedEntry };
+      saveWatchlist(next);
+      setWatchlist(next);
+    }
+  };
+
+  const isTargetMet =
+    isWatchlisted &&
+    currentWatchEntry?.targetUsd !== undefined &&
+    activePrice !== null &&
+    activePrice <= currentWatchEntry.targetUsd;
+
   const marketMovers = useMemo(() => moversForCard(cardNameParam, activeSetCode), [cardNameParam, activeSetCode]);
   const suppliedMarketSignals = useMemo(() => suppliedSignalsForCard(cardNameParam), [cardNameParam]);
   const relatedArticles = useMemo(() => journalCardArticles
@@ -261,6 +383,31 @@ export default function CardDetail() {
   const [deckGalleryEntries, setDeckGalleryEntries] = useState<DeckGalleryEntry[]>([]);
   useEffect(() => { let cancelled = false; loadDeckGallery().then((res) => { if (!cancelled) setDeckGalleryEntries(Array.isArray(res) ? res : (res?.entries ?? [])); }).catch(() => { if (!cancelled) setDeckGalleryEntries([]); }); return () => { cancelled = true; }; }, []);
   const appearsInDecks = useMemo(() => { const needle = decodedCardName.trim().toLowerCase(); if (!needle) return []; return (Array.isArray(deckGalleryEntries) ? deckGalleryEntries : []).filter((entry) => [...(entry.main ?? []), ...(entry.sideboard ?? [])].some((card) => card.name.trim().toLowerCase() === needle)).slice(0, 12); }, [deckGalleryEntries, decodedCardName]);
+  const synergyNeighbors = useMemo(() => {
+    const needle = decodedCardName.trim().toLowerCase();
+    if (!needle) return [];
+    const counts = new Map<string, { name: string; count: number }>();
+    for (const entry of Array.isArray(deckGalleryEntries) ? deckGalleryEntries : []) {
+      const deckCards = [...(entry.main ?? []), ...(entry.sideboard ?? [])];
+      if (!deckCards.some((card) => card.name.trim().toLowerCase() === needle)) continue;
+      const seenInDeck = new Set<string>();
+      for (const card of deckCards) {
+        const rawName = card.name.trim();
+        const lower = rawName.toLowerCase();
+        if (!rawName || lower === needle || BASIC_LAND_NAMES.has(lower) || seenInDeck.has(lower)) continue;
+        seenInDeck.add(lower);
+        const existing = counts.get(lower);
+        if (existing) {
+          existing.count += 1;
+        } else {
+          counts.set(lower, { name: rawName, count: 1 });
+        }
+      }
+    }
+    return Array.from(counts.values())
+      .sort((a, b) => b.count - a.count || a.name.localeCompare(b.name))
+      .slice(0, 6);
+  }, [deckGalleryEntries, decodedCardName]);
   const appearsInArticles = useMemo(() => { const needle = decodedCardName.trim().toLowerCase(); if (!needle) return []; return (journalArticles as Array<{ slug: string; title: string; category?: string; dateLabel?: string; body?: string; decklists?: unknown }>).filter((article) => { const bodyText = (article.body ?? '').toLowerCase(); const decklistsText = article.decklists ? JSON.stringify(article.decklists).toLowerCase() : ''; return bodyText.includes(needle) || decklistsText.includes(needle); }).slice(0, 8); }, [decodedCardName]);
   
   const activeImage = selectedPrinting?.imageUrl || cardData.imageUrl;
@@ -337,7 +484,7 @@ export default function CardDetail() {
           <div className="lg:col-span-2 space-y-6">
             <div className={`border-2 p-6 sm:p-8 space-y-4 bg-card ${cardData.isBrandNewCard ? 'border-amber-500/60' : 'border-border'}`}>
               <div className="flex flex-wrap items-center justify-between gap-3">
-                <div className="flex items-center gap-2">
+                <div className="flex flex-wrap items-center gap-2">
                   <span className="border border-primary/30 bg-primary/10 px-2.5 py-1 font-mono text-xs font-bold uppercase text-primary">
                     {activeRarity} · {activeSetName} ({activeSetCode.toUpperCase()})
                   </span>
@@ -352,12 +499,69 @@ export default function CardDetail() {
                     </span>
                   )}
                 </div>
-                <span className="font-mono text-xl font-black text-primary">{activePrice === null ? 'Price unavailable' : `$${activePrice.toFixed(2)} USD`}</span>
+                <div className="flex flex-col items-end gap-1">
+                  <span className="font-mono text-xl font-black text-primary">{activePrice === null ? 'Price unavailable' : `$${activePrice.toFixed(2)} USD`}</span>
+                  {foilSpread && (
+                    <span className="border border-amber-500/60 bg-amber-500/10 px-2 py-0.5 font-mono text-[10px] font-bold text-amber-500">
+                      {foilSpread.diff >= 0 ? '+' : '-'}${Math.abs(foilSpread.diff).toFixed(2)}
+                      {foilSpread.pct !== null ? ` / ${foilSpread.pct >= 0 ? '+' : ''}${foilSpread.pct}% foil premium` : ' foil spread'}
+                    </span>
+                  )}
+                </div>
               </div>
               <p className="mt-1 text-right font-mono text-[9px] uppercase text-muted-foreground">{activePriceSource}</p>
 
-              <h1 className="text-3xl font-extrabold tracking-tight">{cardNameParam}</h1>
-              <p className="font-mono text-xs text-muted-foreground">{cardData.typeLine} — {cardData.manaCost}</p>
+              <div className="flex flex-wrap items-center justify-between gap-3">
+                <div>
+                  <h1 className="text-3xl font-extrabold tracking-tight">{cardNameParam}</h1>
+                  <p className="font-mono text-xs text-muted-foreground">{cardData.typeLine} — {cardData.manaCost}</p>
+                </div>
+                {activeArtist && (
+                  <a
+                    href={`https://scryfall.com/search?q=${encodeURIComponent(`a:"${activeArtist}"`)}`}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-flex items-center gap-1.5 border border-border bg-muted px-2.5 py-1 font-mono text-[11px] font-bold text-foreground hover:border-primary hover:text-primary transition-colors"
+                  >
+                    <Palette className="h-3.5 w-3.5 text-primary" />
+                    <span>Artist Spotlight: {activeArtist}</span>
+                    <ExternalLink className="h-3 w-3 opacity-70" />
+                  </a>
+                )}
+              </div>
+
+              {/* Price Drop Watchlist Star */}
+              <div className="flex flex-wrap items-center gap-2 border border-border bg-background p-3">
+                <button
+                  type="button"
+                  onClick={handleToggleWatchlist}
+                  className={`inline-flex items-center gap-1.5 border-2 px-3 py-1.5 font-mono text-xs font-bold uppercase tracking-wider transition-colors ${
+                    isWatchlisted
+                      ? 'border-amber-500 bg-amber-500/15 text-amber-500'
+                      : 'border-border bg-muted text-foreground hover:border-primary'
+                  }`}
+                >
+                  <Star className={`h-3.5 w-3.5 ${isWatchlisted ? 'fill-amber-500 text-amber-500' : ''}`} />
+                  {isWatchlisted ? 'Watchlisted' : 'Watchlist Star'}
+                </button>
+                <label className="inline-flex items-center gap-1.5 font-mono text-xs text-muted-foreground">
+                  <span>Target $</span>
+                  <input
+                    type="number"
+                    min="0"
+                    step="0.01"
+                    placeholder="Optional USD"
+                    value={targetPriceInput}
+                    onChange={(e) => handleTargetPriceChange(e.target.value)}
+                    className="w-28 border border-border bg-card px-2 py-1 font-mono text-xs text-foreground focus:border-primary focus:outline-none"
+                  />
+                </label>
+                {isTargetMet && (
+                  <span className="border border-emerald-500 bg-emerald-500 text-black px-2 py-0.5 font-mono text-[10px] font-black uppercase tracking-wider">
+                    Target Met!
+                  </span>
+                )}
+              </div>
 
               {/* Mechanic & Rule Breakdown Profile */}
               <div className={`border-2 p-4 mt-2 ${cardData.isBrandNewCard ? 'border-amber-500/40 bg-amber-950/10' : 'border-border bg-background'}`}>
@@ -470,6 +674,31 @@ export default function CardDetail() {
               <p className="border-t border-border pt-3 text-[11px] leading-5 text-muted-foreground">Deck inclusion is calculated from the public Commander archive and is separate from private inventory ownership.</p>
             </div>
 <section aria-label="Appears In Cross-Site Radar" className="bg-card border-2 border-border p-4 sm:p-5 space-y-4"><div className="flex items-center justify-between gap-2 border-b border-border pb-2"><h2 className="text-lg font-bold tracking-tight">Appears In</h2><span className="font-mono text-[10px] uppercase tracking-wider text-muted-foreground">Cross-Site Radar</span></div>{appearsInDecks.length === 0 && appearsInArticles.length === 0 ? (<p className="text-sm text-muted-foreground">No Deck Gallery lists or Journal articles currently feature {decodedCardName}.</p>) : (<div className="space-y-4">{appearsInDecks.length > 0 && (<div className="space-y-2"><p className="font-mono text-[11px] font-bold uppercase tracking-wider text-muted-foreground">Deck Gallery ({appearsInDecks.length})</p><div className="flex flex-wrap gap-2">{appearsInDecks.map((d) => (<Link key={d.id} href={`/deck-gallery/${d.id}`} className="inline-flex items-center gap-1.5 border-2 border-border bg-background px-2.5 py-1 text-xs font-bold hover:border-primary hover:text-primary transition-colors">{d.title}</Link>))}</div></div>)}{appearsInArticles.length > 0 && (<div className="space-y-2"><p className="font-mono text-[11px] font-bold uppercase tracking-wider text-muted-foreground">Blog &amp; Journal ({appearsInArticles.length})</p><div className="flex flex-wrap gap-2">{appearsInArticles.map((a) => (<Link key={a.slug} href={`/blog/${a.slug}`} className="inline-flex items-center gap-1.5 border-2 border-border bg-background px-2.5 py-1 text-xs font-bold hover:border-primary hover:text-primary transition-colors">{a.title}</Link>))}</div></div>)}</div>)}</section>
+
+            <section aria-label="Card Synergy Neighbors" className="bg-card border-2 border-border p-4 sm:p-5 space-y-3">
+              <div className="flex items-center justify-between gap-2 border-b border-border pb-2">
+                <h2 className="text-lg font-bold tracking-tight">Card Synergy &ldquo;Neighbors&rdquo;</h2>
+                <span className="font-mono text-[10px] uppercase tracking-wider text-muted-foreground">Often paired with in this archive</span>
+              </div>
+              {synergyNeighbors.length === 0 ? (
+                <p className="text-sm text-muted-foreground">No co-occurring non-basic-land cards found for {decodedCardName} in the deck archive yet.</p>
+              ) : (
+                <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-2.5">
+                  {synergyNeighbors.map((neighbor) => (
+                    <Link
+                      key={neighbor.name}
+                      href={`/card/${encodeURIComponent(neighbor.name)}`}
+                      className="flex items-center justify-between gap-2 border-2 border-border bg-background px-3 py-2 text-xs font-bold hover:border-primary hover:text-primary transition-colors"
+                    >
+                      <span className="truncate">{neighbor.name}</span>
+                      <span className="shrink-0 font-mono text-[10px] text-muted-foreground">
+                        {neighbor.count} {neighbor.count === 1 ? 'deck' : 'decks'}
+                      </span>
+                    </Link>
+                  ))}
+                </div>
+              )}
+            </section>
             
             {/* Precon Inclusions (Inventory Prioritized) */}
             <div className="border-2 border-border bg-card p-6 sm:p-8 space-y-4">
