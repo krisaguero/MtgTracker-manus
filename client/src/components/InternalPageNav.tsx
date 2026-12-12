@@ -185,7 +185,7 @@ export function InternalPageNav({ active: _legacyActive }: { active?: string } =
       : n.sections.forEach((s) => s.links.forEach((l) => add(`nav-${l.href}`, l.label, `${n.label} · ${s.title}`, l.href, 'Page', n.label))));
      dynamicSearchItems.forEach((d) => add(d.id, d.title, d.subtitle, d.href, d.category, d.keywords));
   return items; }, [dynamicSearchItems]); 
-   const  filteredSearchItems = useMemo(() => { const q = searchQuery.trim().toLowerCase(); if (!q) return searchItems.slice(0, 12); return searchItems.filter((i) => `${i.title} ${i.subtitle} ${i.href} ${i.keywords}`.toLowerCase().includes(q)).slice(0, 24); }, [searchItems, searchQuery]);
+   const  filteredSearchItems = useMemo(() => { const q = searchQuery.trim(); if (!q) return searchItems.slice(0, 12); const ql = q.toLowerCase(); const matches = searchItems.filter((i) => `${i.title} ${i.subtitle} ${i.href} ${i.keywords}`.toLowerCase().includes(ql)); return q.length >= 2 ? [...matches.slice(0, 23), { id: 'card-lookup', title: `Look up Card: ${q}`, subtitle: 'Open MTG Card Profile & Live Pricing', href: `/card/${encodeURIComponent(q)}`, category: 'Card Search', keywords: q }] : matches.slice(0, 24); }, [searchItems, searchQuery]);
   // Pages migrated to the app-level shell still pass their old active prop; suppress those duplicates.
   if (_legacyActive !== undefined) return null;
 
