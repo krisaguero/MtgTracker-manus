@@ -135,6 +135,48 @@ export function InternalPageNav({ active: _legacyActive }: { active?: string } =
   const [searchOpen, setSearchOpen] = useState(false);
   const [searchQuery, setSearchQuery] = useState('');
   const searchInputRef = useRef<HTMLInputElement>(null);
+const [uiTheme, setUiTheme] = useState<'v1' | 'v1.2'>(() =>
+typeof window !== 'undefined' && localStorage.getItem('mtgtracker-ui-theme') === 'v1.2' ? 'v1.2' : 'v1'
+);
+const [shortcutsOpen, setShortcutsOpen] = useState(false);
+const [recentPages, setRecentPages] = useState<{ title: string; href: string }[]>(() => {
+if (typeof window === 'undefined') return [];
+try {
+const raw = localStorage.getItem('mtgtracker-recent-pages');
+return raw ? JSON.parse(raw) : [];
+} catch {
+return [];
+}
+});
+
+useEffect(() => {
+if (typeof document === 'undefined') return;
+if (uiTheme === 'v1.2') {
+document.documentElement.dataset.theme = 'v1.2';
+} else {
+delete document.documentElement.dataset.theme;
+}
+try {
+localStorage.setItem('mtgtracker-ui-theme', uiTheme);
+} catch {
+// ignore storage errors
+}
+}, [uiTheme]);
+
+useEffect(() => {
+if (typeof window === 'undefined' || !location) return;
+const matched = searchItems.find((item) => item.href === location);
+const title = matched?.title || (location === '/' ? 'Home' : location);
+setRecentPages((prev) => {
+const next = [{ title, href: location }, ...prev.filter((p) => p.href !== location)].slice(0, 4);
+try {
+localStorage.setItem('mtgtracker-recent-pages', JSON.stringify(next));
+} catch {
+// ignore storage errors
+}
+return next;
+});
+}, [location]);
   
   useEffect(() => {
     setOpenDesktopMenu(null);
@@ -152,9 +194,22 @@ export function InternalPageNav({ active: _legacyActive }: { active?: string } =
         setOpenDesktopMenu(null);
         setOpenMobileMenu(false);
         setSearchOpen(false);
+setShortcutsOpen(false);
       } else if ((event.metaKey || event.ctrlKey) && event.key.toLowerCase() === 'k') {
         event.preventDefault();
         setSearchOpen((v) => !v);
+} else if (!event.metaKey && !event.ctrlKey && !event.altKey) {
+const target = event.target as HTMLElement | null;
+const isTyping = target && (target.tagName === 'INPUT' || target.tagName === 'TEXTAREA' || target.tagName === 'SELECT' || target.isContentEditable);
+if (!isTyping) {
+if (event.key.toLowerCase() === 't') {
+event.preventDefault();
+setUiTheme((prev) => (prev === 'v1.2' ? 'v1' : 'v1.2'));
+} else if (event.key === '?') {
+event.preventDefault();
+setShortcutsOpen((prev) => !prev);
+}
+}
     }
     }
         document.addEventListener('mousedown', handleOutsideClick);
@@ -240,6 +295,24 @@ export function InternalPageNav({ active: _legacyActive }: { active?: string } =
           })}
         </nav>
         <div className="flex items-center gap-2">
+<button
+type="button"
+onClick={() => setUiTheme((prev) => (prev === 'v1.2' ? 'v1' : 'v1.2'))}
+aria-label="Toggle UI theme"
+title="Toggle v1 / v1.2 Ink & Grit (T)"
+className="inline-flex h-8 items-center gap-1.5 border border-border bg-card px-2.5 font-mono text-[10px] font-bold uppercase tracking-wider text-foreground transition-colors hover:border-primary/40 hover:bg-muted/40"
+>
+{uiTheme === 'v1.2' ? 'v1.2 GRIT' : 'v1'}
+</button>
+<button
+type="button"
+onClick={() => setShortcutsOpen(true)}
+aria-label="Keyboard shortcuts"
+title="Keyboard shortcuts (?)"
+className="inline-flex h-8 w-8 items-center justify-center border border-border bg-card font-mono text-[11px] font-bold text-muted-foreground transition-colors hover:border-primary/40 hover:text-foreground"
+>
+?
+</button>
           <button type="button" onClick={() => setSearchOpen(true)} aria-label="Open search" className="inline-flex h-9 items-center gap-2 border border-border bg-card px-2.5 font-mono text-[10px] font-black uppercase tracking-wider text-muted-foreground transition-colors hover:border-primary/40 hover:text-foreground"><Search className="h-3.5 w-3.5" /><span>Search</span><kbd className="hidden border border-border bg-background px-1.5 py-0.5 text-[9px] text-muted-foreground lg:inline-block">⌘K</kbd></button>
         <button type="button" onClick={() => setOpenMobileMenu((v) => !v)} aria-expanded={openMobileMenu} aria-controls="mobile-site-nav" aria-label={openMobileMenu ? 'Close navigation menu' : 'Open navigation menu'} className="inline-flex h-11 items-center gap-1.5 border border-border bg-background px-3 font-mono text-[10px] font-black uppercase tracking-wider text-foreground hover:border-primary lg:hidden">
           {openMobileMenu ? <X className="h-4 w-4" /> : <Menu className="h-4 w-4" />}
@@ -324,6 +397,26 @@ export function InternalPageNav({ active: _legacyActive }: { active?: string } =
               </button>
             </div>
             <div className="max-h-80 overflow-y-auto p-2">
+{!searchQuery.trim() && recentPages.length > 0 && (
+<div className="mb-2 border-b border-border pb-2">
+<div className="px-3 py-1 font-mono text-[10px] font-bold uppercase tracking-wider text-muted-foreground">
+Recently Viewed
+</div>
+<div className="flex flex-col gap-1">
+{recentPages.map((page) => (
+<Link
+key={page.href}
+href={page.href}
+onClick={() => setSearchOpen(false)}
+className="flex items-center justify-between gap-3 px-3 py-1.5 text-left transition-colors hover:bg-muted/60"
+>
+<span className="truncate text-xs font-semibold text-foreground">{page.title}</span>
+<span className="shrink-0 font-mono text-[10px] text-muted-foreground">{page.href}</span>
+</Link>
+))}
+</div>
+</div>
+)}
               {filteredSearchItems.length === 0 ? (
                 <div className="px-3 py-6 text-center font-mono text-xs text-muted-foreground">
                   No matching pages found.
@@ -356,6 +449,47 @@ export function InternalPageNav({ active: _legacyActive }: { active?: string } =
           </div>
         </div>
       )}
+{shortcutsOpen && (
+<div
+className="fixed inset-0 z-50 flex items-start justify-center bg-black/50 p-4 pt-20"
+onClick={() => setShortcutsOpen(false)}
+role="dialog"
+aria-modal="true"
+aria-label="Keyboard shortcuts"
+>
+<div
+className="w-full max-w-sm border-2 border-border bg-card p-4 shadow-xl"
+onClick={(e) => e.stopPropagation()}
+>
+<div className="mb-3 flex items-center justify-between border-b border-border pb-2">
+<span className="font-mono text-xs font-bold uppercase tracking-wider text-foreground">
+Keyboard Shortcuts
+</span>
+<button
+type="button"
+onClick={() => setShortcutsOpen(false)}
+className="border border-border px-1.5 py-0.5 font-mono text-[10px] font-bold text-muted-foreground hover:text-foreground"
+>
+ESC
+</button>
+</div>
+<div className="flex flex-col gap-2 font-mono text-xs">
+<div className="flex items-center justify-between">
+<span className="text-muted-foreground">Search</span>
+<kbd className="border border-border bg-muted px-1.5 py-0.5 text-[10px] font-bold text-foreground">⌘K</kbd>
+</div>
+<div className="flex items-center justify-between">
+<span className="text-muted-foreground">Theme Toggle</span>
+<kbd className="border border-border bg-muted px-1.5 py-0.5 text-[10px] font-bold text-foreground">T</kbd>
+</div>
+<div className="flex items-center justify-between">
+<span className="text-muted-foreground">Close</span>
+<kbd className="border border-border bg-muted px-1.5 py-0.5 text-[10px] font-bold text-foreground">ESC</kbd>
+</div>
+</div>
+</div>
+</div>
+)}
     </header>
   );
 }
