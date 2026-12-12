@@ -259,8 +259,8 @@ export default function CardDetail() {
   }, [cardNameParam, ownedSlugs, inventoryCards, commanderDecklists]);
   const decodedCardName = cardNameParam;
   const [deckGalleryEntries, setDeckGalleryEntries] = useState<DeckGalleryEntry[]>([]);
-  useEffect(() => { let cancelled = false; loadDeckGallery().then((entries) => { if (!cancelled) setDeckGalleryEntries(entries); }).catch(() => { if (!cancelled) setDeckGalleryEntries([]); }); return () => { cancelled = true; }; }, []);
-  const appearsInDecks = useMemo(() => { const needle = decodedCardName.trim().toLowerCase(); if (!needle) return []; return deckGalleryEntries.filter((entry) => [...(entry.main ?? []), ...(entry.sideboard ?? [])].some((card) => card.name.trim().toLowerCase() === needle)).slice(0, 12); }, [deckGalleryEntries, decodedCardName]);
+  useEffect(() => { let cancelled = false; loadDeckGallery().then((res) => { if (!cancelled) setDeckGalleryEntries(Array.isArray(res) ? res : (res?.entries ?? [])); }).catch(() => { if (!cancelled) setDeckGalleryEntries([]); }); return () => { cancelled = true; }; }, []);
+  const appearsInDecks = useMemo(() => { const needle = decodedCardName.trim().toLowerCase(); if (!needle) return []; return (Array.isArray(deckGalleryEntries) ? deckGalleryEntries : []).filter((entry) => [...(entry.main ?? []), ...(entry.sideboard ?? [])].some((card) => card.name.trim().toLowerCase() === needle)).slice(0, 12); }, [deckGalleryEntries, decodedCardName]);
   const appearsInArticles = useMemo(() => { const needle = decodedCardName.trim().toLowerCase(); if (!needle) return []; return (journalArticles as Array<{ slug: string; title: string; category?: string; dateLabel?: string; body?: string; decklists?: unknown }>).filter((article) => { const bodyText = (article.body ?? '').toLowerCase(); const decklistsText = article.decklists ? JSON.stringify(article.decklists).toLowerCase() : ''; return bodyText.includes(needle) || decklistsText.includes(needle); }).slice(0, 8); }, [decodedCardName]);
   
   const activeImage = selectedPrinting?.imageUrl || cardData.imageUrl;
