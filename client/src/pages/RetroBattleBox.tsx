@@ -404,7 +404,7 @@ export default function RetroBattleBox() {
               {[
                 [stats.totalDecks, "decks"],
                 [stats.totalCards, "cards"],
-                [stats.proxyCopies, "proxy copies"],
+                ...(typeof window !== "undefined" && localStorage.getItem("mtgtracker-proxy-enabled") === "1" ? [[stats.proxyCopies, "proxy copies"]] : []),
               ].map(([value, label]) => (
                 <div
                   key={label}
@@ -1588,7 +1588,7 @@ function DeckLayout({
           <span className="border border-border px-2 py-1 font-mono text-[9px] font-bold uppercase text-muted-foreground">
             {deck.groups.flatMap(group => group.cards).length} card lines
           </span>
-          {proxyCopies > 0 && (
+          {proxyCopies > 0 && typeof window !== "undefined" && localStorage.getItem("mtgtracker-proxy-enabled") === "1" && (
             <span className="border border-amber-700/40 bg-amber-600/10 px-2 py-1 font-mono text-[9px] font-black uppercase text-amber-800 dark:text-amber-300">
               {proxyCopies} proxy-marked
             </span>
