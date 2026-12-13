@@ -826,8 +826,6 @@ export default function RetroBattleBox() {
                 {proxyPrintMessage}
               </p>
             )}
-        </>
-      )}
           </section>
           {inventoryMessage && (
             <p
@@ -1121,6 +1119,8 @@ export default function RetroBattleBox() {
                 : "Collection gaps and matched physical printings are still shown. This queue does not make purchases."}
             </p>
           </div>
+        </>
+      )}
         </section>
 
         <section
