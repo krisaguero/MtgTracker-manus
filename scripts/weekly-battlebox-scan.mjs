@@ -30,6 +30,12 @@ const BASIC_LAND_SET = new Set([
   "wastes",
 ]);
 
+const GROQ_MODELS = [
+  "openai/gpt-oss-120b",
+  "qwen/qwen3.8-27b",
+  "llama-3.3-70b-versatile",
+];
+
 const GUILD_META = {
   WU: { name: "Azorius", rpgClass: "Sky-Marshal Tactician", flavor: "Tempo fliers, blink value, and crisp permission." },
   UB: { name: "Dimir", rpgClass: "Shadow-Archivist", flavor: "Evasive infiltrators, graveyard recursion, and surgical removal." },
@@ -411,35 +417,47 @@ async function buildGroqProposal(scan, apiKey) {
     })),
   }));
 
-  const response = await fetch("https://api.groq.com/openai/v1/chat/completions", {
-    method: "POST",
-    headers: {
-      "Content-Type": "application/json",
-      Authorization: `Bearer ${apiKey}`,
+  const requestMessages = [
+    {
+      role: "system",
+      content:
+        "You are an expert Magic: The Gathering Battle Box designer. Given 4 under-used surplus archetype clusters, design a cohesive 4-deck x 60-card Period Battle Box JSON. Each deck MUST have exactly 60 cards (max 4 copies of any non-basic card, plus Plains/Island/Swamp/Mountain/Forest as needed). Return valid JSON with keys: id, title, sets (array of set codes), drawerId, blogSlug, boosterMemory, rareSeasoning, storyMarkdown (a vivid 2-3 paragraph story), and decks (array of 4 objects with id, name, colors, colorIdentity, rpgClass, rpgSupercharge, rareSeasoning, cards: [{ name, count, role: 'spell'|'land' }]).",
     },
-    body: JSON.stringify({
-      model: "llama-3.3-70b-versatile",
-      temperature: 0.3,
-      response_format: { type: "json_object" },
-      messages: [
-        {
-          role: "system",
-          content:
-            "You are an expert Magic: The Gathering Battle Box designer. Given 4 under-used surplus archetype clusters, design a cohesive 4-deck x 60-card Period Battle Box JSON. Each deck MUST have exactly 60 cards (max 4 copies of any non-basic card, plus Plains/Island/Swamp/Mountain/Forest as needed). Return valid JSON with keys: id, title, sets (array of set codes), drawerId, blogSlug, boosterMemory, rareSeasoning, storyMarkdown (a vivid 2-3 paragraph story), and decks (array of 4 objects with id, name, colors, colorIdentity, rpgClass, rpgSupercharge, rareSeasoning, cards: [{ name, count, role: 'spell'|'land' }]).",
-        },
-        {
-          role: "user",
-          content: JSON.stringify({
-            existingBoxes: scan.existingBoxes.map((b) => b.title),
-            candidateClusters: compactPool,
-          }),
-        },
-      ],
-    }),
-  });
+    {
+      role: "user",
+      content: JSON.stringify({
+        existingBoxes: scan.existingBoxes.map((b) => b.title),
+        candidateClusters: compactPool,
+      }),
+    },
+  ];
 
-  if (!response.ok) {
-    throw new Error(`Groq API returned HTTP ${response.status}`);
+  let response = null;
+  let usedModel = GROQ_MODELS[0];
+  for (const model of GROQ_MODELS) {
+    const candidateResponse = await fetch("https://api.groq.com/openai/v1/chat/completions", {
+      method: "POST",
+      headers: {
+        "Content-Type": "application/json",
+        Authorization: `Bearer ${apiKey}`,
+      },
+      body: JSON.stringify({
+        model,
+        temperature: 0.3,
+        max_completion_tokens: 4096,
+        response_format: { type: "json_object" },
+        messages: requestMessages,
+      }),
+    });
+    response = candidateResponse;
+    usedModel = model;
+    if (candidateResponse.status !== 404) {
+      break;
+    }
+  }
+
+  if (!response || !response.ok) {
+    throw new Error(`Groq API returned HTTP ${response?.status ?? "unknown"}`);
   }
 
   const data = await response.json();
@@ -474,13 +492,13 @@ async function buildGroqProposal(scan, apiKey) {
     proposal,
     scan,
     "groq",
-    "llama-3.3-70b-versatile",
+    usedModel,
     typeof parsed?.storyMarkdown === "string" ? parsed.storyMarkdown : ""
   );
 
   return {
     mode: "groq",
-    model: "llama-3.3-70b-versatile",
+    model: usedModel,
     proposal,
     storyMarkdown,
   };
