@@ -1,14 +1,18 @@
 @media print {
-  body.print-battle-box-queue * {
+  body.print-battle-box-queue *,
+  body.print-battle-box-kit * {
     visibility: hidden !important;
   }
 
   body.print-battle-box-queue #battle-box-print-queue,
-  body.print-battle-box-queue #battle-box-print-queue * {
+  body.print-battle-box-queue #battle-box-print-queue *,
+  body.print-battle-box-kit #battle-box-print-kit,
+  body.print-battle-box-kit #battle-box-print-kit * {
     visibility: visible !important;
   }
 
-  body.print-battle-box-queue #battle-box-print-queue {
+  body.print-battle-box-queue #battle-box-print-queue,
+  body.print-battle-box-kit #battle-box-print-kit {
     position: absolute !important;
     inset: 0 auto auto 0 !important;
     width: 100% !important;
@@ -38,7 +42,9 @@
     text-decoration: none !important;
   }
 
-  body.print-battle-box-queue #battle-box-print-queue tr {
+  body.print-battle-box-queue #battle-box-print-queue tr,
+  body.print-battle-box-kit #battle-box-print-kit .print-divider-card {
     break-inside: avoid;
+    page-break-inside: avoid;
   }
 }
