@@ -1,4 +1,8 @@
-import React, { useEffect, useState } from "react";
+import React, { useEffect, useMemo, useState } from "react";
+import { Check, Copy } from "lucide-react";
+import { Link } from "wouter";
+import { computeOwnedDeckCount } from "@/lib/shelfInventoryMatcher";
+import { buildUnifiedBattleBox } from "@/lib/unifiedBattleBox";
 
 interface ImportHistoryEntry {
   fileHash: string;
@@ -96,6 +100,7 @@ export default function AccountShelf() {
   });
   const [pendingDuplicate, setPendingDuplicate] = useState<PendingDuplicate | null>(null);
   const [statusMessage, setStatusMessage] = useState<string>("");
+  const [copiedCarePackage, setCopiedCarePackage] = useState<boolean>(false);
 
   useEffect(() => {
     try {
@@ -168,7 +173,7 @@ export default function AccountShelf() {
         previous: existing,
       });
     } else {
-      applyImport(rows, fileHash, file.name, "new");
+      applyImport(rows, fileHash, fileName, "new");
     }
     e.target.value = "";
   };
@@ -215,6 +220,73 @@ export default function AccountShelf() {
   };
 
   const totalCards = inventorySummary.reduce((sum, item) => sum + item.quantity, 0);
+
+  const ownedMap = useMemo(() => {
+    const map = new Map<string, number>();
+    for (const row of inventorySummary) {
+      const key = String(row?.name ?? "").trim().toLowerCase();
+      if (!key) continue;
+      const qty = Math.max(1, Number(row?.quantity ?? 1) || 1);
+      map.set(key, (map.get(key) ?? 0) + qty);
+    }
+    return map;
+  }, [inventorySummary]);
+
+  const surplusDuplicates = useMemo(() => {
+    const totals = new Map<string, { name: string; quantity: number }>();
+    for (const row of inventorySummary) {
+      const trimmed = String(row?.name ?? "").trim();
+      if (!trimmed) continue;
+      const key = trimmed.toLowerCase();
+      const qty = Math.max(1, Number(row?.quantity ?? 1) || 1);
+      const existing = totals.get(key);
+      if (existing) {
+        existing.quantity += qty;
+      } else {
+        totals.set(key, { name: trimmed, quantity: qty });
+      }
+    }
+    return Array.from(totals.values())
+      .filter((item) => item.quantity > 4)
+      .map((item) => ({ name: item.name, surplus: item.quantity - 4, total: item.quantity }))
+      .sort((a, b) => b.surplus - a.surplus || a.name.localeCompare(b.name));
+  }, [inventorySummary]);
+
+  const surplusCopyCount = useMemo(
+    () => surplusDuplicates.reduce((sum, item) => sum + item.surplus, 0),
+    [surplusDuplicates]
+  );
+
+  const topBattleBoxMatches = useMemo(() => {
+    if (ownedMap.size === 0) return [];
+    const catalog = buildUnifiedBattleBox(null).defaultAll;
+    return catalog
+      .map((deck) => {
+        const match = computeOwnedDeckCount(deck.cards, ownedMap);
+        return {
+          deck,
+          owned: match?.owned ?? 0,
+          total: match?.total ?? deck.totalCards,
+        };
+      })
+      .filter((item) => item.owned > 0)
+      .sort((a, b) => b.owned - a.owned || a.deck.title.localeCompare(b.deck.title))
+      .slice(0, 5);
+  }, [ownedMap]);
+
+  const handleCopyCarePackage = async () => {
+    if (surplusDuplicates.length === 0) return;
+    const text = surplusDuplicates
+      .map((item) => `${item.surplus} ${item.name}`)
+      .join("\n");
+    try {
+      await navigator.clipboard?.writeText(text);
+      setCopiedCarePackage(true);
+      setTimeout(() => setCopiedCarePackage(false), 2000);
+    } catch {
+      // ignore clipboard errors
+    }
+  };
 
   return (
     <div className="mx-auto max-w-4xl px-4 py-8 space-y-6">
@@ -337,6 +409,66 @@ export default function AccountShelf() {
                 <code>{item.fileHash.slice(0, 10)}</code>
               </div>
             ))}
+          </div>
+        )}
+      </section>
+
+      {/* Free Battle Box Detector & Shelf Stats */}
+      <section className="rounded-lg border border-border bg-card p-5 space-y-4">
+        <div className="flex flex-wrap items-start justify-between gap-3">
+          <div>
+            <h2 className="text-base font-semibold">Free Battle Box Detector &amp; Shelf Stats</h2>
+            <p className="text-sm text-muted-foreground mt-0.5">
+              {totalCards} total copies &middot; {ownedMap.size} unique cards loaded
+            </p>
+          </div>
+          <button
+            type="button"
+            onClick={() => void handleCopyCarePackage()}
+            disabled={surplusDuplicates.length === 0}
+            className="inline-flex items-center gap-1.5 rounded-md border border-primary bg-primary/10 px-3 py-1.5 text-xs font-semibold text-primary hover:bg-primary hover:text-primary-foreground disabled:opacity-50"
+          >
+            {copiedCarePackage ? (
+              <>
+                <Check className="h-3.5 w-3.5 text-emerald-600" aria-hidden="true" />
+                Copied Clancey Care-Package!
+              </>
+            ) : (
+              <>
+                <Copy className="h-3.5 w-3.5" aria-hidden="true" />
+                Clancey Care-Package ({surplusCopyCount} surplus &gt;4x)
+              </>
+            )}
+          </button>
+        </div>
+
+        {ownedMap.size === 0 ? (
+          <p className="text-xs text-muted-foreground">
+            Upload a CSV above to detect which Battle Box decks you can build from your shelf and find surplus &gt;4x duplicates.
+          </p>
+        ) : topBattleBoxMatches.length === 0 ? (
+          <p className="text-xs text-muted-foreground">
+            No Battle Box card matches found in your loaded shelf yet.
+          </p>
+        ) : (
+          <div className="space-y-2">
+            <p className="text-xs font-semibold uppercase tracking-wider text-muted-foreground">
+              Top Battle Box Matches
+            </p>
+            <div className="grid gap-2 sm:grid-cols-2">
+              {topBattleBoxMatches.map(({ deck, owned, total }) => (
+                <Link
+                  key={deck.id}
+                  href={`/battle-box/${deck.id}`}
+                  className="flex items-center justify-between rounded-md border border-border bg-background px-3 py-2 text-xs hover:border-primary"
+                >
+                  <span className="font-semibold truncate pr-2">{deck.title}</span>
+                  <span className="shrink-0 font-mono font-bold text-emerald-700 dark:text-emerald-300">
+                    Owned {owned}/{total}
+                  </span>
+                </Link>
+              ))}
+            </div>
           </div>
         )}
       </section>
