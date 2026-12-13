@@ -1,12 +1,13 @@
 import React, { useEffect, useMemo, useState } from "react";
 import { Link } from "wouter";
 import {
+  ArrowRight,
   Check,
   ChevronDown,
   ChevronUp,
+  Copy,
   Download,
   Printer,
-Copy,
   RotateCcw,
   Sparkles,
   Swords,
@@ -15,6 +16,7 @@ import {
   PERIOD_BATTLE_BOXES,
   type MtgColor,
   type PeriodBattleBox,
+  type PeriodBattleBoxDeck,
   type PeriodDeckCard,
 } from "@/data/periodBattleBoxes";
 import { DeckPlaytestWidgets } from "@/components/DeckPlaytestWidgets";
@@ -34,6 +36,24 @@ const COLOR_STYLES: Record<MtgColor, { bg: string; label: string }> = {
   R: { bg: "#b95542", label: "R" },
   G: { bg: "#56836b", label: "G" },
 };
+
+const COLOR_NAMES: Record<MtgColor, string> = {
+  W: "White",
+  U: "Blue",
+  B: "Black",
+  R: "Red",
+  G: "Green",
+};
+
+function colorGradient(colors: MtgColor[]): string {
+  if (colors.length === 0) return "linear-gradient(135deg, #4b5563, #1f2937)";
+  if (colors.length === 1) {
+    const c = COLOR_STYLES[colors[0]].bg;
+    return `linear-gradient(135deg, ${c}, #18181b)`;
+  }
+  const stops = colors.map((c) => COLOR_STYLES[c].bg).join(", ");
+  return `linear-gradient(135deg, ${stops})`;
+}
 
 function loadPullState(deckId: string): Record<string, boolean> {
   if (typeof window === "undefined" || !deckId) return {};
@@ -58,43 +78,56 @@ function savePullState(deckId: string, state: Record<string, boolean>): void {
     // ignore storage errors
   }
 }
+
 type EraVibeFilter = "all" | "old-school" | "modern" | "weird" | "clancey-remote";
 
 const ERA_VIBE_FILTERS: { id: EraVibeFilter; label: string }[] = [
-{ id: "all", label: "All Boxes" },
-{ id: "old-school", label: "Old-School" },
-{ id: "modern", label: "Modern" },
-{ id: "weird", label: "Weird & Off-Kilter" },
-{ id: "clancey-remote", label: "Clancey Remote" },
+  { id: "all", label: "All Boxes" },
+  { id: "old-school", label: "Old-School" },
+  { id: "modern", label: "Modern" },
+  { id: "weird", label: "Weird & Off-Kilter" },
+  { id: "clancey-remote", label: "Clancey Remote" },
 ];
 
 function matchesEraFilter(box: PeriodBattleBox, filter: EraVibeFilter): boolean {
-if (filter === "all") return true;
-if (filter === "old-school") return box.id === "invasion-block";
-if (filter === "modern") return ["khans-of-tarkir", "magic-origins", "masters-25", "wilds-of-eldraine"].includes(box.id);
-if (filter === "weird") return box.id === "jank-tank-time-warp";
-if (filter === "clancey-remote") return box.id === "clancey-remote-duel-box";
-return true;
+  if (filter === "all") return true;
+  if (filter === "old-school") return box.id === "invasion-block";
+  if (filter === "modern") {
+    return [
+      "khans-of-tarkir",
+      "magic-origins",
+      "masters-25",
+      "wilds-of-eldraine",
+    ].includes(box.id);
+  }
+  if (filter === "weird") return box.id === "jank-tank-time-warp";
+  if (filter === "clancey-remote") return box.id === "clancey-remote-duel-box";
+  return true;
 }
 
-export function PeriodBattleBoxSection(){ 
-const [eraFilter, setEraFilter] = useState<EraVibeFilter>("all");
-const filteredBoxes = useMemo(
-  () => PERIOD_BATTLE_BOXES.filter((box) => matchesEraFilter(box, eraFilter)),
-  [eraFilter]
-);
-const [copiedRemoteKit, setCopiedRemoteKit] = useState(false);
-const [remoteAnnouncement, setRemoteAnnouncement] = useState("");
-const handleSelectEraFilter = (nextFilter: EraVibeFilter) => {
-  setEraFilter(nextFilter);
-  const nextBoxes = PERIOD_BATTLE_BOXES.filter((box) => matchesEraFilter(box, nextFilter));
-  if (nextBoxes.length > 0 && !nextBoxes.some((b) => b.id === activeBoxId)) {
-    setActiveBoxId(nextBoxes[0].id);
-    setActiveDeckId(nextBoxes[0].decks[0]?.id ?? "");
-  }
-}; const [activeBoxId, setActiveBoxId] = useState<string>(
+export function PeriodBattleBoxSection() {
+  const [eraFilter, setEraFilter] = useState<EraVibeFilter>("all");
+  const filteredBoxes = useMemo(
+    () => PERIOD_BATTLE_BOXES.filter((box) => matchesEraFilter(box, eraFilter)),
+    [eraFilter]
+  );
+  const [copiedRemoteKit, setCopiedRemoteKit] = useState(false);
+  const [remoteAnnouncement, setRemoteAnnouncement] = useState("");
+  const [activeBoxId, setActiveBoxId] = useState<string>(
     PERIOD_BATTLE_BOXES[0]?.id ?? ""
   );
+
+  const handleSelectEraFilter = (nextFilter: EraVibeFilter) => {
+    setEraFilter(nextFilter);
+    const nextBoxes = PERIOD_BATTLE_BOXES.filter((box) =>
+      matchesEraFilter(box, nextFilter)
+    );
+    if (nextBoxes.length > 0 && !nextBoxes.some((b) => b.id === activeBoxId)) {
+      setActiveBoxId(nextBoxes[0].id);
+      setActiveDeckId(nextBoxes[0].decks[0]?.id ?? "");
+    }
+  };
+
   const activeBox = useMemo(
     () =>
       PERIOD_BATTLE_BOXES.find((b) => b.id === activeBoxId) ??
@@ -144,16 +177,29 @@ const handleSelectEraFilter = (nextFilter: EraVibeFilter) => {
     savePullState(activeDeck.id, {});
   };
 
-  const handleDownloadTxt = () => {
-    if (!activeDeck) return;
-    const lines = activeDeck.cards.map((c) => `${c.count} ${c.name}`).join("\n");
+  const handleDownloadDeckTxt = (deck: PeriodBattleBoxDeck) => {
+    const lines = deck.cards.map((c) => `${c.count} ${c.name}`).join("\n");
     const blob = new Blob([lines], { type: "text/plain;charset=utf-8" });
     const url = URL.createObjectURL(blob);
     const anchor = document.createElement("a");
     anchor.href = url;
-    anchor.download = `${activeDeck.id}-pull-sheet.txt`;
+    anchor.download = `${deck.id}-pull-sheet.txt`;
     anchor.click();
     URL.revokeObjectURL(url);
+  };
+
+  const handleDownloadTxt = () => {
+    if (!activeDeck) return;
+    handleDownloadDeckTxt(activeDeck);
+  };
+
+  const handleExploreDeck = (deckId: string) => {
+    setActiveDeckId(deckId);
+    if (typeof document !== "undefined") {
+      document
+        .getElementById("period-pull-sheet")
+        ?.scrollIntoView({ behavior: "smooth", block: "start" });
+    }
   };
 
   const handlePrint = () => {
@@ -161,34 +207,37 @@ const handleSelectEraFilter = (nextFilter: EraVibeFilter) => {
       window.print();
     }
   };
-const handleCopyRemoteKit = async () => {
-  if (!activeBox) return;
-  const deckSections = activeBox.decks
-    .map((deck) => {
-      const cardLines = deck.cards.map((c) => `${c.count} ${c.name}`).join("\n");
-      return `=== ${deck.name} (${deck.colorIdentity} · ${deck.rpgClass}) ===\n${cardLines}`;
-    })
-    .join("\n\n");
-  const rulesText = [
-    "--- QUICK REMOTE & BULK-PLAY RULES ---",
-    "• SpellTable Webcam Duels: Pull matching 60-card lists from your mailer box, aim overhead camera, and track life/poison in SpellTable.",
-    "• Type 4 (Infinite Mana): Use the same stack with infinite mana of all colors, max 1 spell cast per turn (cycling/activated abilities unlimited).",
-    "• Pai Gow Magic: Deal 15 random non-land cards face-down, split into 5 three-card piles, infinite mana, 5 starting life, best-of-5 micro-hands.",
-  ].join("\n");
-  const kitText = `${activeBox.title} (${activeBox.drawerId})\nSets: ${activeBox.sets.join(", ")}\n\n${deckSections}\n\n${rulesText}`;
-  try {
-    if (typeof navigator !== "undefined" && navigator.clipboard) {
-      await navigator.clipboard.writeText(kitText);
+
+  const handleCopyRemoteKit = async () => {
+    if (!activeBox) return;
+    const deckSections = activeBox.decks
+      .map((deck) => {
+        const cardLines = deck.cards
+          .map((c) => `${c.count} ${c.name}`)
+          .join("\n");
+        return `=== ${deck.name} (${deck.colorIdentity} · ${deck.rpgClass}) ===\n${cardLines}`;
+      })
+      .join("\n\n");
+    const rulesText = [
+      "--- QUICK REMOTE & BULK-PLAY RULES ---",
+      "• SpellTable Webcam Duels: Pull matching 60-card lists from your mailer box, aim overhead camera, and track life/poison in SpellTable.",
+      "• Type 4 (Infinite Mana): Use the same stack with infinite mana of all colors, max 1 spell cast per turn (cycling/activated abilities unlimited).",
+      "• Pai Gow Magic: Deal 15 random non-land cards face-down, split into 5 three-card piles, infinite mana, 5 starting life, best-of-5 micro-hands.",
+    ].join("\n");
+    const kitText = `${activeBox.title} (${activeBox.drawerId})\nSets: ${activeBox.sets.join(", ")}\n\n${deckSections}\n\n${rulesText}`;
+    try {
+      if (typeof navigator !== "undefined" && navigator.clipboard) {
+        await navigator.clipboard.writeText(kitText);
+      }
+      setCopiedRemoteKit(true);
+      setRemoteAnnouncement("Copied Remote Kit!");
+      setTimeout(() => setCopiedRemoteKit(false), 2500);
+    } catch {
+      setCopiedRemoteKit(true);
+      setRemoteAnnouncement("Copied Remote Kit!");
+      setTimeout(() => setCopiedRemoteKit(false), 2500);
     }
-    setCopiedRemoteKit(true);
-    setRemoteAnnouncement("Copied Remote Kit!");
-    setTimeout(() => setCopiedRemoteKit(false), 2500);
-  } catch {
-    setCopiedRemoteKit(true);
-    setRemoteAnnouncement("Copied Remote Kit!");
-    setTimeout(() => setCopiedRemoteKit(false), 2500);
-  }
-};
+  };
 
   const standoutPulls = useMemo(() => {
     if (!activeBox) return [];
@@ -276,28 +325,33 @@ const handleCopyRemoteKit = async () => {
         </p>
       </div>
 
-      
-{/* Era & Vibe Filter Bar */}
-<div className="mt-5 flex flex-wrap items-center gap-2" role="group" aria-label="Filter Battle Boxes by Era and Vibe">
-  {ERA_VIBE_FILTERS.map((filter) => {
-    const isSelected = eraFilter === filter.id;
-    return (
-      <button
-        key={filter.id}
-        type="button"
-        aria-pressed={isSelected}
-        onClick={() => handleSelectEraFilter(filter.id)}
-        className={`border px-3 py-1.5 font-mono text-[11px] font-black uppercase tracking-wider transition-colors ${
-          isSelected
-            ? "border-primary bg-primary text-primary-foreground"
-            : "border-border bg-background text-muted-foreground hover:border-primary hover:text-foreground"
-        }`}
+      {/* Era & Vibe Filter Bar */}
+      <div
+        className="mt-5 flex flex-wrap items-center gap-2"
+        role="group"
+        aria-label="Filter Battle Boxes by Era and Vibe"
       >
-        {filter.label}
-      </button>
-    );
-  })}
-</div>{/* Box Selector Tabs */}
+        {ERA_VIBE_FILTERS.map((filter) => {
+          const isSelected = eraFilter === filter.id;
+          return (
+            <button
+              key={filter.id}
+              type="button"
+              aria-pressed={isSelected}
+              onClick={() => handleSelectEraFilter(filter.id)}
+              className={`border px-3 py-1.5 font-mono text-[11px] font-black uppercase tracking-wider transition-colors ${
+                isSelected
+                  ? "border-primary bg-primary text-primary-foreground"
+                  : "border-border bg-background text-muted-foreground hover:border-primary hover:text-foreground"
+              }`}
+            >
+              {filter.label}
+            </button>
+          );
+        })}
+      </div>
+
+      {/* Box Selector Tabs */}
       <div
         className="mt-5 grid gap-2.5 sm:grid-cols-2 lg:grid-cols-5"
         role="tablist"
@@ -346,26 +400,26 @@ const handleCopyRemoteKit = async () => {
           <span className="font-mono text-[10px] font-bold uppercase text-muted-foreground">
             {activeBox.decks.length} 60-Card Decks
           </span>
-<div className="flex flex-wrap items-center gap-2">
-  <button
-    type="button"
-    onClick={handleCopyRemoteKit}
-    className="inline-flex items-center gap-1.5 border border-primary/50 bg-primary/10 px-2.5 py-1 font-mono text-[10px] font-black uppercase text-primary hover:bg-primary hover:text-primary-foreground"
-  >
-    {copiedRemoteKit ? (
-      <>
-        <Check className="h-3.5 w-3.5" /> Copied Remote Kit!
-      </>
-    ) : (
-      <>
-        <Copy className="h-3.5 w-3.5" /> Copy Remote Kit for Clancey
-      </>
-    )}
-  </button>
-  <span className="sr-only" aria-live="polite">
-    {remoteAnnouncement}
-  </span>
-</div>
+          <div className="flex flex-wrap items-center gap-2">
+            <button
+              type="button"
+              onClick={handleCopyRemoteKit}
+              className="inline-flex items-center gap-1.5 border border-primary/50 bg-primary/10 px-2.5 py-1 font-mono text-[10px] font-black uppercase text-primary hover:bg-primary hover:text-primary-foreground"
+            >
+              {copiedRemoteKit ? (
+                <>
+                  <Check className="h-3.5 w-3.5" /> Copied Remote Kit!
+                </>
+              ) : (
+                <>
+                  <Copy className="h-3.5 w-3.5" /> Copy Remote Kit for Clancey
+                </>
+              )}
+            </button>
+            <span className="sr-only" aria-live="polite">
+              {remoteAnnouncement}
+            </span>
+          </div>
         </div>
         <h3 className="mt-1 text-lg font-black">{activeBox.title}</h3>
         <p className="mt-1.5 text-sm leading-6 text-muted-foreground">
@@ -391,55 +445,195 @@ const handleCopyRemoteKit = async () => {
         )}
       </div>
 
-      {/* Deck Selector Tabs */}
+      {/* Period Battle Box Deck Cards (Goblin Cavalcade Layout) */}
       <div
-        className="mt-5 flex flex-wrap gap-2"
-        role="tablist"
+        className="mt-5 grid gap-4 sm:grid-cols-2 xl:grid-cols-4"
+        role="region"
         aria-label="Decks in active Period Battle Box"
       >
-        {activeBox.decks.map((deck) => {
+        {activeBox.decks.map((deck, deckIndex) => {
           const isActive = deck.id === activeDeck.id;
-          const deckCount = deck.cards.reduce((sum, c) => sum + c.count, 0);
+          const deckSpells = deck.cards.filter((c) => c.role === "spell");
+          const nonlandCount = deckSpells.reduce((sum, c) => sum + c.count, 0);
+          const landCount = deck.cards
+            .filter((c) => c.role === "land")
+            .reduce((sum, c) => sum + c.count, 0);
+          const totalDeckCards = nonlandCount + landCount;
+          const leadCardName =
+            deckSpells[0]?.name ?? deck.cards[0]?.name ?? deck.name;
+          const artUrl = `https://api.scryfall.com/cards/named?exact=${encodeURIComponent(
+            leadCardName
+          )}&format=image&version=art_crop`;
+          const engineCards = deckSpells.slice(0, 3);
+
           return (
-            <button
+            <article
               key={deck.id}
-              type="button"
-              role="tab"
-              aria-selected={isActive}
-              onClick={() => setActiveDeckId(deck.id)}
-              className={`flex min-w-[200px] flex-1 flex-col items-start gap-1.5 border-2 p-3 text-left transition-colors ${
+              className={`flex flex-col border-2 bg-card shadow-sm transition-colors ${
                 isActive
-                  ? "border-primary bg-primary/10"
-                  : "border-border bg-background hover:border-primary/60"
+                  ? "border-primary ring-2 ring-primary/25"
+                  : "border-border"
               }`}
             >
-              <div className="flex w-full items-center justify-between gap-2">
-                <span className="font-mono text-[10px] font-black uppercase tracking-wider text-primary">
-                  {deck.rpgClass}
-                </span>
-                <span className="border border-border bg-card px-1.5 py-0.5 font-mono text-[9px] font-bold uppercase text-muted-foreground">
-                  {deckCount} Cards
-                </span>
+              <div
+                className="relative aspect-video overflow-hidden p-4 text-white"
+                aria-label="Featured card artwork"
+                style={{ background: colorGradient(deck.colors) }}
+              >
+                <img
+                  src={artUrl}
+                  alt={`${leadCardName} — representative deck artwork`}
+                  className="absolute inset-0 h-full w-full object-cover"
+                  loading="lazy"
+                  decoding="async"
+                />
+                <div
+                  className="absolute inset-0 bg-gradient-to-t from-black/90 via-black/35 to-black/15"
+                  aria-hidden="true"
+                />
+                <div className="relative z-10 flex h-full flex-col justify-between">
+                  <div className="flex flex-wrap items-center justify-between gap-2">
+                    <div className="flex flex-wrap gap-1.5">
+                      <span className="border border-white/50 bg-black/20 px-2 py-1 font-mono text-[9px] font-black uppercase tracking-widest">
+                        Deck #{deckIndex + 1}
+                      </span>
+                      <span className="border border-white/50 bg-black/20 px-2 py-1 font-mono text-[9px] font-black uppercase tracking-widest">
+                        {deck.rpgClass}
+                      </span>
+                    </div>
+                    <div
+                      className="flex gap-1"
+                      aria-label={`Colors: ${deck.colors
+                        .map((color) => COLOR_NAMES[color])
+                        .join(", ")}`}
+                    >
+                      {deck.colors.map((color) => (
+                        <span
+                          key={color}
+                          title={COLOR_NAMES[color]}
+                          className="grid h-5 w-5 place-items-center rounded-full border border-white/60 bg-black/30 text-[9px] font-black"
+                        >
+                          {color}
+                        </span>
+                      ))}
+                    </div>
+                  </div>
+                  <div>
+                    <p className="font-mono text-[9px] font-bold uppercase tracking-wider text-white/75">
+                      {activeBox.drawerId} · {activeBox.sets.join(" / ")}
+                    </p>
+                    <h3 className="mt-1 max-w-[90%] text-xl font-black leading-tight">
+                      <button
+                        type="button"
+                        onClick={() => handleExploreDeck(deck.id)}
+                        className="text-left underline-offset-4 hover:underline"
+                      >
+                        {deck.name}
+                      </button>
+                    </h3>
+                    <p className="mt-1 text-xs font-semibold text-white/80">
+                      {deck.colorIdentity} · {totalDeckCards}-Card Period Box
+                    </p>
+                  </div>
+                </div>
               </div>
-              <span className="text-sm font-black">{deck.name}</span>
-              <div className="flex items-center gap-1">
-                {deck.colors.map((c) => (
-                  <span
-                    key={c}
-                    style={{ backgroundColor: COLOR_STYLES[c].bg }}
-                    className="inline-flex h-5 w-5 items-center justify-center rounded-full font-mono text-[10px] font-black text-white"
+
+              <div className="flex flex-1 flex-col p-4">
+                <p className="min-h-12 text-xs leading-5 text-muted-foreground">
+                  {deck.rpgSupercharge}
+                </p>
+                <p className="mt-3 text-[10px] leading-4 text-muted-foreground">
+                  Representative artwork only · © Wizards of the Coast. Not a
+                  printing or ownership claim.
+                </p>
+
+                <div
+                  className="mt-4"
+                  aria-label={`${nonlandCount} nonland cards and ${landCount} lands`}
+                >
+                  <div
+                    className="flex h-3 overflow-hidden rounded-sm border border-border"
+                    title={`${nonlandCount} nonland cards / ${landCount} lands`}
                   >
-                    {COLOR_STYLES[c].label}
+                    <span
+                      className="bg-primary"
+                      style={{
+                        width: `${
+                          (nonlandCount / Math.max(totalDeckCards, 1)) * 100
+                        }%`,
+                      }}
+                    />
+                    <span
+                      className="bg-muted-foreground/45"
+                      style={{
+                        width: `${
+                          (landCount / Math.max(totalDeckCards, 1)) * 100
+                        }%`,
+                      }}
+                    />
+                  </div>
+                  <div className="mt-1.5 flex justify-between font-mono text-[9px] font-bold uppercase tracking-wide text-muted-foreground">
+                    <span>{nonlandCount} nonlands</span>
+                    <span>{landCount} lands</span>
+                    <span>{totalDeckCards} cards</span>
+                  </div>
+                </div>
+
+                <div className="mt-4 border-t border-border pt-3">
+                  <p className="font-mono text-[9px] font-black uppercase tracking-widest text-primary">
+                    Makes it hum · engine cards
+                  </p>
+                  <ul className="mt-2 space-y-1.5">
+                    {engineCards.map((engine) => (
+                      <li key={engine.name} className="text-xs leading-5">
+                        <Link
+                          href={`/card/${encodeURIComponent(engine.name)}`}
+                          className="font-bold hover:text-primary hover:underline"
+                        >
+                          {engine.name}
+                        </Link>
+                        <span className="text-muted-foreground">
+                          {" "}
+                          — {engine.count}x core spell
+                        </span>
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+
+                <div className="mt-3 flex flex-wrap gap-2">
+                  <span className="border border-border px-2 py-1 font-mono text-[9px] font-bold uppercase text-muted-foreground">
+                    {deck.cards.length} card lines
                   </span>
-                ))}
+                </div>
+
+                <button
+                  type="button"
+                  aria-pressed={isActive}
+                  onClick={() => handleExploreDeck(deck.id)}
+                  className="mt-4 inline-flex min-h-11 items-center justify-between gap-2 border-2 border-primary bg-primary px-3 py-3 font-mono text-[10px] font-black uppercase tracking-wide text-primary-foreground hover:opacity-90"
+                >
+                  Explore deck &amp; strategy{" "}
+                  <ArrowRight className="h-4 w-4 shrink-0" />
+                </button>
+                <button
+                  type="button"
+                  onClick={() => handleDownloadDeckTxt(deck)}
+                  className="mt-2 inline-flex min-h-11 items-center gap-2 border border-border px-3 py-2 font-mono text-[9px] font-black uppercase hover:border-primary"
+                >
+                  <Download className="h-3.5 w-3.5" /> Download this list
+                </button>
               </div>
-            </button>
+            </article>
           );
         })}
       </div>
 
       {/* Interactive Pull-Sheet Checklist */}
-      <div className="mt-5 border-2 border-border bg-background p-4">
+      <div
+        id="period-pull-sheet"
+        className="mt-5 scroll-mt-20 border-2 border-border bg-background p-4"
+      >
         <div className="flex flex-wrap items-center justify-between gap-3 border-b border-border pb-3">
           <div>
             <p className="font-mono text-[10px] font-black uppercase tracking-widest text-primary">
