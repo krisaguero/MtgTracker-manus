@@ -280,6 +280,12 @@ export function DeckGalleryDetailView({
                 <Wrench className="h-3.5 w-3.5" aria-hidden="true" />
                 Open in Workshop
               </Link>
+              <a
+                href="#deck-workbench"
+                className="inline-flex min-h-10 items-center gap-2 border-2 border-border bg-background px-4 py-2 text-xs font-bold text-foreground transition-colors hover:border-primary hover:text-primary"
+              >
+                Workbench, Upgrades &amp; Goldfish ↓
+              </a>
             </div>
             <div className="mt-6 grid gap-3 sm:grid-cols-2 xl:grid-cols-4">
               <Stat
@@ -331,79 +337,86 @@ export function DeckGalleryDetailView({
           {entry.creditLine}
         </p>
       </header>
-{activeUpgradeOption && (<section aria-label="Precon Upgrade & Swerve Options" className="mt-6 border-2 border-primary bg-card p-5 sm:p-7">{upgradeOptions.length > 1 && (<div className="mb-5 flex flex-wrap gap-2 border-b border-border pb-4">{upgradeOptions.map((opt) => { const isActive = opt.id === activeUpgradeOption.id; return (<button key={opt.id} type="button" onClick={() => { setSelectedOptionId(opt.id); setShowUpgradedList(false); }} className={`inline-flex items-center gap-2 border-2 px-3 py-1.5 text-xs font-black transition ${isActive ? "border-primary bg-primary text-primary-foreground" : "border-border bg-background text-foreground hover:border-primary"}`}>{opt.tabLabel}</button>); })}</div>)}<div className="flex flex-wrap items-start justify-between gap-3"><div><p className="font-mono text-xs font-black uppercase tracking-[0.2em] text-primary">{activeUpgradeOption.eyebrow}</p><h2 className="mt-1 text-xl font-black tracking-tight sm:text-2xl">{activeUpgradeOption.title}</h2><p className="mt-2 max-w-3xl text-sm leading-6 text-muted-foreground">{activeUpgradeOption.decisionSummary}</p></div><div className="flex flex-wrap items-center gap-2"><span className={`border-2 px-3 py-1 text-xs font-black uppercase tracking-wide ${activeUpgradeOption.decision === "Buy for play" ? "border-emerald-500 bg-emerald-50 text-emerald-900 dark:bg-emerald-950/30 dark:text-emerald-100" : activeUpgradeOption.decision === "Wait" ? "border-amber-500 bg-amber-50 text-amber-900 dark:bg-amber-950/30 dark:text-amber-100" : activeUpgradeOption.decision === "Story Swerve" || activeUpgradeOption.decision === "2026 Tech" ? "border-primary bg-primary/10 text-primary" : "border-border bg-muted text-muted-foreground"}`}>{activeUpgradeOption.decision}</span><span className="border border-border bg-background px-3 py-1 font-mono text-xs font-bold">{activeUpgradeOption.totalBudgetLabel}</span></div></div>{activeUpgradeOption.swaps.length > 0 && (<div className="mt-4 border border-border bg-background p-4"><p className="font-mono text-[11px] font-black uppercase tracking-wider text-primary">Stock vs. Upgraded Diff ({activeUpgradeOption.swaps.length} swap{activeUpgradeOption.swaps.length === 1 ? "" : "s"})</p><div className="mt-2 grid gap-1.5 sm:grid-cols-2 font-mono text-xs">{activeUpgradeOption.swaps.map((swap) => (<div key={`diff-${swap.add}-${swap.cut}`} className="flex flex-col gap-0.5 border border-border/60 bg-card px-2.5 py-1.5"><span className="text-rose-700 dark:text-rose-300">- Cut: {swap.cut}</span><span className="text-emerald-700 dark:text-emerald-300">+ Add: {swap.add}</span></div>))}</div></div>)}{activeUpgradeOption.swaps.length > 0 ? (<div className="mt-4 grid gap-3 sm:grid-cols-2">{activeUpgradeOption.swaps.map((swap) => (<div key={`${swap.add}-${swap.cut}`} className="border border-border bg-background p-4"><div className="flex flex-wrap items-center justify-between gap-2"><p className="text-sm font-black text-emerald-700 dark:text-emerald-300">Add: {swap.add}</p><span className="border border-border bg-muted/50 px-2 py-0.5 font-mono text-[11px] font-bold">{swap.priceLabel}</span></div><p className="mt-1 text-xs font-bold text-rose-700 dark:text-rose-300">Cut: {swap.cut}</p><p className="mt-2 text-xs leading-5 text-muted-foreground">{swap.note}</p></div>))}</div>) : (<p className="mt-4 border border-border bg-background p-4 text-xs leading-5 text-muted-foreground">No card swaps recommended today—keep the stock list intact.</p>)}{activeUpgradeOption.synergyNotes && activeUpgradeOption.synergyNotes.length > 0 && (<div className="mt-4 border border-border bg-background p-4"><p className="font-mono text-[11px] font-black uppercase tracking-wider text-primary">Synergy &amp; Strategy Notes</p><ul className="mt-2 list-disc space-y-1.5 pl-4 text-xs leading-5 text-muted-foreground">{activeUpgradeOption.synergyNotes.map((note, idx) => (<li key={idx}>{note}</li>))}</ul></div>)}{activeUpgradeOption.sampleCore && activeUpgradeOption.sampleCore.length > 0 && (<div className="mt-4 border border-border bg-background p-4"><p className="font-mono text-[11px] font-black uppercase tracking-wider text-primary">{activeUpgradeOption.sampleCoreTitle || "25-Card Sample Core"}</p><ul className="mt-2 grid gap-1 sm:grid-cols-2 lg:grid-cols-3 text-xs text-foreground">{activeUpgradeOption.sampleCore.map((item, idx) => (<li key={idx} className="font-mono">{item}</li>))}</ul></div>)}<div className="mt-5 flex flex-wrap items-center gap-3"><Link href={`/blog/${activeUpgradeOption.articleSlug}`} className="inline-flex min-h-10 items-center gap-2 border-2 border-primary bg-primary px-4 py-2 text-xs font-black text-primary-foreground transition hover:opacity-90">{activeUpgradeOption.articleLinkLabel} <ArrowRight className="h-4 w-4" aria-hidden="true" /></Link>{activeUpgradeOption.pairedPreconSlug && activeUpgradeOption.pairedPreconName && (<Link href={`/deck-gallery/${activeUpgradeOption.pairedPreconSlug}`} className="inline-flex min-h-10 items-center gap-2 border-2 border-border bg-background px-4 py-2 text-xs font-black text-foreground transition hover:border-primary">Paired Precon: {activeUpgradeOption.pairedPreconName} <ArrowRight className="h-4 w-4" aria-hidden="true" /></Link>)}{activeUpgradeOption.hasUpgradedList && upgradedDecklist.length > 0 && (<><button type="button" onClick={() => setShowUpgradedList((prev) => !prev)} className="inline-flex min-h-10 items-center gap-2 border-2 border-border bg-background px-4 py-2 text-xs font-black text-foreground transition hover:border-primary">{showUpgradedList ? "Hide Upgraded 100-Card Decklist" : "View Upgraded 100-Card Decklist"}</button><button type="button" onClick={handleCopyUpgradedList} className="inline-flex min-h-10 items-center gap-2 border-2 border-border bg-background px-4 py-2 text-xs font-black text-foreground transition hover:border-primary">{copiedUpgradedList ? <><Check className="h-3.5 w-3.5 text-emerald-600" aria-hidden="true" /> Copied Plaintext</> : <><Copy className="h-3.5 w-3.5" aria-hidden="true" /> Copy Upgraded Decklist</>}</button></>)}<button type="button" onClick={handleCopyMissingCards} disabled={missingUpgradeCards.length === 0} className="inline-flex min-h-10 items-center gap-2 border-2 border-primary bg-primary/10 px-4 py-2 text-xs font-black text-primary transition hover:bg-primary hover:text-primary-foreground disabled:opacity-50">{copiedMissingCards ? <><Check className="h-3.5 w-3.5 text-emerald-600" aria-hidden="true" /> Copied Missing Cards!</> : <><Copy className="h-3.5 w-3.5" aria-hidden="true" /> {shelfOwnedMap ? `Copy Missing Cards (TCGplayer Mass Entry · ${missingUpgradeCount})` : `Copy Missing Cards (TCGplayer Mass Entry · ${upgradeTargetCards.reduce((s, c) => s + (c.quantity ?? 1), 0)})`}</>}</button></div>{activeUpgradeOption.hasUpgradedList && showUpgradedList && upgradedDecklist.length > 0 && (<div className="mt-5 border-2 border-border bg-background p-4"><div className="mb-3 flex flex-wrap items-center justify-between gap-2 border-b border-border pb-2"><h3 className="text-sm font-black uppercase tracking-wider">Upgraded 100-Card Decklist ({activeUpgradeOption.tabLabel})</h3><span className="font-mono text-[11px] font-bold text-primary">Highlighted = Newly Added</span></div><ul className="grid gap-1.5 sm:grid-cols-2 lg:grid-cols-3 text-xs">{upgradedDecklist.map((card, idx) => (<li key={`${card.name}-${idx}`} className={card.isNew ? "flex items-center justify-between border border-emerald-500 bg-emerald-50 px-2.5 py-1.5 font-bold text-emerald-950 dark:bg-emerald-950/30 dark:text-emerald-100" : "flex items-center justify-between border border-transparent px-2.5 py-1 text-foreground"}><span>{card.quantity} {card.name}</span>{card.isNew && <span className="ml-2 font-mono text-[10px] font-black uppercase text-emerald-700 dark:text-emerald-300">NEW</span>}</li>))}</ul></div>)}</section>)}
       <div className="mx-auto max-w-7xl">
-{entry.id === "borg-cube-zero-dollar-collective" && (
-  <section
-aria-label="Deck Strategy and Play Paths"
-className="mb-8 border-2 border-primary bg-card p-5 sm:p-7"
->
-<p className="font-mono text-xs font-black uppercase tracking-[0.2em] text-primary">
-Borg Cube Gameplan
-</p>
-<h2 className="mt-2 text-xl font-black tracking-tight sm:text-2xl">
-Deck Strategy &amp; Play Paths
-</h2>
-<p className="mt-2 max-w-3xl text-sm leading-6 text-muted-foreground">
-Built around artifact-creature swarm and drain engines, this Esper collective turns every turn cycle into extra bodies, mana, and life loss while protecting your board through one-sided resets.
-</p>
-<div className="mt-4 grid gap-3 sm:grid-cols-2">
-<div className="border border-border bg-background p-4">
-<p className="text-sm font-black">Unwinding Clock + Clock of Omens</p>
-<p className="mt-1 text-xs leading-5 text-muted-foreground">
-Untap your artifact army on every opponent&apos;s turn for relentless assimilation, mana generation, and instant-speed activation value.
-</p>
-</div>
-<div className="border border-border bg-background p-4">
-<p className="text-sm font-black">Tombstone Stairwell + Teysa Karlov + Marionette Master</p>
-<p className="mt-1 text-xs leading-5 text-muted-foreground">
-Convert recurring token creation and death triggers into an explosive aristocrat drain engine that punishes the entire table.
-</p>
-</div>
-<div className="border border-border bg-background p-4">
-<p className="text-sm font-black">Tempered Steel</p>
-<p className="mt-1 text-xs leading-5 text-muted-foreground">
-Pump your artifact drones and thopters into a lethal go-wide overrun force that closes games fast through combat.
-</p>
-</div>
-<div className="border border-border bg-background p-4">
-<p className="text-sm font-black">Asymmetrical Wipes + Teferi&apos;s Protection</p>
-<p className="mt-1 text-xs leading-5 text-muted-foreground">
-Reset opposing boards while your artifact collective survives unscathed, or phase out completely to dodge sweepers and lethal swings.
-</p>
-</div>
-</div>
-<div className="mt-5 flex flex-wrap gap-3">
-<Link
-href="/commander/borg-cube"
-className="inline-flex items-center gap-2 border-2 border-primary bg-primary px-4 py-2.5 text-sm font-black text-primary-foreground transition hover:opacity-90"
->
-Interactive Tactical Dossier &amp; 8-Card Pivot
-<ArrowRight className="h-4 w-4" aria-hidden="true" />
-</Link>
-<Link
-href="/blog/borg-cube-22489-cards-zero-dollar-commander"
-className="inline-flex items-center gap-2 border-2 border-border bg-background px-4 py-2.5 text-sm font-black text-foreground transition hover:border-primary"
->
-Read Full Article
-<ArrowRight className="h-4 w-4" aria-hidden="true" />
-</Link>
-</div>
-</section>
-)}
-             <div className="mt-6 mb-6">
-               <DeckPlaytestWidgets
-                 deckTitle={entry.title}
-                 cards={entry.main}
-                 makesItHumCount={makesItHum.length}
-                 {...(entryAny.slug ? { deckSlug: entryAny.slug } : {})}
-                 {...(entryAny.commander ? { commander: entryAny.commander } : {})}
-                 {...(entryAny.colors ? { colors: entryAny.colors } : {})}
-                 {...(entryAny.format ? { format: entryAny.format } : {})}
-               />
-             </div>
-             <div className="mb-6"><MakesItHumSection picks={makesItHum} /></div> 
-        <DeckGalleryRoleReading entry={entry} makesItHumPicks={makesItHum} />
+        <div id="deck-visuals" className="mt-6 scroll-mt-24">
+          <DeckGalleryRoleReading entry={entry} makesItHumPicks={makesItHum} />
+        </div>
+
+        <div id="deck-workbench" className="scroll-mt-24">
+          {activeUpgradeOption && (<section aria-label="Precon Upgrade & Swerve Options" className="mt-8 border-2 border-primary bg-card p-5 sm:p-7">{upgradeOptions.length > 1 && (<div className="mb-5 flex flex-wrap gap-2 border-b border-border pb-4">{upgradeOptions.map((opt) => { const isActive = opt.id === activeUpgradeOption.id; return (<button key={opt.id} type="button" onClick={() => { setSelectedOptionId(opt.id); setShowUpgradedList(false); }} className={`inline-flex items-center gap-2 border-2 px-3 py-1.5 text-xs font-black transition ${isActive ? "border-primary bg-primary text-primary-foreground" : "border-border bg-background text-foreground hover:border-primary"}`}>{opt.tabLabel}</button>); })}</div>)}<div className="flex flex-wrap items-start justify-between gap-3"><div><p className="font-mono text-xs font-black uppercase tracking-[0.2em] text-primary">{activeUpgradeOption.eyebrow}</p><h2 className="mt-1 text-xl font-black tracking-tight sm:text-2xl">{activeUpgradeOption.title}</h2><p className="mt-2 max-w-3xl text-sm leading-6 text-muted-foreground">{activeUpgradeOption.decisionSummary}</p></div><div className="flex flex-wrap items-center gap-2"><span className={`border-2 px-3 py-1 text-xs font-black uppercase tracking-wide ${activeUpgradeOption.decision === "Buy for play" ? "border-emerald-500 bg-emerald-50 text-emerald-900 dark:bg-emerald-950/30 dark:text-emerald-100" : activeUpgradeOption.decision === "Wait" ? "border-amber-500 bg-amber-50 text-amber-900 dark:bg-amber-950/30 dark:text-amber-100" : activeUpgradeOption.decision === "Story Swerve" || activeUpgradeOption.decision === "2026 Tech" ? "border-primary bg-primary/10 text-primary" : "border-border bg-muted text-muted-foreground"}`}>{activeUpgradeOption.decision}</span><span className="border border-border bg-background px-3 py-1 font-mono text-xs font-bold">{activeUpgradeOption.totalBudgetLabel}</span></div></div>{activeUpgradeOption.swaps.length > 0 && (<div className="mt-4 border border-border bg-background p-4"><p className="font-mono text-[11px] font-black uppercase tracking-wider text-primary">Stock vs. Upgraded Diff ({activeUpgradeOption.swaps.length} swap{activeUpgradeOption.swaps.length === 1 ? "" : "s"})</p><div className="mt-2 grid gap-1.5 sm:grid-cols-2 font-mono text-xs">{activeUpgradeOption.swaps.map((swap) => (<div key={`diff-${swap.add}-${swap.cut}`} className="flex flex-col gap-0.5 border border-border/60 bg-card px-2.5 py-1.5"><span className="text-rose-700 dark:text-rose-300">- Cut: {swap.cut}</span><span className="text-emerald-700 dark:text-emerald-300">+ Add: {swap.add}</span></div>))}</div></div>)}{activeUpgradeOption.swaps.length > 0 ? (<div className="mt-4 grid gap-3 sm:grid-cols-2">{activeUpgradeOption.swaps.map((swap) => (<div key={`${swap.add}-${swap.cut}`} className="border border-border bg-background p-4"><div className="flex flex-wrap items-center justify-between gap-2"><p className="text-sm font-black text-emerald-700 dark:text-emerald-300">Add: {swap.add}</p><span className="border border-border bg-muted/50 px-2 py-0.5 font-mono text-[11px] font-bold">{swap.priceLabel}</span></div><p className="mt-1 text-xs font-bold text-rose-700 dark:text-rose-300">Cut: {swap.cut}</p><p className="mt-2 text-xs leading-5 text-muted-foreground">{swap.note}</p></div>))}</div>) : (<p className="mt-4 border border-border bg-background p-4 text-xs leading-5 text-muted-foreground">No card swaps recommended today—keep the stock list intact.</p>)}{activeUpgradeOption.synergyNotes && activeUpgradeOption.synergyNotes.length > 0 && (<div className="mt-4 border border-border bg-background p-4"><p className="font-mono text-[11px] font-black uppercase tracking-wider text-primary">Synergy &amp; Strategy Notes</p><ul className="mt-2 list-disc space-y-1.5 pl-4 text-xs leading-5 text-muted-foreground">{activeUpgradeOption.synergyNotes.map((note, idx) => (<li key={idx}>{note}</li>))}</ul></div>)}{activeUpgradeOption.sampleCore && activeUpgradeOption.sampleCore.length > 0 && (<div className="mt-4 border border-border bg-background p-4"><p className="font-mono text-[11px] font-black uppercase tracking-wider text-primary">{activeUpgradeOption.sampleCoreTitle || "25-Card Sample Core"}</p><ul className="mt-2 grid gap-1 sm:grid-cols-2 lg:grid-cols-3 text-xs text-foreground">{activeUpgradeOption.sampleCore.map((item, idx) => (<li key={idx} className="font-mono">{item}</li>))}</ul></div>)}<div className="mt-5 flex flex-wrap items-center gap-3"><Link href={`/blog/${activeUpgradeOption.articleSlug}`} className="inline-flex min-h-10 items-center gap-2 border-2 border-primary bg-primary px-4 py-2 text-xs font-black text-primary-foreground transition hover:opacity-90">{activeUpgradeOption.articleLinkLabel} <ArrowRight className="h-4 w-4" aria-hidden="true" /></Link>{activeUpgradeOption.pairedPreconSlug && activeUpgradeOption.pairedPreconName && (<Link href={`/deck-gallery/${activeUpgradeOption.pairedPreconSlug}`} className="inline-flex min-h-10 items-center gap-2 border-2 border-border bg-background px-4 py-2 text-xs font-black text-foreground transition hover:border-primary">Paired Precon: {activeUpgradeOption.pairedPreconName} <ArrowRight className="h-4 w-4" aria-hidden="true" /></Link>)}{activeUpgradeOption.hasUpgradedList && upgradedDecklist.length > 0 && (<><button type="button" onClick={() => setShowUpgradedList((prev) => !prev)} className="inline-flex min-h-10 items-center gap-2 border-2 border-border bg-background px-4 py-2 text-xs font-black text-foreground transition hover:border-primary">{showUpgradedList ? "Hide Upgraded 100-Card Decklist" : "View Upgraded 100-Card Decklist"}</button><button type="button" onClick={handleCopyUpgradedList} className="inline-flex min-h-10 items-center gap-2 border-2 border-border bg-background px-4 py-2 text-xs font-black text-foreground transition hover:border-primary">{copiedUpgradedList ? <><Check className="h-3.5 w-3.5 text-emerald-600" aria-hidden="true" /> Copied Plaintext</> : <><Copy className="h-3.5 w-3.5" aria-hidden="true" /> Copy Upgraded Decklist</>}</button></>)}<button type="button" onClick={handleCopyMissingCards} disabled={missingUpgradeCards.length === 0} className="inline-flex min-h-10 items-center gap-2 border-2 border-primary bg-primary/10 px-4 py-2 text-xs font-black text-primary transition hover:bg-primary hover:text-primary-foreground disabled:opacity-50">{copiedMissingCards ? <><Check className="h-3.5 w-3.5 text-emerald-600" aria-hidden="true" /> Copied Missing Cards!</> : <><Copy className="h-3.5 w-3.5" aria-hidden="true" /> {shelfOwnedMap ? `Copy Missing Cards (TCGplayer Mass Entry · ${missingUpgradeCount})` : `Copy Missing Cards (TCGplayer Mass Entry · ${upgradeTargetCards.reduce((s, c) => s + (c.quantity ?? 1), 0)})`}</>}</button></div>{activeUpgradeOption.hasUpgradedList && showUpgradedList && upgradedDecklist.length > 0 && (<div className="mt-5 border-2 border-border bg-background p-4"><div className="mb-3 flex flex-wrap items-center justify-between gap-2 border-b border-border pb-2"><h3 className="text-sm font-black uppercase tracking-wider">Upgraded 100-Card Decklist ({activeUpgradeOption.tabLabel})</h3><span className="font-mono text-[11px] font-bold text-primary">Highlighted = Newly Added</span></div><ul className="grid gap-1.5 sm:grid-cols-2 lg:grid-cols-3 text-xs">{upgradedDecklist.map((card, idx) => (<li key={`${card.name}-${idx}`} className={card.isNew ? "flex items-center justify-between border border-emerald-500 bg-emerald-50 px-2.5 py-1.5 font-bold text-emerald-950 dark:bg-emerald-950/30 dark:text-emerald-100" : "flex items-center justify-between border border-transparent px-2.5 py-1 text-foreground"}><span>{card.quantity} {card.name}</span>{card.isNew && <span className="ml-2 font-mono text-[10px] font-black uppercase text-emerald-700 dark:text-emerald-300">NEW</span>}</li>))}</ul></div>)}</section>)}
+
+          {entry.id === "borg-cube-zero-dollar-collective" && (
+            <section
+              aria-label="Deck Strategy and Play Paths"
+              className="mt-8 border-2 border-primary bg-card p-5 sm:p-7"
+            >
+              <p className="font-mono text-xs font-black uppercase tracking-[0.2em] text-primary">
+                Borg Cube Gameplan
+              </p>
+              <h2 className="mt-2 text-xl font-black tracking-tight sm:text-2xl">
+                Deck Strategy &amp; Play Paths
+              </h2>
+              <p className="mt-2 max-w-3xl text-sm leading-6 text-muted-foreground">
+                Built around artifact-creature swarm and drain engines, this Esper collective turns every turn cycle into extra bodies, mana, and life loss while protecting your board through one-sided resets.
+              </p>
+              <div className="mt-4 grid gap-3 sm:grid-cols-2">
+                <div className="border border-border bg-background p-4">
+                  <p className="text-sm font-black">Unwinding Clock + Clock of Omens</p>
+                  <p className="mt-1 text-xs leading-5 text-muted-foreground">
+                    Untap your artifact army on every opponent&apos;s turn for relentless assimilation, mana generation, and instant-speed activation value.
+                  </p>
+                </div>
+                <div className="border border-border bg-background p-4">
+                  <p className="text-sm font-black">Tombstone Stairwell + Teysa Karlov + Marionette Master</p>
+                  <p className="mt-1 text-xs leading-5 text-muted-foreground">
+                    Convert recurring token creation and death triggers into an explosive aristocrat drain engine that punishes the entire table.
+                  </p>
+                </div>
+                <div className="border border-border bg-background p-4">
+                  <p className="text-sm font-black">Tempered Steel</p>
+                  <p className="mt-1 text-xs leading-5 text-muted-foreground">
+                    Pump your artifact drones and thopters into a lethal go-wide overrun force that closes games fast through combat.
+                  </p>
+                </div>
+                <div className="border border-border bg-background p-4">
+                  <p className="text-sm font-black">Asymmetrical Wipes + Teferi&apos;s Protection</p>
+                  <p className="mt-1 text-xs leading-5 text-muted-foreground">
+                    Reset opposing boards while your artifact collective survives unscathed, or phase out completely to dodge sweepers and lethal swings.
+                  </p>
+                </div>
+              </div>
+              <div className="mt-5 flex flex-wrap gap-3">
+                <Link
+                  href="/commander/borg-cube"
+                  className="inline-flex items-center gap-2 border-2 border-primary bg-primary px-4 py-2.5 text-sm font-black text-primary-foreground transition hover:opacity-90"
+                >
+                  Interactive Tactical Dossier &amp; 8-Card Pivot
+                  <ArrowRight className="h-4 w-4" aria-hidden="true" />
+                </Link>
+                <Link
+                  href="/blog/borg-cube-22489-cards-zero-dollar-commander"
+                  className="inline-flex items-center gap-2 border-2 border-border bg-background px-4 py-2.5 text-sm font-black text-foreground transition hover:border-primary"
+                >
+                  Read Full Article
+                  <ArrowRight className="h-4 w-4" aria-hidden="true" />
+                </Link>
+              </div>
+            </section>
+          )}
+
+          <div className="mt-6 mb-6">
+            <DeckPlaytestWidgets
+              deckTitle={entry.title}
+              cards={entry.main}
+              makesItHumCount={makesItHum.length}
+              {...(entryAny.slug ? { deckSlug: entryAny.slug } : {})}
+              {...(entryAny.commander ? { commander: entryAny.commander } : {})}
+              {...(entryAny.colors ? { colors: entryAny.colors } : {})}
+              {...(entryAny.format ? { format: entryAny.format } : {})}
+            />
+          </div>
+          <div className="mb-6"><MakesItHumSection picks={makesItHum} /></div>
+        </div>
 
         {tunedChildren.length > 0 && (
           <section
