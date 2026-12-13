@@ -14,6 +14,237 @@ import {
   X,
 } from "lucide-react";
 
+type PlaytestCardInput = {
+  name: string;
+  quantity: number;
+  category?: string;
+  typeLine?: string;
+  cmc?: number;
+};
+
+const LAND_EXACT = new Set([
+  "plains",
+  "island",
+  "swamp",
+  "mountain",
+  "forest",
+  "wastes",
+  "snow-covered plains",
+  "snow-covered island",
+  "snow-covered swamp",
+  "snow-covered mountain",
+  "snow-covered forest",
+  "command tower",
+  "exotic orchard",
+  "path of ancestry",
+  "evolving wilds",
+  "terramorphic expanse",
+  "reliquary tower",
+  "bojuka bog",
+  "rogue's passage",
+  "myriad landscape",
+  "city of brass",
+  "mana confluence",
+  "reflecting pool",
+  "gemstone mine",
+  "ancient tomb",
+  "strip mine",
+  "wasteland",
+  "rishadan port",
+  "mishra's factory",
+  "treetop village",
+  "faerie conclave",
+  "ghitu encampment",
+  "forbidding watchtower",
+  "spawning pool",
+  "karplusan forest",
+  "shivan reef",
+  "yavimaya coast",
+  "llanowar wastes",
+  "caves of koilos",
+  "adarkar wastes",
+  "brushland",
+  "underground river",
+  "sulfurous springs",
+  "battlefield forge",
+  "fabled passage",
+  "prismatic vista",
+  "cavern of souls",
+  "mutavault",
+  "dryad arbor",
+  "gaea's cradle",
+  "tolarian academy",
+  "serra's sanctum",
+  "nykthos, shrine to nyx",
+  "cabal coffers",
+  "maze of ith",
+  "pendelhaven",
+  "horizon canopy",
+  "unclaimed territory",
+  "secluded courtyard",
+  "haven of the spirit dragon",
+  "opal palace",
+  "temple of the false god",
+  "ash barrens",
+  "krosan verge",
+  "bant panorama",
+  "esper panorama",
+  "grixis panorama",
+  "jund panorama",
+  "naya panorama",
+  "seaside citadel",
+  "jungle shrine",
+  "savage lands",
+  "crumbling necropolis",
+  "opulent palace",
+  "frontier bivouac",
+  "sandsteppe citadel",
+  "mystic monastery",
+  "nomad outpost",
+  "arcane sanctum",
+  "wooded foothills",
+  "windswept heath",
+  "flooded strand",
+  "polluted delta",
+  "bloodstained mire",
+  "arid mesa",
+  "marsh flats",
+  "scalding tarn",
+  "verdant catacombs",
+  "misty rainforest",
+  "hallowed fountain",
+  "watery grave",
+  "blood crypt",
+  "stomping ground",
+  "temple garden",
+  "godless shrine",
+  "steam vents",
+  "overgrown tomb",
+  "sacred foundry",
+  "breeding pool",
+  "tundra",
+  "underground sea",
+  "badlands",
+  "taiga",
+  "savannah",
+  "scrubland",
+  "volcanic island",
+  "bayou",
+  "plateau",
+  "tropical island",
+]);
+
+const LAND_SUBSTRINGS = [
+  "temple of ",
+  "guildgate",
+  "thriving ",
+  "bridge",
+  "campus",
+  "triome",
+  "aqueduct",
+  "chancery",
+  "rot farm",
+  "gruul turf",
+  "boilerworks",
+  "carnarium",
+  "garrison",
+  "growth chamber",
+  "sanctuary",
+  "basilica",
+  "urza's ",
+  "blighted ",
+  "barren moor",
+  "forgotten cave",
+  "lonely sandbar",
+  "secluded steppe",
+  "tranquil thicket",
+];
+
+const EARLY_PLAY_EXACT = new Set([
+  "sol ring",
+  "arcane signet",
+  "fellwar stone",
+  "mind stone",
+  "wayfarer's bauble",
+  "llanowar elves",
+  "elvish mystic",
+  "fyndhorn elves",
+  "birds of paradise",
+  "noble hierarch",
+  "deathrite shaman",
+  "dark ritual",
+  "lightning bolt",
+  "chain lightning",
+  "shock",
+  "incinerate",
+  "swords to plowshares",
+  "path to exile",
+  "brainstorm",
+  "ponder",
+  "preordain",
+  "opt",
+  "consider",
+  "counterspell",
+  "daze",
+  "duress",
+  "thoughtseize",
+  "inquisition of kozilek",
+  "faithless looting",
+  "rampant growth",
+  "farseek",
+  "nature's lore",
+  "three visits",
+  "wild growth",
+  "utopia sprawl",
+  "goblin guide",
+  "monastery swiftspear",
+  "jackal pup",
+  "savannah lions",
+  "mother of runes",
+  "delver of secrets",
+  "wild nacatl",
+  "kird ape",
+  "rancor",
+  "disenchant",
+  "naturalize",
+  "lotus petal",
+  "chrome mox",
+  "mana vault",
+  "mana crypt",
+  "skullclamp",
+  "sensei's divining top",
+  "sakura-tribe elder",
+  "wall of roots",
+  "wall of blossoms",
+  "sign in blood",
+  "night's whisper",
+  "reckless impulse",
+  "wrenn's resolve",
+  "dragon's approach",
+  "slime against humanity",
+  "persistent petitioners",
+  "relentless rats",
+  "rat colony",
+]);
+
+function isLandCard(name: string, meta?: PlaytestCardInput): boolean {
+  const cat = (meta?.category ?? "").toLowerCase();
+  const typeLine = (meta?.typeLine ?? "").toLowerCase();
+  if (cat.includes("land") || typeLine.includes("land")) return true;
+  const lower = name.trim().toLowerCase();
+  if (LAND_EXACT.has(lower)) return true;
+  return LAND_SUBSTRINGS.some((sub) => lower.includes(sub));
+}
+
+function isEarlyPlayCard(name: string, meta?: PlaytestCardInput): boolean {
+  if (isLandCard(name, meta)) return false;
+  if (typeof meta?.cmc === "number") return meta.cmc <= 2;
+  const lower = name.trim().toLowerCase();
+  if (EARLY_PLAY_EXACT.has(lower)) return true;
+  if (lower.includes("signet") || lower.includes("talisman of")) return true;
+  return false;
+}
+
 function shuffleDeck(deck: string[]): string[] {
   const arr = [...deck];
   for (let i = arr.length - 1; i > 0; i--) {
@@ -61,13 +292,21 @@ export function DeckPlaytestWidgets({
   format,
 }: {
   deckTitle: string;
-  cards: Array<{ name: string; quantity: number }>;
+  cards: PlaytestCardInput[];
   makesItHumCount?: number;
   deckSlug?: string;
   commander?: string;
   colors?: string;
   format?: string;
 }) {
+  const cardMetaMap = useMemo(() => {
+    const map = new Map<string, PlaytestCardInput>();
+    for (const c of cards) {
+      map.set(c.name.trim().toLowerCase(), c);
+    }
+    return map;
+  }, [cards]);
+
   const flatCards = useMemo(() => {
     const list: string[] = [];
     for (const card of cards) {
@@ -116,6 +355,90 @@ export function DeckPlaytestWidgets({
   }, [notesKey]);
 
   const totalCount = flatCards.length;
+
+  const manaSpeedometer = useMemo(() => {
+    let lands = 0;
+    let spells = 0;
+    let lowCmcSpells = 0;
+    for (const c of cards) {
+      const qty = Math.max(0, Math.floor(c.quantity || 0));
+      if (qty === 0) continue;
+      if (isLandCard(c.name, c)) {
+        lands += qty;
+      } else {
+        spells += qty;
+        if (isEarlyPlayCard(c.name, c)) {
+          lowCmcSpells += qty;
+        }
+      }
+    }
+    const landPct = totalCount > 0 ? Math.round((lands / totalCount) * 100) : 0;
+    const lowCmcPct = spells > 0 ? Math.round((lowCmcSpells / spells) * 100) : 0;
+    const tempoLabel =
+      lowCmcPct >= 45 ? "Turbo" : lowCmcPct >= 25 ? "Balanced" : "Top-Heavy";
+    return { lands, spells, lowCmcSpells, landPct, lowCmcPct, tempoLabel };
+  }, [cards, totalCount]);
+
+  const mulliganCoach = useMemo(() => {
+    if (hand.length === 0) return null;
+    let landsInHand = 0;
+    let earlyPlaysInHand = 0;
+    let spellsInHand = 0;
+    for (const name of hand) {
+      const meta = cardMetaMap.get(name.trim().toLowerCase());
+      if (isLandCard(name, meta)) {
+        landsInHand += 1;
+      } else {
+        spellsInHand += 1;
+        if (isEarlyPlayCard(name, meta)) {
+          earlyPlaysInHand += 1;
+        }
+      }
+    }
+    if (landsInHand === 0 || landsInHand >= 6) {
+      return {
+        rating: "Ship It" as const,
+        reason: landsInHand === 0 ? "0 lands" : `${landsInHand} lands`,
+        landsInHand,
+        spellsInHand,
+        earlyPlaysInHand,
+        className:
+          "border-rose-600/50 bg-rose-500/10 text-rose-700 dark:text-rose-300",
+      };
+    }
+    if (landsInHand === 1 || landsInHand === 5) {
+      return {
+        rating: "Borderline" as const,
+        reason: `${landsInHand} land${landsInHand === 1 ? "" : "s"}`,
+        landsInHand,
+        spellsInHand,
+        earlyPlaysInHand,
+        className:
+          "border-amber-600/50 bg-amber-500/10 text-amber-700 dark:text-amber-300",
+      };
+    }
+    const hasEarlyPlays = earlyPlaysInHand > 0 || spellsInHand >= 2;
+    if (hasEarlyPlays) {
+      return {
+        rating: "Snap Keep" as const,
+        reason: `${landsInHand}L / ${spellsInHand}S${earlyPlaysInHand > 0 ? ` · ${earlyPlaysInHand} early` : ""}`,
+        landsInHand,
+        spellsInHand,
+        earlyPlaysInHand,
+        className:
+          "border-emerald-600/50 bg-emerald-500/10 text-emerald-700 dark:text-emerald-300",
+      };
+    }
+    return {
+      rating: "Borderline" as const,
+      reason: `${landsInHand}L · slow start`,
+      landsInHand,
+      spellsInHand,
+      earlyPlaysInHand,
+      className:
+        "border-amber-600/50 bg-amber-500/10 text-amber-700 dark:text-amber-300",
+    };
+  }, [hand, cardMetaMap]);
 
   const validatorBadge = useMemo(() => {
     if (totalCount === 100) {
@@ -334,12 +657,58 @@ export function DeckPlaytestWidgets({
         </div>
       </div>
 
+      {/* Compact Mana-Base Speedometer */}
+      <div className="flex flex-wrap items-center justify-between gap-3 border border-border bg-background px-3 py-2 text-xs">
+        <div className="flex flex-wrap items-center gap-3 font-mono text-[11px]">
+          <span className="font-bold uppercase tracking-wider text-muted-foreground">
+            Mana-Base Speedometer
+          </span>
+          <span>
+            <strong>{manaSpeedometer.lands}L</strong> /{" "}
+            <strong>{manaSpeedometer.spells}S</strong>{" "}
+            <span className="text-muted-foreground">
+              ({manaSpeedometer.landPct}% lands)
+            </span>
+          </span>
+          <span>
+            Low-CMC Density:{" "}
+            <strong>{manaSpeedometer.lowCmcPct}%</strong>{" "}
+            <span className="text-muted-foreground">
+              ({manaSpeedometer.lowCmcSpells} early plays · {manaSpeedometer.tempoLabel})
+            </span>
+          </span>
+        </div>
+        <div
+          className="flex h-2 w-36 overflow-hidden rounded-sm border border-border bg-muted"
+          title={`${manaSpeedometer.lands} lands / ${manaSpeedometer.spells} spells`}
+        >
+          <span
+            className="bg-amber-500/80"
+            style={{ width: `${manaSpeedometer.landPct}%` }}
+          />
+          <span
+            className="bg-primary"
+            style={{ width: `${Math.max(0, 100 - manaSpeedometer.landPct)}%` }}
+          />
+        </div>
+      </div>
+
       {hand.length > 0 && (
         <div className="border-t border-border pt-3 print:hidden">
           <div className="grid gap-4 md:grid-cols-2">
             <div>
-              <div className="mb-2 text-[11px] font-bold uppercase tracking-wider text-muted-foreground">
-                Opening Hand ({hand.length})
+              <div className="mb-2 flex flex-wrap items-center justify-between gap-2">
+                <span className="text-[11px] font-bold uppercase tracking-wider text-muted-foreground">
+                  Opening Hand ({hand.length})
+                </span>
+                {mulliganCoach && (
+                  <span
+                    className={`inline-flex items-center gap-1.5 rounded-full border px-2.5 py-0.5 font-mono text-[11px] font-bold ${mulliganCoach.className}`}
+                  >
+                    <span>Mulligan Coach: {mulliganCoach.rating}</span>
+                    <span className="opacity-80">({mulliganCoach.reason})</span>
+                  </span>
+                )}
               </div>
               <div className="flex flex-wrap gap-2">
                 {hand.map((name, idx) => (
