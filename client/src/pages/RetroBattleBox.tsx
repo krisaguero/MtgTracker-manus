@@ -53,6 +53,8 @@ import {
 } from "@/lib/unifiedBattleBox";
 import BattleBoxDeckCard from "@/components/BattleBoxDeckCard";
 import { DeckPlaytestWidgets } from "@/components/DeckPlaytestWidgets";
+import { BattleBoxPrintKit } from "@/components/BattleBoxPrintKit";
+import { TabletopScoreboard, loadClanceyLog, saveClanceyLog, type ClanceyLogState } from "@/components/TabletopScoreboard";
 
 const cardSearch = (name: string) =>
   `https://scryfall.com/search?q=${encodeURIComponent(`!"${name}"`)}`;
@@ -94,7 +96,7 @@ function savePullState(deckId: string, state: Record<string, boolean>): void {
   }
 }
 
-export default function RetroBattleBox() {
+eexport default function RetroBattleBox() {
   const [galleryPayload, setGalleryPayload] =
     useState<DeckGalleryPayload | null>(null);
   const [sourceTab, setSourceTab] = useState<SourceTab>("all");
@@ -106,6 +108,10 @@ export default function RetroBattleBox() {
   const [selectedColors, setSelectedColors] = useState<MtgColor[]>([]);
   const [query, setQuery] = useState("");
   const [dealtPodIds, setDealtPodIds] = useState<string[] | null>(null);
+const [onlyUnplayedByClancey, setOnlyUnplayedByClancey] = useState(false);
+const [viewMode, setViewMode] = useState<"grid" | "table">("grid");
+const [copiedPodLink, setCopiedPodLink] = useState(false);
+const [clanceyLog, setClanceyLog] = useState<ClanceyLogState>(() => loadClanceyLog());
 
   const [selectedDeckId, setSelectedDeckId] = useState<string>(
     retroBattleBoxDecks[0]?.id ?? ""
@@ -149,6 +155,14 @@ export default function RetroBattleBox() {
       active = false;
     };
   }, []);
+useEffect(() => {
+if (typeof window === "undefined") return;
+const params = new URLSearchParams(window.location.search);
+const podParam = params.get("pod");
+if (!podParam) return;
+const ids = podParam.split(",").map((id) => id.trim()).filter(Boolean).slice(0, 4);
+if (ids.length > 0) { setDealtPodIds(ids); setSelectedDeckId(ids[0]); }
+}, []);
 
   const unified = useMemo(
     () => buildUnifiedBattleBox(galleryPayload),
@@ -165,7 +179,7 @@ export default function RetroBattleBox() {
     0
   );
 
-  const retroStats = useMemo(() => getRetroBattleBoxStats(), []);
+  const retroStats = useMemo(() => getRetroBattleBoxStats(), []); const unplayedByClanceyCount = useMemo(() => activeCatalog.filter((d) => !clanceyLog.pilotedDeckIds.includes(d.id)).length, [activeCatalog, clanceyLog.pilotedDeckIds]);
 
   const filteredDecks = useMemo(() => {
     const q = query.trim().toLowerCase();
@@ -197,8 +211,7 @@ export default function RetroBattleBox() {
         return false;
       }
 
-      if (q) {
-        const hay = [
+      if (onlyUnplayedByClancey && clanceyLog.pilotedDeckIds.includes(deck.id)) return false; if (q) { const hay = [
           deck.title,
           deck.subtitle,
           deck.summary,
@@ -220,9 +233,7 @@ export default function RetroBattleBox() {
     sourceTab,
     selectedBoxId,
     selectedPlaystyles,
-    selectedColors,
-    query,
-  ]);
+    selectedColors, query, onlyUnplayedByClancey, clanceyLog.pilotedDeckIds ]);
 
   const visibleDecks = useMemo(() => {
     if (!dealtPodIds) return filteredDecks;
@@ -328,8 +339,7 @@ export default function RetroBattleBox() {
     const shuffled = [...pool].sort(() => Math.random() - 0.5);
     const pod = shuffled.slice(0, 4);
     setDealtPodIds(pod.map((d) => d.id));
-    if (pod[0]) setSelectedDeckId(pod[0].id);
-  }
+    if (pod[0]) setSelectedDeckId(pod[0].id); } function handleClanceyLogChange(next: ClanceyLogState) { setClanceyLog(next); saveClanceyLog(next); } async function handleCopyPodLink() { if (!dealtPodIds || dealtPodIds.length === 0 || typeof window === "undefined") return; const url = new URL(window.location.href); url.searchParams.set("pod", dealtPodIds.join(",")); try { await navigator.clipboard?.writeText(url.toString()); } catch { /* ignore */ } setCopiedPodLink(true); setTimeout(() => setCopiedPodLink(false), 2500); }
 
   function handleSelectDeck(deck: UnifiedBattleBoxDeck) {
     setSelectedDeckId(deck.id);
@@ -779,8 +789,7 @@ export default function RetroBattleBox() {
               })}
             </div>
 
-            <input
-              type="search"
+            <button type="button" aria-pressed={onlyUnplayedByClancey} onClick={() => { setDealtPodIds(null); setOnlyUnplayedByClancey((prev) => !prev); }} className={`border px-2.5 py-1 font-mono text-[10px] font-black uppercase transition-colors ${onlyUnplayedByClancey ? "border-primary bg-primary text-primary-foreground" : "border-border bg-background text-muted-foreground hover:border-primary hover:text-foreground"}`}>Unplayed by Clancey ({unplayedByClanceyCount})</button> <input type="search"
               value={query}
               onChange={(e) => {
                 setQuery(e.target.value);
@@ -798,8 +807,7 @@ export default function RetroBattleBox() {
               <Shuffle className="h-3.5 w-3.5" /> Deal 4-Deck Pod
             </button>
 
-            {dealtPodIds && (
-              <button
+            {dealtPodIds && (<button type="button" onClick={() => void handleCopyPodLink()} className="inline-flex min-h-9 items-center gap-1 border border-primary/60 bg-background px-2.5 py-1.5 font-mono text-[10px] font-black uppercase text-primary hover:bg-primary/10">{copiedPodLink ? <><Check className="h-3.5 w-3.5" /> Copied Pod Link</> : <><Copy className="h-3.5 w-3.5" /> Copy Pod Link</>}</button>)} {dealtPodIds && (<button
                 type="button"
                 onClick={() => setDealtPodIds(null)}
                 className="inline-flex min-h-9 items-center gap-1 border border-border bg-background px-2.5 py-1.5 font-mono text-[10px] font-black uppercase hover:border-primary"
@@ -815,22 +823,7 @@ export default function RetroBattleBox() {
                 ? "Dealt 4-Deck Pod"
                 : `Showing ${visibleDecks.length} of ${totalHeroDecks} decks`}
             </span>
-            {(selectedPlaystyles.length > 0 ||
-              selectedColors.length > 0 ||
-              query.trim()) && (
-              <button
-                type="button"
-                onClick={() => {
-                  setSelectedPlaystyles([]);
-                  setSelectedColors([]);
-                  setQuery("");
-                  setDealtPodIds(null);
-                }}
-                className="text-primary underline"
-              >
-                Reset filters
-              </button>
-            )}
+            <div className="flex flex-wrap items-center gap-3">{(selectedPlaystyles.length > 0 || selectedColors.length > 0 || onlyUnplayedByClancey || query.trim()) && (<button type="button" onClick={() => { setSelectedPlaystyles([]); setSelectedColors([]); setOnlyUnplayedByClancey(false); setQuery(""); setDealtPodIds(null); }} className="text-primary underline">Reset filters</button>)}<div className="flex items-center gap-1"><button type="button" aria-pressed={viewMode === "grid"} onClick={() => setViewMode("grid")} className={`border px-2 py-1 font-mono text-[10px] font-black uppercase ${viewMode === "grid" ? "border-primary bg-primary text-primary-foreground" : "border-border bg-background text-muted-foreground hover:border-primary"}`}>Grid</button><button type="button" aria-pressed={viewMode === "table"} onClick={() => setViewMode("table")} className={`border px-2 py-1 font-mono text-[10px] font-black uppercase ${viewMode === "table" ? "border-primary bg-primary text-primary-foreground" : "border-border bg-background text-muted-foreground hover:border-primary"}`}>Compact Table</button></div></div>
           </div>
 
           {podBalancer && (
@@ -872,21 +865,7 @@ export default function RetroBattleBox() {
           )}
 
           {/* Unified 4-Column Grid */}
-          <div className="mt-4 grid gap-4 sm:grid-cols-2 xl:grid-cols-4">
-            {visibleDecks.map((deck, idx) => (
-              <BattleBoxDeckCard
-                key={deck.id}
-                deck={deck}
-                deckNumber={idx + 1}
-                isSelected={selectedDeck?.id === deck.id}
-                proxyPrintEnabled={proxyPrintEnabled}
-                onSelectDeck={handleSelectDeck}
-                onDownload={(d) =>
-                  downloadFile(unifiedDeckListText(d), `${d.id}.txt`)
-                }
-              />
-            ))}
-          </div>
+          {viewMode === "grid" ? (<div className="mt-4 grid gap-4 sm:grid-cols-2 xl:grid-cols-4">{visibleDecks.map((deck, idx) => (<BattleBoxDeckCard key={deck.id} deck={deck} deckNumber={idx + 1} isSelected={selectedDeck?.id === deck.id} proxyPrintEnabled={proxyPrintEnabled} onSelectDeck={handleSelectDeck} onDownload={(d) => downloadFile(unifiedDeckListText(d), `${d.id}.txt`)} />))}</div>) : (<div className="mt-4 overflow-x-auto border border-border bg-card"><table className="w-full text-left text-xs"><thead className="border-b border-border bg-muted/40 font-mono text-[10px] uppercase text-muted-foreground"><tr><th className="p-2.5">#</th><th className="p-2.5">Deck</th><th className="p-2.5">Colors</th><th className="p-2.5">Archetype</th><th className="p-2.5">Source / Era</th><th className="p-2.5">Clancey</th><th className="p-2.5 text-right">Actions</th></tr></thead><tbody>{visibleDecks.map((deck, idx) => { const piloted = clanceyLog.pilotedDeckIds.includes(deck.id); const active = selectedDeck?.id === deck.id; return (<tr key={deck.id} className={`border-b border-border last:border-b-0 ${active ? "bg-primary/5" : "hover:bg-muted/20"}`}><td className="p-2.5 font-mono text-muted-foreground">{idx + 1}</td><td className="p-2.5 font-bold">{deck.title}</td><td className="p-2.5 font-mono">{deck.colors.join("") || "C"}</td><td className="p-2.5">{deck.archetype}</td><td className="p-2.5 text-muted-foreground">{deck.sourceLabel} · {deck.eraLabel}</td><td className="p-2.5 font-mono text-[10px] uppercase">{piloted ? <span className="text-emerald-600 dark:text-emerald-400">Piloted</span> : <span className="text-muted-foreground">Unplayed</span>}</td><td className="p-2.5 text-right"><div className="inline-flex gap-1.5"><button type="button" onClick={() => handleSelectDeck(deck)} className="border border-primary px-2 py-0.5 font-mono text-[10px] font-black uppercase text-primary hover:bg-primary hover:text-primary-foreground">Inspect</button><button type="button" onClick={() => downloadFile(unifiedDeckListText(deck), `${deck.id}.txt`)} className="border border-border px-2 py-0.5 font-mono text-[10px] font-black uppercase hover:border-primary">TXT</button></div></td></tr>); })}</tbody></table></div>)}
 
           {visibleDecks.length === 0 && (
             <p className="mt-4 border border-border bg-card p-5 text-sm text-muted-foreground">
@@ -1162,10 +1141,7 @@ export default function RetroBattleBox() {
                 </div>
               )}
             </div>
-          </section>
-        )}
-
-        {/* Collapsed-by-default Print / Order Queue (#inventory-queue) */}
+          <TabletopScoreboard decks={visibleDecks} allDecks={activeCatalog} selectedDeck={selectedDeck} clanceyLog={clanceyLog} onClanceyLogChange={handleClanceyLogChange} /> <BattleBoxPrintKit decks={visibleDecks} contextLabel={dealtPodIds ? "Dealt 4-Deck Pod" : activePeriodBox ? activePeriodBox.title : sourceTab === "all" ? "All Active Decks" : sourceTab} /> </section> )} {/* Collapsed-by-default Print / Order Queue (#inventory-queue) */}
         <section
           id="inventory-queue"
           className="scroll-mt-20 border-2 border-border bg-card p-4 sm:p-6"
