@@ -22,6 +22,8 @@ import {
   loadDeckGalleryTunedChildren,
   type DeckGalleryTunedChild,
 } from "@/lib/deckGalleryTunedChildren";
+import { loadShelfOwnedMap, computeOwnedDeckCount } from "@/lib/shelfInventoryMatcher";
+
 import { getPreconUpgradeOptions, buildUpgradedDecklist, formatDecklistPlaintext } from "@/data/preconUpgrades";
 function galleryIndexHref(entry: DeckGalleryEntry): string {
   if (entry.group === "robert_title_credit") return "/deck-gallery/robogles";
@@ -39,6 +41,7 @@ export function DeckGalleryDetailView({
   const meta = getDeckGalleryDisplayMeta(entry);
   const roleReading = getDeckGalleryRoleReading(entry.id);
   const makesItHum = resolveMakesItHum({ deckId: entry.id, roleReading, cards: entry.main });
+  const ownedMatch = useMemo(() => computeOwnedDeckCount(entry.main, loadShelfOwnedMap()), [entry.main]);
   const isRobert = entry.group === "robert_title_credit";
   const backHref = galleryIndexHref(entry);
   const browseState = readPublicBrowseState(
@@ -160,6 +163,11 @@ export function DeckGalleryDetailView({
               {entry.setCode && (
                 <span className="border border-border bg-background px-2 py-1 font-mono uppercase">
                   {entry.setCode}{entry.releaseYear ? ` · ${entry.releaseYear}` : ""}
+                </span>
+              )}
+              {ownedMatch && (
+                <span className="border border-emerald-700/40 bg-emerald-600/10 px-2 py-1 font-mono uppercase text-emerald-800 dark:text-emerald-300">
+                  Owned {ownedMatch.owned}/{ownedMatch.total}
                 </span>
               )}
             </div>
