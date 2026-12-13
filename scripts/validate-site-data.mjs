@@ -62,8 +62,11 @@ function validateJournalArticles() {
       fail(`${relPath}[${idx}] (${article.slug || "unknown"}): missing or empty title`);
     }
 
-    if (typeof article.publishedAt !== "string" || !article.publishedAt.trim()) {
-      fail(`${relPath}[${idx}] (${article.slug || "unknown"}): missing or empty publishedAt`);
+    const hasDate =
+      (typeof article.publishedAt === "string" && article.publishedAt.trim().length > 0) ||
+      (typeof article.dateLabel === "string" && article.dateLabel.trim().length > 0);
+    if (!hasDate) {
+      fail(`${relPath}[${idx}] (${article.slug || "unknown"}): missing publishedAt or dateLabel`);
     }
 
     for (const [key, val] of Object.entries(article)) {
