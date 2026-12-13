@@ -4,6 +4,7 @@ import { registerOAuthRoutes } from "./oauth.js";
 import { registerStorageProxy } from "./storageProxy.js";
 import { appRouter } from "../routers.js";
 import { createContext } from "./context.js";
+import { registerBattleBoxSynthesizeRoute } from "./battleBoxSynthesize.js";
 
 /**
  * API-only Express application shared by local development and Vercel Functions.
@@ -17,6 +18,7 @@ export function createApiApp(): Express {
 
   registerStorageProxy(app);
   registerOAuthRoutes(app);
+  registerBattleBoxSynthesizeRoute(app);
 
   const trpcMiddleware = createExpressMiddleware({
     router: appRouter,
