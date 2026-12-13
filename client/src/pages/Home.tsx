@@ -192,7 +192,7 @@ export default function Home() {
   const [expandedSetCode, setExpandedSetCode] = useState<string | null>(
     initialCatalogState.expandedSetCode
   );
-  const [favoriteCodes, setFavoriteCodes] = useState<string[]>(() =>
+  const [includeCollectors, setIncludeCollectors] = useState(false); const [favoriteCodes, setFavoriteCodes] = useState<string[]>(() =>
     readStoredStringList("mtg-favorite-sets")
   );
   const [preconEquityByProduct, setPreconEquityByProduct] = useState<
@@ -400,8 +400,8 @@ export default function Home() {
   );
 
   const indexedPrecons = useMemo(
-    () => buildHomePreconIndex(localDecklists ?? [], precons, sets),
-    [localDecklists, precons, sets]
+    () => { const all = buildHomePreconIndex(localDecklists ?? [], precons, sets); return includeCollectors ? all : all.filter(d => !/collector'?s\s+edition/i.test(d.name)); },
+    [localDecklists, precons, sets, includeCollectors]
   );
   const favoriteSet = useMemo(
     () => new Set(favoriteCodes.map(code => code.toLowerCase())),
@@ -495,7 +495,7 @@ export default function Home() {
     };
   }, []);
   return (
-    <div className="min-h-screen bg-background text-foreground">
+    <div className="home-page min-h-screen bg-background text-foreground">
 
       <main className="container py-4 sm:py-6">
         <section aria-label="Start here" className="mb-5 border-2 border-border bg-card p-3 shadow-sm sm:p-4">
@@ -683,7 +683,7 @@ export default function Home() {
        <div className="flex flex-wrap items-center gap-2">
       <select aria-label="Filter by set type" value={setType} onChange={event => { setSetType(event.target.value as HomeSetTypeFilter); setSetsPage(1); }} className="min-h-11 border-2 border-border bg-background px-2.5 py-2 font-mono text-[11px] font-bold uppercase tracking-wider focus:outline-none focus:ring-2 focus:ring-primary">{(Object.entries(SET_TYPE_LABELS) as [HomeSetTypeFilter, string][]).map(([value, label]) => (<option key={value} value={value}>{label}</option>))}</select>
       <select aria-label="Sort sets" value={sortMode} onChange={event => { setSortMode(event.target.value as HomeSortMode); setSetsPage(1); }} className="min-h-11 border-2 border-border bg-background px-2.5 py-2 font-mono text-[11px] font-bold uppercase tracking-wider focus:outline-none focus:ring-2 focus:ring-primary"><option value="newest">Newest</option><option value="oldest">Oldest</option><option value="value">Highest value</option><option value="cards">Most cards</option></select>
-      <button type="button" aria-pressed={showFavorites} onClick={() => { setShowFavorites(!showFavorites); setSetsPage(1); }} className={`inline-flex min-h-11 items-center gap-1.5 border-2 px-3 py-2 font-mono text-[11px] font-black uppercase tracking-wider transition-colors ${showFavorites ? "border-primary bg-primary text-primary-foreground" : "border-border bg-background text-foreground hover:bg-muted"}`}><Bookmark className="h-3.5 w-3.5" />Favorites ({favoriteCodes.length})</button><span className="border-2 border-border bg-muted/50 px-2.5 py-2 font-mono text-[11px] font-bold uppercase tracking-wider text-muted-foreground">{catalogView === "sets" ? filteredSets.length : filteredPrecons.length}</span></div>
+      <button type="button" aria-pressed={showFavorites} onClick={() => { setShowFavorites(!showFavorites); setSetsPage(1); }} className={`inline-flex min-h-11 items-center gap-1.5 border-2 px-3 py-2 font-mono text-[11px] font-black uppercase tracking-wider transition-colors ${showFavorites ? "border-primary bg-primary text-primary-foreground" : "border-border bg-background text-foreground hover:bg-muted"}`}><Bookmark className="h-3.5 w-3.5" />Favorites ({favoriteCodes.length})</button>{catalogView === "precons" && (<button type="button" aria-pressed={includeCollectors} onClick={() => { setIncludeCollectors(prev => !prev); setPreconsPage(1); }} className={`inline-flex min-h-11 items-center gap-1.5 border-2 px-3 py-2 font-mono text-[11px] font-black uppercase tracking-wider transition-colors ${includeCollectors ? "border-primary bg-primary text-primary-foreground" : "border-border bg-background text-foreground hover:bg-muted"}`}>Include Collector&apos;s</button>)}<span className="border-2 border-border bg-muted/50 px-2.5 py-2 font-mono text-[11px] font-bold uppercase tracking-wider text-muted-foreground">{catalogView === "sets" ? filteredSets.length : filteredPrecons.length}</span></div>
           </div>
 
         {catalogView === "precons" ? (
