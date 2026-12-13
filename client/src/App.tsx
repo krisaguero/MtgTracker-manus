@@ -1,94 +1,132 @@
-import { lazy, Suspense, useEffect, useLayoutEffect } from 'react';
+import { ComponentType, lazy, Suspense, useEffect, useLayoutEffect } from 'react';
 import { TooltipProvider } from '@/components/ui/tooltip';
 import { Link, Route, Switch, useLocation } from 'wouter';
 import ErrorBoundary from './components/ErrorBoundary';
 import { InternalPageNav } from './components/InternalPageNav';
+import { CommandPalette } from './components/CommandPalette';
 import { SiteFooter } from './components/SiteFooter';
 import { ThemeProvider } from './contexts/ThemeContext';
 import { PwaInstallBanner } from '@/components/PwaInstallBanner';
 import { Toaster } from '@/components/ui/sonner';
 
-const NotFound = lazy(() => import('@/pages/NotFound'));
-const Home = lazy(() => import('./pages/Home'));
-const SetDetail = lazy(() => import('./pages/SetDetail'));
-const CommanderDeck = lazy(() => import('./pages/CommanderDeck'));
-const PreconCatalog = lazy(() => import('@/pages/PreconCatalog'));
-const BorgCubeCommanderGuide = lazy(() => import('@/pages/BorgCubeCommanderGuide'));
-const CommanderLibrary = lazy(() => import('@/pages/CommanderLibrary'));
-const CommanderPreconLibrary = lazy(() => import('@/pages/CommanderPreconLibrary'));
-const PreconCommandCenter = lazy(() => import('@/pages/PreconCommandCenter'));
-const PreconStudio = lazy(() => import('@/pages/PreconStudio'));
-const PreconCollectionCommandCenter = lazy(() => import('@/pages/PreconCollectionCommandCenter'));
-const PreconPortfolioWorkspace = lazy(() => import('@/pages/PreconPortfolioWorkspace'));
-const InvisibleWomanFocusedPlan = lazy(() => import('@/pages/InvisibleWomanFocusedPlan'));
-const CommanderMarketIndex = lazy(() => import('@/pages/CommanderMarketIndex'));
-const Collection = lazy(() => import('@/pages/Collection'));
-const CollectionSetDirectory = lazy(() => import('@/pages/CollectionSetDirectory'));
-const CollectionSetIndex = lazy(() => import('@/pages/CollectionSetIndex'));
-const MarketReport = lazy(() => import('@/pages/MarketReport'));
-const LatestMarketReport = lazy(() => import('@/pages/LatestMarketReport'));
-const MarketReportArchive = lazy(() => import('@/pages/MarketReportArchive'));
-const October5MarketReport = lazy(() => import('@/pages/October5MarketReport').then((module) => ({ default: module.October5MarketReport })));
-const October11MarketReport = lazy(() => import('@/pages/October11MarketReport').then((module) => ({ default: module.October11MarketReport })));
-const October15MarketBrief = lazy(() => import('@/pages/October15MarketBrief').then((module) => ({ default: module.October15MarketBrief })));
-const October16MarketBrief = lazy(() => import('@/pages/October16MarketBrief').then((module) => ({ default: module.October16MarketBrief })));
-const October17MarketBrief = lazy(() => import('@/pages/October17MarketBrief').then((module) => ({ default: module.October17MarketBrief })));
-const November06MarketBrief = lazy(() => import('@/pages/November06MarketBrief').then((module) => ({ default: module.November06MarketBrief })));
-const StarTrekMarketWatchArticle = lazy(() => import('@/pages/StarTrekMarketWatchArticle').then((module) => ({ default: module.StarTrekMarketWatchArticle })));
-const StarTrekMarketUpdateNov08 = lazy(() => import('@/pages/StarTrekMarketUpdateNov08').then((module) => ({ default: module.StarTrekMarketUpdateNov08 })));
-const WeeklyMarketDeskNov10 = lazy(() => import('@/pages/WeeklyMarketDeskNov10').then((module) => ({ default: module.WeeklyMarketDeskNov10 })));
-const StarTrekDeckIdeaNov10 = lazy(() => import('@/pages/StarTrekDeckIdeaNov10').then((module) => ({ default: module.StarTrekDeckIdeaNov10 })));
-const DeckboxArchiveWhyPublicNov10 = lazy(() => import('@/pages/DeckboxArchiveWhyPublicNov10').then((module) => ({ default: module.DeckboxArchiveWhyPublicNov10 })));
-const StarTrekCampaignBox = lazy(() => import('@/pages/StarTrekCampaignBox').then((module) => ({ default: module.StarTrekCampaignBox })));
-const StarTrekBrawlternativeBox = lazy(() => import('@/pages/StarTrekBrawlternativeBox').then((module) => ({ default: module.StarTrekBrawlternativeBox })));
-const MarketSignalAudit = lazy(() => import('@/pages/MarketSignalAudit'));
-const DailyMovers = lazy(() => import('@/pages/DailyMovers').then((module) => ({ default: module.DailyMovers })));
-const MarketWatchArticle = lazy(() => import('@/pages/MarketWatchArticle').then((module) => ({ default: module.MarketWatchArticle })));
-const FeaturedSignalMatrixArticle = lazy(() => import('@/pages/FeaturedSignalMatrixArticle').then((module) => ({ default: module.FeaturedSignalMatrixArticle })));
-const MarketMoverArticle = lazy(() => import('@/pages/MarketMoverArticle'));
-const CostcoDealArticle = lazy(() => import('@/pages/CostcoDealArticle'));
-const DupeDecks = lazy(() => import('@/pages/DupeDecks').then((module) => ({ default: module.DupeDecks })));
-const DuelBattleBoxArticle = lazy(() => import('@/pages/DuelBattleBoxArticle'));
-const RetroBattleBox = lazy(() => import('@/pages/RetroBattleBox'));
-const StarTrekZeroCutBattleBox = lazy(() => import('@/pages/StarTrekZeroCutBattleBox'));
-const BattleBoxDeckDetail = lazy(() => import('@/pages/BattleBoxDeckDetail'));
-const DeckboxBattleBoxDetail = lazy(() => import('@/pages/DeckboxBattleBoxDetail'));
-const BrawlBox = lazy(() => import('@/pages/BrawlBox'));
-const BrawlDeckDetail = lazy(() => import('@/pages/BrawlDeckDetail'));
-const BrawlMazirek = lazy(() => import('@/pages/BrawlMazirek'));
-const BattleBoxMethodArticle = lazy(() => import('@/pages/BattleBoxMethodArticle'));
-const BattleBoxProxyPrintArticle = lazy(() => import('@/pages/BattleBoxProxyPrintArticle'));
-const CardDetail = lazy(() => import('@/pages/CardDetail'));
-const EditorialMarketArticles = lazy(() => import('@/pages/EditorialMarketArticles'));
-const EditorialMarketArticle = lazy(() => import('@/pages/EditorialMarketArticle'));
-const TodayMarketBrief = lazy(() => import('@/pages/TodayMarketBrief'));
-const SpoilerCalendar = lazy(() => import('@/pages/SpoilerCalendar'));
-const Q4ReleaseRisk = lazy(() => import('@/pages/Q4ReleaseRisk'));
-const MarketMoverReportArticle = lazy(() => import('@/pages/MarketMoverReportArticle'));
-const MarketMoverDashboards = lazy(() => import('@/pages/MarketMoverDashboards'));
-const MarketResearchFeed = lazy(() => import('@/pages/MarketResearchFeed'));
-const QuarterlyMarketTrendArticle = lazy(() => import('@/pages/QuarterlyMarketTrendArticle').then((module) => ({ default: module.QuarterlyMarketTrendArticle })));
-const Roadmap = lazy(() => import('@/pages/Roadmap'));
-const DeckWorkshop = lazy(() => import('@/pages/DeckWorkshop'));
-const DeckBrewery = lazy(() => import('@/pages/DeckBrewery'));
-const DeckBreweryReviews = lazy(() => import('@/pages/DeckBreweryReviews'));
-const DeckBreweryReviewDetail = lazy(() => import('@/pages/DeckBreweryReviews').then((module) => ({ default: module.DeckBreweryReviewDetail })));
-const DeckBreweryShowdowns = lazy(() => import('@/pages/DeckBreweryShowdowns'));
-const DeckBreweryShowdownDetail = lazy(() => import('@/pages/DeckBreweryShowdowns').then((module) => ({ default: module.DeckBreweryShowdownDetail })));
-const PrivateDeckBrewery = lazy(() => import('@/pages/PrivateDeckBrewery'));
-const DeckMatrix = lazy(() => import('@/pages/DeckMatrix'));
-const DeckGallery = lazy(() => import('@/pages/DeckGallery'));
-const DeckGalleryWip = lazy(() => import('@/pages/DeckGallery').then((module) => ({ default: module.DeckGalleryWip })));
-const RoboglesDeckShowcase = lazy(() => import('@/pages/DeckGallery').then((module) => ({ default: module.RoboglesDeckShowcase })));
-const DeckGalleryDetail = lazy(() => import('@/pages/DeckGalleryDetail'));
-const DeckGalleryTunedChildren = lazy(() => import('@/pages/DeckGalleryTunedChildren'));
-const DeckGalleryTunedChildDetail = lazy(() => import('@/pages/DeckGalleryTunedChildDetail'));
-const Limited = lazy(() => import('@/pages/Limited'));
-const MarketHub = lazy(() => import('@/pages/MarketHub'));
-const MarketDesk = lazy(() => import('@/pages/MarketDesk'));
-const TabletopPaperSpotlight = lazy(() => import('@/pages/TabletopPaperSpotlight'));
-const BlogJournal = lazy(() => import('@/pages/BlogJournal'));
-const AccountShelf = lazy(() => import('@/pages/AccountShelf'));
+const CHUNK_RELOAD_FLAG = 'mtgtracker-chunk-reload';
+
+function isChunkLoadError(error: unknown): boolean {
+  const message = error instanceof Error ? error.message : String(error ?? '');
+  return /Failed to fetch dynamically imported module|Importing a module script failed|error loading dynamically imported module|Loading chunk|ChunkLoadError/i.test(
+    message
+  );
+}
+
+function reloadOnceForChunkError(): boolean {
+  if (typeof window === 'undefined') return false;
+  try {
+    if (window.sessionStorage.getItem(CHUNK_RELOAD_FLAG) === '1') {
+      return false;
+    }
+    window.sessionStorage.setItem(CHUNK_RELOAD_FLAG, '1');
+    window.location.reload();
+    return true;
+  } catch {
+    return false;
+  }
+}
+
+// eslint-disable-next-line @typescript-eslint/no-explicit-any
+function lazyWithRetry<T extends ComponentType<any>>(
+  importer: () => Promise<{ default: T }>
+) {
+  return lazy(() =>
+    importer().catch((error: unknown) => {
+      if (isChunkLoadError(error) && reloadOnceForChunkError()) {
+        return new Promise<{ default: T }>(() => {});
+      }
+      throw error;
+    })
+  );
+}
+
+const NotFound = lazyWithRetry(() => import('@/pages/NotFound'));
+const Home = lazyWithRetry(() => import('./pages/Home'));
+const SetDetail = lazyWithRetry(() => import('./pages/SetDetail'));
+const CommanderDeck = lazyWithRetry(() => import('./pages/CommanderDeck'));
+const PreconCatalog = lazyWithRetry(() => import('@/pages/PreconCatalog'));
+const BorgCubeCommanderGuide = lazyWithRetry(() => import('@/pages/BorgCubeCommanderGuide'));
+const CommanderLibrary = lazyWithRetry(() => import('@/pages/CommanderLibrary'));
+const CommanderPreconLibrary = lazyWithRetry(() => import('@/pages/CommanderPreconLibrary'));
+const PreconCommandCenter = lazyWithRetry(() => import('@/pages/PreconCommandCenter'));
+const PreconStudio = lazyWithRetry(() => import('@/pages/PreconStudio'));
+const PreconCollectionCommandCenter = lazyWithRetry(() => import('@/pages/PreconCollectionCommandCenter'));
+const PreconPortfolioWorkspace = lazyWithRetry(() => import('@/pages/PreconPortfolioWorkspace'));
+const InvisibleWomanFocusedPlan = lazyWithRetry(() => import('@/pages/InvisibleWomanFocusedPlan'));
+const CommanderMarketIndex = lazyWithRetry(() => import('@/pages/CommanderMarketIndex'));
+const Collection = lazyWithRetry(() => import('@/pages/Collection'));
+const CollectionSetDirectory = lazyWithRetry(() => import('@/pages/CollectionSetDirectory'));
+const CollectionSetIndex = lazyWithRetry(() => import('@/pages/CollectionSetIndex'));
+const MarketReport = lazyWithRetry(() => import('@/pages/MarketReport'));
+const LatestMarketReport = lazyWithRetry(() => import('@/pages/LatestMarketReport'));
+const MarketReportArchive = lazyWithRetry(() => import('@/pages/MarketReportArchive'));
+const October5MarketReport = lazyWithRetry(() => import('@/pages/October5MarketReport').then((module) => ({ default: module.October5MarketReport })));
+const October11MarketReport = lazyWithRetry(() => import('@/pages/October11MarketReport').then((module) => ({ default: module.October11MarketReport })));
+const October15MarketBrief = lazyWithRetry(() => import('@/pages/October15MarketBrief').then((module) => ({ default: module.October15MarketBrief })));
+const October16MarketBrief = lazyWithRetry(() => import('@/pages/October16MarketBrief').then((module) => ({ default: module.October16MarketBrief })));
+const October17MarketBrief = lazyWithRetry(() => import('@/pages/October17MarketBrief').then((module) => ({ default: module.October17MarketBrief })));
+const November06MarketBrief = lazyWithRetry(() => import('@/pages/November06MarketBrief').then((module) => ({ default: module.November06MarketBrief })));
+const StarTrekMarketWatchArticle = lazyWithRetry(() => import('@/pages/StarTrekMarketWatchArticle').then((module) => ({ default: module.StarTrekMarketWatchArticle })));
+const StarTrekMarketUpdateNov08 = lazyWithRetry(() => import('@/pages/StarTrekMarketUpdateNov08').then((module) => ({ default: module.StarTrekMarketUpdateNov08 })));
+const WeeklyMarketDeskNov10 = lazyWithRetry(() => import('@/pages/WeeklyMarketDeskNov10').then((module) => ({ default: module.WeeklyMarketDeskNov10 })));
+const StarTrekDeckIdeaNov10 = lazyWithRetry(() => import('@/pages/StarTrekDeckIdeaNov10').then((module) => ({ default: module.StarTrekDeckIdeaNov10 })));
+const DeckboxArchiveWhyPublicNov10 = lazyWithRetry(() => import('@/pages/DeckboxArchiveWhyPublicNov10').then((module) => ({ default: module.DeckboxArchiveWhyPublicNov10 })));
+const StarTrekCampaignBox = lazyWithRetry(() => import('@/pages/StarTrekCampaignBox').then((module) => ({ default: module.StarTrekCampaignBox })));
+const StarTrekBrawlternativeBox = lazyWithRetry(() => import('@/pages/StarTrekBrawlternativeBox').then((module) => ({ default: module.StarTrekBrawlternativeBox })));
+const MarketSignalAudit = lazyWithRetry(() => import('@/pages/MarketSignalAudit'));
+const DailyMovers = lazyWithRetry(() => import('@/pages/DailyMovers').then((module) => ({ default: module.DailyMovers })));
+const MarketWatchArticle = lazyWithRetry(() => import('@/pages/MarketWatchArticle').then((module) => ({ default: module.MarketWatchArticle })));
+const FeaturedSignalMatrixArticle = lazyWithRetry(() => import('@/pages/FeaturedSignalMatrixArticle').then((module) => ({ default: module.FeaturedSignalMatrixArticle })));
+const MarketMoverArticle = lazyWithRetry(() => import('@/pages/MarketMoverArticle'));
+const CostcoDealArticle = lazyWithRetry(() => import('@/pages/CostcoDealArticle'));
+const DupeDecks = lazyWithRetry(() => import('@/pages/DupeDecks').then((module) => ({ default: module.DupeDecks })));
+const DuelBattleBoxArticle = lazyWithRetry(() => import('@/pages/DuelBattleBoxArticle'));
+const RetroBattleBox = lazyWithRetry(() => import('@/pages/RetroBattleBox'));
+const StarTrekZeroCutBattleBox = lazyWithRetry(() => import('@/pages/StarTrekZeroCutBattleBox'));
+const BattleBoxDeckDetail = lazyWithRetry(() => import('@/pages/BattleBoxDeckDetail'));
+const DeckboxBattleBoxDetail = lazyWithRetry(() => import('@/pages/DeckboxBattleBoxDetail'));
+const BrawlBox = lazyWithRetry(() => import('@/pages/BrawlBox'));
+const BrawlDeckDetail = lazyWithRetry(() => import('@/pages/BrawlDeckDetail'));
+const BrawlMazirek = lazyWithRetry(() => import('@/pages/BrawlMazirek'));
+const BattleBoxMethodArticle = lazyWithRetry(() => import('@/pages/BattleBoxMethodArticle'));
+const BattleBoxProxyPrintArticle = lazyWithRetry(() => import('@/pages/BattleBoxProxyPrintArticle'));
+const CardDetail = lazyWithRetry(() => import('@/pages/CardDetail'));
+const EditorialMarketArticles = lazyWithRetry(() => import('@/pages/EditorialMarketArticles'));
+const EditorialMarketArticle = lazyWithRetry(() => import('@/pages/EditorialMarketArticle'));
+const TodayMarketBrief = lazyWithRetry(() => import('@/pages/TodayMarketBrief'));
+const SpoilerCalendar = lazyWithRetry(() => import('@/pages/SpoilerCalendar'));
+const Q4ReleaseRisk = lazyWithRetry(() => import('@/pages/Q4ReleaseRisk'));
+const MarketMoverReportArticle = lazyWithRetry(() => import('@/pages/MarketMoverReportArticle'));
+const MarketMoverDashboards = lazyWithRetry(() => import('@/pages/MarketMoverDashboards'));
+const MarketResearchFeed = lazyWithRetry(() => import('@/pages/MarketResearchFeed'));
+const QuarterlyMarketTrendArticle = lazyWithRetry(() => import('@/pages/QuarterlyMarketTrendArticle').then((module) => ({ default: module.QuarterlyMarketTrendArticle })));
+const Roadmap = lazyWithRetry(() => import('@/pages/Roadmap'));
+const DeckWorkshop = lazyWithRetry(() => import('@/pages/DeckWorkshop'));
+const DeckBrewery = lazyWithRetry(() => import('@/pages/DeckBrewery'));
+const DeckBreweryReviews = lazyWithRetry(() => import('@/pages/DeckBreweryReviews'));
+const DeckBreweryReviewDetail = lazyWithRetry(() => import('@/pages/DeckBreweryReviews').then((module) => ({ default: module.DeckBreweryReviewDetail })));
+const DeckBreweryShowdowns = lazyWithRetry(() => import('@/pages/DeckBreweryShowdowns'));
+const DeckBreweryShowdownDetail = lazyWithRetry(() => import('@/pages/DeckBreweryShowdowns').then((module) => ({ default: module.DeckBreweryShowdownDetail })));
+const PrivateDeckBrewery = lazyWithRetry(() => import('@/pages/PrivateDeckBrewery'));
+const DeckMatrix = lazyWithRetry(() => import('@/pages/DeckMatrix'));
+const DeckGallery = lazyWithRetry(() => import('@/pages/DeckGallery'));
+const DeckGalleryWip = lazyWithRetry(() => import('@/pages/DeckGallery').then((module) => ({ default: module.DeckGalleryWip })));
+const RoboglesDeckShowcase = lazyWithRetry(() => import('@/pages/DeckGallery').then((module) => ({ default: module.RoboglesDeckShowcase })));
+const DeckGalleryDetail = lazyWithRetry(() => import('@/pages/DeckGalleryDetail'));
+const DeckGalleryTunedChildren = lazyWithRetry(() => import('@/pages/DeckGalleryTunedChildren'));
+const DeckGalleryTunedChildDetail = lazyWithRetry(() => import('@/pages/DeckGalleryTunedChildDetail'));
+const Limited = lazyWithRetry(() => import('@/pages/Limited'));
+const MarketHub = lazyWithRetry(() => import('@/pages/MarketHub'));
+const MarketDesk = lazyWithRetry(() => import('@/pages/MarketDesk'));
+const TabletopPaperSpotlight = lazyWithRetry(() => import('@/pages/TabletopPaperSpotlight'));
+const BlogJournal = lazyWithRetry(() => import('@/pages/BlogJournal'));
+const AccountShelf = lazyWithRetry(() => import('@/pages/AccountShelf'));
 
 function Router() {
   return (
@@ -215,11 +253,33 @@ function RouteScrollReset() {
 }
 
 function App() {
+  useEffect(() => {
+    const handlePreloadError = (event: Event) => {
+      event.preventDefault();
+      reloadOnceForChunkError();
+    };
+    window.addEventListener('vite:preloadError', handlePreloadError);
+
+    const clearTimer = window.setTimeout(() => {
+      try {
+        window.sessionStorage.removeItem(CHUNK_RELOAD_FLAG);
+      } catch {
+        // ignore storage errors
+      }
+    }, 5000);
+
+    return () => {
+      window.removeEventListener('vite:preloadError', handlePreloadError);
+      window.clearTimeout(clearTimer);
+    };
+  }, []);
+
   return (
     <ErrorBoundary>
       <ThemeProvider defaultTheme="light">
         <TooltipProvider>
           <Toaster />
+          <CommandPalette />
           <InternalPageNav />
           <RouteScrollReset />
           <Router />
