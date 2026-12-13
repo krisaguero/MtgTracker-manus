@@ -29,7 +29,7 @@ export function BrawlDeckCard({ deck, detail = false, initialView }: { deck: Bra
       {deck.publicationStatus === 'work-in-progress' && <p className="mt-4 border-2 border-amber-600 bg-amber-500/10 p-4 text-sm font-bold text-amber-900 dark:text-amber-200" role="status">{deck.reviewStatus}</p>}
       <div className="mt-5 grid items-start gap-5 sm:grid-cols-[160px_minmax(0,1fr)]">
         <figure className={detail ? "w-32 sm:w-40" : "w-full max-w-60 sm:w-40"}>
-          <CardMediaFrame><CardImageZoom src={cardImage(deck.commander) ?? liveImages[deck.commander]}?? cardImageFallback(deck.commander}) fallbackSrc={cardImageFallback(deck.commander)} alt={deck.commander} /></CardMediaFrame>
+          <CardMediaFrame><CardImageZoom src={cardImage(deck.commander) ?? liveImages[deck.commander] ??  cardImageFallback(deck.commander)} fallbackSrc={cardImageFallback(deck.commander)} alt={deck.commander} /></CardMediaFrame>
           <figcaption className="mt-2 flex flex-wrap items-center gap-2 text-[10px] leading-4 text-muted-foreground"><CardIndexLink name={deck.commander} compact /><a href={cardRecord(deck.commander)} target="_blank" rel="noopener noreferrer" className="underline">Scryfall · {cardPrintingLabel(deck.commander)}</a></figcaption>
         </figure>
         <div className="min-w-0">
