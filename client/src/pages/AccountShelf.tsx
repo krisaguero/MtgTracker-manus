@@ -3,7 +3,13 @@ import { Check, Copy } from "lucide-react";
 import { Link } from "wouter";
 import { computeOwnedDeckCount } from "@/lib/shelfInventoryMatcher";
 import { buildUnifiedBattleBox } from "@/lib/unifiedBattleBox";
-
+import type { UnifiedBattleBoxDeck } from "@/lib/unifiedBattleBox";
+import {
+  synthesizeBattleBoxWithGroqFallback,
+  saveGeneratedBattleBoxDecks,
+  loadGeneratedBattleBoxDecks,
+  type SurplusSeedTheme,
+} from "@/lib/battleBoxGenerator";
 interface ImportHistoryEntry {
   fileHash: string;
   fileName: string;
@@ -101,6 +107,40 @@ export default function AccountShelf() {
   const [pendingDuplicate, setPendingDuplicate] = useState<PendingDuplicate | null>(null);
   const [statusMessage, setStatusMessage] = useState<string>("");
   const [copiedCarePackage, setCopiedCarePackage] = useState<boolean>(false);
+  const [seedTheme, setSeedTheme] = useState<SurplusSeedTheme>("auto");
+  const [generatedDecks, setGeneratedDecks] = useState<UnifiedBattleBoxDeck[]>(() =>
+    loadGeneratedBattleBoxDecks()
+  );
+  const [isGeneratingBox, setIsGeneratingBox] = useState<boolean>(false);
+  const [generationNote, setGenerationNote] = useState<string>("");
+
+  const handleGenerateBattleBox = async () => {
+    if (inventorySummary.length === 0 || isGeneratingBox) return;
+    setIsGeneratingBox(true);
+    setGenerationNote("");
+    try {
+      const result = await synthesizeBattleBoxWithGroqFallback(inventorySummary, seedTheme);
+      if (result.decks.length > 0) {
+        const existing = loadGeneratedBattleBoxDecks();
+        const byId = new Map<string, UnifiedBattleBoxDeck>();
+        for (const d of result.decks) byId.set(d.id, d);
+        for (const d of existing) {
+          if (!byId.has(d.id)) byId.set(d.id, d);
+        }
+        saveGeneratedBattleBoxDecks(Array.from(byId.values()));
+        setGeneratedDecks(result.decks);
+        setGenerationNote(
+          result.source === "api"
+            ? "Synthesized via Groq AI (/api/battle-box/synthesize) and saved to localStorage."
+            : result.fallbackReason ?? "Synthesized locally via Surplus-First Method A and saved to localStorage."
+        );
+      } else {
+        setGenerationNote("Could not build a 60-card Battle Box from the current shelf inventory.");
+      }
+    } finally {
+      setIsGeneratingBox(false);
+    }
+  };
 
   useEffect(() => {
     try {
@@ -468,6 +508,103 @@ export default function AccountShelf() {
                   </span>
                 </Link>
               ))}
+            </div>
+          </div>
+        )}
+      </section>
+
+      {/* Auto-Build 60-Card Battle Box From Surplus */}
+      <section className="rounded-lg border border-border bg-card p-5 space-y-4">
+        <div className="flex flex-wrap items-start justify-between gap-3">
+          <div>
+            <h2 className="text-base font-semibold">Auto-Build 60-Card Battle Box From Surplus</h2>
+            <p className="text-sm text-muted-foreground mt-0.5">
+              Synthesize a 60-card Battle Box deck from your shelf inventory and save it to localStorage.
+            </p>
+          </div>
+          <Link
+            href="/battle-box"
+            className="rounded-md border border-border px-3 py-1.5 text-xs font-medium hover:bg-muted"
+          >
+            Open /battle-box &rarr;
+          </Link>
+        </div>
+
+        <div className="flex flex-wrap items-center gap-3">
+          <label className="flex items-center gap-2 text-xs font-medium">
+            <span className="text-muted-foreground">Theme:</span>
+            <select
+              value={seedTheme}
+              onChange={(e) => setSeedTheme(e.target.value as SurplusSeedTheme)}
+              className="rounded-md border border-border bg-background px-2.5 py-1.5 text-xs"
+            >
+              <option value="auto">Auto-Detect Best Surplus</option>
+              <option value="two-color-synergy">2-Color Synergy</option>
+              <option value="mono-color-swarm">Mono-Color Swarm</option>
+              <option value="cross-era-jank">Old-School / Cross-Era Jank</option>
+            </select>
+          </label>
+
+          <button
+            type="button"
+            onClick={() => void handleGenerateBattleBox()}
+            disabled={inventorySummary.length === 0 || isGeneratingBox}
+            className="rounded-md bg-primary px-3.5 py-1.5 text-xs font-semibold text-primary-foreground hover:opacity-90 disabled:opacity-50"
+          >
+            {isGeneratingBox ? "Generating..." : "Generate 60-Card Battle Box"}
+          </button>
+        </div>
+
+        {generationNote && (
+          <p className="text-xs text-muted-foreground">{generationNote}</p>
+        )}
+
+        {generatedDecks.length > 0 && (
+          <div className="rounded-md border border-border bg-background p-4 space-y-3">
+            <div className="flex flex-wrap items-center justify-between gap-2">
+              <div>
+                <h3 className="text-sm font-semibold">{generatedDecks[0].title}</h3>
+                <p className="text-xs text-muted-foreground">
+                  {generatedDecks[0].subtitle} &middot; {generatedDecks[0].nonlandCount} spells /{" "}
+                  {generatedDecks[0].landCount} lands ({generatedDecks[0].totalCards} total)
+                </p>
+              </div>
+              <Link
+                href={`/battle-box/${generatedDecks[0].id}`}
+                className="text-xs font-medium text-primary hover:underline"
+              >
+                View Deck &rarr;
+              </Link>
+            </div>
+
+            {generatedDecks[0].engines.length > 0 && (
+              <div className="space-y-1.5">
+                <p className="text-xs font-semibold uppercase tracking-wider text-muted-foreground">
+                  Makes It Hum (3 Engines)
+                </p>
+                <ul className="space-y-1 text-xs">
+                  {generatedDecks[0].engines.slice(0, 3).map((engine) => (
+                    <li key={engine.card} className="rounded border border-border/60 px-2.5 py-1.5">
+                      <span className="font-semibold">{engine.card}:</span>{" "}
+                      <span className="text-muted-foreground">{engine.reason}</span>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            )}
+
+            <div className="space-y-1">
+              <p className="text-xs font-semibold uppercase tracking-wider text-muted-foreground">
+                60-Card Decklist
+              </p>
+              <div className="grid gap-1 sm:grid-cols-2 text-xs">
+                {generatedDecks[0].cards.map((card) => (
+                  <div key={`${card.role}-${card.name}`} className="flex justify-between gap-2">
+                    <span className="truncate">{card.quantity}x {card.name}</span>
+                    <span className="text-muted-foreground shrink-0">{card.role}</span>
+                  </div>
+                ))}
+              </div>
             </div>
           </div>
         )}
