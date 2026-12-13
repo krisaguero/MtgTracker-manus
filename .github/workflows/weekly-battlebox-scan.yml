@@ -1,0 +1,45 @@
+name: Weekly Battle Box Scan
+
+on:
+  schedule:
+    - cron: '0 3 * * 0'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  weekly-battlebox-scan:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+
+      - name: Run weekly battle box surplus scan
+        env:
+          GROQ_API_KEY: ${{ secrets.GROQ_API_KEY }}
+        run: node scripts/weekly-battlebox-scan.mjs
+
+      - name: Print proposal summary
+        if: always()
+        run: |
+          if [ -f weekly-battlebox-proposal.md ]; then
+            cat weekly-battlebox-proposal.md >> "$GITHUB_STEP_SUMMARY"
+          else
+            echo "No weekly-battlebox-proposal.md generated." >> "$GITHUB_STEP_SUMMARY"
+          fi
+
+      - name: Upload battle box proposal artifacts
+        uses: actions/upload-artifact@v4
+        with:
+          name: weekly-battlebox-proposal
+          path: |
+            weekly-battlebox-proposal.json
+            weekly-battlebox-proposal.md
+          retention-days: 30
