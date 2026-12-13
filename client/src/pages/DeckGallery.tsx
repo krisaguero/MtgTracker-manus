@@ -14,7 +14,7 @@ import {
   type DeckGalleryPayload,
 } from "@/lib/deckGallery";
 
-type GalleryMode = "catalog" | "wip" | "robogles";
+type GalleryMode = "catalog" | "wip" | "robogles"; type EraFilter = "all" | "c13-c15" | "c16-c18" | "2020-2024" | "2025-2026"; const ERA_FILTERS: { id: EraFilter; label: string }[] = [{ id: "all", label: "All Eras" }, { id: "c13-c15", label: "C13–C15" }, { id: "c16-c18", label: "C16–C18" }, { id: "2020-2024", label: "2020–2024" }, { id: "2025-2026", label: "2025–2026" }]; type RecentDeckItem = { slug: string; title: string; commander?: string }; const RECENT_DECKS_STORAGE_KEY = "mtgtracker-recent-decks";
 type QuickFilter = "all" | "ready-to-play" | "precons-all" | "precon-swerve" | "featured" | "commander" | "brawlternative";
 type GalleryDensity = "cozy" | "compact";
 type SortOrder = "default" | "oldest" | "newest";
@@ -679,7 +679,7 @@ function DeckGalleryPage({ mode }: { mode: GalleryMode }) {
     ).filter
   );
   const [expandedIds, setExpandedIds] = useState<Set<string>>(() => new Set());
-  const [quickFilter, setQuickFilter] = useState<QuickFilter>("all"); const [includeCollectors, setIncludeCollectors] = useState(false);
+  const [quickFilter, setQuickFilter] = useState<QuickFilter>("all"); const [includeCollectors, setIncludeCollectors] = useState(false); const [eraFilter, setEraFilter] = useState<EraFilter>("all"); const [spoilerFree, setSpoilerFree] = useState(false); const [recentDecks, setRecentDecks] = useState<RecentDeckItem[]>(() => { try { const raw = localStorage.getItem(RECENT_DECKS_STORAGE_KEY); const parsed = raw ? JSON.parse(raw) : []; return Array.isArray(parsed) ? parsed.filter((d): d is RecentDeckItem => Boolean(d && typeof d.slug === "string" && typeof d.title === "string")).slice(0, 5) : []; } catch { return []; } });
   const [page, setPage] = useState(1);
   const [showAll, setShowAll] = useState(false);
   const [sortOrder, setSortOrder] = useState<SortOrder>("default");
@@ -758,7 +758,7 @@ function DeckGalleryPage({ mode }: { mode: GalleryMode }) {
   const visibleEntries = useMemo(() => {
     const query = search.trim().toLowerCase();
     return baseEntries.filter(entry => {
-      const meta = getDeckGalleryDisplayMeta(entry);
+      const meta = getDeckGalleryDisplayMeta(entry); if (spoilerFree) { const yr = entry.releaseYear ?? getEntryEraMeta(entry).year; const st = `${entry.setCode ?? ""} ${entry.id} ${entry.title} ${entry.setName ?? ""}`; if ((yr >= 2027 && yr < 9999) || /\b(NAU|SOS)\b/i.test(st) || /\b202[7-9]\b/.test(st)) return false; } if (eraFilter !== "all") { const yr = entry.releaseYear ?? getEntryEraMeta(entry).year; if (eraFilter === "c13-c15" && !(yr >= 2013 && yr <= 2015)) return false; if (eraFilter === "c16-c18" && !(yr >= 2016 && yr <= 2018)) return false; if (eraFilter === "2020-2024" && !(yr >= 2020 && yr <= 2024)) return false; if (eraFilter === "2025-2026" && !(yr >= 2025 && yr <= 2026)) return false; }
       if (!includeCollectors && /collector'?s\s+edition/i.test(entry.title)) return false; if (statusFilter !== "all" && meta.displayStatus !== statusFilter)
         return false;
       if (quickFilter === "ready-to-play") {
@@ -832,7 +832,7 @@ function DeckGalleryPage({ mode }: { mode: GalleryMode }) {
       };
       return rank(a) - rank(b);
     });
-  }, [baseEntries, search, statusFilter, quickFilter, sortOrder, includeCollectors]);
+  }, [baseEntries, search, statusFilter, quickFilter, sortOrder, includeCollectors, eraFilter, spoilerFree]);
 
   useEffect(() => {
     setPage(1);
@@ -896,7 +896,7 @@ function DeckGalleryPage({ mode }: { mode: GalleryMode }) {
         className="mx-auto mt-7 max-w-7xl"
         aria-label={listLabel}
         aria-live="polite"
-      >
+      >{recentDecks.length > 0 && (<section aria-label="Recently Viewed Decks" className="mb-4 border-2 border-border bg-card p-3 sm:p-4"><div className="flex flex-wrap items-center justify-between gap-2"><p className="font-mono text-xs font-black uppercase tracking-wider text-primary">Recently Viewed (5-Deck Strip)</p><button type="button" onClick={() => { setRecentDecks([]); try { localStorage.removeItem(RECENT_DECKS_STORAGE_KEY); } catch {} }} className="text-xs font-bold text-muted-foreground hover:text-foreground">Clear</button></div><div className="mt-2 grid gap-2 sm:grid-cols-2 lg:grid-cols-5">{recentDecks.map(item => (<Link key={item.slug} href={`/deck-gallery/${item.slug}`} className="block border border-border bg-background p-2 transition-colors hover:border-primary"><p className="truncate text-xs font-bold text-foreground">{item.title}</p>{item.commander && <p className="mt-0.5 truncate text-[11px] text-muted-foreground">{item.commander}</p>}</Link>))}</div></section>)}<div className="mb-3 flex flex-wrap items-center justify-between gap-2 border-2 border-border bg-muted/30 p-2.5"><div className="flex flex-wrap items-center gap-2" role="group" aria-label="Precon Release-Year Jump Bar"><span className="font-mono text-[11px] font-black uppercase tracking-wider text-muted-foreground">Precon Era:</span>{ERA_FILTERS.map(era => { const active = eraFilter === era.id; return (<button key={era.id} type="button" onClick={() => setEraFilter(era.id)} aria-pressed={active} className={`border-2 px-3 py-1 text-xs font-bold transition-colors ${active ? "border-primary bg-primary text-primary-foreground" : "border-border bg-background text-foreground hover:border-primary"}`}>{era.label}</button>); })}</div><button type="button" onClick={() => setSpoilerFree(prev => !prev)} aria-pressed={spoilerFree} className={`border-2 px-3 py-1 text-xs font-bold transition-colors ${spoilerFree ? "border-primary bg-primary text-primary-foreground" : "border-border bg-background text-foreground hover:border-primary"}`}>Spoiler-Free {spoilerFree ? "(On)" : "(Off)"}</button></div>
         <div className="mb-3 flex flex-wrap items-center justify-between gap-2">
           <div className="flex flex-wrap gap-2" role="group" aria-label="Quick filters"><button type="button" onClick={() => setIncludeCollectors(prev => !prev)} aria-pressed={includeCollectors} className={`border-2 px-3 py-1.5 text-xs font-bold transition-colors ${includeCollectors ? "border-primary bg-primary text-primary-foreground" : "border-border bg-background text-foreground hover:border-primary"}`}>Include Collector&apos;s</button>
             {QUICK_FILTERS.map(filter => {
