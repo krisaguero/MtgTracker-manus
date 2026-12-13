@@ -129,7 +129,7 @@ export default function BattleBoxDeckDetail({
   const safeTotal = Math.max(total, 1);
   const copyWarnings = getRetroBattleBoxStats([deck]).copyLimitWarnings;
   const houseRule = "houseRule" in deck ? deck.houseRule : null;
-  const commanderBridge = deck.commanderBridge;
+  type CommanderBridge = { commander: string; status: string; groups: Array<{ label: string; expected: number; cards: Array<{ name: string; quantity: number }> }> }; const commanderBridge: CommanderBridge | null = "commanderBridge" in deck ? ((deck as { commanderBridge?: CommanderBridge }).commanderBridge ?? null) : null;
 
   function download() {
     if (!deck) return;
