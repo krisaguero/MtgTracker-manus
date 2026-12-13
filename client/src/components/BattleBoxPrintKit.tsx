@@ -166,7 +166,7 @@ export function BattleBoxPrintKit({
                                 </span>
                                 <span>
                                   <strong>{eng.card}</strong>
-                                  {eng.role ? ` — ${eng.role}` : ""}
+                                  {eng.reason ? ` — ${eng.reason}` : ""}
                                 </span>
                               </li>
                             ))}
