@@ -96,7 +96,7 @@ function savePullState(deckId: string, state: Record<string, boolean>): void {
   }
 }
 
-eexport default function RetroBattleBox() {
+export default function RetroBattleBox() {
   const [galleryPayload, setGalleryPayload] =
     useState<DeckGalleryPayload | null>(null);
   const [sourceTab, setSourceTab] = useState<SourceTab>("all");
