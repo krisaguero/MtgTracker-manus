@@ -679,7 +679,7 @@ function DeckGalleryPage({ mode }: { mode: GalleryMode }) {
     ).filter
   );
   const [expandedIds, setExpandedIds] = useState<Set<string>>(() => new Set());
-  const [quickFilter, setQuickFilter] = useState<QuickFilter>("all");
+  const [quickFilter, setQuickFilter] = useState<QuickFilter>("all"); const [includeCollectors, setIncludeCollectors] = useState(false);
   const [page, setPage] = useState(1);
   const [showAll, setShowAll] = useState(false);
   const [sortOrder, setSortOrder] = useState<SortOrder>("default");
@@ -759,7 +759,7 @@ function DeckGalleryPage({ mode }: { mode: GalleryMode }) {
     const query = search.trim().toLowerCase();
     return baseEntries.filter(entry => {
       const meta = getDeckGalleryDisplayMeta(entry);
-      if (statusFilter !== "all" && meta.displayStatus !== statusFilter)
+      if (!includeCollectors && /collector'?s\s+edition/i.test(entry.title)) return false; if (statusFilter !== "all" && meta.displayStatus !== statusFilter)
         return false;
       if (quickFilter === "ready-to-play") {
         if (isDeckGalleryWip(entry)) return false;
@@ -832,7 +832,7 @@ function DeckGalleryPage({ mode }: { mode: GalleryMode }) {
       };
       return rank(a) - rank(b);
     });
-  }, [baseEntries, search, statusFilter, quickFilter, sortOrder]);
+  }, [baseEntries, search, statusFilter, quickFilter, sortOrder, includeCollectors]);
 
   useEffect(() => {
     setPage(1);
@@ -898,7 +898,7 @@ function DeckGalleryPage({ mode }: { mode: GalleryMode }) {
         aria-live="polite"
       >
         <div className="mb-3 flex flex-wrap items-center justify-between gap-2">
-          <div className="flex flex-wrap gap-2" role="group" aria-label="Quick filters">
+          <div className="flex flex-wrap gap-2" role="group" aria-label="Quick filters"><button type="button" onClick={() => setIncludeCollectors(prev => !prev)} aria-pressed={includeCollectors} className={`border-2 px-3 py-1.5 text-xs font-bold transition-colors ${includeCollectors ? "border-primary bg-primary text-primary-foreground" : "border-border bg-background text-foreground hover:border-primary"}`}>Include Collector&apos;s</button>
             {QUICK_FILTERS.map(filter => {
               const active = quickFilter === filter.id;
               return (
