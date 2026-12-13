@@ -157,6 +157,11 @@ export function DeckGalleryDetailView({
               <span className="border border-border bg-background px-2 py-1">
                 {meta.formatLabel}
               </span>
+              {entry.setCode && (
+                <span className="border border-border bg-background px-2 py-1 font-mono uppercase">
+                  {entry.setCode}{entry.releaseYear ? ` · ${entry.releaseYear}` : ""}
+                </span>
+              )}
             </div>
             <h1 className="mt-4 break-words text-3xl font-black tracking-tight sm:text-5xl">
               {entry.title}
@@ -490,7 +495,9 @@ export default function DeckGalleryDetail({
     };
   }, [params.deckId]);
 
-  const entry = entries?.find(candidate => candidate.id === params.deckId);
+  const entry = entries?.find(
+    candidate => candidate.id === params.deckId || candidate.slug === params.deckId
+  );
   useEffect(() => {
     if (entry) document.title = `${entry.title} · Deck Gallery | MTG Tracker`;
   }, [entry?.title]);
