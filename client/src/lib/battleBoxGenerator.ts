@@ -140,7 +140,7 @@ function inferCardColors(item: ShelfInventoryCard): MtgColor[] {
   }
 
   const ref = battleBoxReferences[item.name];
-  const refColors = (ref?.color_identity ?? ref?.colors ?? []).filter(
+  const refColors = ((ref as { color_identity?: string[]; colors?: string[] } | undefined)?.color_identity ?? (ref as { color_identity?: string[]; colors?: string[] } | undefined)?.colors ?? []).filter(
     (c): c is MtgColor => VALID_COLOR_SET.has(c as MtgColor)
   );
   if (refColors.length > 0) {
