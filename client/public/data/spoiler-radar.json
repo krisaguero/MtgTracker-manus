@@ -1,5 +1,41 @@
 {
   "updatedAt": "2026-12-12",
-  "quietDay": true,
-  "highlights": []
+  "quietDay": false,
+  "highlights": [
+    {
+      "name": "Doran, Besieged by Time",
+      "set": "tdc",
+      "set_name": "Tarkir: Dragonstorm Commander · Abzan Armor",
+      "type_line": "Abzan Armor Upgrade ($0.44-$0.47 nonfoil · Buy for play)",
+      "usd": "0.44"
+    },
+    {
+      "name": "Bedrock Tortoise",
+      "set": "lci",
+      "set_name": "The Lost Caverns of Ixalan · Abzan Armor",
+      "type_line": "Abzan Armor Upgrade (Buy for play)",
+      "usd": "0.77"
+    },
+    {
+      "name": "Twinflame Travelers",
+      "set": "ecc",
+      "set_name": "Lorwyn Eclipsed Commander · Dance of the Elements",
+      "type_line": "Dance of the Elements Upgrade (~$0.15-$0.27 · Buy for play)",
+      "usd": "0.27"
+    },
+    {
+      "name": "Champion of the Path",
+      "set": "ecc",
+      "set_name": "Lorwyn Eclipsed Commander · Dance of the Elements",
+      "type_line": "Dance of the Elements Upgrade (Buy for play)",
+      "usd": "0.33"
+    },
+    {
+      "name": "Nauctis (Wait until Feb 5, 2027)",
+      "set": "sos",
+      "set_name": "Secrets of Strixhaven · Releases Feb 5, 2027",
+      "type_line": "Old Deck New Mechanic · Pair with Peer Through Time [C14]",
+      "usd": null
+    }
+  ]
 }
