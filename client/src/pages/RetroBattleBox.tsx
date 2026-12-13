@@ -232,6 +232,39 @@ export default function RetroBattleBox() {
       .filter((d): d is UnifiedBattleBoxDeck => Boolean(d));
   }, [dealtPodIds, filteredDecks, activeCatalog]);
 
+  const podBalancer = useMemo(() => {
+    if (!dealtPodIds || visibleDecks.length !== 4) return null;
+    const archetypes = Array.from(
+      new Set(
+        visibleDecks.flatMap((d) =>
+          d.playstyles.length > 0 ? d.playstyles : [d.archetype]
+        )
+      )
+    );
+    const wubrg: MtgColor[] = ["W", "U", "B", "R", "G"];
+    const coveredColors = new Set<MtgColor>();
+    for (const deck of visibleDecks) {
+      for (const c of deck.colors) {
+        if (wubrg.includes(c)) coveredColors.add(c);
+      }
+    }
+    const colorCount = coveredColors.size;
+    const archetypeCount = archetypes.length;
+    const score = Math.min(
+      100,
+      Math.round((colorCount / 5) * 55 + (Math.min(archetypeCount, 4) / 4) * 45)
+    );
+    const rating =
+      score >= 85 ? "Balanced Pod" : score >= 65 ? "Good Mix" : "Skewed Pod";
+    return {
+      score,
+      rating,
+      archetypes,
+      coveredColors: Array.from(coveredColors),
+      wubrg,
+    };
+  }, [dealtPodIds, visibleDecks]);
+
   const activePeriodBox = useMemo(() => {
     if (sourceTab !== "period-box" || selectedBoxId === "all") return null;
     return PERIOD_BATTLE_BOXES.find((b) => b.id === selectedBoxId) ?? null;
@@ -799,6 +832,44 @@ export default function RetroBattleBox() {
               </button>
             )}
           </div>
+
+          {podBalancer && (
+            <div
+              role="status"
+              aria-label="Pod Balancer Score"
+              className="mt-3 flex flex-wrap items-center justify-between gap-3 border-2 border-primary/50 bg-primary/5 px-4 py-3 text-xs"
+            >
+              <div className="flex flex-wrap items-center gap-3">
+                <span className="border border-primary bg-primary px-2 py-0.5 font-mono text-[10px] font-black uppercase text-primary-foreground">
+                  Pod Balancer Score: {podBalancer.score}/100 · {podBalancer.rating}
+                </span>
+                <span className="font-mono text-[11px]">
+                  <strong>Archetype Variety:</strong> {podBalancer.archetypes.join(" · ")}
+                </span>
+              </div>
+              <div className="flex items-center gap-1.5 font-mono text-[10px] font-black">
+                <span className="mr-1 uppercase text-muted-foreground">WUBRG:</span>
+                {podBalancer.wubrg.map((color) => {
+                  const active = podBalancer.coveredColors.includes(color);
+                  return (
+                    <span
+                      key={color}
+                      className={`grid h-6 w-6 place-items-center rounded-full border ${
+                        active
+                          ? "border-primary bg-primary text-primary-foreground"
+                          : "border-border bg-background text-muted-foreground opacity-45"
+                      }`}
+                    >
+                      {color}
+                    </span>
+                  );
+                })}
+                <span className="ml-1 text-muted-foreground">
+                  ({podBalancer.coveredColors.length}/5)
+                </span>
+              </div>
+            </div>
+          )}
 
           {/* Unified 4-Column Grid */}
           <div className="mt-4 grid gap-4 sm:grid-cols-2 xl:grid-cols-4">
