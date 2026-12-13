@@ -476,7 +476,7 @@ export function PeriodBattleBoxSection() {
               }`}
             >
               <div
-                className="relative aspect-video overflow-hidden p-4 text-white"
+                className="relative min-h-[220px] overflow-hidden p-4 text-white"
                 aria-label="Featured card artwork"
                 style={{ background: colorGradient(deck.colors) }}
               >
@@ -491,7 +491,7 @@ export function PeriodBattleBoxSection() {
                   className="absolute inset-0 bg-gradient-to-t from-black/90 via-black/35 to-black/15"
                   aria-hidden="true"
                 />
-                <div className="relative z-10 flex h-full flex-col justify-between">
+                <div className="relative z-10 flex h-full min-h-[188px] flex-col justify-between gap-3">
                   <div className="flex flex-wrap items-center justify-between gap-2">
                     <div className="flex flex-wrap gap-1.5">
                       <span className="border border-white/50 bg-black/20 px-2 py-1 font-mono text-[9px] font-black uppercase tracking-widest">
