@@ -14,7 +14,7 @@ import {
 import { getDeckboxBattleBoxEntries } from "@/lib/deckboxBattleBox";
 import deckboxMetadata from "@/data/deckboxBattleBoxMetadata.json";
 import { type DeckGalleryEntry, type DeckGalleryPayload } from "@/lib/deckGallery";
-import { getDeckGalleryRoleReading } from "@/lib/deckGalleryRoles";
+import { getDeckGalleryRoleReading } from "@/lib/deckGalleryRoles";import { getDeckGalleryCardImageUri } from "@/lib/deckGalleryImageUris";
 
 export type BattleBoxSourceGroup =
   | "retro-core"
@@ -174,7 +174,7 @@ export function isLikelyLandCard(name: string, roleHint?: string): boolean {
   return LAND_SUFFIX_RE.test(lower);
 }
 
-export function scryfallArtCropUrl(cardName: string): string {
+const STAR_TREK_LEAD_CARD_OVERRIDES: Record<string, string> = { "star-trek-zero-cut-starfleet-command": "Azorius Chancery", "star-trek-zero-cut-science-temporal": "Simic Growth Chamber", "star-trek-zero-cut-borg-section-31": "Golgari Rot Farm", "star-trek-zero-cut-klingon-vanguard": "Blood Crypt", "star-trek-zero-cut-strange-new-worlds": "Sacred Foundry", "star-trek-zero-cut-picard-commander": "Command Tower", "borg-cube-zero-dollar-collective": "Orzhov Basilica" }; function resolveDeckArtCropUrl(cardName: string, fallbackCards?: UnifiedDeckCard[]): string { const cached = getDeckGalleryCardImageUri(cardName, "art_crop"); if (cached) return cached; if (fallbackCards) { const fb = fallbackCards.find((c) => c.role === "spell" && getDeckGalleryCardImageUri(c.name, "art_crop")) ?? fallbackCards.find((c) => getDeckGalleryCardImageUri(c.name, "art_crop")); if (fb) return getDeckGalleryCardImageUri(fb.name, "art_crop")!; } return scryfallArtCropUrl(cardName); } export function scryfallArtCropUrl(cardName: string): string {
   return `https://api.scryfall.com/cards/named?exact=${encodeURIComponent(
     cardName
   )}&format=image&version=art_crop`;
@@ -397,7 +397,7 @@ export function normalizePeriodBoxDecks(): UnifiedBattleBoxDeck[] {
         landCount,
         totalCards,
         leadCardName,
-        artCropUrl: scryfallArtCropUrl(leadCardName),
+        artCropUrl: resolveDeckArtCropUrl(leadCardName, cards),
         engines,
         cards,
         cardLinesCount: cards.length,
@@ -453,7 +453,7 @@ function normalizeGalleryEntry(
     reading?.main.find((g) => g.id === "threats")?.cards[0]?.name ??
     reading?.main.find((g) => g.id !== "lands")?.cards[0]?.name;
   const leadCardName =
-    featureFromReading ?? spells[0]?.name ?? cards[0]?.name ?? entry.title;
+    STAR_TREK_LEAD_CARD_OVERRIDES[entry.id] ?? featureFromReading ?? spells[0]?.name ?? cards[0]?.name ?? entry.title;
 
   const title =
     ("sourceTitle" in entry && typeof entry.sourceTitle === "string"
@@ -504,7 +504,7 @@ function normalizeGalleryEntry(
     landCount,
     totalCards,
     leadCardName,
-    artCropUrl: scryfallArtCropUrl(leadCardName),
+    artCropUrl: resolveDeckArtCropUrl(leadCardName, cards),
     engines: buildAutoEngines(cards),
     cards,
     cardLinesCount: cards.length,
