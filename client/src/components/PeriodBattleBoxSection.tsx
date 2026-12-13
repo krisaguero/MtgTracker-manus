@@ -148,7 +148,7 @@ export function PeriodBattleBoxSection() {
   const [checkedCards, setCheckedCards] = useState<Record<string, boolean>>(
     () => loadPullState(activeDeck?.id ?? "")
   );
-  const [showRareSeasoning, setShowRareSeasoning] = useState(false);
+  const [showPullSheet, setShowPullSheet] = useState(false); const [showRareSeasoning, setShowRareSeasoning] = useState(false);
   const [showRpgSupercharge, setShowRpgSupercharge] = useState(false);
 
   useEffect(() => {
@@ -193,7 +193,7 @@ export function PeriodBattleBoxSection() {
     handleDownloadDeckTxt(activeDeck);
   };
 
-  const handleExploreDeck = (deckId: string) => {
+  const handleExploreDeck = (deckId: string) => { setShowPullSheet(true);
     setActiveDeckId(deckId);
     if (typeof document !== "undefined") {
       document
@@ -639,10 +639,10 @@ export function PeriodBattleBoxSection() {
             <p className="font-mono text-[10px] font-black uppercase tracking-widest text-primary">
               Interactive Pull-Sheet Checklist
             </p>
-            <h3 className="mt-1 text-xl font-black">{activeDeck.name}</h3>
+            {showPullSheet && <h3 className="mt-1 text-xl font-black">{activeDeck.name}</h3>}
           </div>
           <div className="flex flex-wrap items-center gap-2">
-            <span className="border border-primary/40 bg-primary/10 px-2.5 py-1 font-mono text-xs font-black text-primary">
+            <button type="button" aria-expanded={showPullSheet} onClick={() => setShowPullSheet((v) => !v)} className="inline-flex items-center gap-1.5 border border-border bg-card px-2.5 py-1.5 font-mono text-[10px] font-black uppercase hover:border-primary">{showPullSheet ? (<><ChevronUp className="h-3.5 w-3.5" /> Collapse Pull Sheet</>) : (<><ChevronDown className="h-3.5 w-3.5" /> Expand Pull Sheet</>)}</button> <span className="border border-primary/40 bg-primary/10 px-2.5 py-1 font-mono text-xs font-black text-primary">
               {pulledCards} / {totalCards} Pulled
             </span>
             <button
@@ -669,7 +669,7 @@ export function PeriodBattleBoxSection() {
           </div>
         </div>
 
-        <div className="mt-4 grid gap-4 md:grid-cols-2">
+        <div className={showPullSheet ? "mt-4 grid gap-4 md:grid-cols-2" : "hidden"}>
           <div>
             <p className="mb-2 font-mono text-[10px] font-black uppercase tracking-widest text-muted-foreground">
               Spells ({spellCards.reduce((s, c) => s + c.count, 0)})
