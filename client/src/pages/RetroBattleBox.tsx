@@ -117,6 +117,7 @@ export default function RetroBattleBox() {
     "deduplicate"
   );
   const [query, setQuery] = useState("");
+  const [showInventoryQueue, setShowInventoryQueue] = useState(false);
   const [savedDrafts, setSavedDrafts] = useState<LocalBattleBoxDraft[]>(() =>
     loadLocalBattleBoxDrafts()
   );
@@ -584,6 +585,14 @@ export default function RetroBattleBox() {
               </p>
             </div>
             <div className="flex flex-wrap items-end gap-2 print:hidden">
+          <button
+            type="button"
+            onClick={() => setShowInventoryQueue(prev => !prev)}
+            aria-expanded={showInventoryQueue}
+            className="inline-flex min-h-10 items-center gap-2 border-2 border-primary bg-primary px-3 py-2 font-mono text-[10px] font-black uppercase tracking-wider text-primary-foreground"
+          >
+            {showInventoryQueue ? "Collapse Print Queue" : "Expand Print Queue"}
+          </button>
               <label className="w-full max-w-sm text-[10px] font-bold uppercase tracking-wide text-muted-foreground">
                 If importing multiple scans
                 <select
@@ -652,6 +661,8 @@ export default function RetroBattleBox() {
               />
             </div>
           </div>
+      {showInventoryQueue && (
+        <>
           <div className="mt-4 flex flex-wrap items-center justify-between gap-3 border-l-4 border-primary bg-muted/30 px-4 py-3">
             <div>
               <p className="text-sm font-bold">
@@ -815,6 +826,8 @@ export default function RetroBattleBox() {
                 {proxyPrintMessage}
               </p>
             )}
+        </>
+      )}
           </section>
           {inventoryMessage && (
             <p
