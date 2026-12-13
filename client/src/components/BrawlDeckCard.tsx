@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useEffect, useState } from 'react'; import { getMarketCardImageUrls } from '@/lib/marketCardArtLookup';
 import { ArrowRight, ExternalLink } from 'lucide-react';
 import { Link } from 'wouter';
 import { CardImageZoom } from '@/components/CardImageZoom';
@@ -12,7 +12,7 @@ function colorName(color: string) {
 }
 
 export function BrawlDeckCard({ deck, detail = false, initialView }: { deck: BrawlBoxDeck; detail?: boolean; initialView?: BrawlDeckView }) {
-  const [view, setView] = useState<BrawlDeckView>(initialView ?? (detail ? 'visual' : 'list'));
+  const [view, setView] = useState<BrawlDeckView>(initialView ?? (detail ? 'visual' : 'list')); const [liveImages, setLiveImages] = useState<Record<string, string>>({}); useEffect(() => { const names = new Set<string>(); if (!cardImage(deck.commander)) { names.add(deck.commander); } for (const group of deck.groups) { for (const card of group.cards) { if (card.verificationStatus !== 'unresolved' && !cardImage(card.name)) { names.add(card.name); } } } for (const group of deck.sideboardGroups ?? []) { for (const card of group.cards) { if (card.verificationStatus !== 'unresolved' && !cardImage(card.name)) { names.add(card.name); } } } const missing = Array.from(names); if (!missing.length) return; let cancelled = false; for (const name of missing) { getMarketCardImageUrls(name).then((urls) => { if (cancelled || !urls) return; const resolved = urls.normal ?? urls.small; if (resolved) { setLiveImages((prev) => (prev[name] === resolved ? prev : { ...prev, [name]: resolved })); } }); } return () => { cancelled = true; }; }, [deck]);
   const commanderReference = cardReference(deck.commander);
   const Heading = detail ? 'h1' : 'h2';
   const listedCount = deck.groups.reduce((total, group) => total + group.cards.reduce((groupTotal, card) => groupTotal + card.quantity, 0), 0);
@@ -29,7 +29,7 @@ export function BrawlDeckCard({ deck, detail = false, initialView }: { deck: Bra
       {deck.publicationStatus === 'work-in-progress' && <p className="mt-4 border-2 border-amber-600 bg-amber-500/10 p-4 text-sm font-bold text-amber-900 dark:text-amber-200" role="status">{deck.reviewStatus}</p>}
       <div className="mt-5 grid items-start gap-5 sm:grid-cols-[160px_minmax(0,1fr)]">
         <figure className={detail ? "w-32 sm:w-40" : "w-full max-w-60 sm:w-40"}>
-          <CardMediaFrame><CardImageZoom src={cardImage(deck.commander)} fallbackSrc={cardImageFallback(deck.commander)} alt={deck.commander} /></CardMediaFrame>
+          <CardMediaFrame><CardImageZoom src={cardImage(deck.commander) ?? liveImages[deck.commander]} fallbackSrc={cardImageFallback(deck.commander)} alt={deck.commander} /></CardMediaFrame>
           <figcaption className="mt-2 flex flex-wrap items-center gap-2 text-[10px] leading-4 text-muted-foreground"><CardIndexLink name={deck.commander} compact /><a href={cardRecord(deck.commander)} target="_blank" rel="noopener noreferrer" className="underline">Scryfall · {cardPrintingLabel(deck.commander)}</a></figcaption>
         </figure>
         <div className="min-w-0">
@@ -66,7 +66,7 @@ export function BrawlDeckCard({ deck, detail = false, initialView }: { deck: Bra
       <nav aria-label={`${deck.commander} strategy packages`} className="mt-4 flex flex-wrap gap-2">{deck.groups.map((group, index) => <a key={index} href={`#${deck.id}-main-group-${index}`} className="inline-flex min-h-11 items-center gap-2 border border-border px-3 py-2 text-xs font-semibold hover:border-primary"><span className="font-mono text-primary">{String(index + 1).padStart(2, '0')}</span>{group.label}</a>)}</nav>
     </div>
     <div id={`${deck.id}-cards`}>
-      <BrawlDeckGroups groups={deck.groups} deck={deck} view={view} />
+      <BrawlDeckGroups groups={deck.groups} deck={deck} view={view} liveImages={liveImages} />
     </div>
     {deck.setupNotes && deck.setupNotes.length > 0 && <section className="border-t border-border p-4 sm:p-6" aria-label={`${deck.commander} setup and storage`}>
       <h3 className="font-mono text-xs font-black uppercase tracking-widest">Setup & storage · house rules</h3>
@@ -96,12 +96,12 @@ export function BrawlDeckCard({ deck, detail = false, initialView }: { deck: Bra
         <span className="font-mono text-[10px] font-bold uppercase tracking-wider text-muted-foreground">{sideboardCount} cards · outside the 60-card main deck</span>
       </div>
       {deck.sideboardNote && <p className="mt-2 max-w-4xl text-xs leading-5 text-muted-foreground">{deck.sideboardNote}</p>}
-      <BrawlDeckGroups groups={deck.sideboardGroups ?? []} deck={deck} view={view} sideboard />
+      <BrawlDeckGroups groups={deck.sideboardGroups ?? []} deck={deck} view={view} liveImages={liveImages} sideboard />
     </section>}
   </article>;
 }
 
-function BrawlDeckGroups({ groups, deck, view, sideboard = false }: { groups: BrawlBoxGroup[]; deck: BrawlBoxDeck; view: BrawlDeckView; sideboard?: boolean }) {
+function BrawlDeckGroups({ groups, deck, view, sideboard = false, liveImages = {} }: { groups: BrawlBoxGroup[]; deck: BrawlBoxDeck; view: BrawlDeckView; sideboard?: boolean; liveImages?: Record<string, string> }) {
   const visual = view === 'visual';
   const offColor = new Set(deck.offColorCards);
   return <div className={`grid gap-4 p-3 sm:p-6 ${visual ? '' : 'lg:grid-cols-2'}`}>
@@ -109,7 +109,7 @@ function BrawlDeckGroups({ groups, deck, view, sideboard = false }: { groups: Br
       <div className="flex items-start justify-between gap-3 border-b border-border pb-3"><h3 className="text-lg font-black leading-6"><span className="mr-2 font-mono text-xs text-primary">{String(groupIndex + 1).padStart(2, '0')}</span>{group.label}</h3><span className="shrink-0 border border-border px-2 py-1 font-mono text-[10px] font-bold">{group.cards.reduce((total, card) => total + card.quantity, 0)} cards</span></div>
       {group.intro && <p className="mt-3 max-w-4xl text-sm leading-6 text-muted-foreground">{group.intro}</p>}
       <ul className={visual ? 'mt-4 grid grid-cols-2 gap-3 md:grid-cols-3 xl:grid-cols-4' : 'mt-3 divide-y divide-border/70'}>{group.cards.map((card, index) => <li key={`${card.name}-${index}`} className={visual ? 'min-w-0 border border-border bg-card p-2' : 'flex min-w-0 items-start gap-3 py-3 text-xs'}>
-        <div className={visual ? '' : 'w-14 shrink-0'}>{card.verificationStatus === 'unresolved' ? <div className="flex aspect-[488/680] h-full items-center justify-center border-2 border-dashed border-amber-600 bg-amber-500/5 p-2 text-center text-[10px] leading-4" role="img" aria-label={`${card.name} — unresolved submitted name`}>{visual ? 'Unresolved submitted name. No card image or identity assumed.' : 'Art not assumed'}</div> : <CardMediaFrame><CardImageZoom src={cardImage(card.name)} fallbackSrc={cardImageFallback(card.name)} alt={card.name} /></CardMediaFrame>}</div>
+        <div className={visual ? '' : 'w-14 shrink-0'}>{card.verificationStatus === 'unresolved' ? <div className="flex aspect-[488/680] h-full items-center justify-center border-2 border-dashed border-amber-600 bg-amber-500/5 p-2 text-center text-[10px] leading-4" role="img" aria-label={`${card.name} — unresolved submitted name`}>{visual ? 'Unresolved submitted name. No card image or identity assumed.' : 'Art not assumed'}</div> : <CardMediaFrame><CardImageZoom src={cardImage(card.name) ?? liveImages[card.name]} fallbackSrc={cardImageFallback(card.name)} alt={card.name} /></CardMediaFrame>}</div>
         <div className={visual ? 'mt-2 min-w-0' : 'min-w-0 flex-1'}>
         <div className="text-xs font-semibold leading-5"><span className="mr-2 font-mono font-bold text-muted-foreground">{card.quantity}×</span><Link href={`/card/${encodeURIComponent(card.name)}`} className="break-words hover:text-primary hover:underline">{card.name}</Link>
           {offColor.has(card.name) && <span className="ml-2 inline-block border border-amber-700/40 bg-amber-500/10 px-1 py-0.5 font-mono text-[8px] font-black uppercase text-amber-800 dark:text-amber-300" title={`Card identity: ${(card.colorIdentity ?? []).map(colorName).join(', ')}`}>Off identity</span>}
