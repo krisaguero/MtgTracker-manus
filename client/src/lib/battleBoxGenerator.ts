@@ -18,6 +18,8 @@ export type SurplusThemeKey =
   | "mono-color-swarm"
   | "cross-era-jank";
 
+export type SurplusSeedTheme = SurplusThemeKey;
+
 export interface ShelfInventoryCard {
   name: string;
   setCode?: string;
