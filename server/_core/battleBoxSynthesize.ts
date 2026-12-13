@@ -42,6 +42,12 @@ const BASIC_LAND_SET = new Set([
   "snow-covered forest",
 ]);
 
+const GROQ_MODELS = [
+  "openai/gpt-oss-120b",
+  "qwen/qwen3.8-27b",
+  "llama-3.3-70b-versatile",
+] as const;
+
 function stableHash(input: string): string {
   let hash = 2166136261;
   for (let i = 0; i < input.length; i++) {
@@ -108,39 +114,49 @@ export function registerBattleBoxSynthesizeRoute(app: Express): void {
       .slice(0, 180);
 
     try {
-      const groqResponse = await fetch("https://api.groq.com/openai/v1/chat/completions", {
-        method: "POST",
-        headers: {
-          "Content-Type": "application/json",
-          Authorization: `Bearer ${groqApiKey}`,
+      const requestMessages = [
+        {
+          role: "system",
+          content:
+            "You are an expert Magic: The Gathering Battle Box deckbuilder. Build a 60-card deck using ONLY card names from the provided candidates list (plus basic lands Plains, Island, Swamp, Mountain, Forest if needed to reach 60). Respect each candidate's available quantity (max 4 per non-basic). Return valid JSON with keys: title (string), rpgClass (string), colors (array of W/U/B/R/G), summary (string), engines (array of exactly 3 objects with { card, reason }), and cards (array of { name, quantity, role: 'spell' | 'land' }) whose quantities sum to 60.",
         },
-        body: JSON.stringify({
-          model: "llama-3.3-70b-versatile",
-          temperature: 0.3,
-          response_format: { type: "json_object" },
-          messages: [
-            {
-              role: "system",
-              content:
-                "You are an expert Magic: The Gathering Battle Box deckbuilder. Build a 60-card deck using ONLY card names from the provided candidates list (plus basic lands Plains, Island, Swamp, Mountain, Forest if needed to reach 60). Respect each candidate's available quantity (max 4 per non-basic). Return valid JSON with keys: title (string), rpgClass (string), colors (array of W/U/B/R/G), summary (string), engines (array of exactly 3 objects with { card, reason }), and cards (array of { name, quantity, role: 'spell' | 'land' }) whose quantities sum to 60.",
-            },
-            {
-              role: "user",
-              content: JSON.stringify({
-                theme,
-                targetCount: 60,
-                candidates: candidateList.map((c) => ({
-                  name: c.name,
-                  available: c.quantity,
-                  setCode: c.setCode || undefined,
-                })),
-              }),
-            },
-          ],
-        }),
-      });
+        {
+          role: "user",
+          content: JSON.stringify({
+            theme,
+            targetCount: 60,
+            candidates: candidateList.map((c) => ({
+              name: c.name,
+              available: c.quantity,
+              setCode: c.setCode || undefined,
+            })),
+          }),
+        },
+      ];
 
-      if (!groqResponse.ok) {
+      let groqResponse: Awaited<ReturnType<typeof fetch>> | null = null;
+      for (const model of GROQ_MODELS) {
+        const candidateResponse = await fetch("https://api.groq.com/openai/v1/chat/completions", {
+          method: "POST",
+          headers: {
+            "Content-Type": "application/json",
+            Authorization: `Bearer ${groqApiKey}`,
+          },
+          body: JSON.stringify({
+            model,
+            temperature: 0.3,
+            max_completion_tokens: 4096,
+            response_format: { type: "json_object" },
+            messages: requestMessages,
+          }),
+        });
+        groqResponse = candidateResponse;
+        if (candidateResponse.status !== 404) {
+          break;
+        }
+      }
+
+      if (!groqResponse || !groqResponse.ok) {
         return res.status(503).json({ fallback: true });
       }
 
