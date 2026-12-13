@@ -427,7 +427,7 @@ export default function BattleBoxDeckDetail({
                     aria-pressed={view === mode}
                     aria-controls="battle-box-cards"
                     onClick={() => setView(mode)}
-                    className={`min-h-11 border-2 px-4 py-2 font-mono text-xs font-black uppercase focus-visible:outline focus-visible:outline-2 focus-visible:outline-primary ${view === mode ? "border-primary bg-primary text-primary-foreground" : "border-border hover:border-primary"}`
+                    className={`min-h-11 border-2 px-4 py-2 font-mono text-xs font-black uppercase focus-visible:outline focus-visible:outline-2 focus-visible:outline-primary ${view === mode ? "border-primary bg-primary text-primary-foreground" : "border-border hover:border-primary"}`}
                   >
                     {mode === "visual" ? "Visual spoiler" : "Readable decklist"}
                   </button>
