@@ -369,3 +369,62 @@ display: none !important;
     animation: none;
   }
 }
+@media print {
+  @page {
+    margin: 0.5in;
+  }
+
+  html,
+  body {
+    background: #ffffff !important;
+    color: #000000 !important;
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+
+  header,
+  nav,
+  footer,
+  [data-site-nav],
+  [data-site-footer],
+  [data-command-palette],
+  [data-back-to-top],
+  .fixed,
+  .no-print,
+  .print\:hidden,
+  button:not([data-print-keep]),
+  [role="button"]:not([data-print-keep]),
+  input,
+  select,
+  textarea {
+    display: none !important;
+  }
+
+  main,
+  article,
+  section,
+  .container {
+    width: 100% !important;
+    max-width: none !important;
+    margin: 0 !important;
+    padding-left: 0 !important;
+    padding-right: 0 !important;
+    box-shadow: none !important;
+  }
+
+  article,
+  section,
+  pre,
+  table,
+  tr,
+  [class*="card"] {
+    break-inside: avoid;
+    page-break-inside: avoid;
+  }
+
+  a {
+    color: inherit !important;
+    text-decoration: none !important;
+  }
+}
+
