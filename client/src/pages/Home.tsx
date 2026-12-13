@@ -557,14 +557,14 @@ export default function Home() {
                   03 · Field Notes
                 </div>
                 <h2 className="mt-1 text-sm font-black tracking-tight text-foreground group-hover:text-primary">
-                  3. Deep Thoughts With Kris
+                  3. Blog
                 </h2>
                 <p className="mt-1 text-xs leading-relaxed text-muted-foreground">
                   Candid essays on deckbuilding, reprints, and why certain cards actually feel great to cast.
                 </p>
               </div>
               <span className="mt-3 inline-flex items-center gap-1 font-mono text-[10px] font-bold uppercase tracking-wider text-primary">
-                Read Deep Thoughts <ArrowRight className="h-3 w-3" />
+                Read Blog <ArrowRight className="h-3 w-3" />
               </span>
             </Link>
           </div>
