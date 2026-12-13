@@ -283,7 +283,7 @@ return () => controller.abort();
                 aria-hidden="true"
                 loading="lazy"
                 decoding="async"
-                className="mt-1 h-8 w-8 shrink-0 object-contain opacity-80 dark:invert"
+                className="set-icon-img mt-1 h-8 w-8 shrink-0 object-contain opacity-80 dark:brightness-0 dark:invert dark:opacity-100"
               />
             )}
             <div className="min-w-0">
