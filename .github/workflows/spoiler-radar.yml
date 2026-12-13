@@ -1,1 +1,24 @@
+name: Spoiler Radar Validation
 
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  validate-spoiler-radar:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      - name: Validate spoiler-radar.json
+        run: node -e "JSON.parse(require('fs').readFileSync('client/public/data/spoiler-radar.json', 'utf8')); console.log('ok')"
