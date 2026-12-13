@@ -1,5 +1,5 @@
 import React, { useEffect, useState } from "react";
-import { ArrowLeft, ArrowRight, Download } from "lucide-react";
+import { ArrowLeft, ArrowRight, Check, Copy, Download } from "lucide-react";
 import { Link } from "wouter";
 import { CardImageZoom } from "@/components/CardImageZoom";
 import { DeckExportPanel } from "@/components/DeckExportPanel";
@@ -7,10 +7,16 @@ import { BuyOnlinePanel } from "@/components/BuyOnlinePanel";
 import { MakesItHumSection } from "@/components/MakesItHumSection";
 import { DeckPlaytestWidgets } from "@/components/DeckPlaytestWidgets";
 import { getMakesItHumMap } from "@/lib/makesItHum";
+import { loadDeckGallery } from "@/lib/deckGallery";
+import {
+  buildUnifiedBattleBox,
+  toRetroBattleBoxDeck,
+} from "@/lib/unifiedBattleBox";
 import {
   deckListText,
   getRetroBattleBoxStats,
   retroBattleBoxDecks,
+  type RetroBattleBoxDeck,
 } from "@/lib/retroBattleBox";
 import {
   battleBoxDeckPath,
@@ -26,19 +32,75 @@ export default function BattleBoxDeckDetail({
 }: {
   params: { deckId: string };
 }) {
-  const deck = findBattleBoxDeck(params.deckId);
+  const staticDeck = findBattleBoxDeck(params.deckId);
+  const syncUnifiedDeck = React.useMemo(() => {
+    if (staticDeck) return null;
+    const targetId = decodeURIComponent(params.deckId);
+    const match = buildUnifiedBattleBox(null).withOtherAll.find(
+      (entry) => entry.id === params.deckId || entry.id === targetId
+    );
+    return match ? toRetroBattleBoxDeck(match) : null;
+  }, [params.deckId, staticDeck]);
+
+  const [galleryDeck, setGalleryDeck] = useState<RetroBattleBoxDeck | null>(null);
+  const [loadingGallery, setLoadingGallery] = useState(false);
+
+  useEffect(() => {
+    if (staticDeck || syncUnifiedDeck) {
+      setGalleryDeck(null);
+      setLoadingGallery(false);
+      return;
+    }
+    let cancelled = false;
+    setLoadingGallery(true);
+    loadDeckGallery()
+      .then((galleryPayload) => {
+        if (cancelled) return;
+        const targetId = decodeURIComponent(params.deckId);
+        const matched = buildUnifiedBattleBox(galleryPayload).withOtherAll.find(
+          (entry) => entry.id === params.deckId || entry.id === targetId
+        );
+        setGalleryDeck(matched ? toRetroBattleBoxDeck(matched) : null);
+      })
+      .catch(() => {
+        if (!cancelled) setGalleryDeck(null);
+      })
+      .finally(() => {
+        if (!cancelled) setLoadingGallery(false);
+      });
+    return () => {
+      cancelled = true;
+    };
+  }, [params.deckId, staticDeck, syncUnifiedDeck]);
+
+  const deck = staticDeck ?? syncUnifiedDeck ?? galleryDeck;
   const [view, setView] = useState<"visual" | "list">("visual");
+  const [copiedFormat, setCopiedFormat] = useState<string | null>(null);
+
   useEffect(() => {
     setView("visual");
+    setCopiedFormat(null);
   }, [params.deckId]);
+
   useEffect(() => {
     const title = document.title;
-    document.title = `${deck?.name ?? "Deck not found"} · Retro Battle Box | MTG Sets Tracker`;
+    document.title = `${deck?.name ?? (loadingGallery ? "Loading deck" : "Deck not found")} · Retro Battle Box | MTG Sets Tracker`;
     return () => {
       document.title = title;
     };
-  }, [deck]);
-  if (!deck)
+  }, [deck, loadingGallery]);
+
+  if (!deck) {
+    if (loadingGallery) {
+      return (
+        <main className="mx-auto min-h-[60vh] max-w-4xl px-4 py-12">
+          <h1 className="text-3xl font-black">Loading Battle Box deck…</h1>
+          <p className="mt-4 text-muted-foreground">
+            Resolving deck list, engine cards, and Goldfish Bench.
+          </p>
+        </main>
+      );
+    }
     return (
       <main className="mx-auto min-h-[60vh] max-w-4xl px-4 py-12">
         <h1 className="text-3xl font-black">Battle Box deck not found</h1>
@@ -53,14 +115,22 @@ export default function BattleBoxDeckDetail({
         </Link>
       </main>
     );
+  }
+
   const makesItHumMap = getMakesItHumMap(deck.engines);
   const strategy = battleBoxStrategy(deck);
-  const total = deck.groups
-    .flatMap(group => group.cards)
+  const allCards = deck.groups.flatMap((group) => group.cards);
+  const total = allCards.reduce((sum, card) => sum + card.quantity, 0);
+  const landCount = deck.groups
+    .filter((group) => group.label.toLowerCase().includes("land"))
+    .flatMap((group) => group.cards)
     .reduce((sum, card) => sum + card.quantity, 0);
+  const nonlandCount = Math.max(0, total - landCount);
+  const safeTotal = Math.max(total, 1);
   const copyWarnings = getRetroBattleBoxStats([deck]).copyLimitWarnings;
   const houseRule = "houseRule" in deck ? deck.houseRule : null;
   const commanderBridge = deck.commanderBridge;
+
   function download() {
     if (!deck) return;
     const url = URL.createObjectURL(
@@ -72,6 +142,21 @@ export default function BattleBoxDeckDetail({
     anchor.click();
     URL.revokeObjectURL(url);
   }
+
+  function copyRemoteFormat(format: "plaintext" | "moxfield" | "cockatrice") {
+    const lines = allCards.map((card) => `${card.quantity} ${card.name}`);
+    const payload =
+      format === "cockatrice"
+        ? `//Main\n${lines.join("\n")}`
+        : lines.join("\n");
+    navigator.clipboard?.writeText(payload).then(() => {
+      setCopiedFormat(format);
+      window.setTimeout(() => {
+        setCopiedFormat((prev) => (prev === format ? null : prev));
+      }, 2000);
+    });
+  }
+
   return (
     <main className="min-h-screen bg-background text-foreground">
       <div className="mx-auto max-w-7xl space-y-6 px-4 py-7 sm:px-8 sm:py-10">
@@ -124,6 +209,29 @@ export default function BattleBoxDeckDetail({
               <span className="border border-border bg-background px-3 py-2">
                 {deck.archetype}
               </span>
+            </div>
+            <div
+              className="mt-4 max-w-md"
+              aria-label={`${nonlandCount} nonland cards and ${landCount} lands`}
+            >
+              <div
+                className="flex h-3 overflow-hidden rounded-sm border border-border bg-background"
+                title={`${nonlandCount} nonland cards / ${landCount} lands`}
+              >
+                <span
+                  className="bg-primary"
+                  style={{ width: `${(nonlandCount / safeTotal) * 100}%` }}
+                />
+                <span
+                  className="bg-muted-foreground/45"
+                  style={{ width: `${(landCount / safeTotal) * 100}%` }}
+                />
+              </div>
+              <div className="mt-1.5 flex justify-between font-mono text-[9px] font-bold uppercase tracking-wide text-muted-foreground">
+                <span>{nonlandCount} nonlands</span>
+                <span>{landCount} lands</span>
+                <span>{total} cards</span>
+              </div>
             </div>
             <p className="mt-4 text-xs leading-6 text-muted-foreground">
               <strong className="text-foreground">
@@ -222,14 +330,49 @@ export default function BattleBoxDeckDetail({
               </div>
             </section>
           )}
-      <DeckPlaytestWidgets deckTitle={deck.name} cards={deck.groups.flatMap(group => group.cards)} makesItHumCount={deck.engines.length} />
+          <DeckPlaytestWidgets deckTitle={deck.name} cards={allCards} makesItHumCount={deck.engines.length} />
           <MakesItHumSection picks={deck.engines} />
           <div className="border-b border-border p-4 sm:p-6">
-            <BuyOnlinePanel cards={deck.groups.flatMap(group => group.cards)} sourceLabel="Shared Battle Box source list." proxyHelpHref="/battle-box-proxy-print" />
+            <BuyOnlinePanel cards={allCards} sourceLabel="Shared Battle Box source list." proxyHelpHref="/battle-box-proxy-print" />
+            <div className="my-4 border border-border bg-background p-4">
+              <div className="flex flex-wrap items-center justify-between gap-3">
+                <div>
+                  <p className="font-mono text-[10px] font-black uppercase tracking-widest text-primary">
+                    Remote Play Export
+                  </p>
+                  <p className="mt-1 text-xs text-muted-foreground">
+                    Copy this list in two clicks for SpellTable, Moxfield, or Cockatrice.
+                  </p>
+                </div>
+                <div className="flex flex-wrap gap-2">
+                  {(
+                    [
+                      { id: "plaintext", label: "Plaintext" },
+                      { id: "moxfield", label: "Moxfield" },
+                      { id: "cockatrice", label: "Cockatrice //Main" },
+                    ] as const
+                  ).map((opt) => (
+                    <button
+                      key={opt.id}
+                      type="button"
+                      onClick={() => copyRemoteFormat(opt.id)}
+                      className="inline-flex min-h-10 items-center gap-1.5 border-2 border-border bg-card px-3 py-2 font-mono text-[10px] font-black uppercase hover:border-primary"
+                    >
+                      {copiedFormat === opt.id ? (
+                        <Check className="h-3.5 w-3.5 text-emerald-600" />
+                      ) : (
+                        <Copy className="h-3.5 w-3.5" />
+                      )}
+                      <span>{copiedFormat === opt.id ? "Copied!" : opt.label}</span>
+                    </button>
+                  ))}
+                </div>
+              </div>
+            </div>
             <DeckExportPanel
               filename={`${deck.id}-battle-box`}
               sections={{
-                main: deck.groups.flatMap(group => group.cards.map(card => ({ name: card.name, quantity: card.quantity }))),
+                main: allCards.map(card => ({ name: card.name, quantity: card.quantity })),
               }}
               sourceNote="This is the supplied non-Commander Battle Box list. Source proxy labels, repeated rows, and warnings are preserved; no card availability or legality is asserted."
             />
@@ -271,15 +414,25 @@ export default function BattleBoxDeckDetail({
               aria-label="Strategy packages"
               className="mt-4 flex flex-wrap gap-2"
             >
-              {strategy?.packages.map(group => (
-                <a
-                  key={group.id}
-                  href={`#package-${group.id}`}
-                  className="inline-flex min-h-11 items-center border border-border px-3 py-2 text-xs font-bold hover:border-primary"
-                >
-                  {group.title}
-                </a>
-              ))}
+              {strategy
+                ? strategy.packages.map(group => (
+                    <a
+                      key={group.id}
+                      href={`#package-${group.id}`}
+                      className="inline-flex min-h-11 items-center border border-border px-3 py-2 text-xs font-bold hover:border-primary"
+                    >
+                      {group.title}
+                    </a>
+                  ))
+                : deck.groups.map((group, idx) => (
+                    <a
+                      key={group.label}
+                      href={`#package-group-${idx}`}
+                      className="inline-flex min-h-11 items-center border border-border px-3 py-2 text-xs font-bold hover:border-primary"
+                    >
+                      {group.label}
+                    </a>
+                  ))}
               <a
                 href="#source-list"
                 className="inline-flex min-h-11 items-center border border-border px-3 py-2 text-xs font-bold hover:border-primary"
@@ -293,113 +446,205 @@ export default function BattleBoxDeckDetail({
             data-view={view}
             className="space-y-8 p-4 sm:p-6"
           >
-            {strategy?.packages.map((group, packageIndex) => {
-              const rows = battleBoxPackageRows(deck, group);
-              return (
-                <section
-                  key={group.id}
-                  id={`package-${group.id}`}
-                  className="scroll-mt-24"
-                  aria-labelledby={`heading-${group.id}`}
-                >
-                  <header className="border-b-2 border-border pb-4">
-                    <p className="font-mono text-[10px] font-black uppercase tracking-widest text-primary">
-                      Package {String(packageIndex + 1).padStart(2, "0")} ·{" "}
-                      {rows.reduce((sum, card) => sum + card.quantity, 0)}{" "}
-                      copies
-                    </p>
-                    <h2
-                      id={`heading-${group.id}`}
-                      className="mt-2 text-2xl font-black"
+            {strategy
+              ? strategy.packages.map((group, packageIndex) => {
+                  const rows = battleBoxPackageRows(deck, group);
+                  return (
+                    <section
+                      key={group.id}
+                      id={`package-${group.id}`}
+                      className="scroll-mt-24"
+                      aria-labelledby={`heading-${group.id}`}
                     >
-                      {group.title}
-                    </h2>
-                    <p className="mt-3 max-w-4xl text-sm leading-7 text-muted-foreground">
-                      {group.intro}
-                    </p>
-                  </header>
-                  <div
-                    className={
-                      view === "visual"
-                        ? "mt-4 grid grid-cols-2 items-start gap-3 sm:grid-cols-3 sm:gap-4 lg:grid-cols-4 xl:grid-cols-5"
-                        : "mt-4 divide-y divide-border"
-                    }
-                  >
-                    {rows.map(card => {
-                      const ref = battleBoxReferences[card.name];
-                      const image =
-                        ref?.image_uris?.normal ??
-                        ref?.card_faces?.[0]?.image_uris?.normal;
-              const humPick = makesItHumMap.get(card.name.trim().toLowerCase());
-                    return (
-                        <article
-                          key={card.sourceKey}
-                          data-source-row={card.sourceKey}
-                          className={
-                            view === "visual"
-              ? (humPick ? "min-w-0 border border-primary ring-2 ring-primary/60 bg-primary/5" : "min-w-0 border border-border bg-background")
-              : (humPick ? "min-w-0 border-t border-primary ring-2 ring-primary/60 bg-primary/5 py-4" : "min-w-0 border-t border-border py-4")
-                          }
+                      <header className="border-b-2 border-border pb-4">
+                        <p className="font-mono text-[10px] font-black uppercase tracking-widest text-primary">
+                          Package {String(packageIndex + 1).padStart(2, "0")} ·{" "}
+                          {rows.reduce((sum, card) => sum + card.quantity, 0)}{" "}
+                          copies
+                        </p>
+                        <h2
+                          id={`heading-${group.id}`}
+                          className="mt-2 text-2xl font-black"
                         >
-                          {view === "visual" && (
-                            <div className="aspect-[488/680] bg-muted">
-                              <CardImageZoom src={image} alt={card.name} />
-                            </div>
-                          )}
-                          <div
+                          {group.title}
+                        </h2>
+                        <p className="mt-3 max-w-4xl text-sm leading-7 text-muted-foreground">
+                          {group.intro}
+                        </p>
+                      </header>
+                      <div
+                        className={
+                          view === "visual"
+                            ? "mt-4 grid grid-cols-2 items-start gap-3 sm:grid-cols-3 sm:gap-4 lg:grid-cols-4 xl:grid-cols-5"
+                            : "mt-4 divide-y divide-border"
+                        }
+                      >
+                        {rows.map(card => {
+                          const ref = battleBoxReferences[card.name];
+                          const image =
+                            ref?.image_uris?.normal ??
+                            ref?.card_faces?.[0]?.image_uris?.normal;
+                          const humPick = makesItHumMap.get(card.name.trim().toLowerCase());
+                          return (
+                            <article
+                              key={card.sourceKey}
+                              data-source-row={card.sourceKey}
+                              className={
+                                view === "visual"
+                                  ? (humPick ? "min-w-0 border border-primary ring-2 ring-primary/60 bg-primary/5" : "min-w-0 border border-border bg-background")
+                                  : (humPick ? "min-w-0 border-t border-primary ring-2 ring-primary/60 bg-primary/5 py-4" : "min-w-0 border-t border-border py-4")
+                              }
+                            >
+                              {view === "visual" && (
+                                <div className="aspect-[488/680] bg-muted">
+                                  <CardImageZoom src={image} alt={card.name} />
+                                </div>
+                              )}
+                              <div
+                                className={
+                                  view === "visual" ? "min-w-0 p-3" : "min-w-0"
+                                }
+                              >
+                                <div className="flex flex-wrap gap-1.5 text-[10px] font-bold">
+                                  <span className="border border-border px-1.5 py-0.5">
+                                    {card.quantity}×
+                                  </span>
+                                  {card.proxy && (
+                                    <span className="border border-amber-700/40 bg-amber-500/10 px-1.5 py-0.5 text-amber-800 dark:text-amber-300">
+                                      Source proxy
+                                    </span>
+                                  )}
+                                  {humPick && (<span title={humPick.reason} className="inline-block bg-primary px-1.5 py-0.5 font-mono text-[9px] font-black uppercase tracking-wider text-primary-foreground">Makes it hum</span>)}
+                                </div>
+                                <h3 className="mt-2 break-words text-sm font-black leading-5">
+                                  {card.name}
+                                </h3>
+                                <p className="mt-2 text-xs leading-6 text-muted-foreground">
+                                  {card.role}
+                                </p>
+                                <a
+                                  href={
+                                    ref?.scryfall_uri ??
+                                    `https://scryfall.com/search?q=${encodeURIComponent(`!"${card.name}"`)}`
+                                  }
+                                  target="_blank"
+                                  rel="noopener noreferrer"
+                                  className="mt-2 inline-flex min-h-9 items-center text-[10px] font-semibold text-primary underline"
+                                >
+                                  {ref
+                                    ? `${ref.set.toUpperCase()} #${ref.collector_number} · Scryfall`
+                                    : "Card reference unavailable · search Scryfall"}
+                                </a>
+                                <details className="mt-1 text-xs leading-6">
+                                  <summary className="min-h-9 cursor-pointer content-center font-bold text-primary">
+                                    Rules evidence
+                                  </summary>
+                                  <p className="mt-2 whitespace-pre-line break-words text-muted-foreground">
+                                    {battleBoxOracleText(ref) ||
+                                      (ref?.type_line.includes("Basic Land")
+                                        ? "Basic land · intrinsic mana ability follows its land subtype."
+                                        : "Rules text unavailable. No ability inferred.")}
+                                  </p>
+                                </details>
+                              </div>
+                            </article>
+                          );
+                        })}
+                      </div>
+                    </section>
+                  );
+                })
+              : deck.groups.map((group, groupIndex) => (
+                  <section
+                    key={group.label}
+                    id={`package-group-${groupIndex}`}
+                    className="scroll-mt-24"
+                    aria-labelledby={`heading-group-${groupIndex}`}
+                  >
+                    <header className="border-b-2 border-border pb-4">
+                      <p className="font-mono text-[10px] font-black uppercase tracking-widest text-primary">
+                        Group {String(groupIndex + 1).padStart(2, "0")} ·{" "}
+                        {group.cards.reduce((sum, card) => sum + card.quantity, 0)}{" "}
+                        copies
+                      </p>
+                      <h2
+                        id={`heading-group-${groupIndex}`}
+                        className="mt-2 text-2xl font-black"
+                      >
+                        {group.label}
+                      </h2>
+                    </header>
+                    <div
+                      className={
+                        view === "visual"
+                          ? "mt-4 grid grid-cols-2 items-start gap-3 sm:grid-cols-3 sm:gap-4 lg:grid-cols-4 xl:grid-cols-5"
+                          : "mt-4 divide-y divide-border"
+                      }
+                    >
+                      {group.cards.map((card, cardIdx) => {
+                        const ref = battleBoxReferences[card.name];
+                        const image =
+                          ref?.image_uris?.normal ??
+                          ref?.card_faces?.[0]?.image_uris?.normal;
+                        const humPick = makesItHumMap.get(card.name.trim().toLowerCase());
+                        return (
+                          <article
+                            key={`${group.label}-${card.name}-${cardIdx}`}
                             className={
-                              view === "visual" ? "min-w-0 p-3" : "min-w-0"
+                              view === "visual"
+                                ? (humPick ? "min-w-0 border border-primary ring-2 ring-primary/60 bg-primary/5" : "min-w-0 border border-border bg-background")
+                                : (humPick ? "min-w-0 border-t border-primary ring-2 ring-primary/60 bg-primary/5 py-4" : "min-w-0 border-t border-border py-4")
                             }
                           >
-                            <div className="flex flex-wrap gap-1.5 text-[10px] font-bold">
-                              <span className="border border-border px-1.5 py-0.5">
-                                {card.quantity}×
-                              </span>
-                              {card.proxy && (
-                                <span className="border border-amber-700/40 bg-amber-500/10 px-1.5 py-0.5 text-amber-800 dark:text-amber-300">
-                                  Source proxy
-                                </span>
-                              )}
-                       {humPick && (<span title={humPick.reason} className="inline-block bg-primary px-1.5 py-0.5 font-mono text-[9px] font-black uppercase tracking-wider text-primary-foreground">Makes it hum</span>)}
-                            </div>
-                            <h3 className="mt-2 break-words text-sm font-black leading-5">
-                              {card.name}
-                            </h3>
-                            <p className="mt-2 text-xs leading-6 text-muted-foreground">
-                              {card.role}
-                            </p>
-                            <a
-                              href={
-                                ref?.scryfall_uri ??
-                                `https://scryfall.com/search?q=${encodeURIComponent(`!\"${card.name}\"`)}`
+                            {view === "visual" && (
+                              <div className="aspect-[488/680] bg-muted">
+                                <CardImageZoom src={image} alt={card.name} />
+                              </div>
+                            )}
+                            <div
+                              className={
+                                view === "visual" ? "min-w-0 p-3" : "min-w-0"
                               }
-                              target="_blank"
-                              rel="noopener noreferrer"
-                              className="mt-2 inline-flex min-h-9 items-center text-[10px] font-semibold text-primary underline"
                             >
-                              {ref
-                                ? `${ref.set.toUpperCase()} #${ref.collector_number} · Scryfall`
-                                : "Card reference unavailable · search Scryfall"}
-                            </a>
-                            <details className="mt-1 text-xs leading-6">
-                              <summary className="min-h-9 cursor-pointer content-center font-bold text-primary">
-                                Rules evidence
-                              </summary>
-                              <p className="mt-2 whitespace-pre-line break-words text-muted-foreground">
-                                {battleBoxOracleText(ref) ||
-                                  (ref?.type_line.includes("Basic Land")
-                                    ? "Basic land · intrinsic mana ability follows its land subtype."
-                                    : "Rules text unavailable. No ability inferred.")}
-                              </p>
-                            </details>
-                          </div>
-                        </article>
-                      );
-                    })}
-                  </div>
-                </section>
-              );
-            })}
+                              <div className="flex flex-wrap gap-1.5 text-[10px] font-bold">
+                                <span className="border border-border px-1.5 py-0.5">
+                                  {card.quantity}×
+                                </span>
+                                {card.proxy && (
+                                  <span className="border border-amber-700/40 bg-amber-500/10 px-1.5 py-0.5 text-amber-800 dark:text-amber-300">
+                                    Source proxy
+                                  </span>
+                                )}
+                                {humPick && (<span title={humPick.reason} className="inline-block bg-primary px-1.5 py-0.5 font-mono text-[9px] font-black uppercase tracking-wider text-primary-foreground">Makes it hum</span>)}
+                              </div>
+                              <h3 className="mt-2 break-words text-sm font-black leading-5">
+                                {card.name}
+                              </h3>
+                              {humPick && (
+                                <p className="mt-2 text-xs leading-6 text-muted-foreground">
+                                  {humPick.reason}
+                                </p>
+                              )}
+                              <a
+                                href={
+                                  ref?.scryfall_uri ??
+                                  `https://scryfall.com/search?q=${encodeURIComponent(`!"${card.name}"`)}`
+                                }
+                                target="_blank"
+                                rel="noopener noreferrer"
+                                className="mt-2 inline-flex min-h-9 items-center text-[10px] font-semibold text-primary underline"
+                              >
+                                {ref
+                                  ? `${ref.set.toUpperCase()} #${ref.collector_number} · Scryfall`
+                                  : "Card reference unavailable · search Scryfall"}
+                              </a>
+                            </div>
+                          </article>
+                        );
+                      })}
+                    </div>
+                  </section>
+                ))}
           </div>
           <section
             id="source-list"
