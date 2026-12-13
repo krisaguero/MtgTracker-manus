@@ -14,12 +14,14 @@ import {
 import { getDeckboxBattleBoxEntries } from "@/lib/deckboxBattleBox";
 import deckboxMetadata from "@/data/deckboxBattleBoxMetadata.json";
 import { type DeckGalleryEntry, type DeckGalleryPayload } from "@/lib/deckGallery";
+import { loadGeneratedBattleBoxDecks } from "@/lib/battleBoxGenerator";
 import { getDeckGalleryRoleReading } from "@/lib/deckGalleryRoles";import { getDeckGalleryCardImageUri } from "@/lib/deckGalleryImageUris";
 
 export type BattleBoxSourceGroup =
   | "retro-core"
   | "period-box"
   | "deckbox-archive"
+  | "generated-surplus"
   | "other-60";
 
 export type PlaystyleFilter =
@@ -558,6 +560,7 @@ export function buildUnifiedBattleBox(
   periodBoxes: UnifiedBattleBoxDeck[];
   deckboxArchive: UnifiedBattleBoxDeck[];
   other60: UnifiedBattleBoxDeck[];
+  generatedSurplus: UnifiedBattleBoxDeck[];
   defaultAll: UnifiedBattleBoxDeck[];
   withOtherAll: UnifiedBattleBoxDeck[];
 } {
@@ -565,8 +568,9 @@ export function buildUnifiedBattleBox(
   const periodBoxes = normalizePeriodBoxDecks();
   const { deckboxArchive, other60 } =
     normalizeDeckboxAndOther60(galleryPayload);
+  const generatedSurplus = loadGeneratedBattleBoxDecks();
 
-  const defaultAll = [...retroCore, ...periodBoxes, ...deckboxArchive];
+  const defaultAll = [...generatedSurplus, ...retroCore, ...periodBoxes, ...deckboxArchive];
   const withOtherAll = [...defaultAll, ...other60];
 
   return {
@@ -574,6 +578,7 @@ export function buildUnifiedBattleBox(
     periodBoxes,
     deckboxArchive,
     other60,
+    generatedSurplus,
     defaultAll,
     withOtherAll,
   };
