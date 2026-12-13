@@ -15,7 +15,7 @@ import {
 } from "@/lib/deckGallery";
 
 type GalleryMode = "catalog" | "wip" | "robogles";
-type QuickFilter = "all" | "ready-to-play" | "precon-swerve" | "featured" | "commander" | "brawlternative";
+type QuickFilter = "all" | "ready-to-play" | "precons-all" | "precon-swerve" | "featured" | "commander" | "brawlternative";
 type GalleryDensity = "cozy" | "compact";
 type SortOrder = "default" | "oldest" | "newest";
 const SET_ERA_ORDER: Array<{ code: string; year: number; label: string }> = [
@@ -51,7 +51,9 @@ function getEntryEraMeta(entry: DeckGalleryEntry): { order: number; year: number
 const DENSITY_STORAGE_KEY = "mtgtracker-gallery-density";
 const PAGE_SIZE = 24;
 const QUICK_FILTERS: { id: QuickFilter; label: string }[] = [
-  { id: "all", label: "All" }, { id: "ready-to-play", label: "Ready to Play" },
+  { id: "all", label: "All" },
+  { id: "ready-to-play", label: "Ready to Play" },
+  { id: "precons-all", label: "Precons (All)" },
   { id: "precon-swerve", label: "Precon Swerve" },
   { id: "featured", label: "Featured" },
   { id: "commander", label: "Commander" },
@@ -679,6 +681,7 @@ function DeckGalleryPage({ mode }: { mode: GalleryMode }) {
   const [expandedIds, setExpandedIds] = useState<Set<string>>(() => new Set());
   const [quickFilter, setQuickFilter] = useState<QuickFilter>("all");
   const [page, setPage] = useState(1);
+  const [showAll, setShowAll] = useState(false);
   const [sortOrder, setSortOrder] = useState<SortOrder>("default");
   const [density, setDensity] = useState<GalleryDensity>(() => {
     try {
@@ -758,7 +761,17 @@ function DeckGalleryPage({ mode }: { mode: GalleryMode }) {
       const meta = getDeckGalleryDisplayMeta(entry);
       if (statusFilter !== "all" && meta.displayStatus !== statusFilter)
         return false;
-      if (quickFilter === "ready-to-play") { if (isDeckGalleryWip(entry)) return false; } else if (quickFilter === "precon-swerve") {
+      if (quickFilter === "ready-to-play") {
+        if (isDeckGalleryWip(entry)) return false;
+      } else if (quickFilter === "precons-all") {
+        const anyEntry = entry as any;
+        const text = `${entry.id} ${entry.title} ${entry.creditLine ?? ""} ${meta.displayStatus}`.toLowerCase();
+        const isPrecon =
+          anyEntry.category === "precon" ||
+          anyEntry.source === "commanderDecklists" ||
+          text.includes("precon");
+        if (!isPrecon) return false;
+      } else if (quickFilter === "precon-swerve") {
         const text = `${entry.id} ${entry.title} ${meta.displayStatus}`.toLowerCase();
         if (!text.includes("precon-swerve") && !text.includes("precon swerve")) return false;
       } else if (quickFilter === "featured") {
@@ -828,9 +841,10 @@ function DeckGalleryPage({ mode }: { mode: GalleryMode }) {
   const totalPages = Math.max(1, Math.ceil(visibleEntries.length / PAGE_SIZE));
   const currentPage = Math.min(page, totalPages);
   const pagedEntries = useMemo(() => {
+    if (showAll) return visibleEntries;
     const start = (currentPage - 1) * PAGE_SIZE;
     return visibleEntries.slice(start, start + PAGE_SIZE);
-  }, [visibleEntries, currentPage]);
+  }, [visibleEntries, currentPage, showAll]);
 
   const compareDecks = useMemo(
     () =>
@@ -982,8 +996,7 @@ function DeckGalleryPage({ mode }: { mode: GalleryMode }) {
           </label>
         </div>
         <p className="mb-3 text-xs text-muted-foreground" role="status">
-          Showing {visibleEntries.length} of {baseEntries.length} proposed
-          source lists · original lists are not modified.
+          Showing {pagedEntries.length} of {visibleEntries.length} matching lists ({baseEntries.length} total) · original lists are not modified.
         </p>
 
         {loadError && (
@@ -1031,26 +1044,48 @@ function DeckGalleryPage({ mode }: { mode: GalleryMode }) {
               );
             })}
           </div>
-            {totalPages > 1 && (
+            {visibleEntries.length > PAGE_SIZE && (
               <div className="mt-6 flex flex-wrap items-center justify-between gap-3 border-t-2 border-border pt-4">
+                <div className="flex flex-wrap items-center gap-3">
+                  {!showAll ? (
+                    <>
+                      <button
+                        type="button"
+                        onClick={() => setPage(p => Math.max(1, p - 1))}
+                        disabled={currentPage <= 1}
+                        className="inline-flex min-h-10 items-center border-2 border-border bg-background px-4 text-xs font-bold disabled:opacity-40 hover:border-primary"
+                      >
+                        Previous
+                      </button>
+                      <span className="font-mono text-xs font-bold text-muted-foreground">
+                        Page {currentPage} of {totalPages}
+                      </span>
+                      <button
+                        type="button"
+                        onClick={() => setPage(p => Math.min(totalPages, p + 1))}
+                        disabled={currentPage >= totalPages}
+                        className="inline-flex min-h-10 items-center border-2 border-border bg-background px-4 text-xs font-bold disabled:opacity-40 hover:border-primary"
+                      >
+                        Next
+                      </button>
+                    </>
+                  ) : (
+                    <span className="font-mono text-xs font-bold text-muted-foreground">
+                      Showing all {visibleEntries.length} items
+                    </span>
+                  )}
+                </div>
                 <button
                   type="button"
-                  onClick={() => setPage(p => Math.max(1, p - 1))}
-                  disabled={currentPage <= 1}
-                  className="inline-flex min-h-10 items-center border-2 border-border bg-background px-4 text-xs font-bold disabled:opacity-40 hover:border-primary"
+                  onClick={() => setShowAll(prev => !prev)}
+                  aria-pressed={showAll}
+                  className={`inline-flex min-h-10 items-center border-2 px-4 text-xs font-bold transition-colors ${
+                    showAll
+                      ? "border-primary bg-primary text-primary-foreground"
+                      : "border-border bg-background text-foreground hover:border-primary"
+                  }`}
                 >
-                  Previous
-                </button>
-                <span className="font-mono text-xs font-bold text-muted-foreground">
-                  Page {currentPage} of {totalPages}
-                </span>
-                <button
-                  type="button"
-                  onClick={() => setPage(p => Math.min(totalPages, p + 1))}
-                  disabled={currentPage >= totalPages}
-                  className="inline-flex min-h-10 items-center border-2 border-border bg-background px-4 text-xs font-bold disabled:opacity-40 hover:border-primary"
-                >
-                  Next
+                  {showAll ? "Paginate (24/page)" : "Show All"}
                 </button>
               </div>
             )}
