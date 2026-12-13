@@ -1,7 +1,7 @@
 @import "tailwindcss";
 @import "tw-animate-css";
 
-@custom-variant dark (&:is(.dark *));
+@custom-variant dark (&:where(.dark, .dark *, [data-theme="v1.2-dark"], [data-theme="v1.2-dark"] *));
 
 @theme inline {
   --radius-sm: calc(var(--radius) - 4px);
@@ -190,6 +190,17 @@ transform: translate(1px, 1px);
   transform: translate(1px, 1px);
 }
 
+.dark .set-icon-img,
+[data-theme="v1.2-dark"] .set-icon-img {
+  filter: brightness(0) invert(1);
+  opacity: 1;
+}
+
+.dark .home-page svg,
+[data-theme="v1.2-dark"] .home-page svg {
+  color: #ffffff;
+}
+
 [data-theme="v1.2"] :focus-visible,
 [data-theme="v1.2-dark"] :focus-visible {
   outline: 2px solid var(--primary);
@@ -268,24 +279,11 @@ display: none !important;
 }
 
 @layer components {
-  /**
-   * Custom container utility that centers content and adds responsive padding.
-   *
-   * This overrides Tailwind's default container behavior to:
-   * - Auto-center content (mx-auto)
-   * - Add responsive horizontal padding
-   * - Set max-width for large screens
-   *
-   * Usage: <div className="container">...</div>
-   *
-   * For custom widths, use max-w-* utilities directly:
-   * <div className="max-w-6xl mx-auto px-4">...</div>
-   */
   .container {
     width: 100%;
     margin-left: auto;
     margin-right: auto;
-    padding-left: 1rem; /* 16px - mobile padding */
+    padding-left: 1rem;
     padding-right: 1rem;
   }
 
@@ -296,21 +294,20 @@ display: none !important;
 
   @media (min-width: 640px) {
     .container {
-      padding-left: 1.5rem; /* 24px - tablet padding */
+      padding-left: 1.5rem;
       padding-right: 1.5rem;
     }
   }
 
   @media (min-width: 1024px) {
     .container {
-      padding-left: 2rem; /* 32px - desktop padding */
+      padding-left: 2rem;
       padding-right: 2rem;
-      max-width: 1280px; /* Standard content width */
+      max-width: 1280px;
     }
   }
 }
 
-/* Market movers visual system: hard-edged surfaces, restrained indigo motion, and accessible loading feedback. */
 @keyframes market-mover-shimmer {
   0% { transform: translateX(-100%); }
   100% { transform: translateX(100%); }
@@ -342,7 +339,6 @@ display: none !important;
   animation-delay: calc(var(--market-mover-index, 0) * 38ms);
 }
 
-/* Keep virtualized card windows cheap to lay out and paint on constrained phones. */
 .market-mover-card-surface {
   contain: layout paint style;
   content-visibility: auto;
