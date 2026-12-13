@@ -4,7 +4,7 @@ import madisonAraumi from '@/data/brawlStrategyMadisonAraumi.json';
 import marchesaMothman from '@/data/brawlStrategyMarchesaMothman.json';
 import rakdosKarlovTaigam from '@/data/brawlStrategyRakdosKarlovTaigam.json';
 import breweryGisaChild from '@/data/brawlDeckBreweryGisaChild.json';
-import breweryGisaReferences from '@/data/brawlCardReferenceBrewery.json';
+import breweryGisaReferences from '@/data/brawlCardReferenceBrewery.json'; import { getDeckGalleryCardImageUri } from '@/lib/deckGalleryImageUris';
 
 export type BrawlBoxCard = { name: string; quantity: number; colorIdentity: string[] | null; commanderLegal: boolean | null; verificationStatus?: string; note?: string; role?: string };
 export type BrawlBoxGroup = { label: string; intro?: string; cards: BrawlBoxCard[] };
@@ -97,11 +97,11 @@ export const brawlCardReferences = {
   ...(breweryGisaReferences as Record<string, BrawlCardReference>),
 };
 export const cardReference = (name: string) => brawlCardReferences[name];
-export const cardImage = (name: string) => cardReference(name)?.imageUrl ?? undefined;
+export const cardImage = (name: string) => cardReference(name)?.imageUrl ?? getDeckGalleryCardImageUri(name, 'normal') ?? undefined;
 export const cardRecord = (name: string) => cardReference(name)?.scryfallUrl ?? cardSearch(name);
 export const cardImageFallback = (name: string) => {
   const record = cardReference(name);
-  return record ? `https://api.scryfall.com/cards/${record.id}?format=image&version=normal` : undefined;
+  const named = `https://api.scryfall.com/cards/named?exact=${encodeURIComponent(name)}&format=image&version=normal`; return record ? [`https://api.scryfall.com/cards/${record.id}?format=image&version=normal`, named] : [named];
 };
 export const cardPrintingLabel = (name: string) => {
   const record = cardReference(name);
