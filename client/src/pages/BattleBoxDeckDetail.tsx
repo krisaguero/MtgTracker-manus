@@ -9,6 +9,11 @@ import { DeckPlaytestWidgets } from "@/components/DeckPlaytestWidgets";
 import { getMakesItHumMap } from "@/lib/makesItHum";
 import { loadDeckGallery } from "@/lib/deckGallery";
 import {
+  computeMissingCards,
+  formatTcgplayerMassEntry,
+  loadShelfOwnedMap,
+} from "@/lib/shelfInventoryMatcher";
+import {
   buildUnifiedBattleBox,
   toRetroBattleBoxDeck,
 } from "@/lib/unifiedBattleBox";
@@ -76,6 +81,7 @@ export default function BattleBoxDeckDetail({
   const deck = staticDeck ?? syncUnifiedDeck ?? galleryDeck;
   const [view, setView] = useState<"visual" | "list">("visual");
   const [copiedFormat, setCopiedFormat] = useState<string | null>(null);
+  const ownedMap = React.useMemo(() => loadShelfOwnedMap(), []);
 
   useEffect(() => {
     setView("visual");
@@ -120,6 +126,8 @@ export default function BattleBoxDeckDetail({
   const makesItHumMap = getMakesItHumMap(deck.engines);
   const strategy = battleBoxStrategy(deck);
   const allCards = deck.groups.flatMap((group) => group.cards);
+  const missingCards = computeMissingCards(allCards, ownedMap);
+  const missingCopyCount = missingCards.reduce((sum, card) => sum + card.quantity, 0);
   const total = allCards.reduce((sum, card) => sum + card.quantity, 0);
   const landCount = deck.groups
     .filter((group) => group.label.toLowerCase().includes("land"))
@@ -153,6 +161,17 @@ export default function BattleBoxDeckDetail({
       setCopiedFormat(format);
       window.setTimeout(() => {
         setCopiedFormat((prev) => (prev === format ? null : prev));
+      }, 2000);
+    });
+  }
+
+  function copyMissingTcgplayer() {
+    const payload = formatTcgplayerMassEntry(missingCards);
+    if (!payload) return;
+    navigator.clipboard?.writeText(payload).then(() => {
+      setCopiedFormat("tcgplayer-missing");
+      window.setTimeout(() => {
+        setCopiedFormat((prev) => (prev === "tcgplayer-missing" ? null : prev));
       }, 2000);
     });
   }
@@ -366,6 +385,25 @@ export default function BattleBoxDeckDetail({
                       <span>{copiedFormat === opt.id ? "Copied!" : opt.label}</span>
                     </button>
                   ))}
+                  <button
+                    type="button"
+                    onClick={copyMissingTcgplayer}
+                    disabled={missingCards.length === 0}
+                    className="inline-flex min-h-10 items-center gap-1.5 border-2 border-primary bg-primary/10 px-3 py-2 font-mono text-[10px] font-black uppercase text-primary hover:bg-primary hover:text-primary-foreground disabled:opacity-50"
+                  >
+                    {copiedFormat === "tcgplayer-missing" ? (
+                      <Check className="h-3.5 w-3.5 text-emerald-600" />
+                    ) : (
+                      <Copy className="h-3.5 w-3.5" />
+                    )}
+                    <span>
+                      {copiedFormat === "tcgplayer-missing"
+                        ? "Copied!"
+                        : ownedMap
+                          ? `Copy Missing Cards (TCGplayer Mass Entry · ${missingCopyCount})`
+                          : `Copy Missing Cards (TCGplayer Mass Entry · ${total})`}
+                    </span>
+                  </button>
                 </div>
               </div>
             </div>
@@ -389,7 +427,7 @@ export default function BattleBoxDeckDetail({
                     aria-pressed={view === mode}
                     aria-controls="battle-box-cards"
                     onClick={() => setView(mode)}
-                    className={`min-h-11 border-2 px-4 py-2 font-mono text-xs font-black uppercase focus-visible:outline focus-visible:outline-2 focus-visible:outline-primary ${view === mode ? "border-primary bg-primary text-primary-foreground" : "border-border hover:border-primary"}`}
+                    className={`min-h-11 border-2 px-4 py-2 font-mono text-xs font-black uppercase focus-visible:outline focus-visible:outline-2 focus-visible:outline-primary ${view === mode ? "border-primary bg-primary text-primary-foreground" : "border-border hover:border-primary"}`
                   >
                     {mode === "visual" ? "Visual spoiler" : "Readable decklist"}
                   </button>
