@@ -2,6 +2,11 @@ import React from "react";
 import { Link } from "wouter";
 import { ArrowRight, Download } from "lucide-react";
 import type { UnifiedBattleBoxDeck } from "@/lib/unifiedBattleBox";
+import { battleBoxDeckPath } from "@/lib/battleBoxPaths";
+import {
+  loadShelfOwnedMap,
+  computeOwnedDeckCount,
+} from "@/lib/shelfInventoryMatcher";
 
 const COLOR_HEX: Record<string, string> = {
   W: "#c8b879",
@@ -47,6 +52,10 @@ export function BattleBoxDeckCard({
   onDownload,
 }: BattleBoxDeckCardProps) {
   const total = Math.max(deck.totalCards, 1);
+  const ownedMatch = React.useMemo(
+    () => computeOwnedDeckCount(deck.cards, loadShelfOwnedMap()),
+    [deck.cards]
+  );
 
   return (
     <article
@@ -209,11 +218,16 @@ export function BattleBoxDeckCard({
           </ul>
         </div>
 
-        {/* Card-lines badge + optional bridge/proxy badge */}
+        {/* Card-lines badge + optional bridge/proxy/owned badge */}
         <div className="mt-3 flex flex-wrap gap-2">
           <span className="border border-border px-2 py-1 font-mono text-[9px] font-bold uppercase text-muted-foreground">
             {deck.cardLinesCount} card lines
           </span>
+          {ownedMatch && (
+            <span className="border border-emerald-700/40 bg-emerald-600/10 px-2 py-1 font-mono text-[9px] font-black uppercase text-emerald-800 dark:text-emerald-300">
+              Owned {ownedMatch.owned}/{ownedMatch.total}
+            </span>
+          )}
           {deck.commanderBridge && (
             <span className="border border-primary/40 bg-primary/5 px-2 py-1 font-mono text-[9px] font-bold uppercase text-primary">
               EDH bridge: {deck.commanderBridge.commander}
@@ -226,16 +240,15 @@ export function BattleBoxDeckCard({
           )}
         </div>
 
-        {/* "Explore deck & strategy ->" button & "Download this list" button */}
-        <button
-          type="button"
-          aria-pressed={isSelected}
+        {/* "Explore deck & strategy ->" link & "Download this list" button */}
+        <Link
+          href={battleBoxDeckPath(deck.id)}
           onClick={() => onSelectDeck(deck)}
           className="mt-4 inline-flex min-h-11 items-center justify-between gap-2 border-2 border-primary bg-primary px-3 py-3 font-mono text-[10px] font-black uppercase tracking-wide text-primary-foreground hover:opacity-90"
         >
           <span>Explore deck &amp; strategy</span>
           <ArrowRight className="h-4 w-4 shrink-0" />
-        </button>
+        </Link>
 
         <div className="mt-2 flex flex-wrap gap-2">
           <button
