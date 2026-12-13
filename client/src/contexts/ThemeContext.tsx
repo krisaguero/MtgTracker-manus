@@ -31,15 +31,35 @@ export function ThemeProvider({
 
   useEffect(() => {
     const root = document.documentElement;
-    if (theme === "dark") {
-      root.classList.add("dark");
-    } else {
-      root.classList.remove("dark");
-    }
+    const syncDarkClass = () => {
+      const dataTheme = root.getAttribute("data-theme");
+      const isDark = theme === "dark" || dataTheme === "v1.2-dark";
+      if (isDark) {
+        root.classList.add("dark");
+      } else {
+        root.classList.remove("dark");
+      }
+    };
+
+    syncDarkClass();
+
+    const observer = new MutationObserver(mutations => {
+      for (const mutation of mutations) {
+        if (mutation.attributeName === "data-theme") {
+          syncDarkClass();
+        }
+      }
+    });
+    observer.observe(root, {
+      attributes: true,
+      attributeFilter: ["data-theme"],
+    });
 
     if (switchable) {
       localStorage.setItem("theme", theme);
     }
+
+    return () => observer.disconnect();
   }, [theme, switchable]);
 
   const toggleTheme = switchable
