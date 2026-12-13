@@ -412,7 +412,7 @@ const COMMANDER_IDENTITIES: ReadonlyArray<{ code: string; name: string; group: s
             seenInDeck.add(name);
           }
 
-          for (const name of seenInDeck) {
+          for (const name of Array.from(seenInDeck)) {
             counts.set(name, (counts.get(name) ?? 0) + 1);
           }
         }
