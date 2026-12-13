@@ -8,6 +8,8 @@ import { getDeckGalleryRoleReading } from "@/lib/deckGalleryRoles";
 import { resolveMakesItHum } from "@/lib/makesItHum";
 import { DeckGalleryRoleReading } from "@/components/DeckGalleryRoleReading";
 import { getDeckGalleryCardImageUri } from "@/lib/deckGalleryImageUris";
+import { getMarketCardImageUrls } from "@/lib/marketCardArtLookup";
+import { scryfallArtCropUrl } from "@/lib/unifiedBattleBox";
 import {
   buildPublicBrowseHref,
   readPublicBrowseState,
@@ -44,7 +46,7 @@ export function DeckGalleryDetailView({
   tunedChildren?: DeckGalleryTunedChild[];
 }) {
   const meta = getDeckGalleryDisplayMeta(entry); useEffect(() => { try { const key = "mtgtracker-recent-decks"; const slug = (entry as { slug?: string }).slug || entry.id; const commander = entry.commander || entry.helm?.commanders?.map((c) => c.name).filter(Boolean).join(" // ") || entry.helm?.label || ""; const raw = localStorage.getItem(key); const parsed = raw ? JSON.parse(raw) : []; const list = Array.isArray(parsed) ? parsed.filter((item): item is { slug: string; title: string; commander: string } => Boolean(item && typeof item.slug === "string" && item.slug !== slug)) : []; localStorage.setItem(key, JSON.stringify([{ slug, title: entry.title, commander }, ...list].slice(0, 5))); } catch {} }, [entry]);
-  const roleReading = getDeckGalleryRoleReading(entry.id);
+  const roleReading = getDeckGalleryRoleReading(entry.id); const [helmLiveImages, setHelmLiveImages] = useState<Record<string, string>>({}); useEffect(() => { const commanders = entry.helm.commanders ?? []; const missing = commanders.filter(c => !getDeckGalleryCardImageUri(c.name, "art_crop")); if (!missing.length) return; let cancelled = false; for (const c of missing) { getMarketCardImageUrls(c.name).then(urls => { if (cancelled || !urls) return; const resolved = urls.normal ?? urls.small; if (resolved) { setHelmLiveImages(prev => (prev[c.name] === resolved ? prev : { ...prev, [c.name]: resolved })); } }); } return () => { cancelled = true; }; }, [entry]);
   const makesItHum = resolveMakesItHum({ deckId: entry.id, roleReading, cards: entry.main });
   const shelfOwnedMap = useMemo(() => loadShelfOwnedMap(), []);
   const ownedMatch = useMemo(() => computeOwnedDeckCount(entry.main, shelfOwnedMap), [entry.main, shelfOwnedMap]);
@@ -310,7 +312,7 @@ export function DeckGalleryDetailView({
             <CommanderHelmPanel
               helm={entry.helm}
               className="border-0 bg-transparent p-0"
-              imageUriForName={name => getDeckGalleryCardImageUri(name, "art_crop")}
+              imageUriForName={name => getDeckGalleryCardImageUri(name, "art_crop") ?? helmLiveImages[name] ?? scryfallArtCropUrl(name)}
             />
           </div>
         </div>
