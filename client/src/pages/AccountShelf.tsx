@@ -173,7 +173,7 @@ export default function AccountShelf() {
         previous: existing,
       });
     } else {
-      applyImport(rows, fileHash, fileName, "new");
+      applyImport(rows, fileHash, file.name, "new");
     }
     e.target.value = "";
   };
