@@ -7,7 +7,7 @@ import { BuyOnlinePanel } from "@/components/BuyOnlinePanel";
 import { MakesItHumSection } from "@/components/MakesItHumSection";
 import { DeckPlaytestWidgets } from "@/components/DeckPlaytestWidgets";
 import { getMakesItHumMap } from "@/lib/makesItHum";
-import { loadDeckGallery } from "@/lib/deckGallery";
+import { loadDeckGallery } from "@/lib/deckGallery"; import { getDeckGalleryCardImageUri } from "@/lib/deckGalleryImageUris"; import { getMarketCardImageUrls } from "@/lib/marketCardArtLookup"; function scryfallNormalUrl(cardName: string): string { return `https://api.scryfall.com/cards/named?exact=${encodeURIComponent(cardName)}&format=image&version=normal`; }
 import {
   computeMissingCards,
   formatTcgplayerMassEntry,
@@ -80,7 +80,7 @@ export default function BattleBoxDeckDetail({
 
   const deck = staticDeck ?? syncUnifiedDeck ?? galleryDeck;
   const [view, setView] = useState<"visual" | "list">("visual");
-  const [copiedFormat, setCopiedFormat] = useState<string | null>(null);
+  const [copiedFormat, setCopiedFormat] = useState<string | null>(null); const [liveImages, setLiveImages] = useState<Record<string, string>>({}); useEffect(() => { if (!deck) return; const names = new Set<string>(); for (const group of deck.groups) { for (const card of group.cards) { names.add(card.name); } } const bridge = "commanderBridge" in deck ? (deck as { commanderBridge?: { groups: Array<{ cards: Array<{ name: string }> }> } }).commanderBridge : undefined; if (bridge?.groups) { for (const group of bridge.groups) { for (const card of group.cards) { names.add(card.name); } } } const missing = Array.from(names).filter((name) => { const ref = battleBoxReferences[name]; const refImage = ref?.image_uris?.normal ?? ref?.card_faces?.[0]?.image_uris?.normal ?? getDeckGalleryCardImageUri(card.name, "normal") ?? liveImages[card.name]; return !refImage && !getDeckGalleryCardImageUri(name, "normal"); }); if (!missing.length) return; let cancelled = false; for (const name of missing) { getMarketCardImageUrls(name).then((urls) => { if (cancelled || !urls) return; const resolved = urls.normal ?? urls.small; if (resolved) { setLiveImages((prev) => (prev[name] === resolved ? prev : { ...prev, [name]: resolved })); } }); } return () => { cancelled = true; }; }, [deck]);
   const ownedMap = React.useMemo(() => loadShelfOwnedMap(), []);
 
   useEffect(() => {
@@ -337,9 +337,9 @@ export default function BattleBoxDeckDetail({
                     <div className="mt-3 grid grid-cols-2 gap-2 sm:grid-cols-3">
                       {group.cards.map(card => {
                         const ref = battleBoxReferences[card.name];
-                        const image = ref?.image_uris?.normal ?? ref?.card_faces?.[0]?.image_uris?.normal;
+                        const image = ref?.image_uris?.normal ?? ref?.card_faces?.[0]?.image_uris?.normal ?? getDeckGalleryCardImageUri(card.name, "normal") ?? liveImages[card.name];
                         return <article key={`${group.label}-${card.name}`} className="min-w-0 border border-border bg-card">
-                          <div className="aspect-[488/680] bg-muted"><CardImageZoom src={image} alt={card.name} /></div>
+                          <div className="aspect-[488/680] bg-muted"><CardImageZoom src={image} fallbackSrc={[scryfallNormalUrl(card.name)]} alt={card.name} /></div>
                           <div className="p-2"><p className="text-xs font-black leading-4">{card.name}</p><p className="mt-1 font-mono text-[10px] text-muted-foreground">{card.quantity}× · proposed companion</p><a href={ref?.scryfall_uri ?? `https://scryfall.com/search?q=${encodeURIComponent(`!"${card.name}"`)}`} target="_blank" rel="noopener noreferrer" className="mt-1 inline-flex text-[10px] font-semibold text-primary underline">Scryfall reference</a></div>
                         </article>;
                       })}
@@ -521,7 +521,7 @@ export default function BattleBoxDeckDetail({
                           const ref = battleBoxReferences[card.name];
                           const image =
                             ref?.image_uris?.normal ??
-                            ref?.card_faces?.[0]?.image_uris?.normal;
+                            ref?.card_faces?.[0]?.image_uris?.normal ?? getDeckGalleryCardImageUri(card.name, "normal") ?? liveImages[card.name];
                           const humPick = makesItHumMap.get(card.name.trim().toLowerCase());
                           return (
                             <article
@@ -535,7 +535,7 @@ export default function BattleBoxDeckDetail({
                             >
                               {view === "visual" && (
                                 <div className="aspect-[488/680] bg-muted">
-                                  <CardImageZoom src={image} alt={card.name} />
+                                  <CardImageZoom src={image} fallbackSrc={[scryfallNormalUrl(card.name)]} alt={card.name} />
                                 </div>
                               )}
                               <div
@@ -623,7 +623,7 @@ export default function BattleBoxDeckDetail({
                         const ref = battleBoxReferences[card.name];
                         const image =
                           ref?.image_uris?.normal ??
-                          ref?.card_faces?.[0]?.image_uris?.normal;
+                          ref?.card_faces?.[0]?.image_uris?.normal ?? getDeckGalleryCardImageUri(card.name, "normal") ?? liveImages[card.name];
                         const humPick = makesItHumMap.get(card.name.trim().toLowerCase());
                         return (
                           <article
@@ -636,7 +636,7 @@ export default function BattleBoxDeckDetail({
                           >
                             {view === "visual" && (
                               <div className="aspect-[488/680] bg-muted">
-                                <CardImageZoom src={image} alt={card.name} />
+                                <CardImageZoom src={image} fallbackSrc={[scryfallNormalUrl(card.name)]} alt={card.name} />
                               </div>
                             )}
                             <div
