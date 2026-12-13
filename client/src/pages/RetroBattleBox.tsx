@@ -60,7 +60,7 @@ const cardSearch = (name: string) =>
   `https://scryfall.com/search?q=${encodeURIComponent(`!"${name}"`)}`;
 
 type InventoryState = { cards: OwnedCard[]; loaded: boolean; source: string };
-type SourceTab = "all" | "retro-core" | "period-box" | "deckbox-archive";
+type SourceTab = "all" | "retro-core" | "period-box" | "deckbox-archive" | "generated-surplus";
 
 function downloadFile(content: string, filename: string, type = "text/plain") {
   const blob = new Blob([content], { type: `${type};charset=utf-8` });
@@ -193,7 +193,7 @@ if (ids.length > 0) { setDealtPodIds(ids); setSelectedDeckId(ids[0]); }
       }
       if (
         sourceTab === "deckbox-archive" &&
-        deck.sourceGroup !== "deckbox-archive"
+        deck.sourceGroup !== "deckbox-archive") return false; if (sourceTab === "generated-surplus" && deck.sourceGroup !== "generated-surplus"
       )
         return false;
 
@@ -634,7 +634,7 @@ if (ids.length > 0) { setDealtPodIds(ids); setSelectedDeckId(ids[0]); }
                   id: "deckbox-archive" as const,
                   label: `Deckbox & Star Trek (${unified.deckboxArchive.length})`,
                 },
-              ].map((tab) => {
+              ...(unified.generatedSurplus.length > 0 ? [{ id: "generated-surplus" as const, label: `Surplus Forge (${unified.generatedSurplus.length})` }] : [])].map((tab) => {
                 const active = sourceTab === tab.id;
                 return (
                   <button
