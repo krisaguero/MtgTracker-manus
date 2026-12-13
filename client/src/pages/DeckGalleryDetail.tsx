@@ -43,7 +43,7 @@ export function DeckGalleryDetailView({
   entry: DeckGalleryEntry;
   tunedChildren?: DeckGalleryTunedChild[];
 }) {
-  const meta = getDeckGalleryDisplayMeta(entry);
+  const meta = getDeckGalleryDisplayMeta(entry); useEffect(() => { try { const key = "mtgtracker-recent-decks"; const slug = (entry as { slug?: string }).slug || entry.id; const commander = entry.commander || entry.helm?.commanders?.map((c) => c.name).filter(Boolean).join(" // ") || entry.helm?.label || ""; const raw = localStorage.getItem(key); const parsed = raw ? JSON.parse(raw) : []; const list = Array.isArray(parsed) ? parsed.filter((item): item is { slug: string; title: string; commander: string } => Boolean(item && typeof item.slug === "string" && item.slug !== slug)) : []; localStorage.setItem(key, JSON.stringify([{ slug, title: entry.title, commander }, ...list].slice(0, 5))); } catch {} }, [entry]);
   const roleReading = getDeckGalleryRoleReading(entry.id);
   const makesItHum = resolveMakesItHum({ deckId: entry.id, roleReading, cards: entry.main });
   const shelfOwnedMap = useMemo(() => loadShelfOwnedMap(), []);
