@@ -13,6 +13,9 @@ import {
   Shuffle,
   X,
 } from "lucide-react";
+import { CardImageZoom } from "@/components/CardImageZoom";
+import { getDeckGalleryCardImageUri } from "@/lib/deckGalleryImageUris";
+import { getMarketCardImageUrls } from "@/lib/marketCardArtLookup";
 
 type PlaytestCardInput = {
   name: string;
@@ -329,6 +332,42 @@ export function DeckPlaytestWidgets({
   const [drawnCards, setDrawnCards] = useState<Array<{ turn: number; name: string }>>([]);
   const [turn, setTurn] = useState<number>(0);
   const [mulligans, setMulligans] = useState<number>(0);
+const [handViewMode, setHandViewMode] = useState<"images" | "text">("images");
+const [resolvedCardImages, setResolvedCardImages] = useState<Record<string, string>>({});
+  useEffect(() => {
+const names = Array.from(new Set([...hand, ...drawnCards.map((d) => d.name)])).filter(Boolean);
+const missing = names.filter((name) => {
+const key = name.trim().toLowerCase();
+return !resolvedCardImages[key] && !getDeckGalleryCardImageUri(name, "normal");
+});
+if (missing.length === 0) return;
+let cancelled = false;
+void Promise.all(
+missing.map(async (name) => {
+const urls = await getMarketCardImageUrls(name);
+const normalUrl = urls?.normal || urls?.small;
+return normalUrl ? ([name.trim().toLowerCase(), normalUrl] as const) : null;
+})
+).then((entries) => {
+if (cancelled) return;
+const updates: Record<string, string> = {};
+for (const entry of entries) {
+if (entry) updates[entry[0]] = entry[1];
+}
+if (Object.keys(updates).length > 0) {
+setResolvedCardImages((prev) => ({ ...prev, ...updates }));
+}
+});
+return () => { cancelled = true; };
+}, [hand, drawnCards, resolvedCardImages]);
+
+const getCardImageProps = (name: string) => {
+const key = name.trim().toLowerCase();
+const gallerySrc = getDeckGalleryCardImageUri(name, "normal");
+const lookupSrc = resolvedCardImages[key];
+const fallbackSrc = `https://api.scryfall.com/cards/named?exact=${encodeURIComponent(name.trim())}&format=image&version=normal`;
+return { src: gallerySrc || lookupSrc || fallbackSrc, fallbackSrc };
+};
 
   // Tabletop Companion state
   const [companionOpen, setCompanionOpen] = useState<boolean>(false);
@@ -693,67 +732,187 @@ export function DeckPlaytestWidgets({
         </div>
       </div>
 
-      {hand.length > 0 && (
-        <div className="border-t border-border pt-3 print:hidden">
-          <div className="grid gap-4 md:grid-cols-2">
-            <div>
-              <div className="mb-2 flex flex-wrap items-center justify-between gap-2">
-                <span className="text-[11px] font-bold uppercase tracking-wider text-muted-foreground">
-                  Opening Hand ({hand.length})
-                </span>
-                {mulliganCoach && (
-                  <span
-                    className={`inline-flex items-center gap-1.5 rounded-full border px-2.5 py-0.5 font-mono text-[11px] font-bold ${mulliganCoach.className}`}
-                  >
-                    <span>Mulligan Coach: {mulliganCoach.rating}</span>
-                    <span className="opacity-80">({mulliganCoach.reason})</span>
-                  </span>
-                )}
-              </div>
-              <div className="flex flex-wrap gap-2">
-                {hand.map((name, idx) => (
-                  <Link
-                    key={`${name}-${idx}`}
-                    href={`/card/${encodeURIComponent(name)}`}
-                    className="inline-flex items-center border border-border bg-background px-2.5 py-1 text-xs font-medium hover:border-primary hover:text-primary"
-                  >
-                    {name}
-                  </Link>
-                ))}
-              </div>
-            </div>
+   {hand.length > 0 && (
+<div className="border-t border-border pt-3 space-y-4 print:hidden">
+<div className="flex flex-wrap items-center justify-between gap-2">
+<div className="flex flex-wrap items-center gap-2">
+<span className="text-[11px] font-bold uppercase tracking-wider text-muted-foreground">
+Opening Hand ({hand.length})
+</span>
+{mulliganCoach && (
+<span
+className={`inline-flex items-center gap-1.5 rounded-full border px-2.5 py-0.5 font-mono text-[11px] font-bold ${mulliganCoach.className}`}
+>
+<span>Mulligan Coach: {mulliganCoach.rating}</span>
+<span className="opacity-80">({mulliganCoach.reason})</span>
+</span>
+)}
+</div>
+<div
+className="inline-flex items-center border border-border bg-background p-0.5 text-[11px] font-semibold"
+role="group"
+aria-label="Hand view mode"
+>
+<button
+type="button"
+onClick={() => setHandViewMode("images")}
+aria-pressed={handViewMode === "images"}
+className={`px-2 py-0.5 transition-colors ${
+handViewMode === "images"
+? "bg-primary text-primary-foreground font-bold"
+: "text-muted-foreground hover:text-foreground"
+}`}
+>
+Card Images
+</button>
+<button
+type="button"
+onClick={() => setHandViewMode("text")}
+aria-pressed={handViewMode === "text"}
+className={`px-2 py-0.5 transition-colors ${
+handViewMode === "text"
+? "bg-primary text-primary-foreground font-bold"
+: "text-muted-foreground hover:text-foreground"
+}`}
+>
+Text
+</button>
+</div>
+</div>
+  {handViewMode === "images" ? (
+<div className="grid grid-cols-2 gap-2.5 sm:grid-cols-4 md:grid-cols-7">
+{hand.map((name, idx) => {
+const meta = cardMetaMap.get(name.trim().toLowerCase());
+const isLand = isLandCard(name, meta);
+const img = getCardImageProps(name);
+return (
+<div key={`${name}-${idx}`} className="flex flex-col gap-1">
+<div className="aspect-[488/680] w-full overflow-hidden rounded-md border border-border bg-muted shadow-sm">
+<CardImageZoom
+src={img.src}
+fallbackSrc={img.fallbackSrc}
+alt={name}
+className="h-full w-full object-cover"
+/>
+</div>
+<Link
+href={`/card/${encodeURIComponent(name)}`}
+className="block truncate text-[11px] font-semibold leading-tight hover:text-primary"
+title={name}
+>
+{name}
+</Link>
+<span
+className={`inline-flex w-fit items-center border px-1.5 py-0.5 font-mono text-[10px] font-bold uppercase ${
+isLand
+? "border-amber-600/40 bg-amber-500/10 text-amber-700 dark:text-amber-300"
+: "border-primary/30 bg-primary/10 text-primary"
+}`}
+>
+{isLand ? "Land" : "Spell"}
+</span>
+</div>
+);
+})}
+</div>
+) : (
+<div className="flex flex-wrap gap-2">
+{hand.map((name, idx) => {
+const meta = cardMetaMap.get(name.trim().toLowerCase());
+const isLand = isLandCard(name, meta);
+return (
+<Link
+key={`${name}-${idx}`}
+href={`/card/${encodeURIComponent(name)}`}
+className="inline-flex items-center gap-1.5 border border-border bg-background px-2.5 py-1 text-xs font-medium hover:border-primary hover:text-primary"
+>
+<span>{name}</span>
+<span className="font-mono text-[10px] text-muted-foreground">
+{isLand ? "Land" : "Spell"}
+</span>
+</Link>
+);
+})}
+</div>
+)}
 
-            <div>
-              <div className="mb-2 flex items-center justify-between text-[11px] font-bold uppercase tracking-wider text-muted-foreground">
-                <span>
-                  Drawn Cards ({drawnCards.length}) · Turn {turn}
-                </span>
-                <span className="font-mono">{library.length} left</span>
-              </div>
-              {drawnCards.length === 0 ? (
-                <p className="text-xs text-muted-foreground">
-                  Click &ldquo;Draw Turn&rdquo; to goldfish Turn 1, Turn 2, Turn 3, Turn 4+.
-                </p>
-              ) : (
-                <div className="flex flex-wrap gap-2">
-                  {drawnCards.map((entry, idx) => (
-                    <Link
-                      key={`${entry.turn}-${entry.name}-${idx}`}
-                      href={`/card/${encodeURIComponent(entry.name)}`}
-                      className="inline-flex items-center gap-1.5 border border-primary/40 bg-background px-2.5 py-1 text-xs font-medium hover:border-primary hover:text-primary"
-                    >
-                      <span className="font-mono text-[10px] font-bold text-primary">
-                        T{entry.turn}
-                      </span>
-                      <span>{entry.name}</span>
-                    </Link>
-                  ))}
-                </div>
-              )}
-            </div>
-          </div>
-        </div>
-      )}
+<div>
+<div className="mb-2 flex items-center justify-between text-[11px] font-bold uppercase tracking-wider text-muted-foreground">
+<span>
+Drawn Cards ({drawnCards.length}) · Turn {turn}
+</span>
+<span className="font-mono">{library.length} left</span>
+</div>
+{drawnCards.length === 0 ? (
+<p className="text-xs text-muted-foreground">
+Click &ldquo;Draw Turn&rdquo; to goldfish Turn 1, Turn 2, Turn 3, Turn 4+.
+</p>
+) : handViewMode === "images" ? (
+<div className="grid grid-cols-2 gap-2.5 sm:grid-cols-4 md:grid-cols-7">
+{drawnCards.map((entry, idx) => {
+const meta = cardMetaMap.get(entry.name.trim().toLowerCase());
+const isLand = isLandCard(entry.name, meta);
+const img = getCardImageProps(entry.name);
+return (
+<div key={`${entry.turn}-${entry.name}-${idx}`} className="flex flex-col gap-1">
+<div className="relative aspect-[488/680] w-full overflow-hidden rounded-md border border-primary/40 bg-muted shadow-sm">
+<span className="absolute left-1.5 top-1.5 z-10 rounded border border-primary/40 bg-background/90 px-1.5 py-0.5 font-mono text-[10px] font-bold text-primary shadow-sm">
+T{entry.turn}
+</span>
+<CardImageZoom
+src={img.src}
+fallbackSrc={img.fallbackSrc}
+alt={entry.name}
+className="h-full w-full object-cover"
+/>
+</div>
+<Link
+href={`/card/${encodeURIComponent(entry.name)}`}
+className="block truncate text-[11px] font-semibold leading-tight hover:text-primary"
+title={entry.name}
+>
+{entry.name}
+</Link>
+<span
+className={`inline-flex w-fit items-center border px-1.5 py-0.5 font-mono text-[10px] font-bold uppercase ${
+isLand
+? "border-amber-600/40 bg-amber-500/10 text-amber-700 dark:text-amber-300"
+: "border-primary/30 bg-primary/10 text-primary"
+}`}
+>
+{isLand ? "Land" : "Spell"}
+</span>
+</div>
+);
+})}
+</div>
+) : (
+<div className="flex flex-wrap gap-2">
+{drawnCards.map((entry, idx) => {
+const meta = cardMetaMap.get(entry.name.trim().toLowerCase());
+const isLand = isLandCard(entry.name, meta);
+return (
+<Link
+key={`${entry.turn}-${entry.name}-${idx}`}
+href={`/card/${encodeURIComponent(entry.name)}`}
+className="inline-flex items-center gap-1.5 border border-primary/40 bg-background px-2.5 py-1 text-xs font-medium hover:border-primary hover:text-primary"
+>
+<span className="font-mono text-[10px] font-bold text-primary">
+T{entry.turn}
+</span>
+<span>{entry.name}</span>
+<span className="font-mono text-[10px] text-muted-foreground">
+{isLand ? "Land" : "Spell"}
+</span>
+</Link>
+);
+})}
+</div>
+)}
+</div>
+</div>
+)}
+      
 
       {/* Tabletop Companion Drawer */}
       <div className="border-t border-border pt-3 print:hidden">
