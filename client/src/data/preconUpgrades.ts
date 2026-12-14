@@ -526,6 +526,74 @@ const STORY_SWERVE_AND_2026_TECH_OPTIONS: PreconSwerveDefinition[] = [
       "Combines cleanly with the Secrets of Strixhaven Nauctis watch once Feb 5, 2027 supply arrives.",
     ],
   },
+  {
+  id: "swerve-email550-most-wanted-juri",
+tabLabel: "Email-550 Swerve · Juri Treasures",
+eyebrow: "Zero-Spend Collection Swerve · Most Wanted",
+title: "Email-550 Swerve: Juri, Master of the Revue (Most Wanted)",
+decision: "Story Swerve",
+decisionSummary:
+"Pivot Most Wanted into a Rakdos Treasure & Goblin sacrifice-fling deck using Juri, Master of the Revue, Experimental Confectioner, and Rundvelt Hordemaster from your updated ManaBox CSV.",
+totalBudgetLabel: "$0 (Owned Collection)",
+articleSlug: "groq-commander-precon-upgrades-2026-12-13",
+articleLinkLabel: "Read Commander Swerve Notes",
+targetSlugs: ["precon-otc-most-wanted"],
+swaps: [
+{
+add: "Juri, Master of the Revue",
+cut: "Olivia, Opulent Outlaw (or flex slot)",
+priceLabel: "$0 owned (CMR)",
+note: "Turns every sacrificed Treasure, Food, or Goblin into +1/+1 counters and lethal fling damage.",
+},
+{
+add: "Experimental Confectioner",
+cut: "Discreet Retreat",
+priceLabel: "$0 owned (WOE)",
+note: "Generates Rat tokens whenever you sacrifice Food, fueling both Juri and aristocrat drains.",
+},
+{
+add: "Rundvelt Hordemaster",
+cut: "Deadly Dispute (extra flex)",
+priceLabel: "$0 owned (DMU)",
+note: "Exiles playable top-deck Goblins whenever a Goblin dies in sacrifice loops.",
+},
+],
+synergyNotes: [
+"Every Treasure cracked from Most Wanted's outlaw core triggers Juri's counter growth automatically.",
+"Pairs cleanly with Toggo, Goblin Weaponsmith and Goblin Blast-Runner already in your ManaBox CSV.",
+],
+},
+{
+id: "swerve-email550-revival-trance-prophet",
+tabLabel: "Email-550 Upgrade · Twilight Prophet",
+eyebrow: "Zero-Spend Collection Upgrade · Revival Trance",
+title: "Email-550 Upgrade: Twilight Prophet & Asymmetric Board Control",
+decision: "Story Swerve",
+decisionSummary:
+"Slot Twilight Prophet and Slaughter the Strong from your newly appended Rivals of Ixalan pulls straight into Revival Trance for draw, drain, and low-power-friendly wipes.",
+totalBudgetLabel: "$0 (Owned Collection)",
+articleSlug: "groq-commander-precon-upgrades-2026-12-13",
+articleLinkLabel: "Read Commander Swerve Notes",
+targetSlugs: ["precon-fic-revival-trance-final-fantasy-vi"],
+swaps: [
+{
+add: "Twilight Prophet",
+cut: "Gau, Feral Youth",
+priceLabel: "$0 owned (RIX)",
+note: "Ascend turns every upkeep into free card advantage and table-wide life drain.",
+},
+{
+add: "Slaughter the Strong",
+cut: "Umaro, Raging Yeti",
+priceLabel: "$0 owned (RIX)",
+note: "Clears opposing go-tall boards while sparing Terra's low-power recursion targets.",
+},
+],
+synergyNotes: [
+"Revival Trance hits City's Blessing effortlessly through Mardu tokens, artifacts, and reanimated creatures.",
+"Slaughter the Strong leaves your key utility creatures intact while resetting stalled multiplayer boards.",
+],
+},
 ];
 
 export function getPreconUpgradeRadar(
