@@ -1,0 +1,64 @@
+// COMMANDER
+1 Captain Jean-Luc Picard
+
+// CREATURES
+1 Picard, Leading by Example
+1 Una Chin-Riley, Number One
+1 Brad Boimler, Eager Ensign
+1 Kirk, Commanding Officer
+1 The Doctor, EMH
+1 Spock, Science Officer
+1 Data, Android Officer
+1 Geordi La Forge, Chief Engineer
+1 Worf, Chief of Security
+1 Beverly Crusher, Chief Medical Officer
+1 Deanna Troi, Ship Counselor
+1 Nyota Uhura, Communications
+1 Montgomery Scott, Miracle Worker
+1 Hikaru Sulu, Helmsman
+1 Pavel Chekov, Navigator
+1 Christine Chapel, Head Nurse
+1 T'Pring, Diplomatic Consort
+1 Federation Diplomat
+1 Starfleet Cadet
+
+// VEHICLES & ARTIFACTS
+1 U.S.S. Excelsior, Cutting Edge
+1 Oberth-Class Starship
+1 Warp Core
+1 Replicator
+1 Sol Ring
+1 Arcane Signet
+1 Azorius Signet
+1 Mind Stone
+1 Tricorder
+1 Communicator Badge
+
+// INSTANTS & SORCERIES
+1 Shields Up!
+1 Set Phasers to . . .
+1 The Measure of a Man
+1 Live Long and Prosper
+1 There's Coffee in that Nebula
+1 70,000 Light-Years from Home
+1 Energize
+1 Red Alert
+1 Prime Directive Enforcement
+1 Beam Me Up
+
+// ENCHANTMENTS
+1 United Federation of Planets
+1 Diplomatic Immunity
+1 Neutral Zone Patrol
+
+// LANDS
+1 Ni'Var Science Academy
+1 Federation Outpost
+1 Command Tower
+1 Hallowed Fountain
+1 Glacial Fortress
+1 Deserted Beach
+1 Prairie Stream
+1 Port Town
+8 Plains
+8 Island
