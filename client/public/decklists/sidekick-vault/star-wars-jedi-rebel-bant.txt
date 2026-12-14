@@ -1,0 +1,37 @@
+// COMMANDER / ANCHOR
+1 Luke Skywalker
+
+// CREATURES
+1 Yoda, Jedi Master
+1 Wicket
+1 Mace Windu
+1 Admiral Ackbar
+1 Chewbacca
+1 Commander Cody
+3 Gifted Initiate
+2 Ithorian Initiate
+2 Mon Calamari Initiate
+3 Force Adept
+2 Jedi Instructor
+2 Bantha Herd
+2 Nerf Herder
+
+// ENCHANTMENTS & SICKLES
+2 The Battle of Endor
+1 The Battle of Naboo
+
+// ARTIFACTS
+2 Jedi Holocron
+2 Escape Pod
+
+// INSTANTS & SORCERIES
+2 Jedi Mind Trick
+2 Force Meditation
+2 Jedi Reflex
+2 Force Push
+
+// LANDS
+4 Jedi Enclave
+8 Forest
+7 Plains
+5 Island
