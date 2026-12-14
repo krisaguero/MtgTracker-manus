@@ -1,0 +1,80 @@
+{
+  "campaign_title": "Multiverse Sidekick Lorebook Chronicles",
+  "version": "1.5.0",
+  "lorebook_doc": "/docs/multiverse-sidekick-lorebook.md",
+  "scenarios": [
+    {
+      "id": "SW_ST_CHAPTER_1",
+      "chapter": "Chapter I: A Disturbance in the Blind Eternities",
+      "format": "commander",
+      "starting_life": 40,
+      "turns": 12,
+      "commanders": [
+        "Darth Sidious & Count Dooku",
+        "Captain Jean-Luc Picard & Teferi, Temporal Archmage",
+        "Captain Michael Burnham"
+      ],
+      "twist": "Tractor Beam & Subspace Jamming: highest artifact mana value taps target creature each combat; spells from non-hand zones cost {1} more.",
+      "arena_duel_seed": "/arena-duel --p1=\"Darth Sidious & Count Dooku\" --p2=\"Picard & Teferi Temporal Archmage\" --p3=\"Burnham Klingon Vanguard\" --twist=\"Tractor Beam & Subspace Jamming\" --life=40 --turns=12"
+    },
+    {
+      "id": "TEROK_NOR_CHAPTER_2",
+      "chapter": "Chapter II: Bounty on the Tailor of Terok Nor",
+      "format": "duel",
+      "starting_life": 30,
+      "turns": 10,
+      "commanders": [
+        "Elim Garak, Simple Tailor",
+        "Boba Fett & Jabba the Hutt",
+        "Agency Detectives (Karlov Manor)"
+      ],
+      "twist": "Double-Cross Ledger: Bounty death or Clue sacrifice causes all opponents to lose 1 life; active player creates tapped Treasure.",
+      "arena_duel_seed": "/arena-duel --p1=\"Elim Garak Simple Tailor\" --p2=\"Boba Fett & Jabba Bounty\" --p3=\"Karlov Clue Trial Evasion\" --twist=\"Double-Cross Ledger\" --life=30 --turns=10"
+    },
+    {
+      "id": "ECHO_BASE_LATVERIA_CHAPTER_3",
+      "chapter": "Chapter III: The Siege of Echo Base & Latveria",
+      "format": "commander",
+      "starting_life": 40,
+      "turns": 12,
+      "commanders": [
+        "General Grievous",
+        "Sydri, Galvanic Genius (Doctor Doom)",
+        "Breya, Etherium Shaper",
+        "Osgir, the Reconstructor & Daretti"
+      ],
+      "twist": "Salvage Rights: Dying artifact creature or Vehicle may be exiled by next player in turn order to create a tapped Powerstone.",
+      "arena_duel_seed": "/arena-duel --p1=\"Grievous Imperial Walkers\" --p2=\"Sydri Doctor Doom Latveria\" --p3=\"Breya Warp Drive Superiority\" --p4=\"Osgir & Daretti Scrapyard\" --twist=\"Salvage Rights\" --life=40 --turns=12"
+    },
+    {
+      "id": "FOREST_MOON_CHAPTER_4",
+      "chapter": "Chapter IV: Forest Moon of the Wilds",
+      "format": "brawlternative",
+      "starting_life": 25,
+      "turns": 8,
+      "commanders": [
+        "Luke Skywalker & Wicket",
+        "Arahbo, Roar of the World",
+        "Marath, Will of the Wild",
+        "Captain Kathryn Janeway"
+      ],
+      "twist": "Overgrowth & Force Surge: Casting second creature spell in a turn grants +1/+1 counter to team and scry 1.",
+      "arena_duel_seed": "/arena-duel --p1=\"Luke Skywalker & Wicket Ewoks\" --p2=\"Arahbo Savannah Stampede\" --p3=\"Marath Will of the Wild\" --p4=\"Captain Janeway Botanical Accident\" --twist=\"Overgrowth & Force Surge\" --life=25 --turns=8"
+    },
+    {
+      "id": "TWILIGHT_KNIGHTS_CHAPTER_5",
+      "chapter": "Chapter V: Twilight of the Knights & Assimilation",
+      "format": "commander",
+      "starting_life": 40,
+      "turns": 14,
+      "commanders": [
+        "Sidar Jabari of Zhalfir",
+        "Atraxa, Praetors' Voice",
+        "The Borg Collective",
+        "Planar Duel Alliance (Innistrad/Kamigawa)"
+      ],
+      "twist": "The Eternal Crusade: Solitary attackers gain First Strike and Lifelink; dying creatures with counters mill 2 and grant 2 life to controller.",
+      "arena_duel_seed": "/arena-duel --p1=\"Sidar Jabari Zhalfirin Cavalry\" --p2=\"Atraxa Eclipsed Perfection\" --p3=\"Borg Collective Assimilation\" --p4=\"Innistrad & Kamigawa Planar Alliance\" --twist=\"The Eternal Crusade\" --life=40 --turns=14"
+    }
+  ]
+}
