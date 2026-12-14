@@ -48,6 +48,7 @@ function lazyWithRetry<T extends ComponentType<any>>(
 
 const NotFound = lazyWithRetry(() => import('@/pages/NotFound'));
 const Home = lazyWithRetry(() => import('./pages/Home'));
+const PodTradingHub = lazyWithRetry(() => import('./pages/PodTradingHub'));
 const SetDetail = lazyWithRetry(() => import('./pages/SetDetail'));
 const CommanderDeck = lazyWithRetry(() => import('./pages/CommanderDeck'));
 const PreconCatalog = lazyWithRetry(() => import('@/pages/PreconCatalog'));
@@ -143,6 +144,7 @@ function Router() {
         <Route path={'/precon-portfolio'} component={PreconPortfolioWorkspace} />
         <Route path={'/commander-market'} component={CommanderMarketIndex} />
         <Route path={'/collection'} component={Collection} />
+<Route path={'/trade-pod'} component={PodTradingHub} />
         <Route path={'/collection/sets'} component={CollectionSetIndex} />
         <Route path={'/collection/sets/:setCode'} component={CollectionSetDirectory} />
         <Route path={'/deck-workshop'} component={DeckWorkshop} />
