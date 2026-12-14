@@ -1,0 +1,31 @@
+// COMMANDER / ANCHOR
+1 General Grievous
+
+// CREATURES & TROOPERS
+1 Watto
+2 Rocket Trooper
+3 Scout Trooper
+3 Speeder Trooper
+3 Heavy Trooper
+3 Desert Trooper
+2 Shadow Trooper
+3 Imperial Gunner
+
+// VEHICLES & ARTIFACTS
+2 AT-AT
+2 Separatist Holocron
+2 Personal Energy Shield
+
+// ENCHANTMENTS
+1 The Battle of Hoth
+1 The Battle of Geonosis
+1 The Battle of Yavin
+
+// INSTANTS & SORCERIES
+3 Bombing Run
+
+// LANDS
+4 Kamino Cloning Facility
+8 Plains
+8 Mountain
+6 Swamp// COMMANDER / ANCHOR
