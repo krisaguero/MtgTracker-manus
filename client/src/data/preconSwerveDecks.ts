@@ -710,4 +710,292 @@ export const PRECON_SWERVE_DECK_GALLERY_ENTRIES: DeckGalleryEntry[] = [
 1 War Room
 24 Swamp`,
   }),
-];
+buildSwerveEntry({ id: "to-build-ghalta-primal-hunger-stompy", title: "To Build · Ghalta, Primal Hunger (Mono-Green Beanstalk Stompy)", commander: "Ghalta, Primal Hunger", savedFormat: "Commander (100-card To-Build)", contextualTarget: 100, articleSlug: "groq-commander-precon-upgrades-2026-12-13", rawText: "1 Ghalta, Primal Hunger
+1 Llanowar Elves
+1 Elvish Mystic
+1 Fyndhorn Elves
+1 Arbor Elf
+1 Elvish Visionary
+1 Rampant Growth
+1 Cultivate
+1 Kodama's Reach
+1 Bushwhack
+1 Explore
+1 Sakura-Tribe Elder
+1 Harrow
+1 Cradle Clearcutter
+1 Sol Ring
+1 Up the Beanstalk
+1 Garruk's Uprising
+1 Unnatural Growth
+1 Thunderous Debut
+1 Gaea's Gift
+1 Season of Growth
+1 Elemental Bond
+1 Return of the Wildspeaker
+1 Harmonize
+1 Shamanic Revelation
+1 Annoyed Altisaur
+1 Maelstrom Colossus
+1 Silverback Shaman
+1 Fin-Clade Fugitives
+1 Freelance Muscle
+1 Verdant Outrider
+1 Beanstalk Wurm // Plant Beans
+1 Questing Druid // Seek the Beast
+1 Gaea's Courser
+1 Colossal Dreadmaw
+1 Kavu Titan
+1 Krosan Tusker
+1 Skysnare Spider
+1 Hamlet Glutton
+1 Faunsbane Troll
+1 Giltgrove Stalker
+1 Orazca Frillback
+1 Atarka Beastbreaker
+1 Beast-Kin Ranger
+1 Bashful Beastie
+1 Bonded Herdbeast // Plated Kilnbeast
+1 Voracious Fell Beast
+1 Ainok Survivalist
+1 Fierce Empath
+1 Steel Leaf Champion
+1 Gigantosaurus
+1 Surrak, the Hunt Caller
+1 Ancient Animus
+1 Hunt the Weak
+1 Aggressive Urge
+1 Leaping Ambush
+1 Beast Within
+1 Krosan Grip
+1 Nature's Claim
+1 Heroic Intervention
+1 Swiftfoot Boots
+1 Loxodon Warhammer
+1 Invasion of Zendikar
+1 War Room
+1 Guildless Commons
+1 Mosswort Bridge
+1 Rogue's Passage
+1 Tranquil Thicket
+32 Forest" }), buildSwerveEntry({ id: "to-build-eowyn-shieldmaiden-rohan", title: "To Build · Éowyn, Shieldmaiden (Jeskai Rohan Humans)", commander: "Éowyn, Shieldmaiden", savedFormat: "Commander (100-card To-Build)", contextualTarget: 100, articleSlug: "groq-commander-precon-upgrades-2026-12-13", rawText: "1 Éowyn, Shieldmaiden
+1 Théoden, King of Rohan
+1 Monastery Mentor
+1 Goldbug, Humanity's Ally // Goldbug, Scrappy Scout
+1 Monastery Swiftspear
+1 Seeker of the Way
+1 Dauntless Cathar
+1 Savannah Lions
+1 Soltari Foot Soldier
+1 Foot Soldiers
+1 Soldier of the Grey Host
+1 Human Citizen
+1 Kangee's Lieutenant
+1 Azure Fleet Admiral
+1 Boarding Party
+1 Court Hussar
+1 Reflector Mage
+1 Whirler Rogue
+1 Sea Gate Oracle
+1 Merchant of Secrets
+1 Man-o'-War
+1 Bloodfire Mentor
+1 Pia and Kiran Nalaar
+1 Thalia's Lieutenant
+1 Champion of the Parish
+1 Mentor of the Meek
+1 Frontline Medic
+1 Beregond of the Guard
+1 Erkenbrand, Lord of Westfold
+1 Shared Animosity
+1 Raid Bombardment
+1 Intangible Virtue
+1 Jeskai Ascendancy
+1 Fall from Favor
+1 Scholar of the Ages
+1 Johann, Apprentice Sorcerer
+1 Johann's Stopgap
+1 Raise the Alarm
+1 Defiant Strike
+1 Opt
+1 Brainstorm
+1 Fact or Fiction
+1 Treasure Cruise
+1 Bespoke Battlegarb
+1 Meteorite
+1 Swords to Plowshares
+1 Slaughter the Strong
+1 Condemn
+1 Counterspell
+1 Negate
+1 Arcane Denial
+1 Ephemerate
+1 Cloudshift
+1 Orim's Thunder
+1 Lightning Strike
+1 Fiery Impulse
+1 Witchstalker Frenzy
+1 Burning Sun's Fury
+1 Sol Ring
+1 Arcane Signet
+1 Talisman of Conviction
+1 Sunset Pyramid
+1 Prophetic Prism
+1 War Room
+1 Mystic Monastery
+1 Swiftwater Cliffs
+1 Tranquil Cove
+1 Azorius Chancery
+1 Izzet Boilerworks
+1 Cabaretti Courtyard
+1 Brokers Hideout
+1 Evolving Wilds
+10 Plains
+9 Island
+9 Mountain" }), buildSwerveEntry({ id: "to-build-sidar-jabari-esper-knights", title: "To Build · Sidar Jabari of Zhalfir (Esper Knights)", commander: "Sidar Jabari of Zhalfir", savedFormat: "Commander (100-card To-Build)", contextualTarget: 100, articleSlug: "groq-commander-precon-upgrades-2026-12-13", rawText: "1 Sidar Jabari of Zhalfir
+1 Twilight Prophet
+1 Paladin Danse, Steel Maverick
+1 Paladin Elizabeth Taggerdy
+1 Knights of Dol Amroth
+1 Knight of Dawn's Light
+1 Zhalfirin Knight
+1 Garland, Knight of Cornelia // Chaos, the Endless
+1 Argivian Cavalier
+1 Mesa Cavalier
+1 Kjeldoran Skyknight
+1 Knight Errant
+1 Knight of Dusk
+1 Knight of Doves
+1 Knight of the Pilgrim's Road
+1 Knightfisher
+1 Knight Luminary
+1 Youthful Knight
+1 Sacred Knight
+1 Craven Knight
+1 Femeref Knight
+1 Charging Paladin
+1 Soltari Lancer
+1 Lancers en-Kor
+1 Vash, Freelance Archaeologist
+1 Invasion of Xerex // Vertex Paladin
+1 Baleful Strix
+1 Mulldrifter
+1 Ravenous Chupacabra
+1 Vampire Nighthawk
+1 Animate Dead
+1 Diabolic Servitude
+1 Victimize
+1 Read the Bones
+1 Sign in Blood
+1 Night's Whisper
+1 Thought Scour
+1 Fall from Favor
+1 Soothing of Smeagol
+1 Knightly Valor
+1 Knight Watch
+1 Lingering Souls
+1 Hopeful Vigil
+1 Blind Obedience
+1 Grasp of Fate
+1 Swords to Plowshares
+1 Slaughter the Strong
+1 Despark
+1 Mortify
+1 Murder
+1 Go for the Throat
+1 Drown in the Loch
+1 Counterspell
+1 Negate
+1 Ephemerate
+1 Cloudshift
+1 Sol Ring
+1 Arcane Signet
+1 Mind Stone
+1 Orzhov Signet
+1 Dimir Signet
+1 Azorius Signet
+1 Nihil Spellbomb
+1 War Room
+1 Scoured Barrens
+1 Dismal Backwater
+1 Tranquil Cove
+1 Orzhov Basilica
+1 Dimir Aqueduct
+1 Azorius Chancery
+1 Brokers Hideout
+1 Haunted Fengraf
+10 Plains
+9 Island
+9 Swamp" }), buildSwerveEntry({ id: "precon-swerve-most-wanted-juri-treasures", title: "Precon Swerve · Juri, Master of the Revue (Most Wanted Treasures)", commander: "Juri, Master of the Revue", savedFormat: "Commander (100-card Precon Swerve)", contextualTarget: 100, articleSlug: "groq-commander-precon-upgrades-2026-12-13", rawText: "1 Juri, Master of the Revue
+1 Experimental Confectioner
+1 Rundvelt Hordemaster
+1 Toggo, Goblin Weaponsmith
+1 Goblin Blast-Runner
+1 Green Goblin, Revenant
+1 Siege-Gang Commander
+1 Goblin Matron
+1 Goblin Instigator
+1 Mogg Fanatic
+1 Goblin Picker
+1 Goblin Trailblazer
+1 Goblin Heelcutter
+1 Fanatical Firebrand
+1 Brazen Freebooter
+1 Fathom Fleet Boarder
+1 Mayhem Devil
+1 Blood Artist
+1 Zulaport Cutthroat
+1 Marionette Apprentice
+1 Mirkwood Bats
+1 Nadier's Nightblade
+1 Dusk Legion Zealot
+1 Shambling Goblin
+1 Crimson Kobolds
+1 Crookshank Kobolds
+1 Kobolds of Kher Keep
+1 Mintstrosity
+1 Sweettooth Witch
+1 Deadly Dispute
+1 Village Rites
+1 Goblin Grenade
+1 Shrapnel Blast
+1 Kuldotha Rebirth
+1 Torch the Tower
+1 Shared Animosity
+1 Raid Bombardment
+1 Midnight Mayhem
+1 Goblin Bombardment
+1 Faithless Looting
+1 Read the Bones
+1 Sign in Blood
+1 Demonic Lore
+1 Hopeless Nightmare
+1 Gnawing Crescendo
+1 Bespoke Battlegarb
+1 Frenzied Saddlebrute
+1 Terminate
+1 Go for the Throat
+1 Murder
+1 Bombard
+1 Impale
+1 Witchstalker Frenzy
+1 Lightning Bolt
+1 Dark Ritual
+1 Sol Ring
+1 Arcane Signet
+1 Rakdos Signet
+1 Mind Stone
+1 Ichor Wellspring
+1 Semblance Anvil
+1 Sunset Pyramid
+1 Swiftfoot Boots
+1 Stensia Bloodhall
+1 War Room
+1 Bloodfell Caves
+1 Great Furnace
+1 Darksteel Citadel
+1 Riveteers Overlook
+1 Haunted Fengraf
+1 Evolving Wilds
+15 Swamp
+14 Mountain" }), ];
