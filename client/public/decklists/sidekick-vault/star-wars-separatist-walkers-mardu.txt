@@ -28,4 +28,4 @@
 4 Kamino Cloning Facility
 8 Plains
 8 Mountain
-6 Swamp// COMMANDER / ANCHOR
+6 Swamp
