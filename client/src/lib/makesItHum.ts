@@ -67,6 +67,48 @@ export const CURATED_MAKES_IT_HUM: Record<string, MakeItHumPick[]> = {
 { card: "Smallpox", role: "Symmetrical Attrition", reason: "Strips resources from every player early while feeding your graveyard and sacrifice synergies." },
 { card: "Gray Merchant of Asphodel", role: "Devotion Finisher", reason: "Drains the entire table based on your black devotion to stabilize your life total and close the game." },
 ],
+"to-build-ghalta-primal-hunger-stompy": [
+{"card": "Up the Beanstalk", "role": "Cost-Reduction Draw", "reason": "Triggers off Ghalta's 12 mana value even when you cast it for GG, turning every threat into a cantrip."},
+{"card": "Garruk's Uprising", "role": "Trample & Card Flow", "reason": "Grants trample to your entire stompy curve and draws a card whenever a 4+ power creature enters."},
+{"card": "Unnatural Growth", "role": "Combat Doubler", "reason": "Doubles power and toughness every combat step so even mid-curve beasts threaten lethal trample."},
+{"card": "Thunderous Debut", "role": "Bargain Finisher", "reason": "Digs deep for two massive threats and puts them straight onto the battlefield to close out stalled games."}
+],
+"to-build-eowyn-shieldmaiden-rohan": [
+{"card": "Théoden, King of Rohan", "role": "Double-Strike Enabler", "reason": "Grants double strike to an attacking Human on every Human ETB, turning Éowyn's tokens into lethal bursts."},
+{"card": "Shared Animosity", "role": "Tribal Overrun", "reason": "Scales every attacking Human's power by the number of other Humans swinging alongside it."},
+{"card": "Monastery Mentor", "role": "Token Multiplier", "reason": "Converts every cantrip and removal spell into prowess Monk tokens that keep the pressure rolling."},
+{"card": "War Room", "role": "Card Draw Land", "reason": "Provides repeatable late-game card draw from your land slot whenever your hand runs low."}
+],
+"to-build-sidar-jabari-esper-knights": [
+{"card": "Sidar Jabari of Zhalfir", "role": "Eminence Loot & Reanimate", "reason": "Loots for free from the command zone on every Knight attack and reanimates Knights on combat damage."},
+{"card": "Twilight Prophet", "role": "Ascend Drain Engine", "reason": "Turns City's Blessing into an extra card and table-wide life drain every upkeep."},
+{"card": "Paladin Danse, Steel Maverick", "role": "Board Protection", "reason": "Shields your Knight board against sweepers with indestructible counters and recursion."},
+{"card": "Knights of Dol Amroth", "role": "Loot Scaling", "reason": "Grows permanently every time Sidar Jabari's Eminence trigger draws a card."}
+],
+"precon-swerve-most-wanted-juri-treasures": [
+{"card": "Juri, Master of the Revue", "role": "Sacrifice Fling Engine", "reason": "Grows whenever you crack a Treasure or sacrifice a Goblin, then deals its power to any target on death."},
+{"card": "Experimental Confectioner", "role": "Food-to-Rat Loop", "reason": "Converts Food sacrifices into fresh Rat bodies to keep your aristocrat triggers chaining."},
+{"card": "Rundvelt Hordemaster", "role": "Goblin Impulse Draw", "reason": "Turns every dying Goblin into an exiled top-deck cast so your sacrifice engine never stalls."},
+{"card": "Mayhem Devil", "role": "Treasure Punisher", "reason": "Turns every Treasure cracked at the table—yours or opponents'—into targeted 1-damage pings."}
+],
+"email550-mono-green-beanstalk-cascade": [
+{"card": "Ghalta, Primal Hunger", "role": "Discounted Finisher", "reason": "Slams onto the board for GG once your mid-curve tramplers establish 10+ total power."},
+{"card": "Up the Beanstalk", "role": "5+ MV Draw Engine", "reason": "Draws a card on Ghalta, Annoyed Altisaur, and Maelstrom Colossus regardless of cost reductions."},
+{"card": "Garruk's Uprising", "role": "Trample & ETB Draw", "reason": "Gives every threat trample and keeps your hand full as big bodies hit the battlefield."},
+{"card": "Unnatural Growth", "role": "Combat Multiplier", "reason": "Doubles your attackers' stats every combat to punch through any Battle Box board."}
+],
+"email550-izzet-pirate-wizard-monarch": [
+{"card": "Johann, Apprentice Sorcerer", "role": "Top-Deck Spell Engine", "reason": "Lets you cast instants and sorceries straight off the top of your library once per turn."},
+{"card": "Boarding Party", "role": "Haste Cascade", "reason": "Cascades into free spells or Fall from Favor while swinging immediately for Monarch."},
+{"card": "Azure Fleet Admiral", "role": "Monarch Striker", "reason": "Reclaims the Monarch cleanly with unblockable combat damage whenever an opponent holds the crown."},
+{"card": "Fall from Favor", "role": "Monarch Removal", "reason": "Locks down the biggest opposing blocker while introducing the Monarch card-draw race."}
+],
+"email550-colorless-anvil-golems": [
+{"card": "Syr Ginger, the Meal Ender", "role": "Artifact Growth Engine", "reason": "Grows +1/+1 counters and scries every time an artifact hits your graveyard."},
+{"card": "Semblance Anvil", "role": "2-Mana Cost Reducer", "reason": "Imprints an artifact to discount every Golem and artifact spell in your deck by 2 generic mana."},
+{"card": "Lodestone Golem", "role": "Taxing Threat", "reason": "Pressures life totals as a 5/3 while taxing nonartifact spells across the table."},
+{"card": "Golem Artisan", "role": "Mana-Sink Finisher", "reason": "Grants flying, trample, or haste to push lethal damage in stalled board states."}
+],
 };
 
 const BASIC_LANDS = new Set([
