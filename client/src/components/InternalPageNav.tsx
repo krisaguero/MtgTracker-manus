@@ -117,6 +117,7 @@ const tucked_navigation: SiteItem[] = [
         title: 'Pods & Limited',
         links: [
           { href: '/dupe-decks', label: 'Themed 60-Card Decks' },
+{ href: '/trade-pod', label: 'Pod Trading & Duplicates' },
           { href: '/limited', label: 'Sealed & Draft Pool' },
         ],
       },
