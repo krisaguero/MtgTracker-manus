@@ -31,6 +31,7 @@ import {
   formatTcgplayerMassEntry,
 } from "@/lib/shelfInventoryMatcher";
 
+import { loadPodWorkspace, matchCardAcrossPod } from "@/lib/podTrading";
 import { getPreconUpgradeOptions, buildUpgradedDecklist, formatDecklistPlaintext } from "@/data/preconUpgrades";
 function galleryIndexHref(entry: DeckGalleryEntry): string {
   if (entry.group === "robert_title_credit") return "/deck-gallery/robogles";
@@ -416,6 +417,47 @@ export function DeckGalleryDetailView({
             />
           </div>
           <div className="mb-6"><MakesItHumSection picks={makesItHum} /></div>
+          {(() => {
+            const podState = loadPodWorkspace();
+            const podHits = entry.main
+              .map((card) => ({
+                cardName: card.name,
+                matches: matchCardAcrossPod(card.name, podState, podState.activeMemberId).filter(
+                  (m) => m.badge !== "DO_NOT_SUGGEST" && m.availableQty > 0
+                ),
+              }))
+              .filter((row) => row.matches.length > 0)
+              .slice(0, 8);
+            if (podHits.length === 0) return null;
+            return (
+              <div className="mb-6 border border-border bg-card p-4">
+                <div className="flex flex-wrap items-center justify-between gap-2">
+                  <div className="font-mono text-[10px] font-black uppercase tracking-[0.2em] text-primary">
+                    POD AVAILABILITY · CLANCEY &amp; ROBERT
+                  </div>
+                  <Link
+                    href="/trade-pod"
+                    className="font-mono text-[10px] font-bold uppercase tracking-wider text-primary hover:underline"
+                  >
+                    Open Pod Trade Desk →
+                  </Link>
+                </div>
+                <div className="mt-2.5 flex flex-wrap gap-2">
+                  {podHits.map((hit) => (
+                    <span
+                      key={hit.cardName}
+                      className="border border-border bg-background px-2.5 py-1 font-mono text-[11px]"
+                    >
+                      <span className="font-semibold text-foreground">{hit.cardName}:</span>{" "}
+                      {hit.matches
+                        .map((m) => `${m.memberName} (${m.availableQty} · ${m.setCode})`)
+                        .join(", ")}
+                    </span>
+                  ))}
+                </div>
+              </div>
+            );
+          })()}
         </div>
 
         {tunedChildren.length > 0 && (
