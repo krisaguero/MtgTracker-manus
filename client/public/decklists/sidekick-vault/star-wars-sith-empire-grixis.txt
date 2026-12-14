@@ -1,0 +1,32 @@
+// COMMANDER / ANCHOR
+1 Darth Sidious, Sith Lord
+
+// CREATURES
+1 Count Dooku
+1 Darth Maul
+1 Asajj Ventress
+1 Grand Moff Tarkin
+1 Bib Fortuna
+2 Sith Lord
+3 Sith Inquisitor
+3 Sith Sorcerer
+3 Sith Ravager
+2 Deceptive Hateflayer
+
+// SUPERWEAPONS & ARTIFACTS
+1 The Death Star
+2 Sith Holocron
+
+// INSTANTS & SORCERIES
+2 Order 66
+3 Force Lightning
+3 Force Denial
+3 Force Drain
+2 Interrogation
+2 Debilitating Neurotoxins
+
+// LANDS
+4 Sith Ruins
+8 Swamp
+6 Mountain
+6 Island
