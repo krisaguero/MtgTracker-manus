@@ -1,0 +1,33 @@
+// COMMANDER / ANCHOR
+1 Boba Fett
+
+// CREATURES
+1 Jabba, The Hutt
+1 Jango Fett
+2 Wookiee Bounty Hunter
+2 Aqualish Bounty Hunter
+3 Novice Bounty Hunter
+3 Gamorrean Enforcer
+1 Bull Rancor
+1 Greater Krayt Dragon
+2 Raging Reek
+3 Womp Rat
+2 Venomous Kouhun
+2 Ortolan Keyboardist
+2 Cantina Band
+
+// ARTIFACTS
+2 Outlaw Holocron
+
+// INSTANTS & SORCERIES
+2 Head Hunting
+3 Crossfire
+2 No Contest
+2 Scout the Perimeter
+2 Smash to Smithereens
+
+// LANDS
+4 Underworld Slums
+8 Swamp
+6 Mountain
+6 Forest
