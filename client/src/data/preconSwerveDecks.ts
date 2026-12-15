@@ -710,7 +710,7 @@ export const PRECON_SWERVE_DECK_GALLERY_ENTRIES: DeckGalleryEntry[] = [
 1 War Room
 24 Swamp`,
   }),
-buildSwerveEntry({ id: "to-build-ghalta-primal-hunger-stompy", title: "To Build · Ghalta, Primal Hunger (Mono-Green Beanstalk Stompy)", commander: "Ghalta, Primal Hunger", savedFormat: "Commander (100-card To-Build)", contextualTarget: 100, articleSlug: "groq-commander-precon-upgrades-2026-12-13", rawText: "1 Ghalta, Primal Hunger
+buildSwerveEntry({ id: "to-build-ghalta-primal-hunger-stompy", title: "To Build · Ghalta, Primal Hunger (Mono-Green Beanstalk Stompy)", commander: "Ghalta, Primal Hunger", savedFormat: "Commander (100-card To-Build)", contextualTarget: 100, articleSlug: "groq-commander-precon-upgrades-2026-12-13", rawText: `1 Ghalta, Primal Hunger
 1 Llanowar Elves
 1 Elvish Mystic
 1 Fyndhorn Elves
@@ -998,4 +998,4 @@ buildSwerveEntry({ id: "to-build-ghalta-primal-hunger-stompy", title: "To Build 
 1 Haunted Fengraf
 1 Evolving Wilds
 15 Swamp
-14 Mountain" }), ];
+14 Mountain` }), ];

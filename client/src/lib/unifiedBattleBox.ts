@@ -353,7 +353,7 @@ export function normalizeRetroCoreDecks(): UnifiedBattleBoxDeck[] {
 }
 
 export function normalizePeriodBoxDecks(): UnifiedBattleBoxDeck[] {
-  return PERIOD_BATTLE_BOXES.flatMap((box) =>
+  return [...PERIOD_BATTLE_BOXES].reverse().flatMap((box) =>
     box.decks.map((deck) => {
       const cards: UnifiedDeckCard[] = deck.cards.map((c) => ({
         name: c.name,
@@ -404,7 +404,7 @@ export function normalizePeriodBoxDecks(): UnifiedBattleBoxDeck[] {
         cards,
         cardLinesCount: cards.length,
         proxyCopies: 0,
-        sourceUrl: "#period-pull-sheet",
+        sourceUrl: battleBoxDeckPath(deck.id),
         rareSeasoning: deck.rareSeasoning,
         boxRareSeasoning: box.rareSeasoning,
         rivalDecks: deck.rivalDecks,
@@ -570,7 +570,7 @@ export function buildUnifiedBattleBox(
     normalizeDeckboxAndOther60(galleryPayload);
   const generatedSurplus = loadGeneratedBattleBoxDecks();
 
-  const defaultAll = [...generatedSurplus, ...retroCore, ...periodBoxes, ...deckboxArchive];
+  const defaultAll = [...generatedSurplus, ...periodBoxes, ...deckboxArchive, ...retroCore];
   const withOtherAll = [...defaultAll, ...other60];
 
   return {

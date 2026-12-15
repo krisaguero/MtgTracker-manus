@@ -505,17 +505,26 @@ export function PeriodBattleBoxSection() {
                       className="flex gap-1"
                       aria-label={`Colors: ${deck.colors
                         .map((color) => COLOR_NAMES[color])
-                        .join(", ")}`}
+                        .join(", ") || "Colorless"}`}
                     >
-                      {deck.colors.map((color) => (
+                      {deck.colors.length === 0 ? (
                         <span
-                          key={color}
-                          title={COLOR_NAMES[color]}
+                          title="Colorless"
                           className="grid h-5 w-5 place-items-center rounded-full border border-white/60 bg-black/30 text-[9px] font-black"
                         >
-                          {color}
+                          C
                         </span>
-                      ))}
+                      ) : (
+                        deck.colors.map((color) => (
+                          <span
+                            key={color}
+                            title={COLOR_NAMES[color]}
+                            className="grid h-5 w-5 place-items-center rounded-full border border-white/60 bg-black/30 text-[9px] font-black"
+                          >
+                            {color}
+                          </span>
+                        ))
+                      )}
                     </div>
                   </div>
                   <div>

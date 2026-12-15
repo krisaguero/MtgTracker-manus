@@ -1,0 +1,1169 @@
+{
+  "version": "1.0.0",
+  "cards": {
+    "Borg Cube": {
+      "name": "Borg Cube",
+      "set": "STZA",
+      "set_name": "Starfleet Armada",
+      "decklists": [
+        "borg-cube-master-orzhov.txt"
+      ],
+      "source": "local_custom_override"
+    },
+    "Captain Jean-Luc Picard": {
+      "name": "Captain Jean-Luc Picard",
+      "set": "STZA",
+      "set_name": "Starfleet Armada",
+      "decklists": [
+        "borg-cube-master-orzhov.txt",
+        "starfleet-command-phase2-azorius.txt"
+      ],
+      "source": "local_custom_override"
+    },
+    "Locutus, the One Who Speaks": {
+      "name": "Locutus, the One Who Speaks",
+      "set": "STZA",
+      "set_name": "Starfleet Armada",
+      "decklists": [
+        "borg-cube-master-orzhov.txt"
+      ],
+      "source": "local_custom_override"
+    },
+    "Seven of Nine": {
+      "name": "Seven of Nine",
+      "set": "STZA",
+      "set_name": "Starfleet Armada",
+      "decklists": [
+        "borg-cube-master-orzhov.txt"
+      ],
+      "source": "local_custom_override"
+    },
+    "Elim Garak, Simple Tailor": {
+      "name": "Elim Garak, Simple Tailor",
+      "set": "STZA",
+      "set_name": "Starfleet Armada",
+      "decklists": [
+        "borg-cube-master-orzhov.txt"
+      ],
+      "source": "local_custom_override"
+    },
+    "Data, New Life": {
+      "name": "Data, New Life",
+      "set": "STZA",
+      "set_name": "Starfleet Armada",
+      "decklists": [
+        "borg-cube-master-orzhov.txt"
+      ],
+      "source": "local_custom_override"
+    },
+    "Enterprise NX-01": {
+      "name": "Enterprise NX-01",
+      "set": "STZA",
+      "set_name": "Starfleet Armada",
+      "decklists": [
+        "borg-cube-master-orzhov.txt"
+      ],
+      "source": "local_custom_override"
+    },
+    "Replicator": {
+      "name": "Replicator",
+      "set": "STZA",
+      "set_name": "Starfleet Armada",
+      "decklists": [
+        "borg-cube-master-orzhov.txt",
+        "starfleet-command-phase2-azorius.txt"
+      ],
+      "source": "local_custom_override"
+    },
+    "Resistance Is Futile": {
+      "name": "Resistance Is Futile",
+      "set": "STZA",
+      "set_name": "Starfleet Armada",
+      "decklists": [
+        "borg-cube-master-orzhov.txt"
+      ],
+      "source": "local_custom_override"
+    },
+    "In the Pale Moonlight": {
+      "name": "In the Pale Moonlight",
+      "set": "STZA",
+      "set_name": "Starfleet Armada",
+      "decklists": [
+        "borg-cube-master-orzhov.txt"
+      ],
+      "source": "local_custom_override"
+    },
+    "The Measure of a Man": {
+      "name": "The Measure of a Man",
+      "set": "STZA",
+      "set_name": "Starfleet Armada",
+      "decklists": [
+        "borg-cube-master-orzhov.txt",
+        "starfleet-command-phase2-azorius.txt"
+      ],
+      "source": "local_custom_override"
+    },
+    "Boba Fett": {
+      "name": "Boba Fett",
+      "set": "SWTG",
+      "set_name": "Star Wars: The Gathering",
+      "decklists": [
+        "star-wars-bounty-syndicate-jund.txt"
+      ],
+      "source": "local_custom_override"
+    },
+    "Jabba, The Hutt": {
+      "name": "Jabba, The Hutt",
+      "set": "SWTG",
+      "set_name": "Star Wars: The Gathering",
+      "decklists": [
+        "star-wars-bounty-syndicate-jund.txt"
+      ],
+      "source": "local_custom_override"
+    },
+    "Jango Fett": {
+      "name": "Jango Fett",
+      "set": "SWTG",
+      "set_name": "Star Wars: The Gathering",
+      "decklists": [
+        "star-wars-bounty-syndicate-jund.txt"
+      ],
+      "source": "local_custom_override"
+    },
+    "Wookiee Bounty Hunter": {
+      "name": "Wookiee Bounty Hunter",
+      "set": "SWTG",
+      "set_name": "Star Wars: The Gathering",
+      "decklists": [
+        "star-wars-bounty-syndicate-jund.txt"
+      ],
+      "source": "local_custom_override"
+    },
+    "Aqualish Bounty Hunter": {
+      "name": "Aqualish Bounty Hunter",
+      "set": "SWTG",
+      "set_name": "Star Wars: The Gathering",
+      "decklists": [
+        "star-wars-bounty-syndicate-jund.txt"
+      ],
+      "source": "local_custom_override"
+    },
+    "Novice Bounty Hunter": {
+      "name": "Novice Bounty Hunter",
+      "set": "SWTG",
+      "set_name": "Star Wars: The Gathering",
+      "decklists": [
+        "star-wars-bounty-syndicate-jund.txt"
+      ],
+      "source": "local_custom_override"
+    },
+    "Gamorrean Enforcer": {
+      "name": "Gamorrean Enforcer",
+      "set": "SWTG",
+      "set_name": "Star Wars: The Gathering",
+      "decklists": [
+        "star-wars-bounty-syndicate-jund.txt"
+      ],
+      "source": "local_custom_override"
+    },
+    "Bull Rancor": {
+      "name": "Bull Rancor",
+      "set": "SWTG",
+      "set_name": "Star Wars: The Gathering",
+      "decklists": [
+        "star-wars-bounty-syndicate-jund.txt"
+      ],
+      "source": "local_custom_override"
+    },
+    "Greater Krayt Dragon": {
+      "name": "Greater Krayt Dragon",
+      "set": "SWTG",
+      "set_name": "Star Wars: The Gathering",
+      "decklists": [
+        "star-wars-bounty-syndicate-jund.txt"
+      ],
+      "source": "local_custom_override"
+    },
+    "Raging Reek": {
+      "name": "Raging Reek",
+      "set": "SWTG",
+      "set_name": "Star Wars: The Gathering",
+      "decklists": [
+        "star-wars-bounty-syndicate-jund.txt"
+      ],
+      "source": "local_custom_override"
+    },
+    "Womp Rat": {
+      "name": "Womp Rat",
+      "set": "SWTG",
+      "set_name": "Star Wars: The Gathering",
+      "decklists": [
+        "star-wars-bounty-syndicate-jund.txt"
+      ],
+      "source": "local_custom_override"
+    },
+    "Venomous Kouhun": {
+      "name": "Venomous Kouhun",
+      "set": "SWTG",
+      "set_name": "Star Wars: The Gathering",
+      "decklists": [
+        "star-wars-bounty-syndicate-jund.txt"
+      ],
+      "source": "local_custom_override"
+    },
+    "Ortolan Keyboardist": {
+      "name": "Ortolan Keyboardist",
+      "set": "SWTG",
+      "set_name": "Star Wars: The Gathering",
+      "decklists": [
+        "star-wars-bounty-syndicate-jund.txt"
+      ],
+      "source": "local_custom_override"
+    },
+    "Cantina Band": {
+      "name": "Cantina Band",
+      "set": "SWTG",
+      "set_name": "Star Wars: The Gathering",
+      "decklists": [
+        "star-wars-bounty-syndicate-jund.txt"
+      ],
+      "source": "local_custom_override"
+    },
+    "Outlaw Holocron": {
+      "name": "Outlaw Holocron",
+      "set": "SWTG",
+      "set_name": "Star Wars: The Gathering",
+      "decklists": [
+        "star-wars-bounty-syndicate-jund.txt"
+      ],
+      "source": "local_custom_override"
+    },
+    "Head Hunting": {
+      "name": "Head Hunting",
+      "set": "SWTG",
+      "set_name": "Star Wars: The Gathering",
+      "decklists": [
+        "star-wars-bounty-syndicate-jund.txt"
+      ],
+      "source": "local_custom_override"
+    },
+    "Crossfire": {
+      "name": "Crossfire",
+      "set": "SWTG",
+      "set_name": "Star Wars: The Gathering",
+      "decklists": [
+        "star-wars-bounty-syndicate-jund.txt"
+      ],
+      "source": "local_custom_override"
+    },
+    "No Contest": {
+      "name": "No Contest",
+      "set": "SWTG",
+      "set_name": "Star Wars: The Gathering",
+      "decklists": [
+        "star-wars-bounty-syndicate-jund.txt"
+      ],
+      "source": "local_custom_override"
+    },
+    "Scout the Perimeter": {
+      "name": "Scout the Perimeter",
+      "set": "SWTG",
+      "set_name": "Star Wars: The Gathering",
+      "decklists": [
+        "star-wars-bounty-syndicate-jund.txt"
+      ],
+      "source": "local_custom_override"
+    },
+    "Underworld Slums": {
+      "name": "Underworld Slums",
+      "set": "SWTG",
+      "set_name": "Star Wars: The Gathering",
+      "decklists": [
+        "star-wars-bounty-syndicate-jund.txt"
+      ],
+      "source": "local_custom_override"
+    },
+    "Luke Skywalker": {
+      "name": "Luke Skywalker",
+      "set": "SWTG",
+      "set_name": "Star Wars: The Gathering",
+      "decklists": [
+        "star-wars-jedi-rebel-bant.txt"
+      ],
+      "source": "local_custom_override"
+    },
+    "Yoda, Jedi Master": {
+      "name": "Yoda, Jedi Master",
+      "set": "SWTG",
+      "set_name": "Star Wars: The Gathering",
+      "decklists": [
+        "star-wars-jedi-rebel-bant.txt"
+      ],
+      "source": "local_custom_override"
+    },
+    "Wicket": {
+      "name": "Wicket",
+      "set": "SWTG",
+      "set_name": "Star Wars: The Gathering",
+      "decklists": [
+        "star-wars-jedi-rebel-bant.txt"
+      ],
+      "source": "local_custom_override"
+    },
+    "Mace Windu": {
+      "name": "Mace Windu",
+      "set": "SWTG",
+      "set_name": "Star Wars: The Gathering",
+      "decklists": [
+        "star-wars-jedi-rebel-bant.txt"
+      ],
+      "source": "local_custom_override"
+    },
+    "Admiral Ackbar": {
+      "name": "Admiral Ackbar",
+      "set": "SWTG",
+      "set_name": "Star Wars: The Gathering",
+      "decklists": [
+        "star-wars-jedi-rebel-bant.txt"
+      ],
+      "source": "local_custom_override"
+    },
+    "Chewbacca": {
+      "name": "Chewbacca",
+      "set": "SWTG",
+      "set_name": "Star Wars: The Gathering",
+      "decklists": [
+        "star-wars-jedi-rebel-bant.txt"
+      ],
+      "source": "local_custom_override"
+    },
+    "Commander Cody": {
+      "name": "Commander Cody",
+      "set": "SWTG",
+      "set_name": "Star Wars: The Gathering",
+      "decklists": [
+        "star-wars-jedi-rebel-bant.txt"
+      ],
+      "source": "local_custom_override"
+    },
+    "Gifted Initiate": {
+      "name": "Gifted Initiate",
+      "set": "SWTG",
+      "set_name": "Star Wars: The Gathering",
+      "decklists": [
+        "star-wars-jedi-rebel-bant.txt"
+      ],
+      "source": "local_custom_override"
+    },
+    "Ithorian Initiate": {
+      "name": "Ithorian Initiate",
+      "set": "SWTG",
+      "set_name": "Star Wars: The Gathering",
+      "decklists": [
+        "star-wars-jedi-rebel-bant.txt"
+      ],
+      "source": "local_custom_override"
+    },
+    "Mon Calamari Initiate": {
+      "name": "Mon Calamari Initiate",
+      "set": "SWTG",
+      "set_name": "Star Wars: The Gathering",
+      "decklists": [
+        "star-wars-jedi-rebel-bant.txt"
+      ],
+      "source": "local_custom_override"
+    },
+    "Force Adept": {
+      "name": "Force Adept",
+      "set": "SWTG",
+      "set_name": "Star Wars: The Gathering",
+      "decklists": [
+        "star-wars-jedi-rebel-bant.txt"
+      ],
+      "source": "local_custom_override"
+    },
+    "Jedi Instructor": {
+      "name": "Jedi Instructor",
+      "set": "SWTG",
+      "set_name": "Star Wars: The Gathering",
+      "decklists": [
+        "star-wars-jedi-rebel-bant.txt"
+      ],
+      "source": "local_custom_override"
+    },
+    "Bantha Herd": {
+      "name": "Bantha Herd",
+      "set": "SWTG",
+      "set_name": "Star Wars: The Gathering",
+      "decklists": [
+        "star-wars-jedi-rebel-bant.txt"
+      ],
+      "source": "local_custom_override"
+    },
+    "Nerf Herder": {
+      "name": "Nerf Herder",
+      "set": "SWTG",
+      "set_name": "Star Wars: The Gathering",
+      "decklists": [
+        "star-wars-jedi-rebel-bant.txt"
+      ],
+      "source": "local_custom_override"
+    },
+    "The Battle of Endor": {
+      "name": "The Battle of Endor",
+      "set": "SWTG",
+      "set_name": "Star Wars: The Gathering",
+      "decklists": [
+        "star-wars-jedi-rebel-bant.txt"
+      ],
+      "source": "local_custom_override"
+    },
+    "The Battle of Naboo": {
+      "name": "The Battle of Naboo",
+      "set": "SWTG",
+      "set_name": "Star Wars: The Gathering",
+      "decklists": [
+        "star-wars-jedi-rebel-bant.txt"
+      ],
+      "source": "local_custom_override"
+    },
+    "Jedi Holocron": {
+      "name": "Jedi Holocron",
+      "set": "SWTG",
+      "set_name": "Star Wars: The Gathering",
+      "decklists": [
+        "star-wars-jedi-rebel-bant.txt"
+      ],
+      "source": "local_custom_override"
+    },
+    "Escape Pod": {
+      "name": "Escape Pod",
+      "set": "SWTG",
+      "set_name": "Star Wars: The Gathering",
+      "decklists": [
+        "star-wars-jedi-rebel-bant.txt"
+      ],
+      "source": "local_custom_override"
+    },
+    "Jedi Mind Trick": {
+      "name": "Jedi Mind Trick",
+      "set": "SWTG",
+      "set_name": "Star Wars: The Gathering",
+      "decklists": [
+        "star-wars-jedi-rebel-bant.txt"
+      ],
+      "source": "local_custom_override"
+    },
+    "Force Meditation": {
+      "name": "Force Meditation",
+      "set": "SWTG",
+      "set_name": "Star Wars: The Gathering",
+      "decklists": [
+        "star-wars-jedi-rebel-bant.txt"
+      ],
+      "source": "local_custom_override"
+    },
+    "Jedi Reflex": {
+      "name": "Jedi Reflex",
+      "set": "SWTG",
+      "set_name": "Star Wars: The Gathering",
+      "decklists": [
+        "star-wars-jedi-rebel-bant.txt"
+      ],
+      "source": "local_custom_override"
+    },
+    "Force Push": {
+      "name": "Force Push",
+      "set": "SWTG",
+      "set_name": "Star Wars: The Gathering",
+      "decklists": [
+        "star-wars-jedi-rebel-bant.txt"
+      ],
+      "source": "local_custom_override"
+    },
+    "Jedi Enclave": {
+      "name": "Jedi Enclave",
+      "set": "SWTG",
+      "set_name": "Star Wars: The Gathering",
+      "decklists": [
+        "star-wars-jedi-rebel-bant.txt"
+      ],
+      "source": "local_custom_override"
+    },
+    "General Grievous": {
+      "name": "General Grievous",
+      "set": "SWTG",
+      "set_name": "Star Wars: The Gathering",
+      "decklists": [
+        "star-wars-separatist-walkers-mardu.txt"
+      ],
+      "source": "local_custom_override"
+    },
+    "Watto": {
+      "name": "Watto",
+      "set": "SWTG",
+      "set_name": "Star Wars: The Gathering",
+      "decklists": [
+        "star-wars-separatist-walkers-mardu.txt"
+      ],
+      "source": "local_custom_override"
+    },
+    "Rocket Trooper": {
+      "name": "Rocket Trooper",
+      "set": "SWTG",
+      "set_name": "Star Wars: The Gathering",
+      "decklists": [
+        "star-wars-separatist-walkers-mardu.txt"
+      ],
+      "source": "local_custom_override"
+    },
+    "Scout Trooper": {
+      "name": "Scout Trooper",
+      "set": "SWTG",
+      "set_name": "Star Wars: The Gathering",
+      "decklists": [
+        "star-wars-separatist-walkers-mardu.txt"
+      ],
+      "source": "local_custom_override"
+    },
+    "Speeder Trooper": {
+      "name": "Speeder Trooper",
+      "set": "SWTG",
+      "set_name": "Star Wars: The Gathering",
+      "decklists": [
+        "star-wars-separatist-walkers-mardu.txt"
+      ],
+      "source": "local_custom_override"
+    },
+    "Heavy Trooper": {
+      "name": "Heavy Trooper",
+      "set": "SWTG",
+      "set_name": "Star Wars: The Gathering",
+      "decklists": [
+        "star-wars-separatist-walkers-mardu.txt"
+      ],
+      "source": "local_custom_override"
+    },
+    "Desert Trooper": {
+      "name": "Desert Trooper",
+      "set": "SWTG",
+      "set_name": "Star Wars: The Gathering",
+      "decklists": [
+        "star-wars-separatist-walkers-mardu.txt"
+      ],
+      "source": "local_custom_override"
+    },
+    "Shadow Trooper": {
+      "name": "Shadow Trooper",
+      "set": "SWTG",
+      "set_name": "Star Wars: The Gathering",
+      "decklists": [
+        "star-wars-separatist-walkers-mardu.txt"
+      ],
+      "source": "local_custom_override"
+    },
+    "Imperial Gunner": {
+      "name": "Imperial Gunner",
+      "set": "SWTG",
+      "set_name": "Star Wars: The Gathering",
+      "decklists": [
+        "star-wars-separatist-walkers-mardu.txt"
+      ],
+      "source": "local_custom_override"
+    },
+    "AT-AT": {
+      "name": "AT-AT",
+      "set": "SWTG",
+      "set_name": "Star Wars: The Gathering",
+      "decklists": [
+        "star-wars-separatist-walkers-mardu.txt"
+      ],
+      "source": "local_custom_override"
+    },
+    "Separatist Holocron": {
+      "name": "Separatist Holocron",
+      "set": "SWTG",
+      "set_name": "Star Wars: The Gathering",
+      "decklists": [
+        "star-wars-separatist-walkers-mardu.txt"
+      ],
+      "source": "local_custom_override"
+    },
+    "Personal Energy Shield": {
+      "name": "Personal Energy Shield",
+      "set": "SWTG",
+      "set_name": "Star Wars: The Gathering",
+      "decklists": [
+        "star-wars-separatist-walkers-mardu.txt"
+      ],
+      "source": "local_custom_override"
+    },
+    "The Battle of Hoth": {
+      "name": "The Battle of Hoth",
+      "set": "SWTG",
+      "set_name": "Star Wars: The Gathering",
+      "decklists": [
+        "star-wars-separatist-walkers-mardu.txt"
+      ],
+      "source": "local_custom_override"
+    },
+    "The Battle of Geonosis": {
+      "name": "The Battle of Geonosis",
+      "set": "SWTG",
+      "set_name": "Star Wars: The Gathering",
+      "decklists": [
+        "star-wars-separatist-walkers-mardu.txt"
+      ],
+      "source": "local_custom_override"
+    },
+    "The Battle of Yavin": {
+      "name": "The Battle of Yavin",
+      "set": "SWTG",
+      "set_name": "Star Wars: The Gathering",
+      "decklists": [
+        "star-wars-separatist-walkers-mardu.txt"
+      ],
+      "source": "local_custom_override"
+    },
+    "Bombing Run": {
+      "name": "Bombing Run",
+      "set": "SWTG",
+      "set_name": "Star Wars: The Gathering",
+      "decklists": [
+        "star-wars-separatist-walkers-mardu.txt"
+      ],
+      "source": "local_custom_override"
+    },
+    "Kamino Cloning Facility": {
+      "name": "Kamino Cloning Facility",
+      "set": "SWTG",
+      "set_name": "Star Wars: The Gathering",
+      "decklists": [
+        "star-wars-separatist-walkers-mardu.txt"
+      ],
+      "source": "local_custom_override"
+    },
+    "Darth Sidious, Sith Lord": {
+      "name": "Darth Sidious, Sith Lord",
+      "set": "SWTG",
+      "set_name": "Star Wars: The Gathering",
+      "decklists": [
+        "star-wars-sith-empire-grixis.txt"
+      ],
+      "source": "local_custom_override"
+    },
+    "Count Dooku": {
+      "name": "Count Dooku",
+      "set": "SWTG",
+      "set_name": "Star Wars: The Gathering",
+      "decklists": [
+        "star-wars-sith-empire-grixis.txt"
+      ],
+      "source": "local_custom_override"
+    },
+    "Darth Maul": {
+      "name": "Darth Maul",
+      "set": "SWTG",
+      "set_name": "Star Wars: The Gathering",
+      "decklists": [
+        "star-wars-sith-empire-grixis.txt"
+      ],
+      "source": "local_custom_override"
+    },
+    "Asajj Ventress": {
+      "name": "Asajj Ventress",
+      "set": "SWTG",
+      "set_name": "Star Wars: The Gathering",
+      "decklists": [
+        "star-wars-sith-empire-grixis.txt"
+      ],
+      "source": "local_custom_override"
+    },
+    "Grand Moff Tarkin": {
+      "name": "Grand Moff Tarkin",
+      "set": "SWTG",
+      "set_name": "Star Wars: The Gathering",
+      "decklists": [
+        "star-wars-sith-empire-grixis.txt"
+      ],
+      "source": "local_custom_override"
+    },
+    "Bib Fortuna": {
+      "name": "Bib Fortuna",
+      "set": "SWTG",
+      "set_name": "Star Wars: The Gathering",
+      "decklists": [
+        "star-wars-sith-empire-grixis.txt"
+      ],
+      "source": "local_custom_override"
+    },
+    "Sith Lord": {
+      "name": "Sith Lord",
+      "set": "SWTG",
+      "set_name": "Star Wars: The Gathering",
+      "decklists": [
+        "star-wars-sith-empire-grixis.txt"
+      ],
+      "source": "local_custom_override"
+    },
+    "Sith Inquisitor": {
+      "name": "Sith Inquisitor",
+      "set": "SWTG",
+      "set_name": "Star Wars: The Gathering",
+      "decklists": [
+        "star-wars-sith-empire-grixis.txt"
+      ],
+      "source": "local_custom_override"
+    },
+    "Sith Sorcerer": {
+      "name": "Sith Sorcerer",
+      "set": "SWTG",
+      "set_name": "Star Wars: The Gathering",
+      "decklists": [
+        "star-wars-sith-empire-grixis.txt"
+      ],
+      "source": "local_custom_override"
+    },
+    "Sith Ravager": {
+      "name": "Sith Ravager",
+      "set": "SWTG",
+      "set_name": "Star Wars: The Gathering",
+      "decklists": [
+        "star-wars-sith-empire-grixis.txt"
+      ],
+      "source": "local_custom_override"
+    },
+    "Deceptive Hateflayer": {
+      "name": "Deceptive Hateflayer",
+      "set": "SWTG",
+      "set_name": "Star Wars: The Gathering",
+      "decklists": [
+        "star-wars-sith-empire-grixis.txt"
+      ],
+      "source": "local_custom_override"
+    },
+    "The Death Star": {
+      "name": "The Death Star",
+      "set": "SWTG",
+      "set_name": "Star Wars: The Gathering",
+      "decklists": [
+        "star-wars-sith-empire-grixis.txt"
+      ],
+      "source": "local_custom_override"
+    },
+    "Sith Holocron": {
+      "name": "Sith Holocron",
+      "set": "SWTG",
+      "set_name": "Star Wars: The Gathering",
+      "decklists": [
+        "star-wars-sith-empire-grixis.txt"
+      ],
+      "source": "local_custom_override"
+    },
+    "Order 66": {
+      "name": "Order 66",
+      "set": "SWTG",
+      "set_name": "Star Wars: The Gathering",
+      "decklists": [
+        "star-wars-sith-empire-grixis.txt"
+      ],
+      "source": "local_custom_override"
+    },
+    "Force Lightning": {
+      "name": "Force Lightning",
+      "set": "SWTG",
+      "set_name": "Star Wars: The Gathering",
+      "decklists": [
+        "star-wars-sith-empire-grixis.txt"
+      ],
+      "source": "local_custom_override"
+    },
+    "Force Denial": {
+      "name": "Force Denial",
+      "set": "SWTG",
+      "set_name": "Star Wars: The Gathering",
+      "decklists": [
+        "star-wars-sith-empire-grixis.txt"
+      ],
+      "source": "local_custom_override"
+    },
+    "Force Drain": {
+      "name": "Force Drain",
+      "set": "SWTG",
+      "set_name": "Star Wars: The Gathering",
+      "decklists": [
+        "star-wars-sith-empire-grixis.txt"
+      ],
+      "source": "local_custom_override"
+    },
+    "Interrogation": {
+      "name": "Interrogation",
+      "set": "SWTG",
+      "set_name": "Star Wars: The Gathering",
+      "decklists": [
+        "star-wars-sith-empire-grixis.txt"
+      ],
+      "source": "local_custom_override"
+    },
+    "Debilitating Neurotoxins": {
+      "name": "Debilitating Neurotoxins",
+      "set": "SWTG",
+      "set_name": "Star Wars: The Gathering",
+      "decklists": [
+        "star-wars-sith-empire-grixis.txt"
+      ],
+      "source": "local_custom_override"
+    },
+    "Sith Ruins": {
+      "name": "Sith Ruins",
+      "set": "SWTG",
+      "set_name": "Star Wars: The Gathering",
+      "decklists": [
+        "star-wars-sith-empire-grixis.txt"
+      ],
+      "source": "local_custom_override"
+    },
+    "Picard, Leading by Example": {
+      "name": "Picard, Leading by Example",
+      "set": "STZA",
+      "set_name": "Starfleet Armada",
+      "decklists": [
+        "starfleet-command-phase2-azorius.txt"
+      ],
+      "source": "local_custom_override"
+    },
+    "Una Chin-Riley, Number One": {
+      "name": "Una Chin-Riley, Number One",
+      "set": "STZA",
+      "set_name": "Starfleet Armada",
+      "decklists": [
+        "starfleet-command-phase2-azorius.txt"
+      ],
+      "source": "local_custom_override"
+    },
+    "Brad Boimler, Eager Ensign": {
+      "name": "Brad Boimler, Eager Ensign",
+      "set": "STZA",
+      "set_name": "Starfleet Armada",
+      "decklists": [
+        "starfleet-command-phase2-azorius.txt"
+      ],
+      "source": "local_custom_override"
+    },
+    "Kirk, Commanding Officer": {
+      "name": "Kirk, Commanding Officer",
+      "set": "STZA",
+      "set_name": "Starfleet Armada",
+      "decklists": [
+        "starfleet-command-phase2-azorius.txt"
+      ],
+      "source": "local_custom_override"
+    },
+    "The Doctor, EMH": {
+      "name": "The Doctor, EMH",
+      "set": "STZA",
+      "set_name": "Starfleet Armada",
+      "decklists": [
+        "starfleet-command-phase2-azorius.txt"
+      ],
+      "source": "local_custom_override"
+    },
+    "Spock, Science Officer": {
+      "name": "Spock, Science Officer",
+      "set": "STZA",
+      "set_name": "Starfleet Armada",
+      "decklists": [
+        "starfleet-command-phase2-azorius.txt"
+      ],
+      "source": "local_custom_override"
+    },
+    "Data, Android Officer": {
+      "name": "Data, Android Officer",
+      "set": "STZA",
+      "set_name": "Starfleet Armada",
+      "decklists": [
+        "starfleet-command-phase2-azorius.txt"
+      ],
+      "source": "local_custom_override"
+    },
+    "Geordi La Forge, Chief Engineer": {
+      "name": "Geordi La Forge, Chief Engineer",
+      "set": "STZA",
+      "set_name": "Starfleet Armada",
+      "decklists": [
+        "starfleet-command-phase2-azorius.txt"
+      ],
+      "source": "local_custom_override"
+    },
+    "Worf, Chief of Security": {
+      "name": "Worf, Chief of Security",
+      "set": "STZA",
+      "set_name": "Starfleet Armada",
+      "decklists": [
+        "starfleet-command-phase2-azorius.txt"
+      ],
+      "source": "local_custom_override"
+    },
+    "Beverly Crusher, Chief Medical Officer": {
+      "name": "Beverly Crusher, Chief Medical Officer",
+      "set": "STZA",
+      "set_name": "Starfleet Armada",
+      "decklists": [
+        "starfleet-command-phase2-azorius.txt"
+      ],
+      "source": "local_custom_override"
+    },
+    "Deanna Troi, Ship Counselor": {
+      "name": "Deanna Troi, Ship Counselor",
+      "set": "STZA",
+      "set_name": "Starfleet Armada",
+      "decklists": [
+        "starfleet-command-phase2-azorius.txt"
+      ],
+      "source": "local_custom_override"
+    },
+    "Nyota Uhura, Communications": {
+      "name": "Nyota Uhura, Communications",
+      "set": "STZA",
+      "set_name": "Starfleet Armada",
+      "decklists": [
+        "starfleet-command-phase2-azorius.txt"
+      ],
+      "source": "local_custom_override"
+    },
+    "Montgomery Scott, Miracle Worker": {
+      "name": "Montgomery Scott, Miracle Worker",
+      "set": "STZA",
+      "set_name": "Starfleet Armada",
+      "decklists": [
+        "starfleet-command-phase2-azorius.txt"
+      ],
+      "source": "local_custom_override"
+    },
+    "Hikaru Sulu, Helmsman": {
+      "name": "Hikaru Sulu, Helmsman",
+      "set": "STZA",
+      "set_name": "Starfleet Armada",
+      "decklists": [
+        "starfleet-command-phase2-azorius.txt"
+      ],
+      "source": "local_custom_override"
+    },
+    "Pavel Chekov, Navigator": {
+      "name": "Pavel Chekov, Navigator",
+      "set": "STZA",
+      "set_name": "Starfleet Armada",
+      "decklists": [
+        "starfleet-command-phase2-azorius.txt"
+      ],
+      "source": "local_custom_override"
+    },
+    "Christine Chapel, Head Nurse": {
+      "name": "Christine Chapel, Head Nurse",
+      "set": "STZA",
+      "set_name": "Starfleet Armada",
+      "decklists": [
+        "starfleet-command-phase2-azorius.txt"
+      ],
+      "source": "local_custom_override"
+    },
+    "T'Pring, Diplomatic Consort": {
+      "name": "T'Pring, Diplomatic Consort",
+      "set": "STZA",
+      "set_name": "Starfleet Armada",
+      "decklists": [
+        "starfleet-command-phase2-azorius.txt"
+      ],
+      "source": "local_custom_override"
+    },
+    "Federation Diplomat": {
+      "name": "Federation Diplomat",
+      "set": "STZA",
+      "set_name": "Starfleet Armada",
+      "decklists": [
+        "starfleet-command-phase2-azorius.txt"
+      ],
+      "source": "local_custom_override"
+    },
+    "Starfleet Cadet": {
+      "name": "Starfleet Cadet",
+      "set": "STZA",
+      "set_name": "Starfleet Armada",
+      "decklists": [
+        "starfleet-command-phase2-azorius.txt"
+      ],
+      "source": "local_custom_override"
+    },
+    "U.S.S. Excelsior, Cutting Edge": {
+      "name": "U.S.S. Excelsior, Cutting Edge",
+      "set": "STZA",
+      "set_name": "Starfleet Armada",
+      "decklists": [
+        "starfleet-command-phase2-azorius.txt"
+      ],
+      "source": "local_custom_override"
+    },
+    "Oberth-Class Starship": {
+      "name": "Oberth-Class Starship",
+      "set": "STZA",
+      "set_name": "Starfleet Armada",
+      "decklists": [
+        "starfleet-command-phase2-azorius.txt"
+      ],
+      "source": "local_custom_override"
+    },
+    "Warp Core": {
+      "name": "Warp Core",
+      "set": "STZA",
+      "set_name": "Starfleet Armada",
+      "decklists": [
+        "starfleet-command-phase2-azorius.txt"
+      ],
+      "source": "local_custom_override"
+    },
+    "Tricorder": {
+      "name": "Tricorder",
+      "set": "STZA",
+      "set_name": "Starfleet Armada",
+      "decklists": [
+        "starfleet-command-phase2-azorius.txt"
+      ],
+      "source": "local_custom_override"
+    },
+    "Communicator Badge": {
+      "name": "Communicator Badge",
+      "set": "STZA",
+      "set_name": "Starfleet Armada",
+      "decklists": [
+        "starfleet-command-phase2-azorius.txt"
+      ],
+      "source": "local_custom_override"
+    },
+    "Shields Up!": {
+      "name": "Shields Up!",
+      "set": "STZA",
+      "set_name": "Starfleet Armada",
+      "decklists": [
+        "starfleet-command-phase2-azorius.txt"
+      ],
+      "source": "local_custom_override"
+    },
+    "Set Phasers to . . .": {
+      "name": "Set Phasers to . . .",
+      "set": "STZA",
+      "set_name": "Starfleet Armada",
+      "decklists": [
+        "starfleet-command-phase2-azorius.txt"
+      ],
+      "source": "local_custom_override"
+    },
+    "Live Long and Prosper": {
+      "name": "Live Long and Prosper",
+      "set": "STZA",
+      "set_name": "Starfleet Armada",
+      "decklists": [
+        "starfleet-command-phase2-azorius.txt"
+      ],
+      "source": "local_custom_override"
+    },
+    "There's Coffee in that Nebula": {
+      "name": "There's Coffee in that Nebula",
+      "set": "STZA",
+      "set_name": "Starfleet Armada",
+      "decklists": [
+        "starfleet-command-phase2-azorius.txt"
+      ],
+      "source": "local_custom_override"
+    },
+    "70,000 Light-Years from Home": {
+      "name": "70,000 Light-Years from Home",
+      "set": "STZA",
+      "set_name": "Starfleet Armada",
+      "decklists": [
+        "starfleet-command-phase2-azorius.txt"
+      ],
+      "source": "local_custom_override"
+    },
+    "Energize": {
+      "name": "Energize",
+      "set": "STZA",
+      "set_name": "Starfleet Armada",
+      "decklists": [
+        "starfleet-command-phase2-azorius.txt"
+      ],
+      "source": "local_custom_override"
+    },
+    "Red Alert": {
+      "name": "Red Alert",
+      "set": "STZA",
+      "set_name": "Starfleet Armada",
+      "decklists": [
+        "starfleet-command-phase2-azorius.txt"
+      ],
+      "source": "local_custom_override"
+    },
+    "Prime Directive Enforcement": {
+      "name": "Prime Directive Enforcement",
+      "set": "STZA",
+      "set_name": "Starfleet Armada",
+      "decklists": [
+        "starfleet-command-phase2-azorius.txt"
+      ],
+      "source": "local_custom_override"
+    },
+    "Beam Me Up": {
+      "name": "Beam Me Up",
+      "set": "STZA",
+      "set_name": "Starfleet Armada",
+      "decklists": [
+        "starfleet-command-phase2-azorius.txt"
+      ],
+      "source": "local_custom_override"
+    },
+    "United Federation of Planets": {
+      "name": "United Federation of Planets",
+      "set": "STZA",
+      "set_name": "Starfleet Armada",
+      "decklists": [
+        "starfleet-command-phase2-azorius.txt"
+      ],
+      "source": "local_custom_override"
+    },
+    "Diplomatic Immunity": {
+      "name": "Diplomatic Immunity",
+      "set": "STZA",
+      "set_name": "Starfleet Armada",
+      "decklists": [
+        "starfleet-command-phase2-azorius.txt"
+      ],
+      "source": "local_custom_override"
+    },
+    "Neutral Zone Patrol": {
+      "name": "Neutral Zone Patrol",
+      "set": "STZA",
+      "set_name": "Starfleet Armada",
+      "decklists": [
+        "starfleet-command-phase2-azorius.txt"
+      ],
+      "source": "local_custom_override"
+    },
+    "Ni'Var Science Academy": {
+      "name": "Ni'Var Science Academy",
+      "set": "STZA",
+      "set_name": "Starfleet Armada",
+      "decklists": [
+        "starfleet-command-phase2-azorius.txt"
+      ],
+      "source": "local_custom_override"
+    },
+    "Federation Outpost": {
+      "name": "Federation Outpost",
+      "set": "STZA",
+      "set_name": "Starfleet Armada",
+      "decklists": [
+        "starfleet-command-phase2-azorius.txt"
+      ],
+      "source": "local_custom_override"
+    }
+  }
+}

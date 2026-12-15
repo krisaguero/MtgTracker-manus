@@ -49,6 +49,7 @@ function lazyWithRetry<T extends ComponentType<any>>(
 const NotFound = lazyWithRetry(() => import('@/pages/NotFound'));
 const Home = lazyWithRetry(() => import('./pages/Home'));
 const PodTradingHub = lazyWithRetry(() => import('./pages/PodTradingHub'));
+const ScenariosHub = lazyWithRetry(() => import('./pages/ScenariosHub'));
 const SetDetail = lazyWithRetry(() => import('./pages/SetDetail'));
 const CommanderDeck = lazyWithRetry(() => import('./pages/CommanderDeck'));
 const PreconCatalog = lazyWithRetry(() => import('@/pages/PreconCatalog'));
@@ -215,6 +216,7 @@ function Router() {
         <Route path="/costco-deal-article" component={CostcoDealArticle} />
         <Route path={'/deck/:setCode/:deckSlug'} component={CommanderDeck} />
         <Route path={'/precon/:setCode/:deckSlug'} component={PreconCatalog} />
+        <Route path="/scenarios" component={ScenariosHub} />
         <Route path={'/:setCode'} component={SetDetail} />
         <Route path={'/card/:cardName'} component={CardDetail} />
         <Route path={'/404'} component={BlindEternitiesNotFound} />

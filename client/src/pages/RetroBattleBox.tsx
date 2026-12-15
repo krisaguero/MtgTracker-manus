@@ -689,7 +689,7 @@ if (ids.length > 0) { setDealtPodIds(ids); setSelectedDeckId(ids[0]); }
               >
                 All 7 Boxes ({unified.periodBoxes.length})
               </button>
-              {PERIOD_BATTLE_BOXES.map((box) => {
+              {[...PERIOD_BATTLE_BOXES].reverse().map((box) => {
                 const active = selectedBoxId === box.id;
                 return (
                   <button
