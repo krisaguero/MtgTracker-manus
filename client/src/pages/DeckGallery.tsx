@@ -13,6 +13,7 @@ import {
   type DeckGalleryEntry,
   type DeckGalleryPayload,
 } from "@/lib/deckGallery";
+import { SharedConceptShelfFeature } from "@/components/SharedConceptShelf";
 
 type GalleryMode = "catalog" | "wip" | "robogles"; type EraFilter = "all" | "c13-c15" | "c16-c18" | "2020-2024" | "2025-2026"; const ERA_FILTERS: { id: EraFilter; label: string }[] = [{ id: "all", label: "All Eras" }, { id: "c13-c15", label: "C13–C15" }, { id: "c16-c18", label: "C16–C18" }, { id: "2020-2024", label: "2020–2024" }, { id: "2025-2026", label: "2025–2026" }]; type RecentDeckItem = { slug: string; title: string; commander?: string }; const RECENT_DECKS_STORAGE_KEY = "mtgtracker-recent-decks";
 type QuickFilter = "all" | "ready-to-play" | "precons-all" | "precon-swerve" | "featured" | "commander" | "brawlternative";
@@ -890,6 +891,7 @@ function DeckGalleryPage({ mode }: { mode: GalleryMode }) {
     <main className="container min-h-[75vh] py-8 sm:py-12">
       <PageIntro mode={mode} payload={payload} />
       <RouteTabs mode={mode} />
+      {mode === "catalog" && <SharedConceptShelfFeature />}
       {mode === "robogles" && <SpotlightCards payload={payload} />}
 
       <section

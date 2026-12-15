@@ -91,7 +91,7 @@ describe('application route map', () => {
     const source = readFileSync(resolve(process.cwd(), 'client/src/App.tsx'), 'utf8');
     const dynamicSetIndex = source.indexOf("path={'/:setCode'}");
     const detailRouteIndex = source.indexOf('path="/deck-gallery/:deckId"');
-    for (const route of ['/deck-gallery', '/deck-gallery/wip', '/deck-gallery/robogles']) {
+    for (const route of ['/deck-gallery', '/deck-gallery/wip', '/deck-gallery/robogles', '/deck-gallery/concepts']) {
       const routeIndex = source.indexOf(`path={'${route}'}`);
       expect(routeIndex).toBeGreaterThan(-1);
       expect(routeIndex).toBeLessThan(detailRouteIndex);
@@ -99,12 +99,16 @@ describe('application route map', () => {
     }
     expect(detailRouteIndex).toBeGreaterThan(-1);
     expect(detailRouteIndex).toBeLessThan(dynamicSetIndex);
-    expect(source).toContain("const DeckGallery = lazy(() => import('@/pages/DeckGallery'))");
-    expect(source).toContain("const DeckGalleryDetail = lazy(() => import('@/pages/DeckGalleryDetail'))");
+    expect(source).toContain("const DeckGallery = lazyWithRetry(() => import('@/pages/DeckGallery'))");
+    expect(source).toContain("const DeckGalleryConcepts = lazyWithRetry(() => import('@/pages/DeckGalleryConcepts'))");
+    expect(source).toContain("const DeckGalleryDetail = lazyWithRetry(() => import('@/pages/DeckGalleryDetail'))");
     const navigation = readFileSync(resolve(process.cwd(), 'client/src/components/InternalPageNav.tsx'), 'utf8');
-    expect(navigation).toContain("href: '/deck-gallery', label: 'Deck Gallery'");
-    expect(navigation).toContain("href: '/deck-gallery/wip', label: 'WIP & Offbeat decks'");
-    expect(navigation).toContain("href: '/deck-gallery/robogles', label: 'Robert “Robogles” showcase'");
+    expect(navigation).toContain("href: '/deck-gallery', label: 'Deck Archive'");
+    const gallery = readFileSync(resolve(process.cwd(), 'client/src/pages/DeckGallery.tsx'), 'utf8');
+    expect(gallery).toContain('href: "/deck-gallery/wip"');
+    expect(gallery).toContain('href: "/deck-gallery/robogles"');
+    const concepts = readFileSync(resolve(process.cwd(), 'client/src/components/SharedConceptShelf.tsx'), 'utf8');
+    expect(concepts).toContain('href="/deck-gallery/concepts"');
   });
 
   it('registers the retro Battle Box output and its separate method article', () => {

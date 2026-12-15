@@ -120,6 +120,7 @@ const DeckMatrix = lazyWithRetry(() => import('@/pages/DeckMatrix'));
 const DeckGallery = lazyWithRetry(() => import('@/pages/DeckGallery'));
 const DeckGalleryWip = lazyWithRetry(() => import('@/pages/DeckGallery').then((module) => ({ default: module.DeckGalleryWip })));
 const RoboglesDeckShowcase = lazyWithRetry(() => import('@/pages/DeckGallery').then((module) => ({ default: module.RoboglesDeckShowcase })));
+const DeckGalleryConcepts = lazyWithRetry(() => import('@/pages/DeckGalleryConcepts'));
 const DeckGalleryDetail = lazyWithRetry(() => import('@/pages/DeckGalleryDetail'));
 const DeckGalleryTunedChildren = lazyWithRetry(() => import('@/pages/DeckGalleryTunedChildren'));
 const DeckGalleryTunedChildDetail = lazyWithRetry(() => import('@/pages/DeckGalleryTunedChildDetail'));
@@ -159,6 +160,7 @@ function Router() {
         <Route path={'/deck-gallery/wip'} component={DeckGalleryWip} />
         <Route path={'/deck-gallery/robogles'} component={RoboglesDeckShowcase} />
         <Route path={'/deck-gallery/children'} component={DeckGalleryTunedChildren} />
+        <Route path={'/deck-gallery/concepts'} component={DeckGalleryConcepts} />
         <Route path="/deck-gallery/child/:childSlug" component={DeckGalleryTunedChildDetail} />
         <Route path="/deck-gallery/:deckId" component={DeckGalleryDetail} />
         <Route path="/private-deck-brewery/:deckboxId" component={PrivateDeckBrewery} />
