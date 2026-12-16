@@ -148,7 +148,7 @@ function sessionFromPayload(payload: any, now: number): SupabaseWorkspaceSession
 
 async function authRequest(
   path: string,
-  body: Record<string, string>,
+  body: Record<string, string | boolean>,
   config: SupabasePublicConfig,
   dependencies: SupabaseSyncDependencies,
 ) {
@@ -188,6 +188,82 @@ export async function createSupabaseAccount(
   const session = sessionFromPayload(payload, (dependencies.now || Date.now)());
   if (session) saveSession(session, dependencies.sessionStorage);
   return session;
+}
+
+export async function requestSupabaseEmailCode(
+  email: string,
+  redirectTo: string,
+  config: SupabasePublicConfig,
+  dependencies: SupabaseSyncDependencies = defaultDependencies(),
+): Promise<void> {
+  assertOptedIn(dependencies);
+  const path = `otp?redirect_to=${encodeURIComponent(redirectTo)}`;
+  await authRequest(path, { email: email.trim(), create_user: false }, config, dependencies);
+}
+
+export async function verifySupabaseEmailCode(
+  email: string,
+  token: string,
+  config: SupabasePublicConfig,
+  dependencies: SupabaseSyncDependencies = defaultDependencies(),
+): Promise<SupabaseWorkspaceSession> {
+  assertOptedIn(dependencies);
+  const payload = await authRequest('verify', { email: email.trim(), token: token.trim(), type: 'email' }, config, dependencies);
+  const session = sessionFromPayload(payload, (dependencies.now || Date.now)());
+  if (!session) throw new Error('Supabase did not return a signed-in session. Check the email code and try again.');
+  saveSession(session, dependencies.sessionStorage);
+  return session;
+}
+
+export async function completeSupabaseEmailLink(
+  callbackUrl: string,
+  config: SupabasePublicConfig,
+  dependencies: SupabaseSyncDependencies = defaultDependencies(),
+): Promise<SupabaseWorkspaceSession | null> {
+  const params = new URL(callbackUrl).hash.slice(1);
+  const values = new URLSearchParams(params);
+  const error = values.get('error_description') || values.get('error');
+  if (error) throw new Error(error.slice(0, 300));
+  const accessToken = values.get('access_token');
+  const refreshToken = values.get('refresh_token');
+  if (!accessToken && !refreshToken) return null;
+  if (!accessToken || !refreshToken) throw new Error('The email sign-in link did not include a complete session. Request a new link.');
+
+  const response = await (dependencies.fetcher || fetch)(`${config.url}/auth/v1/user`, {
+    method: 'GET',
+    headers: authHeaders(config, accessToken),
+  });
+  const user = await responseJson(response);
+  if (!response.ok) await throwResponseError(response, 'Could not finish email sign-in. Request a new link.');
+  if (typeof user?.id !== 'string') throw new Error('Supabase did not return the signed-in account. Request a new link.');
+
+  const now = (dependencies.now || Date.now)();
+  const expiresIn = Number(values.get('expires_in'));
+  const expiresAt = Number(values.get('expires_at'));
+  const session: SupabaseWorkspaceSession = {
+    accessToken,
+    refreshToken,
+    expiresAt: now + (Number.isFinite(expiresIn) && expiresIn > 0 ? expiresIn * 1000
+      : Number.isFinite(expiresAt) && expiresAt > 0 ? Math.max(0, expiresAt * 1000 - now) : 3600_000),
+    user: { id: user.id, ...(typeof user.email === 'string' ? { email: user.email } : {}) },
+  };
+  saveSession(session, dependencies.sessionStorage);
+  return session;
+}
+
+export async function setSupabaseUserPassword(
+  password: string,
+  config: SupabasePublicConfig,
+  dependencies: SupabaseSyncDependencies = defaultDependencies(),
+): Promise<void> {
+  if (password.length < 8) throw new Error('Choose a password with at least 8 characters.');
+  const session = await requireSession(config, dependencies);
+  const response = await (dependencies.fetcher || fetch)(`${config.url}/auth/v1/user`, {
+    method: 'PUT',
+    headers: authHeaders(config, session.accessToken),
+    body: JSON.stringify({ password }),
+  });
+  if (!response.ok) await throwResponseError(response, 'Could not update the Supabase password.');
 }
 
 async function refreshIfNeeded(

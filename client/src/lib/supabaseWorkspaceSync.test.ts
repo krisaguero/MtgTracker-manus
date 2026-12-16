@@ -3,13 +3,17 @@ import { EMPTY_COLLECTION_PLANNER } from './collectionPlanner';
 import { EMPTY_LIMITED_WORKSPACE } from './limitedDeckBuilder';
 import {
   backupWorkspaceToSupabase,
+  completeSupabaseEmailLink,
   getSupabasePublicConfig,
   isSupabaseSyncOptedIn,
   loadSupabaseWorkspaceSession,
+  requestSupabaseEmailCode,
   restoreWorkspaceFromSupabase,
   setSupabaseSyncOptIn,
+  setSupabaseUserPassword,
   signOutFromSupabase,
   SUPABASE_SYNC_SESSION_KEY,
+  verifySupabaseEmailCode,
 } from './supabaseWorkspaceSync';
 import type { SupabaseSyncDependencies, SupabaseWorkspaceSession } from './supabaseWorkspaceSync';
 
@@ -68,6 +72,74 @@ describe('optional Supabase workspace sync', () => {
     const { dependencies } = makeDependencies(fetcher);
     await expect(backupWorkspaceToSupabase(validBackup, config, dependencies)).rejects.toThrow('Enable optional cloud backup');
     expect(fetcher).not.toHaveBeenCalled();
+  });
+
+  it('requests an email code for an existing account without creating a user', async () => {
+    let requestUrl = '';
+    let requestBody: any;
+    const fetcher = vi.fn<typeof fetch>(async (input, init) => {
+      requestUrl = String(input);
+      requestBody = JSON.parse(String(init?.body));
+      return new Response('{}', { status: 200 });
+    });
+    const { dependencies } = makeDependencies(fetcher);
+    setSupabaseSyncOptIn(true, dependencies);
+
+    await requestSupabaseEmailCode(' collector@example.com ', 'https://mtg-tracker.example/shelf', config, dependencies);
+
+    expect(requestUrl).toBe(`${config.url}/auth/v1/otp?redirect_to=https%3A%2F%2Fmtg-tracker.example%2Fshelf`);
+    expect(requestBody).toEqual({ email: 'collector@example.com', create_user: false });
+  });
+
+  it('verifies an email code and stores the returned user session in tab storage', async () => {
+    const fetcher = vi.fn<typeof fetch>(async () => new Response(JSON.stringify({
+      access_token: 'email-code-access-token',
+      refresh_token: 'email-code-refresh-token',
+      expires_in: 3600,
+      user: { id: 'email-code-user', email: 'collector@example.com' },
+    }), { status: 200 }));
+    const { dependencies, sessionStorage } = makeDependencies(fetcher);
+    setSupabaseSyncOptIn(true, dependencies);
+
+    const session = await verifySupabaseEmailCode('collector@example.com', '123456', config, dependencies);
+
+    expect(String(fetcher.mock.calls[0][0])).toBe(`${config.url}/auth/v1/verify`);
+    expect(JSON.parse(String(fetcher.mock.calls[0][1]?.body))).toEqual({ email: 'collector@example.com', token: '123456', type: 'email' });
+    expect(session.user.id).toBe('email-code-user');
+    expect(loadSupabaseWorkspaceSession(sessionStorage)).toEqual(session);
+  });
+
+  it('finishes a magic-link callback using the access token and stores only the matching account session', async () => {
+    const fetcher = vi.fn<typeof fetch>(async (_input, init) => {
+      expect(new Headers(init?.headers).get('Authorization')).toBe('Bearer link-access-token');
+      return new Response(JSON.stringify({ id: 'link-user', email: 'collector@example.com' }), { status: 200 });
+    });
+    const { dependencies, sessionStorage } = makeDependencies(fetcher);
+
+    const session = await completeSupabaseEmailLink(
+      'https://mtg-tracker.example/shelf#access_token=link-access-token&refresh_token=link-refresh-token&expires_in=3600',
+      config,
+      dependencies,
+    );
+
+    expect(session?.user).toEqual({ id: 'link-user', email: 'collector@example.com' });
+    expect(String(fetcher.mock.calls[0][0])).toBe(`${config.url}/auth/v1/user`);
+    expect(loadSupabaseWorkspaceSession(sessionStorage)).toEqual(session);
+  });
+
+  it('updates the current authenticated account password without sending it to any other endpoint', async () => {
+    const fetcher = vi.fn<typeof fetch>(async () => new Response('{}', { status: 200 }));
+    const { dependencies, localStorage, sessionStorage } = makeDependencies(fetcher);
+    setSupabaseSyncOptIn(true, dependencies);
+    installSession(sessionStorage);
+
+    await setSupabaseUserPassword('new-test-password', config, dependencies);
+
+    expect(String(fetcher.mock.calls[0][0])).toBe(`${config.url}/auth/v1/user`);
+    expect(fetcher.mock.calls[0][1]?.method).toBe('PUT');
+    expect(new Headers(fetcher.mock.calls[0][1]?.headers).get('Authorization')).toBe('Bearer user-access-token');
+    expect(JSON.parse(String(fetcher.mock.calls[0][1]?.body))).toEqual({ password: 'new-test-password' });
+    expect(localStorage.values.get('mtg_tracker_supabase_workspace_sync_opt_in_v1')).toBe('true');
   });
 
   it('uses the authenticated user id and bearer token to replace only that user’s row', async () => {

@@ -1,16 +1,20 @@
-import { useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { Cloud, CloudDownload, CloudUpload, LogOut, ShieldCheck } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import {
   backupWorkspaceToSupabase,
+  completeSupabaseEmailLink,
   createSupabaseAccount,
   getSupabasePublicConfig,
   isSupabaseSyncOptedIn,
   loadSupabaseWorkspaceSession,
+  requestSupabaseEmailCode,
   restoreWorkspaceFromSupabase,
   setSupabaseSyncOptIn,
+  setSupabaseUserPassword,
   signInToSupabase,
   signOutFromSupabase,
+  verifySupabaseEmailCode,
   type SupabaseWorkspaceSession,
 } from '@/lib/supabaseWorkspaceSync';
 import { createLocalWorkspaceBackup, restoreLocalWorkspaceBackup } from '@/lib/localWorkspace';
@@ -35,10 +39,36 @@ export function SupabaseWorkspaceBackup({ onWorkspaceChanged, mode = 'backup', o
   const [session, setSession] = useState<SupabaseWorkspaceSession | null>(() => loadSupabaseWorkspaceSession());
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
+  const [authMethod, setAuthMethod] = useState<'password' | 'email-code'>('password');
+  const [otpSent, setOtpSent] = useState(false);
+  const [otpCode, setOtpCode] = useState('');
+  const [newPassword, setNewPassword] = useState('');
+  const [confirmNewPassword, setConfirmNewPassword] = useState('');
   const [creatingAccount, setCreatingAccount] = useState(false);
   const [busy, setBusy] = useState(false);
   const [status, setStatus] = useState<string | null>(null);
   const [inventoryPreview, setInventoryPreview] = useState<PrivateInventorySnapshot | null>(null);
+  const emailLinkHandled = useRef(false);
+
+  useEffect(() => {
+    if (!config || emailLinkHandled.current || !window.location.hash) return;
+    const hash = window.location.hash;
+    if (!hash.includes('access_token=') && !hash.includes('refresh_token=') && !hash.includes('error=')) return;
+    emailLinkHandled.current = true;
+    setBusy(true);
+    void completeSupabaseEmailLink(window.location.href, config).then((linkedSession) => {
+      if (linkedSession) {
+        setSession(linkedSession);
+        notifyPrivateInventoryChanged();
+        setStatus('Email sign-in complete. Your private inventory remains tied to this account.');
+      }
+    }).catch((error) => {
+      setStatus(error instanceof Error ? error.message : 'Could not finish email sign-in. Request a new link.');
+    }).finally(() => {
+      window.history.replaceState({}, document.title, `${window.location.pathname}${window.location.search}`);
+      setBusy(false);
+    });
+  }, []);
 
   async function previewPrimaryInventory() {
     if (!config) return;
@@ -90,6 +120,10 @@ export function SupabaseWorkspaceBackup({ onWorkspaceChanged, mode = 'backup', o
     setSession(null);
     notifyPrivateInventoryChanged();
     setPassword('');
+    setOtpSent(false);
+    setOtpCode('');
+    setNewPassword('');
+    setConfirmNewPassword('');
     setStatus('Cloud backup is off and this tab’s Supabase session was cleared. Any previously uploaded cloud copy remains in your Supabase account.');
   }
 
@@ -110,6 +144,19 @@ export function SupabaseWorkspaceBackup({ onWorkspaceChanged, mode = 'backup', o
           setPassword('');
           setStatus('Account request accepted. If email confirmation is enabled for your Supabase project, confirm the email, then sign in here.');
         }
+      } else if (authMethod === 'email-code' && !otpSent) {
+        const redirectTo = new URL(window.location.href);
+        redirectTo.hash = '';
+        await requestSupabaseEmailCode(email, redirectTo.toString(), config);
+        setOtpSent(true);
+        setStatus('If an account exists for this email, Supabase sent a sign-in code or link. No account is created by this request.');
+      } else if (authMethod === 'email-code') {
+        const signedIn = await verifySupabaseEmailCode(email, otpCode, config);
+        setSession(signedIn);
+        notifyPrivateInventoryChanged();
+        setOtpCode('');
+        setOtpSent(false);
+        setStatus('Signed in to Supabase. No workspace data has been uploaded.');
       } else {
         const signedIn = await signInToSupabase(email, password, config);
         setSession(signedIn);
@@ -119,6 +166,27 @@ export function SupabaseWorkspaceBackup({ onWorkspaceChanged, mode = 'backup', o
       }
     } catch (error) {
       setStatus(error instanceof Error ? error.message : 'Supabase authentication failed.');
+    } finally {
+      setBusy(false);
+    }
+  }
+
+  async function handleSetPassword(event: React.FormEvent<HTMLFormElement>) {
+    event.preventDefault();
+    if (!config) return;
+    if (newPassword !== confirmNewPassword) {
+      setStatus('The new passwords do not match.');
+      return;
+    }
+    setBusy(true);
+    setStatus(null);
+    try {
+      await setSupabaseUserPassword(newPassword, config);
+      setNewPassword('');
+      setConfirmNewPassword('');
+      setStatus('Password updated for this Supabase account.');
+    } catch (error) {
+      setStatus(error instanceof Error ? error.message : 'Could not update the Supabase password.');
     } finally {
       setBusy(false);
     }
@@ -166,6 +234,10 @@ export function SupabaseWorkspaceBackup({ onWorkspaceChanged, mode = 'backup', o
     await signOutFromSupabase(config);
     setSession(null);
     setPassword('');
+    setOtpSent(false);
+    setOtpCode('');
+    setNewPassword('');
+    setConfirmNewPassword('');
     setInventoryPreview(null);
     onPrivateInventorySnapshot?.(null);
     notifyPrivateInventoryChanged();
@@ -182,7 +254,7 @@ export function SupabaseWorkspaceBackup({ onWorkspaceChanged, mode = 'backup', o
       <h3 id="supabase-backup-heading" className="text-sm font-semibold">{shelfMode ? 'Private inventory account & import' : 'Optional Supabase backup'}</h3>
           <p className="mt-1 max-w-3xl text-xs leading-relaxed text-muted-foreground">
             {shelfMode
-              ? 'Load and import inventory for this private Supabase account. This is separate from the site sign-in, and each browser needs its own sign-in. CSV source files and holdings remain private to this account.'
+              ? 'Sign in to the matching private Supabase account with a password or an emailed one-time code/link. You can set a password after signing in; CSV source files and holdings remain private to this account.'
               : 'Local-first and off by default. A transfer happens only when you press a backup or restore button. This uses a separate Supabase Auth account, not the app sign-in.'}
           </p>
         </div>
@@ -217,13 +289,33 @@ export function SupabaseWorkspaceBackup({ onWorkspaceChanged, mode = 'backup', o
                   <label className="grid gap-1 text-xs font-medium">Supabase account email
                     <input type="email" autoComplete="email" required value={email} onChange={(event) => setEmail(event.target.value)} className="min-h-10 border border-border bg-background px-3 text-sm" />
                   </label>
-                  <label className="grid gap-1 text-xs font-medium">Password (not saved by this app)
-                    <input type="password" autoComplete={creatingAccount ? 'new-password' : 'current-password'} required minLength={8} value={password} onChange={(event) => setPassword(event.target.value)} className="min-h-10 border border-border bg-background px-3 text-sm" />
+                  {creatingAccount || authMethod === 'password' ? (
+                    <label className="grid gap-1 text-xs font-medium">{creatingAccount ? 'Choose a password' : 'Password'}
+                      <input type="password" autoComplete={creatingAccount ? 'new-password' : 'current-password'} required minLength={8} value={password} onChange={(event) => setPassword(event.target.value)} className="min-h-10 border border-border bg-background px-3 text-sm" />
+                    </label>
+                  ) : otpSent ? (
+                    <label className="grid gap-1 text-xs font-medium">Email sign-in code
+                      <input type="text" inputMode="numeric" autoComplete="one-time-code" required value={otpCode} onChange={(event) => setOtpCode(event.target.value)} className="min-h-10 border border-border bg-background px-3 text-sm" />
+                    </label>
+                  ) : null}
+                  <Button type="submit" disabled={busy} className="min-h-10">{busy ? 'Please wait…' : creatingAccount ? 'Create Supabase account' : authMethod === 'password' ? 'Sign in to Supabase' : otpSent ? 'Verify email code' : 'Email me a sign-in code'}</Button>
+                  <div className="flex flex-wrap gap-x-4 gap-y-2 text-xs sm:col-span-3">
+                    {!creatingAccount && <button type="button" onClick={() => { setAuthMethod((value) => value === 'password' ? 'email-code' : 'password'); setOtpSent(false); setOtpCode(''); }} className="font-medium text-primary underline">{authMethod === 'password' ? 'Use an email code or link instead' : 'Use a password instead'}</button>}
+                    {authMethod !== 'email-code' && <button type="button" onClick={() => { setCreatingAccount((value) => !value); setPassword(''); }} className="font-medium text-primary underline">{creatingAccount ? 'Already have a Supabase account? Sign in' : 'Need a separate Supabase account? Create one'}</button>}
+                    {authMethod === 'email-code' && otpSent && <button type="button" onClick={() => { setOtpSent(false); setOtpCode(''); }} className="font-medium text-primary underline">Change email or request another code</button>}
+                  </div>
+                </form>
+              )}
+
+              {session && (
+                <form onSubmit={(event) => void handleSetPassword(event)} className="grid gap-3 border-t border-border pt-3 sm:grid-cols-[minmax(0,1fr)_minmax(0,1fr)_auto] sm:items-end">
+                  <label className="grid gap-1 text-xs font-medium">Set or change password
+                    <input type="password" autoComplete="new-password" required minLength={8} value={newPassword} onChange={(event) => setNewPassword(event.target.value)} className="min-h-10 border border-border bg-background px-3 text-sm" />
                   </label>
-                  <Button type="submit" disabled={busy} className="min-h-10">{busy ? 'Please wait…' : creatingAccount ? 'Create Supabase account' : 'Sign in to Supabase'}</Button>
-                  <button type="button" onClick={() => setCreatingAccount((value) => !value)} className="justify-self-start text-xs font-medium text-primary underline sm:col-span-3">
-                    {creatingAccount ? 'Already have a Supabase account? Sign in' : 'Need a separate Supabase account? Create one'}
-                  </button>
+                  <label className="grid gap-1 text-xs font-medium">Confirm new password
+                    <input type="password" autoComplete="new-password" required minLength={8} value={confirmNewPassword} onChange={(event) => setConfirmNewPassword(event.target.value)} className="min-h-10 border border-border bg-background px-3 text-sm" />
+                  </label>
+                  <Button type="submit" variant="outline" disabled={busy} className="min-h-10">Set password</Button>
                 </form>
               )}
 
