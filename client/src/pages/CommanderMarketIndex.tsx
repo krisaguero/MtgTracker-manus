@@ -8,6 +8,7 @@ import { slugify } from '@/hooks/useCommanderDeck';
 import commanderCardPriceMeta from '@/data/commanderCardPriceMeta.json';
 import { InternalPageNav } from '@/components/InternalPageNav';
 import { useCommanderArchive } from '@/lib/commanderArchive';
+import { PreconUpgradeLedger } from '@/components/PreconUpgradeLedger';
 
 const edhrecByName = new Map(edhrecTopCommanders.map((commander) => [commander.name.toLowerCase(), commander]));
 const priceMeta = commanderCardPriceMeta as {
@@ -98,6 +99,7 @@ export default function CommanderMarketIndex() {
         </div>
         <div className="mt-5 grid gap-2 sm:grid-cols-2 lg:grid-cols-4">{edhrecTopCommanders.map((commander) => <a key={commander.name} href={edhrecCommanderHref(commander.name)} target="_blank" rel="noopener noreferrer" className={`group border-2 p-4 transition-colors hover:border-primary ${commander.rank <= 5 ? 'border-amber-500 bg-amber-500/10' : commander.rank <= 10 ? 'border-primary/60 bg-primary/5' : 'border-border bg-background'}`}><div className="flex items-start justify-between gap-3"><span className="font-mono text-xs font-black text-primary">#{commander.rank}</span>{commander.rank <= 5 && <Sparkles className="h-4 w-4 text-amber-500" />}</div><h3 className="mt-3 min-h-10 font-bold leading-snug group-hover:text-primary">{commander.name}</h3><p className="mt-3 font-mono text-xs text-muted-foreground"><strong className="text-foreground">{commander.decksPastMonth.toLocaleString()}</strong> decks this month</p></a>)}</div>
       </section>
+      <PreconUpgradeLedger />
     </main>
   </div>;
 }

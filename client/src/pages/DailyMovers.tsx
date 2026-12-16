@@ -16,6 +16,7 @@ import { MarketCardItem } from "@/components/MarketCardItem";
 import { StarTrekMarketPanel } from "@/components/StarTrekMarketPanel";
 import { MOVER_CATEGORIES, type MoverCard } from "@/lib/dailyMoversEngine";
 import { NavigationSearch } from "@/components/NavigationSearch";
+import { PreconUpgradeLedger } from "@/components/PreconUpgradeLedger";
 import {
   isMarketCardWatched,
   loadMarketWatchlist,
@@ -1131,6 +1132,7 @@ export function DailyMovers() {
             />
           </div>
         </section>
+        <PreconUpgradeLedger />
       </main>
 
       {/* Detailed Modal View */}

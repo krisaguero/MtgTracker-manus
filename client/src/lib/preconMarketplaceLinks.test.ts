@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { preconIsPreorder, preconMarketplaceLinks } from './preconMarketplaceLinks';
+import { preconIsPreorder, preconMarketplaceLinks, tcgplayerCardSearchUrl } from './preconMarketplaceLinks';
 
 describe('preconMarketplaceLinks', () => {
   it('recognizes a future release as preorder mode', () => {
@@ -12,5 +12,14 @@ describe('preconMarketplaceLinks', () => {
     expect(links.map((link) => link.marketplace)).toEqual(['amazon', 'tcgplayer', 'cardkingdom', 'ebay']);
     expect(links.every((link) => link.href.startsWith('https://'))).toBe(true);
     expect(links.find((link) => link.marketplace === 'amazon')?.isAffiliate).toBe(false);
+  });
+
+  it('builds plain TCGplayer searches for individual cards', () => {
+    const url = new URL(tcgplayerCardSearchUrl('Doran, Besieged by Time'));
+    expect(url.origin).toBe('https://www.tcgplayer.com');
+    expect(url.pathname).toBe('/search/magic/product');
+    expect(url.searchParams.get('productLineName')).toBe('magic');
+    expect(url.searchParams.get('q')).toBe('Doran, Besieged by Time');
+    expect(url.searchParams.has('affiliate')).toBe(false);
   });
 });

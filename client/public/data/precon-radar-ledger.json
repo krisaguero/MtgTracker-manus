@@ -1,0 +1,369 @@
+{
+  "lastUpdated": "2026-12-16T08:41:00-07:00",
+  "posture": "Upgrade selectively",
+  "rulesetVersion": "CFP-2026.4",
+  "budgetRules": {
+    "defaultDailySpend": 0.0,
+    "maxDeliveredBudget": 15.0,
+    "pennyWatchCeiling": 1.0,
+    "budgetUpgradeCeiling": 3.0,
+    "preferredFinish": "Cheapest Nonfoil"
+  },
+  "mechanicsAndRules": [
+    {
+      "id": "leak-flow-202612",
+      "name": "Flow",
+      "type": "New Mechanic",
+      "status": "Unconfirmed Distributor Leak",
+      "sourceSet": "Nauctis: The Sunken Realm",
+      "projectedRelease": "2027-02-05",
+      "rulesText": "Discard this card: Draw a card.",
+      "impactedPrecons": [
+        "Arcane Wizardry (C17)",
+        "Seize Control (C15)"
+      ],
+      "strategicNotes": "Free graveyard primer and velocity engine for Kess and Mizzix's Mastery lines."
+    },
+    {
+      "id": "cfp-overhaul-20261214",
+      "name": "CFP December 2026 Governance Update",
+      "type": "Format Governance",
+      "status": "Official Comprehensive Rules",
+      "effectiveDate": "2026-12-14",
+      "changes": {
+        "unbanned": [
+          "Sylvan Primordial",
+          "Griselbrand"
+        ],
+        "gameChangersRemoved": [
+          "Consecrated Sphinx",
+          "Panoptic Mirror",
+          "Biorhythm",
+          "Coalition Victory"
+        ],
+        "gameChangersAdded": [
+          "Sylvan Primordial",
+          "Griselbrand",
+          "Displacer Kitten"
+        ],
+        "bracket3Rules": "Bans compact two-card infinite combos and permanent fast-mana Game Changers."
+      },
+      "impactedPrecons": [
+        "Peer Through Time (C14)",
+        "Plunder the Graves (C15)",
+        "Guided by Nature (C14)",
+        "Sworn to Darkness (C14)",
+        "Revival Trance (FIC)"
+      ]
+    },
+    {
+      "id": "leak-seal-the-deal-202612",
+      "name": "Seal the Deal Precon Leak",
+      "type": "Precon Spoilers & Reprints",
+      "status": "Unconfirmed Distributor Leak",
+      "sourceSet": "Nauctis Commander (NAC)",
+      "projectedRelease": "2027-02-05",
+      "commanders": [
+        "Gallorte, Hard Bargainer",
+        "The Cephaloporium"
+      ],
+      "impactedPrecons": [
+        "Stalwart Unity (C16)",
+        "Forged in Stone (C14)",
+        "Wade into Battle (C15)"
+      ],
+      "strategicNotes": "Introduces group-hug Treasure and counter politics relevant to Stalwart Unity; confirms 63 reprints including Gisela, Blade of Goldnight."
+    }
+  ],
+  "victories": [
+    {
+      "date": "2026-12-15",
+      "type": "Discipline Victory",
+      "title": "Avoided Pre-CFP Speculation & Captured Consecrated Sphinx Declassification",
+      "description": "Maintained $0 discipline ahead of CFP announcement. Retained stock Consecrated Sphinx in Peer Through Time without Game Changer restrictions, while avoiding spikes on Sylvan Primordial ($14.99) and Displacer Kitten ($34.23)."
+    },
+    {
+      "date": "2026-12-16",
+      "type": "Budget Discovery Victory",
+      "title": "Bedrock Tortoise Price Bottom & Doom Prevails Sub-$0.40 Swaps",
+      "description": "Tracked Bedrock Tortoise down to $0.66 ($0.37 low); isolated Mysterio ($0.31) and Feed the Swarm ($0.28) as direct performance swaps for high-cut deadweight in Doom Prevails."
+    },
+    {
+      "date": "2026-12-16",
+      "type": "Discipline & Telemetry Validation",
+      "title": "Post-CFP Spike Validation & Stock Performance Resilience",
+      "description": "Confirmed Sylvan Primordial ($16.18 peak) and Griselbrand ($20.65+ base / $89.99 showcase) post-unban inflation validates $0 discipline hold. Live Playgroup.gg telemetry (40,167 games) confirms The Fantastic Four (26.57%) and Dance of the Elements (24.52%) sustain B-Tier win rates without Game Changers."
+    },
+    {
+      "date": "2026-12-16",
+      "type": "Budget Discovery Victory",
+      "title": "Containment Construct Dual-Precon Crossover Bridge",
+      "description": "Confirmed Containment Construct ($0.26 MSC #284 / $0.37 NEO #243) as an under-$0.40 crossover bridge uniting Doom Prevails (MSC) connive triggers with Revival Trance (FIC) Mardu looting/reanimation, keeping collector shells intact while enabling 60-card Brawlternative swerves."
+    },
+    {
+      "date": "2026-12-16",
+      "type": "Budget Discovery Victory",
+      "title": "The Fantastic Four Sub-$0.35 MSC Trio Discovery",
+      "description": "Verified Playgroup.gg community data confirming Negative Zone Portal (59% cut) and Dragon Man, Reformed Robot (58% cut) as top deadweight in The Fantastic Four, solvable under $0.90 total with Fantastic Bounce ($0.20), Wall Off ($0.31), and Thing Swing ($0.29)."
+    }
+  ],
+  "trackedCards": [
+    {
+      "cardName": "Doran, Besieged by Time",
+      "collectorNumber": "ECL #215",
+      "finish": "nonfoil",
+      "targetPrecons": [
+        "Abzan Armor (TDC)"
+      ],
+      "firstSeenDate": "2026-12-12",
+      "reportsMentioned": 7,
+      "firstPrice": 0.45,
+      "latestPrice": 0.45,
+      "status": "Buy for play",
+      "notes": "Buy for play (bundle candidate; key toughness engine)"
+    },
+    {
+      "cardName": "Bedrock Tortoise",
+      "collectorNumber": "LCI #176",
+      "finish": "nonfoil",
+      "targetPrecons": [
+        "Abzan Armor (TDC)"
+      ],
+      "firstSeenDate": "2026-12-12",
+      "reportsMentioned": 7,
+      "firstPrice": 0.77,
+      "latestPrice": 0.66,
+      "status": "Buy for play",
+      "notes": "Buy for play (Verified price decline from $0.77 peak)"
+    },
+    {
+      "cardName": "Twinflame Travelers",
+      "collectorNumber": "ECL #248",
+      "finish": "nonfoil",
+      "targetPrecons": [
+        "Dance of the Elements (ECC)"
+      ],
+      "firstSeenDate": "2026-12-12",
+      "reportsMentioned": 7,
+      "firstPrice": 0.21,
+      "latestPrice": 0.29,
+      "status": "Buy for play",
+      "notes": "Buy for play (65% EDHREC precon adoption rate)"
+    },
+    {
+      "cardName": "Champion of the Path",
+      "collectorNumber": "ECL #130",
+      "finish": "nonfoil",
+      "targetPrecons": [
+        "Dance of the Elements (ECC)"
+      ],
+      "firstSeenDate": "2026-12-12",
+      "reportsMentioned": 7,
+      "firstPrice": 0.33,
+      "latestPrice": 0.34,
+      "status": "Buy for play",
+      "notes": "Buy for play (47% EDHREC adoption; stable penny staple)"
+    },
+    {
+      "cardName": "Ashling's Command",
+      "collectorNumber": "ECL #205",
+      "finish": "nonfoil",
+      "targetPrecons": [
+        "Dance of the Elements (ECC)"
+      ],
+      "firstSeenDate": "2026-12-12",
+      "reportsMentioned": 7,
+      "firstPrice": 0.48,
+      "latestPrice": 0.43,
+      "status": "Buy for play",
+      "notes": "Buy for play (bundle candidate; sub-$0.50 multi-mode staple)"
+    },
+    {
+      "cardName": "Sunderflock",
+      "collectorNumber": "ECL",
+      "finish": "nonfoil",
+      "targetPrecons": [
+        "Dance of the Elements (ECC)"
+      ],
+      "firstSeenDate": "2026-12-16",
+      "reportsMentioned": 2,
+      "firstPrice": 1.1,
+      "latestPrice": 1.1,
+      "status": "Buy for play",
+      "notes": "Buy for play (55% EDHREC precon adoption; sub-$1.50 curve topper)"
+    },
+    {
+      "cardName": "Mysterio, Master of Illusion",
+      "collectorNumber": "SPM #37",
+      "finish": "nonfoil",
+      "targetPrecons": [
+        "Doom Prevails / Doctor Doom (MSC)"
+      ],
+      "firstSeenDate": "2026-12-16",
+      "reportsMentioned": 3,
+      "firstPrice": 0.31,
+      "latestPrice": 0.33,
+      "status": "Buy for play",
+      "notes": "Buy for play (optimal sub-$0.40 swap for Batroc the Leaper)"
+    },
+    {
+      "cardName": "Feed the Swarm",
+      "collectorNumber": "DSK #78 / CLB #752 / CMM #159",
+      "finish": "nonfoil",
+      "targetPrecons": [
+        "Doom Prevails (MSC)",
+        "Sworn to Darkness (C14)"
+      ],
+      "firstSeenDate": "2026-12-16",
+      "reportsMentioned": 3,
+      "firstPrice": 0.33,
+      "latestPrice": 0.25,
+      "status": "Buy for play",
+      "notes": "Buy for play (shared staple; high-priority black enchantment removal)"
+    },
+    {
+      "cardName": "Containment Construct",
+      "collectorNumber": "MSC #284 / NEO #243",
+      "finish": "nonfoil",
+      "targetPrecons": [
+        "Doom Prevails (MSC)",
+        "Revival Trance (FIC)"
+      ],
+      "firstSeenDate": "2026-12-16",
+      "reportsMentioned": 2,
+      "firstPrice": 0.26,
+      "latestPrice": 0.37,
+      "status": "Buy for play",
+      "notes": "Buy for play (sub-$0.40 discard/connive bridge across Doom Prevails and Revival Trance)"
+    },
+    {
+      "cardName": "Fantastic Bounce",
+      "collectorNumber": "MSC #620",
+      "finish": "nonfoil",
+      "targetPrecons": [
+        "The Fantastic Four (MSC)"
+      ],
+      "firstSeenDate": "2026-12-16",
+      "reportsMentioned": 2,
+      "firstPrice": 0.2,
+      "latestPrice": 0.22,
+      "status": "Buy for play",
+      "notes": "Buy for play (36% EDHREC adoption; cuts Negative Zone Portal, 59% cut rate)"
+    },
+    {
+      "cardName": "Wall Off",
+      "collectorNumber": "MSC #614",
+      "finish": "nonfoil",
+      "targetPrecons": [
+        "The Fantastic Four (MSC)"
+      ],
+      "firstSeenDate": "2026-12-16",
+      "reportsMentioned": 2,
+      "firstPrice": 0.31,
+      "latestPrice": 0.34,
+      "status": "Buy for play",
+      "notes": "Buy for play (36% EDHREC adoption; cuts Dragon Man, Reformed Robot, 58% cut rate)"
+    },
+    {
+      "cardName": "Thing Swing",
+      "collectorNumber": "MSC #564",
+      "finish": "nonfoil",
+      "targetPrecons": [
+        "The Fantastic Four (MSC)"
+      ],
+      "firstSeenDate": "2026-12-16",
+      "reportsMentioned": 2,
+      "firstPrice": 0.29,
+      "latestPrice": 0.34,
+      "status": "Buy for play",
+      "notes": "Buy for play (36% EDHREC adoption; protects Invisible Woman / Thing)"
+    },
+    {
+      "cardName": "Reed Richards, Smartest Man",
+      "collectorNumber": "MSC",
+      "finish": "nonfoil",
+      "targetPrecons": [
+        "The Fantastic Four (MSC)"
+      ],
+      "firstSeenDate": "2026-12-16",
+      "reportsMentioned": 2,
+      "firstPrice": 0.56,
+      "latestPrice": 0.56,
+      "status": "Buy for play",
+      "notes": "Buy for play (43% EDHREC precon adoption; penny synergy engine)"
+    },
+    {
+      "cardName": "Molten Echoes",
+      "collectorNumber": "C20 #54 / VOC #148",
+      "finish": "nonfoil",
+      "targetPrecons": [
+        "Arcane Wizardry (C17)"
+      ],
+      "firstSeenDate": "2026-12-13",
+      "reportsMentioned": 5,
+      "firstPrice": 5.44,
+      "latestPrice": 5.62,
+      "status": "Wait for supply",
+      "notes": "Wait for supply (leaked Nauctis reprint on Feb 5, 2027)"
+    },
+    {
+      "cardName": "Sylvan Primordial",
+      "collectorNumber": "GTC #136",
+      "finish": "nonfoil",
+      "targetPrecons": [
+        "Plunder the Graves (C15)",
+        "Guided by Nature (C14)"
+      ],
+      "firstSeenDate": "2026-12-15",
+      "reportsMentioned": 4,
+      "firstPrice": 12.33,
+      "latestPrice": 14.8,
+      "status": "Wait for supply",
+      "notes": "Wait for supply (Unbanned Dec 14; +406% surge; avoid FOMO)"
+    },
+    {
+      "cardName": "Gisela, Blade of Goldnight",
+      "collectorNumber": "M25 #204",
+      "finish": "nonfoil",
+      "targetPrecons": [
+        "Forged in Stone (C14)",
+        "Wade into Battle (C15)"
+      ],
+      "firstSeenDate": "2026-12-13",
+      "reportsMentioned": 4,
+      "firstPrice": 6.37,
+      "latestPrice": 6.37,
+      "status": "Wait for supply",
+      "notes": "Wait for supply (leaked Nauctis reprint on Feb 5, 2027; also leaked in Seal the Deal NAC list)"
+    },
+    {
+      "cardName": "Uthros Research Craft",
+      "collectorNumber": "EOC #7",
+      "finish": "nonfoil",
+      "targetPrecons": [
+        "Exquisite Invention (C18)"
+      ],
+      "firstSeenDate": "2026-12-12",
+      "reportsMentioned": 6,
+      "firstPrice": 7.6,
+      "latestPrice": 7.18,
+      "status": "Leave alone",
+      "notes": "Leave alone (fails budget discipline; exceeds $3.00 ceiling)"
+    },
+    {
+      "cardName": "Griselbrand",
+      "collectorNumber": "AVR #106 / INR",
+      "finish": "nonfoil",
+      "targetPrecons": [
+        "Sworn to Darkness (C14)",
+        "Revival Trance (FIC)"
+      ],
+      "firstSeenDate": "2026-12-15",
+      "reportsMentioned": 4,
+      "firstPrice": 43.57,
+      "latestPrice": 55.32,
+      "status": "Leave alone",
+      "notes": "Leave alone (Unbanned Dec 14; Game Changer; exceeds $3.00 ceiling)"
+    }
+  ]
+}

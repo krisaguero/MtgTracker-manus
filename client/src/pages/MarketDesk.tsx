@@ -11,6 +11,7 @@ import {
 import { Link, useLocation } from "wouter";
 import backlogData from "@/data/marketWatchBacklog.json";
 import ledgerData from "@/data/marketPredictionLedger.json";
+import { PreconUpgradeLedger } from "@/components/PreconUpgradeLedger";
 
 type CardSignal = {
   name: string;
@@ -452,6 +453,7 @@ export default function MarketDesk() {
           ))}
         </nav>
         <div className="mt-8">{panel}</div>
+        <PreconUpgradeLedger />
         <details className="mt-8 border border-border bg-card p-4">
           <summary className="cursor-pointer font-mono text-xs font-bold uppercase tracking-wider text-muted-foreground">
             Methodology &amp; forecast notes

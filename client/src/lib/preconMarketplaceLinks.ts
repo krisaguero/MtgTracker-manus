@@ -16,6 +16,13 @@ function encodeProduct(name: string) {
   return encodeURIComponent(`Magic The Gathering ${name} Commander deck`);
 }
 
+export function tcgplayerCardSearchUrl(cardName: string) {
+  const url = new URL('https://www.tcgplayer.com/search/magic/product');
+  url.searchParams.set('productLineName', 'magic');
+  url.searchParams.set('q', cardName.trim());
+  return url.toString();
+}
+
 export function preconIsPreorder(releaseDate?: string | null) {
   if (!releaseDate) return false;
   const parsed = new Date(`${releaseDate}T00:00:00Z`);

@@ -16,6 +16,8 @@ describe("Market Desk", () => {
     expect(html).toContain("Weekly market desk");
     expect(html).toContain(backlog.weekly[0].label);
     expect(html).toContain("Read desk");
+    expect(html).toContain("Temporary public test");
+    expect(html).toContain("MoxLedger");
   });
 
   it("keeps the four evidence surfaces represented in the tab navigation", () => {
