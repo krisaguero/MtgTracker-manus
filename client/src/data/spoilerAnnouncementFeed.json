@@ -1,14 +1,28 @@
 {
   "schemaVersion": 1,
   "kind": "official-spoiler-announcement-feed",
-  "asOf": "2026-12-02",
+  "asOf": "2026-12-16",
   "sourceUrl": "https://magic.wizards.com/en/news",
   "records": [
     {
-      "id": "en-news-announcements-secret-lair-my-arrakis-my-superdrop",
-      "title": "Secret Lair: My Arrakis, My Superdrop",
-      "url": "https://magic.wizards.com/en/news/announcements/secret-lair-my-arrakis-my-superdrop",
+      "id": "en-news-announcements-secret-lair-announces-doomsdrop",
+      "title": "Secret Lair Announces: Doomsdrop",
+      "url": "https://magic.wizards.com/en/news/announcements/secret-lair-announces-doomsdrop",
       "kind": "product-release",
+      "source": "DailyMTG"
+    },
+    {
+      "id": "en-news-announcements-commander-banned-and-restricted-december-14-2026",
+      "title": "Commander Banned and Restricted Announcement – December 14, 2026",
+      "url": "https://magic.wizards.com/en/news/announcements/commander-banned-and-restricted-december-14-2026",
+      "kind": "commander-announcement",
+      "source": "DailyMTG"
+    },
+    {
+      "id": "en-news-announcements-commander-brackets-beta-update-december-14-2026",
+      "title": "Commander Brackets Beta Update – December 14, 2026",
+      "url": "https://magic.wizards.com/en/news/announcements/commander-brackets-beta-update-december-14-2026",
+      "kind": "commander-announcement",
       "source": "DailyMTG"
     },
     {

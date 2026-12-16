@@ -1,0 +1,328 @@
+{
+  "schemaVersion": 1,
+  "generatedAt": "2026-12-16T22:59:08.349Z",
+  "pricingDate": "2026-12-16",
+  "dataWindow": "2026-11-08 through 2026-12-16",
+  "marketStatus": [
+    "Reprint-heavy",
+    "Commander-driven"
+  ],
+  "signalCount": 12511,
+  "positiveSignals": 5155,
+  "negativeSignals": 5066,
+  "sourceCoverage": {
+    "declaredSources": [
+      "MTGJSON set data",
+      "MTGJSON paper price data",
+      "Scryfall image endpoint"
+    ],
+    "singleSourceSignals": 155,
+    "multiSourceSignals": 12356,
+    "limitation": "Price snapshots are not completed-sale or broad-market volume evidence; single-source and thin-listing moves remain unverified."
+  },
+  "categoryStats": [
+    {
+      "category": "penny-risers",
+      "cards": 1029,
+      "positiveSignals": 1029,
+      "negativeSignals": 0,
+      "averagePctChange": 36.89
+    },
+    {
+      "category": "high-spikes",
+      "cards": 6,
+      "positiveSignals": 6,
+      "negativeSignals": 0,
+      "averagePctChange": 14.89
+    },
+    {
+      "category": "commander-picks",
+      "cards": 10682,
+      "positiveSignals": 4120,
+      "negativeSignals": 4272,
+      "averagePctChange": 0.47
+    },
+    {
+      "category": "reprint-squashes",
+      "cards": 794,
+      "positiveSignals": 0,
+      "negativeSignals": 794,
+      "averagePctChange": -24.36
+    }
+  ],
+  "executiveSummary": [
+    "12511 exact-printing price observations were screened for 2026-12-16; 5155 rose and 5066 fell in the latest snapshot.",
+    "penny-risers has the strongest latest average movement at +36.89% across 1029 cards.",
+    "155 signals have fewer than two price sources; treat large percentage changes as a research queue, not confirmed demand.",
+    "794 reprint-floor observations require supply and reprint-risk review before buying.",
+    "Live catalyst, policy, tournament, EDHREC, completed-sale, and retailer evidence must be reviewed separately before a signal is promoted to Confirmed."
+  ],
+  "whatChangedSinceYesterday": {
+    "newSignals": [],
+    "topGainers": [
+      {
+        "name": "Stoneshock Giant",
+        "setCode": "c15",
+        "collectorNumber": "165",
+        "currentUsd": 0.25,
+        "percentChange": 1150,
+        "sourceCount": 2,
+        "category": "penny-risers"
+      },
+      {
+        "name": "Boros Guildmage",
+        "setCode": "cma",
+        "collectorNumber": "199",
+        "currentUsd": 0.39,
+        "percentChange": 680,
+        "sourceCount": 2,
+        "category": "penny-risers"
+      },
+      {
+        "name": "Dune Chanter",
+        "setCode": "otc",
+        "collectorNumber": "31",
+        "currentUsd": 8.65,
+        "percentChange": 545.52,
+        "sourceCount": 2,
+        "category": "commander-picks"
+      },
+      {
+        "name": "Viscera Seer",
+        "setCode": "lcc",
+        "collectorNumber": "213",
+        "currentUsd": 6.35,
+        "percentChange": 366.91,
+        "sourceCount": 2,
+        "category": "commander-picks"
+      },
+      {
+        "name": "Harold and Bob, First Numens",
+        "setCode": "pip",
+        "collectorNumber": "78",
+        "currentUsd": 1.24,
+        "percentChange": 327.59,
+        "sourceCount": 2,
+        "category": "penny-risers"
+      }
+    ],
+    "topDecliners": [
+      {
+        "name": "Piper Wright, Publick Reporter",
+        "setCode": "pip",
+        "collectorNumber": "36",
+        "currentUsd": 0.48,
+        "percentChange": -71.6,
+        "sourceCount": 2,
+        "category": "reprint-squashes"
+      },
+      {
+        "name": "Krosan Tusker",
+        "setCode": "cmd",
+        "collectorNumber": "164",
+        "currentUsd": 0.08,
+        "percentChange": -70.37,
+        "sourceCount": 2,
+        "category": "reprint-squashes"
+      },
+      {
+        "name": "Jungle Hollow",
+        "setCode": "c16",
+        "collectorNumber": "303",
+        "currentUsd": 0.15,
+        "percentChange": -66.67,
+        "sourceCount": 2,
+        "category": "reprint-squashes"
+      },
+      {
+        "name": "Opulent Palace",
+        "setCode": "pip",
+        "collectorNumber": "278",
+        "currentUsd": 0.41,
+        "percentChange": -66.39,
+        "sourceCount": 2,
+        "category": "reprint-squashes"
+      },
+      {
+        "name": "Temple of Malice",
+        "setCode": "pip",
+        "collectorNumber": "307",
+        "currentUsd": 0.42,
+        "percentChange": -64.71,
+        "sourceCount": 2,
+        "category": "reprint-squashes"
+      }
+    ],
+    "snapshotWarnings": []
+  },
+  "historicalSignalCheck": {
+    "windowDays": 21,
+    "snapshotsReviewed": 21,
+    "repeatedMovers": [
+      {
+        "name": "Stoneshock Giant",
+        "setCode": "c15",
+        "collectorNumber": "165",
+        "observations": 21,
+        "firstDate": "2026-11-08",
+        "lastDate": "2026-12-16",
+        "totalPctChange": 2400,
+        "positiveDays": 2,
+        "negativeDays": 0
+      },
+      {
+        "name": "Dune Chanter",
+        "setCode": "otc",
+        "collectorNumber": "31",
+        "observations": 21,
+        "firstDate": "2026-11-08",
+        "lastDate": "2026-12-16",
+        "totalPctChange": 620.83,
+        "positiveDays": 7,
+        "negativeDays": 3
+      },
+      {
+        "name": "Reckless Fireweaver",
+        "setCode": "drc",
+        "collectorNumber": "106",
+        "observations": 21,
+        "firstDate": "2026-11-08",
+        "lastDate": "2026-12-16",
+        "totalPctChange": 513.33,
+        "positiveDays": 9,
+        "negativeDays": 8
+      },
+      {
+        "name": "Organic Extinction",
+        "setCode": "nec",
+        "collectorNumber": "8",
+        "observations": 21,
+        "firstDate": "2026-11-08",
+        "lastDate": "2026-12-16",
+        "totalPctChange": 444.78,
+        "positiveDays": 11,
+        "negativeDays": 4
+      },
+      {
+        "name": "Viscera Seer",
+        "setCode": "lcc",
+        "collectorNumber": "213",
+        "observations": 21,
+        "firstDate": "2026-11-08",
+        "lastDate": "2026-12-16",
+        "totalPctChange": 408,
+        "positiveDays": 6,
+        "negativeDays": 8
+      }
+    ],
+    "predictionsDue": [
+      {
+        "name": "Piper Wright, Publick Reporter",
+        "setCode": "pip",
+        "collectorNumber": "36",
+        "evaluationDate": "2026-12-14"
+      },
+      {
+        "name": "Lethal Scheme",
+        "setCode": "pip",
+        "collectorNumber": "185",
+        "evaluationDate": "2026-12-14"
+      },
+      {
+        "name": "Stoneshock Giant",
+        "setCode": "cm2",
+        "collectorNumber": "120",
+        "evaluationDate": "2026-12-14"
+      },
+      {
+        "name": "Mind Stone",
+        "setCode": "dsc",
+        "collectorNumber": "248",
+        "evaluationDate": "2026-12-14"
+      },
+      {
+        "name": "Darksteel Reactor",
+        "setCode": "eoc",
+        "collectorNumber": "134",
+        "evaluationDate": "2026-12-14"
+      },
+      {
+        "name": "Foundry Inspector",
+        "setCode": "nec",
+        "collectorNumber": "152",
+        "evaluationDate": "2026-12-14"
+      },
+      {
+        "name": "Roiling Regrowth",
+        "setCode": "eoc",
+        "collectorNumber": "105",
+        "evaluationDate": "2026-12-14"
+      },
+      {
+        "name": "Path of Ancestry",
+        "setCode": "otc",
+        "collectorNumber": "310",
+        "evaluationDate": "2026-12-14"
+      },
+      {
+        "name": "Reckless Fireweaver",
+        "setCode": "drc",
+        "collectorNumber": "106",
+        "evaluationDate": "2026-12-14"
+      },
+      {
+        "name": "Exotic Orchard",
+        "setCode": "dsc",
+        "collectorNumber": "275",
+        "evaluationDate": "2026-12-14"
+      }
+    ],
+    "predictionsResolved": [],
+    "recurringCatalystsToReview": [
+      "spoilers",
+      "precons",
+      "reprints",
+      "tournament results",
+      "rules and policy",
+      "collector demand"
+    ],
+    "patternWarnings": [
+      "thin listings",
+      "spoiler reversal",
+      "post-release supply",
+      "reprint compression",
+      "low-liquidity premium"
+    ]
+  },
+  "externalResearchQueue": {
+    "status": "pending-live-web-review",
+    "requiredBeforeConfirmed": [
+      "Official Wizards, Magic.gg, Arena, and Commander Rules Committee policy/product checks",
+      "Completed sales, market-price tools, buylist, and multiple-marketplace comparison",
+      "Tournament and deck-data review for Constructed adoption",
+      "EDHREC, Moxfield, Archidekt, and upgrade-list review for Commander demand",
+      "Release, spoiler, reprint, restock, preorder, and rotation review"
+    ],
+    "sourceDiversityTarget": "At least 10 distinct domains when reasonably available; no single source family above 25% of material claims.",
+    "unavailableClaims": "No live-web catalyst or completed-sale claim is invented by this deterministic job."
+  },
+  "confidenceRules": {
+    "Confirmed": "Printing-specific price movement corroborated by reliable market or liquidity evidence.",
+    "Developing": "Real catalyst or deck demand with incomplete broad price/liquidity confirmation.",
+    "Speculative": "Spoiler, social, thin-listing, or anticipated-synergy thesis; not confirmed demand.",
+    "Unverified": "Useful context exists, but live price, volume, or adoption evidence is not confirmed."
+  },
+  "actionGuardrails": {
+    "buyDiscipline": "Prefer targeted singles, portable utility, and verified sealed value over random $50–$60 gift-box purchases.",
+    "dipRule": "Use WAIT_FOR_DIP only when a dip, supply wave, sale volume, or market cooldown is independently visible; otherwise WATCH.",
+    "doNotChase": "Do not promote a thin-listing spike, premium treatment, spoiler premium, or single-source percentage move to a buy call.",
+    "preconDecisions": [
+      "BUY_SEALED",
+      "BUY_SINGLES",
+      "WAIT_FOR_DIP",
+      "SKIP_OR_MONITOR"
+    ]
+  },
+  "methodology": "Signals compare the current normalized MTGJSON paper price with the prior local daily snapshot. A flat first observation establishes a baseline rather than fabricating movement.",
+  "disclaimer": "This is market research and hobby commentary, not financial advice. Prices may be volatile, treatment-specific, region-specific, and distorted by low-liquidity inventory. Verify condition, printing, fees, shipping, and completed sales before transacting."
+}
