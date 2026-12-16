@@ -90,7 +90,7 @@ describe("individual public Deck Gallery pages", () => {
       );
       expect(html).not.toContain("api.scryfall.com/cards/named");
       expect(html).toContain("https://cards.scryfall.io/normal/");
-      expect(html).toContain("not categories supplied by the Deckbox list’s author");
+      expect(html).toContain("not categories supplied by the source list’s author");
 
       for (const card of [...deck.main, ...deck.sideboard]) {
         expect(html).toContain(escapeHtml(card.name));
