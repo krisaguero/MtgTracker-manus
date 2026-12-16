@@ -1,0 +1,1 @@
+Fixtures are generated inline by the focused Python tests so the test cases stay readable and cover the raw Google Doc heading context.

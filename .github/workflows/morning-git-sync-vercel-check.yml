@@ -128,3 +128,81 @@ jobs:
             cat /tmp/recent-runs.txt
             echo '```'
           } >> "$GITHUB_STEP_SUMMARY"
+
+  sync-precon-radar-ledger:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: write
+    steps:
+      - name: Checkout main with complete history
+        uses: actions/checkout@v4
+        with:
+          ref: main
+          fetch-depth: 0
+
+      - name: Update ledger from the public Google Doc
+        shell: bash
+        env:
+          SOURCE_URL: https://docs.google.com/document/d/1jX8TNwe4An4ar5neXdHiw78DOhioGBAxeNlB_OP34c0/export?format=txt
+          TARGET: client/public/data/precon-radar-ledger.json
+        run: |
+          set -euo pipefail
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git fetch --prune origin main
+          git checkout -B main origin/main
+
+          refresh_candidate() {
+            local source_file
+            source_file="$(mktemp)"
+            trap 'rm -f "$source_file"' RETURN
+            curl --fail --show-error --silent --location --retry 3 --retry-all-errors "$SOURCE_URL" -o "$source_file"
+            python3 .github/scripts/update_precon_radar_ledger.py \
+              --source-file "$source_file" --target "$TARGET"
+          }
+
+          refresh_candidate
+          git add -- "$TARGET"
+          if git diff --cached --quiet; then
+            echo "Ledger is unchanged; no commit needed."
+            exit 0
+          fi
+          if [[ "$(git diff --cached --name-only)" != "$TARGET" ]]; then
+            echo "::error::Unexpected staged path; refusing to commit."
+            git diff --cached --name-only
+            exit 1
+          fi
+
+          # Do not build on a stale main. If main moved, reset and recalculate from
+          # the fresh tip so a newer feed already on main can never be overwritten.
+          git fetch --prune origin main
+          if [[ "$(git rev-parse HEAD)" != "$(git rev-parse origin/main)" ]]; then
+            git checkout -B main origin/main
+            refresh_candidate
+            git add -- "$TARGET"
+            if git diff --cached --quiet; then
+              echo "Ledger became unchanged after synchronizing with current main."
+              exit 0
+            fi
+            if [[ "$(git diff --cached --name-only)" != "$TARGET" ]]; then
+              echo "::error::Unexpected staged path after resync; refusing to commit."
+              git diff --cached --name-only
+              exit 1
+            fi
+          fi
+
+          git commit -m "chore(data): refresh precon radar ledger [skip ci]"
+          git fetch --prune origin main
+          parent_sha="$(git rev-parse HEAD^1)"
+          remote_sha="$(git rev-parse origin/main)"
+          if [[ "$parent_sha" != "$remote_sha" ]]; then
+            echo "::error::main advanced during ledger commit; refusing non-fast-forward push."
+            exit 1
+          fi
+          git push origin HEAD:main
+          {
+            echo "## Precon radar ledger"
+            echo "- Result: updated with built-in GITHUB_TOKEN"
+            echo "- Commit: \\`$(git rev-parse HEAD)\\`"
+          } >> "$GITHUB_STEP_SUMMARY"
