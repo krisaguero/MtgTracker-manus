@@ -46,6 +46,20 @@ describe("privacy and affiliate disclosures", () => {
     expect(footer).toContain("Unofficial Fan Content");
   });
 
+  it("routes the remaining purchase surfaces through affiliateLinks without auto-sending deck data", () => {
+    const dailyMovers = read("client/src/pages/DailyMovers.tsx");
+    const deckGallery = read("client/src/pages/DeckGalleryDetail.tsx");
+    const arenaDuel = read("client/src/pages/ArenaDuelPage.tsx");
+
+    expect(dailyMovers).toContain('buildTcgplayerCardSearchUrl(selectedCard.name, "daily-movers")');
+    expect(deckGallery).toContain('buildTcgplayerMassEntryUrl("deck-gallery-upgrade")');
+    expect(arenaDuel).toContain("buildTcgplayerMassEntryUrl('arena-duel-player-1')");
+    expect(arenaDuel).toContain("buildTcgplayerMassEntryUrl('arena-duel-player-2')");
+    expect(dailyMovers + deckGallery + arenaDuel).not.toMatch(/https:\/\/(?:www\.)?tcgplayer\.com/);
+    expect(deckGallery).toContain("Nothing is sent to the retailer until you paste it there.");
+    expect(arenaDuel).toContain("This decklist stays in this browser.");
+  });
+
   it("includes the public Impact website-verification tag", () => {
     const html = read("client/index.html");
     expect(html).toContain('name="impact-site-verification"');

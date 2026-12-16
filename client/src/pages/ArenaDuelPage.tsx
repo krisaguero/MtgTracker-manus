@@ -1,6 +1,7 @@
 import { useEffect, useMemo, useState } from 'react';
 import { Link, useSearch } from 'wouter';
 import {
+  ExternalLink,
   Pause,
   Play,
   RefreshCw,
@@ -30,6 +31,7 @@ import type {
   TableTwistId,
 } from '@/lib/duel/types';
 import { useDuelNarrator } from '@/hooks/useDuelNarrator';
+import { buildTcgplayerMassEntryUrl } from '@/lib/affiliateLinks';
 
 const VAULT_PRESETS = [
   { file: 'borg-cube-master-orzhov.txt', label: 'Borg Cube Master (Orzhov)' },
@@ -305,6 +307,7 @@ export default function ArenaDuelPage() {
               text: p1Text,
               setText: setP1Text,
               profile: p1Profile,
+              massEntryLink: buildTcgplayerMassEntryUrl('arena-duel-player-1'),
             },
             {
               slot: 'p2' as const,
@@ -315,6 +318,7 @@ export default function ArenaDuelPage() {
               text: p2Text,
               setText: setP2Text,
               profile: p2Profile,
+              massEntryLink: buildTcgplayerMassEntryUrl('arena-duel-player-2'),
             },
           ].map((deck) => (
             <div key={deck.slot} className="border-2 border-border bg-card p-4">
@@ -353,6 +357,20 @@ export default function ArenaDuelPage() {
                 placeholder="Paste plaintext, Arena, or Sidekick Vault decklist..."
                 className="mt-2.5 w-full border border-border bg-background p-2.5 font-mono text-xs leading-5"
               />
+              <div className="mt-2 border-t border-border pt-2 text-xs">
+                <a
+                  href={deck.massEntryLink.href}
+                  target="_blank"
+                  rel={deck.massEntryLink.isTracked ? 'sponsored noopener noreferrer' : 'noopener noreferrer'}
+                  className="inline-flex min-h-10 items-center gap-1.5 font-mono font-bold text-primary underline underline-offset-4"
+                >
+                  Open TCGplayer Mass Entry <ExternalLink className="h-3.5 w-3.5" aria-hidden="true" />
+                </a>
+                <p className="text-muted-foreground">
+                  This decklist stays in this browser. Copy and paste it into the retailer only if you choose; custom cards may not be recognized.
+                  {deck.massEntryLink.isTracked ? ' We may earn a commission from a purchase through this link.' : ' This link is untracked; we earn no commission from it.'}
+                </p>
+              </div>
             </div>
           ))}
         </section>

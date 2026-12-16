@@ -14,6 +14,7 @@ import {
 import { MarketMoversTable } from "@/components/MarketMoversTable";
 import { MarketCardItem } from "@/components/MarketCardItem";
 import { StarTrekMarketPanel } from "@/components/StarTrekMarketPanel";
+import { buildTcgplayerCardSearchUrl } from "@/lib/affiliateLinks";
 import { MOVER_CATEGORIES, type MoverCard } from "@/lib/dailyMoversEngine";
 import { NavigationSearch } from "@/components/NavigationSearch";
 import { PreconUpgradeLedger } from "@/components/PreconUpgradeLedger";
@@ -134,6 +135,9 @@ export function DailyMovers() {
     loadMarketWatchlist()
   );
   const [selectedCard, setSelectedCard] = useState<MoverCard | null>(null);
+  const selectedTcgplayerLink = selectedCard
+    ? buildTcgplayerCardSearchUrl(selectedCard.name, "daily-movers")
+    : null;
   const [mobileLayout, setMobileLayout] = useState(true);
   const [cardWindowStart, setCardWindowStart] = useState(0);
   const cardViewportRef = useRef<HTMLDivElement>(null);
@@ -1269,6 +1273,23 @@ export function DailyMovers() {
                     </div>
                   </div>
                 </div>
+
+                {selectedTcgplayerLink && (
+                  <div className="border border-border bg-card p-3 text-xs">
+                    <a
+                      href={selectedTcgplayerLink.href}
+                      target="_blank"
+                      rel={selectedTcgplayerLink.isTracked ? "sponsored noopener noreferrer" : "noopener noreferrer"}
+                      className="inline-flex min-h-10 items-center gap-2 font-mono font-bold text-primary underline underline-offset-4"
+                    >
+                      Search this card on TCGplayer <ExternalLink className="h-3.5 w-3.5" aria-hidden="true" />
+                    </a>
+                    <p className="mt-1 text-muted-foreground">
+                      The displayed TCGplayer amount is an imported snapshot, not a live quote. The retailer search is not a cart or order.
+                      {selectedTcgplayerLink.isTracked ? " We may earn a commission from a purchase through this link." : " This link is untracked; we earn no commission from it."}
+                    </p>
+                  </div>
+                )}
 
                 <div className="border border-border p-3 bg-card text-xs space-y-1">
                   <span className="font-mono font-bold text-muted-foreground uppercase block">

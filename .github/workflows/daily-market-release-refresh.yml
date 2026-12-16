@@ -66,6 +66,16 @@ jobs:
           pnpm market:watch-backlog
           pnpm market:meta-watch
 
+      - name: Sync Living Ledger Section 5 into precon-radar-ledger.json
+        continue-on-error: true
+        run: |
+          set -euo pipefail
+          LEDGER_URL="https://docs.google.com/document/d/1jX8TNwe4An4ar5neXdHiw78DOhioGBAxeNlB_OP34c0/export?format=txt"
+          curl -fsSL "$LEDGER_URL" -o /tmp/living-ledger.txt
+          python3 .github/scripts/update_precon_radar_ledger.py \
+            --source-file /tmp/living-ledger.txt \
+            --target client/public/data/precon-radar-ledger.json
+
       - name: Validate generated data and application
         run: |
           set -euo pipefail
@@ -89,6 +99,7 @@ jobs:
             'data/releases/spoiler-announcement-feed.json',
             'data/market/meta-watch.json',
             'client/src/data/metaWatch.json',
+            'client/public/data/precon-radar-ledger.json',
           ];
           for (const file of jsonFiles) JSON.parse(fs.readFileSync(file, 'utf8'));
           const prices = JSON.parse(fs.readFileSync('client/src/data/commanderCardPriceSnapshot.json', 'utf8'));
@@ -101,11 +112,12 @@ jobs:
           console.log(`Validated ${prices.records.length} price records, ${calendar.records.length} precon calendar records, and ${spoilers.records.length} release/spoiler records.`);
           NODE
 
-          - name: Commit and push data refresh to main
-            run: |
+      - name: Commit and push data refresh to main
+        run: |
           set -euo pipefail
           git add \
             client/public/mtg-movers.json \
+            client/public/data/precon-radar-ledger.json \
             client/src/data/automatedSpoilerArticles.json \
             client/src/data/commanderCardPriceMeta.json \
             client/src/data/commanderCardPriceSnapshot.json \
@@ -137,5 +149,9 @@ jobs:
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git commit -m "chore(data): refresh market and release data"
-          git pull --rebase origin main
+          git fetch --prune origin main
+          if [[ "$(git rev-parse HEAD^)" != "$(git rev-parse origin/main)" ]]; then
+            echo "::error::main advanced during refresh; refusing to rebase stale generated data."
+            exit 1
+          fi
           git push origin HEAD:main
