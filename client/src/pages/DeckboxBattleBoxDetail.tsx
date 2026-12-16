@@ -1,9 +1,12 @@
-import React, { useEffect, useState } from "react";
+import React, { useEffect, useMemo, useState } from "react";
 import { ArrowLeft, Download } from "lucide-react";
 import { Link } from "wouter";
 import { DeckGalleryRoleReading } from "@/components/DeckGalleryRoleReading";
 import { getDeckboxBattleBoxEntries, type DeckboxBattleBoxEntry } from "@/lib/deckboxBattleBox";
 import { loadDeckGallery } from "@/lib/deckGallery";
+import { computeOwnedDeckCount, computeUnmatchedCards } from "@/lib/shelfInventoryMatcher";
+import { privateInventoryOwnedMap } from "@/lib/privateInventory";
+import { usePrivateInventory } from "@/contexts/PrivateInventoryContext";
 
 function downloadSourceList(entry: DeckboxBattleBoxEntry) {
   const sections = [
@@ -27,6 +30,15 @@ function downloadSourceList(entry: DeckboxBattleBoxEntry) {
 }
 
 export function DeckboxBattleBoxDetailView({ entry }: { entry: DeckboxBattleBoxEntry }) {
+  const { snapshot: privateInventory } = usePrivateInventory();
+  const ownedMap = useMemo(() => privateInventoryOwnedMap(privateInventory), [privateInventory]);
+  const allCards = useMemo(() => [...entry.main, ...entry.sideboard], [entry]);
+  const ownedMatch = useMemo(() => computeOwnedDeckCount(allCards, ownedMap), [allCards, ownedMap]);
+  const unmatchedCopyCount = useMemo(
+    () => ownedMap ? computeUnmatchedCards(allCards, ownedMap).reduce((sum, card) => sum + card.quantity, 0) : 0,
+    [allCards, ownedMap]
+  );
+
   return (
     <main className="min-h-screen bg-background px-4 py-8 text-foreground sm:px-6 lg:px-8">
       <div className="mx-auto max-w-7xl">
@@ -78,6 +90,22 @@ export function DeckboxBattleBoxDetailView({ entry }: { entry: DeckboxBattleBoxE
             </p>
           </div>
         </header>
+
+        <section aria-label="Private My Shelf coverage" className="my-6 border-2 border-primary/40 bg-card p-5">
+          <h2 className="text-sm font-black uppercase tracking-wider text-primary">Private My Shelf coverage</h2>
+          {ownedMatch ? (
+            <p className="mt-2 font-mono text-sm font-bold">
+              {Math.round((ownedMatch.owned / ownedMatch.total) * 100)}% confirmed owned · {ownedMatch.owned}/{ownedMatch.total} copies · {unmatchedCopyCount} unmatched (unknown)
+            </p>
+          ) : (
+            <Link href="/shelf" className="mt-2 inline-block text-sm text-muted-foreground underline">
+              Coverage unknown · sign in and import at My Shelf
+            </Link>
+          )}
+          <p className="mt-2 text-xs leading-5 text-muted-foreground">
+            Cards not matched by the current import are unknown, not confirmed missing, because scans may be incomplete.
+          </p>
+        </section>
 
         <DeckGalleryRoleReading entry={entry} />
 

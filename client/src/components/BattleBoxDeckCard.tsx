@@ -4,9 +4,10 @@ import { ArrowRight, Download } from "lucide-react";
 import type { UnifiedBattleBoxDeck } from "@/lib/unifiedBattleBox";
 import { battleBoxDeckPath } from "@/lib/battleBoxPaths";
 import {
-  loadShelfOwnedMap,
   computeOwnedDeckCount,
 } from "@/lib/shelfInventoryMatcher";
+import { privateInventoryOwnedMap } from "@/lib/privateInventory";
+import { usePrivateInventory } from "@/contexts/PrivateInventoryContext";
 
 const COLOR_HEX: Record<string, string> = {
   W: "#c8b879",
@@ -52,9 +53,11 @@ export function BattleBoxDeckCard({
   onDownload,
 }: BattleBoxDeckCardProps) {
   const total = Math.max(deck.totalCards, 1);
+  const { snapshot } = usePrivateInventory();
+  const ownedMap = React.useMemo(() => privateInventoryOwnedMap(snapshot), [snapshot]);
   const ownedMatch = React.useMemo(
-    () => computeOwnedDeckCount(deck.cards, loadShelfOwnedMap()),
-    [deck.cards]
+    () => computeOwnedDeckCount(deck.cards, ownedMap),
+    [deck.cards, ownedMap]
   );
 
   return (
@@ -225,9 +228,10 @@ export function BattleBoxDeckCard({
           </span>
           {ownedMatch && (
             <span className="border border-emerald-700/40 bg-emerald-600/10 px-2 py-1 font-mono text-[9px] font-black uppercase text-emerald-800 dark:text-emerald-300">
-              Owned {ownedMatch.owned}/{ownedMatch.total}
+              {Math.round((ownedMatch.owned / ownedMatch.total) * 100)}% owned · {ownedMatch.owned}/{ownedMatch.total}
             </span>
           )}
+          {!snapshot && <Link href="/shelf" className="border border-border px-2 py-1 font-mono text-[9px] font-bold uppercase text-muted-foreground hover:border-primary">Coverage unknown · sign in at My Shelf</Link>}
           {deck.commanderBridge && (
             <span className="border border-primary/40 bg-primary/5 px-2 py-1 font-mono text-[9px] font-bold uppercase text-primary">
               EDH bridge: {deck.commanderBridge.commander}

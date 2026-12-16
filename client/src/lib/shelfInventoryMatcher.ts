@@ -1,40 +1,11 @@
-export const SHELF_INVENTORY_KEY = "mtgtracker-inventory-summary";
-
-export interface ShelfInventoryRow {
-  name: string;
-  setCode?: string;
-  finish?: string;
-  quantity?: number;
-}
-
 export interface OwnedDeckMatch {
   owned: number;
   total: number;
 }
 
-export interface MissingCardEntry {
+export interface UnmatchedCardEntry {
   name: string;
   quantity: number;
-}
-
-export function loadShelfOwnedMap(): Map<string, number> | null {
-  if (typeof window === "undefined") return null;
-  try {
-    const raw = window.localStorage.getItem(SHELF_INVENTORY_KEY);
-    if (!raw) return null;
-    const rows = JSON.parse(raw) as ShelfInventoryRow[];
-    if (!Array.isArray(rows) || rows.length === 0) return null;
-    const map = new Map<string, number>();
-    for (const row of rows) {
-      const key = String(row?.name ?? "").trim().toLowerCase();
-      if (!key) continue;
-      const qty = Math.max(1, Number(row?.quantity ?? 1) || 1);
-      map.set(key, (map.get(key) ?? 0) + qty);
-    }
-    return map.size > 0 ? map : null;
-  } catch {
-    return null;
-  }
 }
 
 export function computeOwnedDeckCount(
@@ -59,13 +30,13 @@ export function computeOwnedDeckCount(
   return total > 0 ? { owned, total } : null;
 }
 
-export function computeMissingCards(
+export function computeUnmatchedCards(
   cards: Array<{ name: string; quantity?: number }>,
   ownedMap: Map<string, number> | null
-): MissingCardEntry[] {
+): UnmatchedCardEntry[] {
   if (!cards || cards.length === 0) return [];
   const remaining = ownedMap ? new Map(ownedMap) : null;
-  const missingByKey = new Map<string, MissingCardEntry>();
+  const unmatchedByKey = new Map<string, UnmatchedCardEntry>();
 
   for (const card of cards) {
     const qty = Math.max(1, Number(card.quantity ?? 1) || 1);
@@ -82,22 +53,22 @@ export function computeMissingCards(
       }
     }
     if (need > 0) {
-      const existing = missingByKey.get(key);
+      const existing = unmatchedByKey.get(key);
       if (existing) {
         existing.quantity += need;
       } else {
-        missingByKey.set(key, { name: trimmedName, quantity: need });
+        unmatchedByKey.set(key, { name: trimmedName, quantity: need });
       }
     }
   }
 
-  return Array.from(missingByKey.values());
+  return Array.from(unmatchedByKey.values());
 }
 
 export function formatTcgplayerMassEntry(
-  missingCards: Array<{ name: string; quantity?: number }>
+  unmatchedCards: Array<{ name: string; quantity?: number }>
 ): string {
-  return missingCards
+  return unmatchedCards
     .filter((c) => c.name.trim().length > 0 && (Number(c.quantity ?? 1) || 0) > 0)
     .map(
       (c) =>

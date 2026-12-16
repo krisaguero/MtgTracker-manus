@@ -17,14 +17,20 @@ import { createLocalWorkspaceBackup, restoreLocalWorkspaceBackup } from '@/lib/l
 import { loadPrivatePrimaryInventory, type PrivateInventorySnapshot } from '@/lib/privateInventory';
 import { saveOwnedCollection } from '@/lib/manaboxParser';
 import { PrivateInventoryImport } from '@/components/PrivateInventoryImport';
+import { notifyPrivateInventoryChanged } from '@/contexts/PrivateInventoryContext';
+import { usePrivateInventory } from '@/contexts/PrivateInventoryContext';
 
 interface SupabaseWorkspaceBackupProps {
   onWorkspaceChanged?: () => void;
+  mode?: 'backup' | 'shelf';
+  onPrivateInventorySnapshot?: (snapshot: PrivateInventorySnapshot | null) => void;
 }
 
 const config = getSupabasePublicConfig();
 
-export function SupabaseWorkspaceBackup({ onWorkspaceChanged }: SupabaseWorkspaceBackupProps) {
+export function SupabaseWorkspaceBackup({ onWorkspaceChanged, mode = 'backup', onPrivateInventorySnapshot }: SupabaseWorkspaceBackupProps) {
+  const shelfMode = mode === 'shelf';
+  const { snapshot: sharedPrivateInventory, loading: sharedPrivateInventoryLoading, refresh: refreshSharedPrivateInventory } = usePrivateInventory();
   const [optedIn, setOptedIn] = useState(() => isSupabaseSyncOptedIn());
   const [session, setSession] = useState<SupabaseWorkspaceSession | null>(() => loadSupabaseWorkspaceSession());
   const [email, setEmail] = useState('');
@@ -37,12 +43,23 @@ export function SupabaseWorkspaceBackup({ onWorkspaceChanged }: SupabaseWorkspac
   async function previewPrimaryInventory() {
     if (!config) return;
     setBusy(true);
-    setInventoryPreview(null);
+    if (!shelfMode) setInventoryPreview(null);
     try {
-      const snapshot = await loadPrivatePrimaryInventory(config);
-      setInventoryPreview(snapshot);
-      setStatus(`Private inventory preview: ${snapshot.printingEntries.toLocaleString()} printing entries, ${snapshot.copies.toLocaleString()} copies. Nothing in this browser has changed.`);
+      const snapshot = shelfMode
+        ? await refreshSharedPrivateInventory()
+        : await loadPrivatePrimaryInventory(config);
+      if (!snapshot) {
+        onPrivateInventorySnapshot?.(null);
+        setStatus('No complete private inventory snapshot is available for this signed-in account.');
+        return;
+      }
+      if (!shelfMode) setInventoryPreview(snapshot);
+      onPrivateInventorySnapshot?.(snapshot);
+      setStatus(shelfMode
+        ? `Private counts refreshed: ${snapshot.printingEntries.toLocaleString()} printing entries, ${snapshot.copies.toLocaleString()} copies.`
+        : `Private inventory preview: ${snapshot.printingEntries.toLocaleString()} printing entries, ${snapshot.copies.toLocaleString()} copies. Nothing in this browser has changed.`);
     } catch {
+      onPrivateInventorySnapshot?.(null);
       setStatus('Private inventory is unavailable. Sign in to the intended Supabase account and check the project configuration.');
     } finally { setBusy(false); }
   }
@@ -59,9 +76,11 @@ export function SupabaseWorkspaceBackup({ onWorkspaceChanged }: SupabaseWorkspac
   async function handleOptInChange(enabled: boolean) {
     setStatus(null);
     setInventoryPreview(null);
+    onPrivateInventorySnapshot?.(null);
     if (enabled) {
       setSupabaseSyncOptIn(true);
       setOptedIn(true);
+      notifyPrivateInventoryChanged();
       setStatus('Optional cloud backup is enabled for this browser. Nothing uploads unless you choose Back up to cloud.');
       return;
     }
@@ -69,6 +88,7 @@ export function SupabaseWorkspaceBackup({ onWorkspaceChanged }: SupabaseWorkspac
     setSupabaseSyncOptIn(false);
     setOptedIn(false);
     setSession(null);
+    notifyPrivateInventoryChanged();
     setPassword('');
     setStatus('Cloud backup is off and this tab’s Supabase session was cleared. Any previously uploaded cloud copy remains in your Supabase account.');
   }
@@ -83,6 +103,7 @@ export function SupabaseWorkspaceBackup({ onWorkspaceChanged }: SupabaseWorkspac
         const created = await createSupabaseAccount(email, password, config);
         if (created) {
           setSession(created);
+          notifyPrivateInventoryChanged();
           setPassword('');
           setStatus('Supabase account created and signed in. Your workspace is still local until you back it up.');
         } else {
@@ -92,6 +113,7 @@ export function SupabaseWorkspaceBackup({ onWorkspaceChanged }: SupabaseWorkspac
       } else {
         const signedIn = await signInToSupabase(email, password, config);
         setSession(signedIn);
+        notifyPrivateInventoryChanged();
         setPassword('');
         setStatus('Signed in to Supabase. No workspace data has been uploaded.');
       }
@@ -145,17 +167,23 @@ export function SupabaseWorkspaceBackup({ onWorkspaceChanged }: SupabaseWorkspac
     setSession(null);
     setPassword('');
     setInventoryPreview(null);
+    onPrivateInventorySnapshot?.(null);
+    notifyPrivateInventoryChanged();
     setStatus('Signed out of Supabase. The cloud backup itself was not deleted.');
   }
+
+  const visibleInventory = shelfMode ? sharedPrivateInventory : inventoryPreview;
 
   return (
     <section className="mt-5 border-t border-border pt-4" aria-labelledby="supabase-backup-heading">
       <div className="flex items-start gap-3">
         <Cloud className="mt-0.5 h-5 w-5 shrink-0 text-primary" />
         <div className="min-w-0 flex-1">
-          <h3 id="supabase-backup-heading" className="text-sm font-semibold">Optional Supabase backup</h3>
+      <h3 id="supabase-backup-heading" className="text-sm font-semibold">{shelfMode ? 'Private inventory account & import' : 'Optional Supabase backup'}</h3>
           <p className="mt-1 max-w-3xl text-xs leading-relaxed text-muted-foreground">
-            Local-first and off by default. A transfer happens only when you press a backup or restore button. This uses a separate Supabase Auth account, not the app sign-in.
+            {shelfMode
+              ? 'Load and import inventory for this private Supabase account. This is separate from the site sign-in, and each browser needs its own sign-in. CSV source files and holdings remain private to this account.'
+              : 'Local-first and off by default. A transfer happens only when you press a backup or restore button. This uses a separate Supabase Auth account, not the app sign-in.'}
           </p>
         </div>
       </div>
@@ -174,7 +202,7 @@ export function SupabaseWorkspaceBackup({ onWorkspaceChanged }: SupabaseWorkspac
               aria-label="Enable optional Supabase cloud backup"
               className="mt-0.5 h-4 w-4 accent-primary"
             />
-            <span><strong>I choose to enable optional cloud backup.</strong> My collection and workspace stay in this browser until I explicitly transfer them. Turning this off clears this tab’s session, but does not erase a cloud copy already saved.</span>
+            <span><strong>{shelfMode ? 'Enable private inventory in this browser.' : 'I choose to enable optional cloud backup.'}</strong> {shelfMode ? 'Your inventory remains private to this Supabase account; signing in does not share it with pod members.' : 'My collection and workspace stay in this browser until I explicitly transfer them. Turning this off clears this tab’s session, but does not erase a cloud copy already saved.'}</span>
           </label>
 
           {optedIn && (
@@ -200,11 +228,20 @@ export function SupabaseWorkspaceBackup({ onWorkspaceChanged }: SupabaseWorkspac
               )}
 
               {session && (
-                <div className="flex flex-wrap gap-2 border-t border-border pt-3">
-                  <Button type="button" variant="outline" onClick={() => void handleBackup()} disabled={busy} className="min-h-10 gap-2"><CloudUpload className="h-4 w-4" /> Back up to cloud</Button>
-                  <Button type="button" variant="outline" onClick={() => void handleRestore()} disabled={busy} className="min-h-10 gap-2"><CloudDownload className="h-4 w-4" /> Restore from cloud</Button>
-                  <Button type="button" variant="outline" onClick={() => void previewPrimaryInventory()} disabled={busy} className="min-h-10 gap-2"><CloudDownload className="h-4 w-4" /> Preview primary inventory</Button>
-                  {inventoryPreview && <div className="w-full border border-primary/30 bg-primary/5 p-3 text-sm">
+                  <div className="flex flex-wrap gap-2 border-t border-border pt-3">
+                  {shelfMode ? (
+                    <Button type="button" variant="outline" onClick={() => void previewPrimaryInventory()} disabled={busy} className="min-h-10 gap-2"><CloudDownload className="h-4 w-4" /> Refresh private counts</Button>
+                  ) : <>
+                    <Button type="button" variant="outline" onClick={() => void handleBackup()} disabled={busy} className="min-h-10 gap-2"><CloudUpload className="h-4 w-4" /> Back up to cloud</Button>
+                    <Button type="button" variant="outline" onClick={() => void handleRestore()} disabled={busy} className="min-h-10 gap-2"><CloudDownload className="h-4 w-4" /> Restore from cloud</Button>
+                    <Button type="button" variant="outline" onClick={() => void previewPrimaryInventory()} disabled={busy} className="min-h-10 gap-2"><CloudDownload className="h-4 w-4" /> Preview primary inventory</Button>
+                  </>}
+                  {shelfMode && <div className="w-full border border-primary/30 bg-primary/5 p-3 text-sm" role="status">
+                    {visibleInventory
+                      ? <><p><strong>{visibleInventory.printingEntries.toLocaleString()}</strong> unique printing entries · <strong>{visibleInventory.copies.toLocaleString()}</strong> total copies · <strong>{visibleInventory.cards.reduce((sum, card) => sum + Math.min(card.quantity, Math.max(0, card.tradeQuantity || 0)), 0).toLocaleString()}</strong> marked tradeable.</p><p className="mt-1 text-xs text-muted-foreground">Only these counts are shown here; raw CSV sources and per-card holdings stay in the private account.</p></>
+                      : sharedPrivateInventoryLoading || busy ? 'Loading private inventory counts…' : 'No complete private inventory is loaded yet. Import the reviewed ManaBox and Deckbox CSVs below.'}
+                  </div>}
+                  {!shelfMode && inventoryPreview && <div className="w-full border border-primary/30 bg-primary/5 p-3 text-sm">
                     <p>{inventoryPreview.printingEntries.toLocaleString()} printing entries · {inventoryPreview.copies.toLocaleString()} copies. Overlapping scans use conservative maximum counts, not added counts. Unlisted cards are unknown, not necessarily unowned.</p>
                     <p className="mt-2 text-xs text-muted-foreground">This replaces this browser’s collection only. Shared browsers retain local records after sign-out; export or clear local data when appropriate.</p>
                     <Button type="button" onClick={applyPrimaryInventory} disabled={busy || !inventoryPreview.cards.length} className="mt-3">Use as this browser’s collection</Button>
@@ -214,7 +251,7 @@ export function SupabaseWorkspaceBackup({ onWorkspaceChanged }: SupabaseWorkspac
             </div>
           )}
           <p className="mt-2 max-w-3xl text-[11px] leading-relaxed text-muted-foreground">Backups are protected by per-user row-level security. The sign-in session is stored in this tab only; the backup excludes passwords, tokens, and API keys. Disconnecting leaves any cloud copy intact.</p>
-          {config && optedIn && session && <PrivateInventoryImport config={config} />}
+          {config && optedIn && session && <PrivateInventoryImport config={config} onUploaded={() => void previewPrimaryInventory()} />}
         </>
       )}
       {status && <p role="status" className="mt-3 border border-primary/30 bg-primary/5 p-3 text-xs leading-relaxed text-muted-foreground">{status}</p>}

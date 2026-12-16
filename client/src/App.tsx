@@ -8,6 +8,7 @@ import { SiteFooter } from './components/SiteFooter';
 import { ThemeProvider } from './contexts/ThemeContext';
 import { PwaInstallBanner } from '@/components/PwaInstallBanner';
 import { Toaster } from '@/components/ui/sonner';
+import { PrivateInventoryProvider } from '@/contexts/PrivateInventoryContext';
 
 const CHUNK_RELOAD_FLAG = 'mtgtracker-chunk-reload';
 
@@ -291,6 +292,7 @@ function App() {
   return (
     <ErrorBoundary>
       <ThemeProvider defaultTheme="light">
+        <PrivateInventoryProvider>
         <TooltipProvider>
           <Toaster />
           <CommandPalette />
@@ -300,6 +302,7 @@ function App() {
           <SiteFooter />
           <PwaInstallBanner />
         </TooltipProvider>
+        </PrivateInventoryProvider>
       </ThemeProvider>
     </ErrorBoundary>
   );

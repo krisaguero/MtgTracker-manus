@@ -9,10 +9,12 @@ import { DeckPlaytestWidgets } from "@/components/DeckPlaytestWidgets";
 import { getMakesItHumMap } from "@/lib/makesItHum";
 import { loadDeckGallery } from "@/lib/deckGallery"; import { getDeckGalleryCardImageUri } from "@/lib/deckGalleryImageUris"; import { getMarketCardImageUrls } from "@/lib/marketCardArtLookup"; function scryfallNormalUrl(cardName: string): string { return `https://api.scryfall.com/cards/named?exact=${encodeURIComponent(cardName)}&format=image&version=normal`; }
 import {
-  computeMissingCards,
+  computeUnmatchedCards,
+  computeOwnedDeckCount,
   formatTcgplayerMassEntry,
-  loadShelfOwnedMap,
 } from "@/lib/shelfInventoryMatcher";
+import { privateInventoryOwnedMap } from "@/lib/privateInventory";
+import { usePrivateInventory } from "@/contexts/PrivateInventoryContext";
 import {
   buildUnifiedBattleBox,
   toRetroBattleBoxDeck,
@@ -81,7 +83,8 @@ export default function BattleBoxDeckDetail({
   const deck = staticDeck ?? syncUnifiedDeck ?? galleryDeck;
   const [view, setView] = useState<"visual" | "list">("visual");
   const [copiedFormat, setCopiedFormat] = useState<string | null>(null); const [liveImages, setLiveImages] = useState<Record<string, string>>({}); useEffect(() => { if (!deck) return; const names = new Set<string>(); for (const group of deck.groups) { for (const card of group.cards) { names.add(card.name); } } const bridge = "commanderBridge" in deck ? (deck as { commanderBridge?: { groups: Array<{ cards: Array<{ name: string }> }> } }).commanderBridge : undefined; if (bridge?.groups) { for (const group of bridge.groups) { for (const card of group.cards) { names.add(card.name); } } } const missing = Array.from(names).filter((name) => { const ref = battleBoxReferences[name]; const refImage = ref?.image_uris?.normal ?? ref?.card_faces?.[0]?.image_uris?.normal ; return !refImage && !getDeckGalleryCardImageUri(name, "normal"); }); if (!missing.length) return; let cancelled = false; for (const name of missing) { getMarketCardImageUrls(name).then((urls) => { if (cancelled || !urls) return; const resolved = urls.normal ?? urls.small; if (resolved) { setLiveImages((prev) => (prev[name] === resolved ? prev : { ...prev, [name]: resolved })); } }); } return () => { cancelled = true; }; }, [deck]);
-  const ownedMap = React.useMemo(() => loadShelfOwnedMap(), []);
+  const { snapshot: privateInventory } = usePrivateInventory();
+  const ownedMap = React.useMemo(() => privateInventoryOwnedMap(privateInventory), [privateInventory]);
 
   useEffect(() => {
     setView("visual");
@@ -126,8 +129,9 @@ export default function BattleBoxDeckDetail({
   const makesItHumMap = getMakesItHumMap(deck.engines);
   const strategy = battleBoxStrategy(deck);
   const allCards = deck.groups.flatMap((group) => group.cards);
-  const missingCards = computeMissingCards(allCards, ownedMap);
-  const missingCopyCount = missingCards.reduce((sum, card) => sum + card.quantity, 0);
+  const ownedMatch = computeOwnedDeckCount(allCards, ownedMap);
+  const unmatchedCards = ownedMap ? computeUnmatchedCards(allCards, ownedMap) : [];
+  const unmatchedCopyCount = unmatchedCards.reduce((sum, card) => sum + card.quantity, 0);
   const total = allCards.reduce((sum, card) => sum + card.quantity, 0);
   const landCount = deck.groups
     .filter((group) => group.label.toLowerCase().includes("land"))
@@ -165,13 +169,14 @@ export default function BattleBoxDeckDetail({
     });
   }
 
-  function copyMissingTcgplayer() {
-    const payload = formatTcgplayerMassEntry(missingCards);
+  function copyUnmatchedTcgplayer() {
+    if (!ownedMap) return;
+    const payload = formatTcgplayerMassEntry(unmatchedCards);
     if (!payload) return;
     navigator.clipboard?.writeText(payload).then(() => {
-      setCopiedFormat("tcgplayer-missing");
+      setCopiedFormat("tcgplayer-unmatched");
       window.setTimeout(() => {
-        setCopiedFormat((prev) => (prev === "tcgplayer-missing" ? null : prev));
+        setCopiedFormat((prev) => (prev === "tcgplayer-unmatched" ? null : prev));
       }, 2000);
     });
   }
@@ -228,6 +233,15 @@ export default function BattleBoxDeckDetail({
               <span className="border border-border bg-background px-3 py-2">
                 {deck.archetype}
               </span>
+              {ownedMatch ? (
+                <span className="border border-emerald-700/40 bg-emerald-600/10 px-3 py-2">
+                  <strong>{Math.round((ownedMatch.owned / ownedMatch.total) * 100)}%</strong> confirmed owned · {ownedMatch.owned}/{ownedMatch.total} copies · {unmatchedCopyCount} unmatched (unknown)
+                </span>
+              ) : (
+                <Link href="/shelf" className="border border-border bg-background px-3 py-2 text-muted-foreground underline">
+                  Ownership unknown · sign in to My Shelf
+                </Link>
+              )}
             </div>
             <div
               className="mt-4 max-w-md"
@@ -683,21 +697,21 @@ export default function BattleBoxDeckDetail({
                     ))}
                     <button
                       type="button"
-                      onClick={copyMissingTcgplayer}
-                      disabled={missingCards.length === 0}
+                      onClick={copyUnmatchedTcgplayer}
+                      disabled={!ownedMap || unmatchedCards.length === 0}
                       className="inline-flex min-h-10 items-center gap-1.5 border-2 border-primary bg-primary/10 px-3 py-2 font-mono text-[10px] font-black uppercase text-primary hover:bg-primary hover:text-primary-foreground disabled:opacity-50"
                     >
-                      {copiedFormat === "tcgplayer-missing" ? (
+                      {copiedFormat === "tcgplayer-unmatched" ? (
                         <Check className="h-3.5 w-3.5 text-emerald-600" />
                       ) : (
                         <Copy className="h-3.5 w-3.5" />
                       )}
                       <span>
-                        {copiedFormat === "tcgplayer-missing"
+                        {copiedFormat === "tcgplayer-unmatched"
                           ? "Copied!"
                           : ownedMap
-                            ? `Copy Missing Cards (TCGplayer Mass Entry · ${missingCopyCount})`
-                            : `Copy Missing Cards (TCGplayer Mass Entry · ${total})`}
+                            ? `Copy unmatched list (review scans before buying · ${unmatchedCopyCount})`
+                            : "Unmatched unknown · sign in to My Shelf"}
                       </span>
                     </button>
                   </div>

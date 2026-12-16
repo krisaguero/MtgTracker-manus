@@ -1,86 +1,19 @@
 import React, { useEffect, useMemo, useState } from "react";
 import { Check, Copy } from "lucide-react";
 import { Link } from "wouter";
+import { SupabaseWorkspaceBackup } from "@/components/SupabaseWorkspaceBackup";
+import { PodDuplicateSharing } from "@/components/PodDuplicateSharing";
+import { usePrivateInventory } from "@/contexts/PrivateInventoryContext";
 import { computeOwnedDeckCount } from "@/lib/shelfInventoryMatcher";
 import { buildUnifiedBattleBox } from "@/lib/unifiedBattleBox";
 import type { UnifiedBattleBoxDeck } from "@/lib/unifiedBattleBox";
 import {
-  synthesizeBattleBoxWithGroqFallback,
-  saveGeneratedBattleBoxDecks,
-  loadGeneratedBattleBoxDecks,
+  generateSurplusBattleBoxDecks,
   type SurplusSeedTheme,
 } from "@/lib/battleBoxGenerator";
-interface ImportHistoryEntry {
-  fileHash: string;
-  fileName: string;
-  rowCount: number;
-  importedAt: string;
-  mode: "new" | "merge" | "replace";
-}
-
-interface InventoryCardSummary {
-  name: string;
-  setCode: string;
-  finish: string;
-  quantity: number;
-}
-
-interface PendingDuplicate {
-  fileHash: string;
-  fileName: string;
-  rowCount: number;
-  rows: InventoryCardSummary[];
-  previous: ImportHistoryEntry;
-}
-
-const IMPORT_HISTORY_KEY = "mtgtracker-import-history";
-const INVENTORY_SUMMARY_KEY = "mtgtracker-inventory-summary";
 const PROXY_ENABLED_KEY = "mtgtracker-proxy-enabled";
 
-const NEON_SQL_PREVIEW = `-- server/db/neon-schema.sql
--- Run in Neon SQL Editor after setting DATABASE_URL:
--- Tables: users, inventory_imports (unique user_id + file_hash),
---         inventory_cards (unique user_id + card_name + set_code + finish),
---         user_decks (deck_slug, status, lent_to, notes, proxy_enabled)`;
-
-async function sha256Hex(buffer: ArrayBuffer): Promise<string> {
-  const hashBuffer = await crypto.subtle.digest("SHA-256", buffer);
-  return Array.from(new Uint8Array(hashBuffer))
-    .map((b) => b.toString(16).padStart(2, "0"))
-    .join("");
-}
-
-function parseCsvRows(csvText: string): InventoryCardSummary[] {
-  const lines = csvText
-    .split(/\r?\n/)
-    .map((l) => l.trim())
-    .filter(Boolean);
-  if (lines.length < 2) return [];
-
-  const headers = lines[0].split(",").map((h) => h.replace(/^"|"$/g, "").trim().toLowerCase());
-  const nameIdx = headers.findIndex((h) => h === "name" || h === "card name" || h === "card_name");
-  const setIdx = headers.findIndex((h) => h === "set" || h === "set code" || h === "set_code" || h === "edition");
-  const finishIdx = headers.findIndex((h) => h === "finish" || h === "foil");
-  const qtyIdx = headers.findIndex((h) => h === "quantity" || h === "qty" || h === "count");
-
-  const resolvedNameIdx = nameIdx >= 0 ? nameIdx : 0;
-  const rows: InventoryCardSummary[] = [];
-
-  for (let i = 1; i < lines.length; i++) {
-    const cols = lines[i].split(",").map((c) => c.replace(/^"|"$/g, "").trim());
-    const name = cols[resolvedNameIdx] || "";
-    if (!name) continue;
-    const setCode = setIdx >= 0 ? (cols[setIdx] || "").toUpperCase() : "";
-    const finishRaw = finishIdx >= 0 ? (cols[finishIdx] || "nonfoil").toLowerCase() : "nonfoil";
-    const finish = finishRaw === "true" || finishRaw === "foil" ? "foil" : finishRaw || "nonfoil";
-    const quantity = qtyIdx >= 0 ? Math.max(1, parseInt(cols[qtyIdx] || "1", 10) || 1) : 1;
-    rows.push({ name, setCode, finish, quantity });
-  }
-  return rows;
-}
-
 export default function AccountShelf() {
-  const [showNeonSql, setShowNeonSql] = useState(false);
   const [proxyEnabled, setProxyEnabled] = useState<boolean>(() => {
     try {
       return localStorage.getItem(PROXY_ENABLED_KEY) === "true";
@@ -88,52 +21,23 @@ export default function AccountShelf() {
       return false;
     }
   });
-  const [importHistory, setImportHistory] = useState<ImportHistoryEntry[]>(() => {
-    try {
-      const raw = localStorage.getItem(IMPORT_HISTORY_KEY);
-      return raw ? (JSON.parse(raw) as ImportHistoryEntry[]) : [];
-    } catch {
-      return [];
-    }
-  });
-  const [inventorySummary, setInventorySummary] = useState<InventoryCardSummary[]>(() => {
-    try {
-      const raw = localStorage.getItem(INVENTORY_SUMMARY_KEY);
-      return raw ? (JSON.parse(raw) as InventoryCardSummary[]) : [];
-    } catch {
-      return [];
-    }
-  });
-  const [pendingDuplicate, setPendingDuplicate] = useState<PendingDuplicate | null>(null);
+  const { snapshot: privateInventory } = usePrivateInventory();
+  const inventorySummary = privateInventory?.cards ?? [];
   const [statusMessage, setStatusMessage] = useState<string>("");
   const [copiedCarePackage, setCopiedCarePackage] = useState<boolean>(false);
   const [seedTheme, setSeedTheme] = useState<SurplusSeedTheme>("auto");
-  const [generatedDecks, setGeneratedDecks] = useState<UnifiedBattleBoxDeck[]>(() =>
-    loadGeneratedBattleBoxDecks()
-  );
+  const [generatedDecks, setGeneratedDecks] = useState<UnifiedBattleBoxDeck[]>([]);
   const [isGeneratingBox, setIsGeneratingBox] = useState<boolean>(false);
   const [generationNote, setGenerationNote] = useState<string>("");
-
   const handleGenerateBattleBox = async () => {
     if (inventorySummary.length === 0 || isGeneratingBox) return;
     setIsGeneratingBox(true);
     setGenerationNote("");
     try {
-      const result = await synthesizeBattleBoxWithGroqFallback(inventorySummary, seedTheme);
-      if (result.decks.length > 0) {
-        const existing = loadGeneratedBattleBoxDecks();
-        const byId = new Map<string, UnifiedBattleBoxDeck>();
-        for (const d of result.decks) byId.set(d.id, d);
-        for (const d of existing) {
-          if (!byId.has(d.id)) byId.set(d.id, d);
-        }
-        saveGeneratedBattleBoxDecks(Array.from(byId.values()));
-        setGeneratedDecks(result.decks);
-        setGenerationNote(
-          result.source === "api"
-            ? "Synthesized via Groq AI (/api/battle-box/synthesize) and saved to localStorage."
-            : result.fallbackReason ?? "Synthesized locally via Surplus-First Method A and saved to localStorage."
-        );
+      const decks = generateSurplusBattleBoxDecks(inventorySummary, seedTheme);
+      if (decks.length > 0) {
+        setGeneratedDecks(decks);
+        setGenerationNote("Built locally in this page session. Your inventory was not sent to the app API or saved as a deck.");
       } else {
         setGenerationNote("Could not build a 60-card Battle Box from the current shelf inventory.");
       }
@@ -150,79 +54,11 @@ export default function AccountShelf() {
     }
   }, [proxyEnabled]);
 
-  const applyImport = (
-    rows: InventoryCardSummary[],
-    fileHash: string,
-    fileName: string,
-    mode: "new" | "merge" | "replace"
-  ) => {
-    let nextSummary: InventoryCardSummary[];
-    if (mode === "replace") {
-      nextSummary = rows;
-    } else {
-      const map = new Map<string, InventoryCardSummary>();
-      for (const item of inventorySummary) {
-        const key = `${item.name}::${item.setCode}::${item.finish}`;
-        map.set(key, { ...item });
-      }
-      for (const item of rows) {
-        const key = `${item.name}::${item.setCode}::${item.finish}`;
-        const existing = map.get(key);
-        if (existing) {
-          existing.quantity += item.quantity;
-        } else {
-          map.set(key, { ...item });
-        }
-      }
-      nextSummary = Array.from(map.values());
-    }
-
-    const entry: ImportHistoryEntry = {
-      fileHash,
-      fileName,
-      rowCount: rows.length,
-      importedAt: new Date().toISOString(),
-      mode,
-    };
-    const nextHistory = [entry, ...importHistory.filter((h) => h.fileHash !== fileHash)];
-
-    setInventorySummary(nextSummary);
-    setImportHistory(nextHistory);
-    localStorage.setItem(INVENTORY_SUMMARY_KEY, JSON.stringify(nextSummary));
-    localStorage.setItem(IMPORT_HISTORY_KEY, JSON.stringify(nextHistory));
-    setPendingDuplicate(null);
-    setStatusMessage(`Imported ${rows.length} rows from "${fileName}" (${mode}).`);
-  };
-
-  const handleCsvUpload = async (e: React.ChangeEvent<HTMLInputElement>) => {
-    const file = e.target.files?.[0];
-    if (!file) return;
-    setStatusMessage("");
-    const buffer = await file.arrayBuffer();
-    const fileHash = await sha256Hex(buffer);
-    const text = new TextDecoder().decode(buffer);
-    const rows = parseCsvRows(text);
-
-    const existing = importHistory.find((h) => h.fileHash === fileHash);
-    if (existing) {
-      setPendingDuplicate({
-        fileHash,
-        fileName: file.name,
-        rowCount: rows.length,
-        rows,
-        previous: existing,
-      });
-    } else {
-      applyImport(rows, fileHash, file.name, "new");
-    }
-    e.target.value = "";
-  };
-
   const handleExportBackup = () => {
     const payload: Record<string, string> = {};
     for (let i = 0; i < localStorage.length; i++) {
       const key = localStorage.key(i);
-      if (key && key.startsWith("mtgtracker-")) {
+      if (key && key.startsWith("mtgtracker-") && !["mtgtracker-inventory-summary", "mtgtracker-import-history", "mtgtracker-generated-battle-boxes"].includes(key)) {
         const val = localStorage.getItem(key);
         if (val !== null) payload[key] = val;
       }
@@ -243,15 +79,11 @@ export default function AccountShelf() {
     try {
       const parsed = JSON.parse(await file.text()) as Record<string, string>;
       Object.entries(parsed).forEach(([key, value]) => {
-        if (key.startsWith("mtgtracker-") && typeof value === "string") {
+        if (key.startsWith("mtgtracker-") && !["mtgtracker-inventory-summary", "mtgtracker-import-history", "mtgtracker-generated-battle-boxes"].includes(key) && typeof value === "string") {
           localStorage.setItem(key, value);
         }
       });
       setProxyEnabled(localStorage.getItem(PROXY_ENABLED_KEY) === "true");
-      const rawHist = localStorage.getItem(IMPORT_HISTORY_KEY);
-      setImportHistory(rawHist ? (JSON.parse(rawHist) as ImportHistoryEntry[]) : []);
-      const rawInv = localStorage.getItem(INVENTORY_SUMMARY_KEY);
-      setInventorySummary(rawInv ? (JSON.parse(rawInv) as InventoryCardSummary[]) : []);
       setStatusMessage(`Restored backup from "${file.name}".`);
     } catch {
       setStatusMessage("Invalid backup JSON file.");
@@ -297,6 +129,21 @@ export default function AccountShelf() {
     [surplusDuplicates]
   );
 
+  const duplicateCards = useMemo(() => {
+    const totals = new Map<string, { name: string; copies: number; tradeCopies: number }>();
+    for (const card of inventorySummary) {
+      const name = String(card.name ?? '').trim();
+      if (!name) continue;
+      const key = name.toLowerCase();
+      const row = totals.get(key) ?? { name, copies: 0, tradeCopies: 0 };
+      row.copies += Math.max(0, Number(card.quantity) || 0);
+      row.tradeCopies += Math.min(Math.max(0, Number(card.quantity) || 0), Math.max(0, Number(card.tradeQuantity) || 0));
+      totals.set(key, row);
+    }
+    return Array.from(totals.values()).filter((row) => row.copies > 1)
+      .sort((a, b) => b.copies - a.copies || a.name.localeCompare(b.name)).slice(0, 12);
+  }, [inventorySummary]);
+
   const topBattleBoxMatches = useMemo(() => {
     if (ownedMap.size === 0) return [];
     const catalog = buildUnifiedBattleBox(null).defaultAll;
@@ -307,6 +154,8 @@ export default function AccountShelf() {
           deck,
           owned: match?.owned ?? 0,
           total: match?.total ?? deck.totalCards,
+          unmatched: Math.max(0, (match?.total ?? deck.totalCards) - (match?.owned ?? 0)),
+          percent: match?.total ? Math.round((match.owned / match.total) * 100) : 0,
         };
       })
       .filter((item) => item.owned > 0)
@@ -333,7 +182,7 @@ export default function AccountShelf() {
       <header className="border-b border-border pb-4">
         <h1 className="text-2xl font-bold tracking-tight">My Shelf &amp; Account</h1>
         <p className="text-sm text-muted-foreground mt-1">
-          Manage your local shelf, CSV inventory imports, proxy tools, and JSON backups.
+          Private account inventory, owned coverage, scan-unmatched cards, and pod/deck tools.
         </p>
       </header>
 
@@ -343,115 +192,7 @@ export default function AccountShelf() {
         </div>
       )}
 
-      {/* 1. Account Mode Indicator */}
-      <section className="rounded-lg border border-border bg-card p-5 space-y-3">
-        <div className="flex flex-wrap items-center justify-between gap-2">
-          <div>
-            <h2 className="text-base font-semibold">Account Mode</h2>
-            <p className="text-sm text-muted-foreground">
-              <span className="inline-block h-2 w-2 rounded-full bg-emerald-500 mr-2" />
-              Local Shelf active now &middot; Neon Postgres Sync ready when{" "}
-              <code className="rounded bg-muted px-1 py-0.5 text-xs">DATABASE_URL</code> is connected
-            </p>
-          </div>
-          <button
-            type="button"
-            onClick={() => setShowNeonSql((v) => !v)}
-            className="rounded-md border border-border px-3 py-1.5 text-xs font-medium hover:bg-muted"
-          >
-            {showNeonSql ? "Hide Neon Setup SQL" : "Neon Setup SQL"}
-          </button>
-        </div>
-
-        {showNeonSql && (
-          <pre className="overflow-x-auto rounded-md bg-muted p-3 text-xs leading-relaxed">
-            {NEON_SQL_PREVIEW}
-          </pre>
-        )}
-      </section>
-
-      {/* 2. CSV Inventory Importer with SHA-256 Duplicate File Detection */}
-      <section className="rounded-lg border border-border bg-card p-5 space-y-4">
-        <div className="flex flex-wrap items-center justify-between gap-3">
-          <div>
-            <h2 className="text-base font-semibold">CSV Inventory Importer</h2>
-            <p className="text-sm text-muted-foreground">
-              SHA-256 duplicate file detection &middot; {inventorySummary.length} unique entries ({totalCards} total cards)
-            </p>
-          </div>
-          <label className="cursor-pointer rounded-md bg-primary px-3.5 py-2 text-xs font-medium text-primary-foreground hover:opacity-90">
-            Upload .csv
-            <input type="file" accept=".csv,text/csv" onChange={handleCsvUpload} className="hidden" />
-          </label>
-        </div>
-
-        {pendingDuplicate && (
-          <div className="rounded-md border border-amber-500/50 bg-amber-500/10 p-4 space-y-3">
-            <div className="text-sm">
-              <p className="font-semibold">Duplicate CSV detected</p>
-              <p className="text-muted-foreground mt-0.5">
-                &ldquo;{pendingDuplicate.fileName}&rdquo; ({pendingDuplicate.rowCount} rows, SHA-256{" "}
-                <code>{pendingDuplicate.fileHash.slice(0, 12)}...</code>) was already imported on{" "}
-                {new Date(pendingDuplicate.previous.importedAt).toLocaleString()}.
-              </p>
-            </div>
-            <div className="flex flex-wrap gap-2">
-              <button
-                type="button"
-                onClick={() => {
-                  setPendingDuplicate(null);
-                  setStatusMessage(`Skipped duplicate file "${pendingDuplicate.fileName}".`);
-                }}
-                className="rounded-md border border-border bg-background px-3 py-1.5 text-xs font-medium hover:bg-muted"
-              >
-                Skip Duplicate
-              </button>
-              <button
-                type="button"
-                onClick={() =>
-                  applyImport(
-                    pendingDuplicate.rows,
-                    pendingDuplicate.fileHash,
-                    pendingDuplicate.fileName,
-                    "merge"
-                  )
-                }
-                className="rounded-md bg-primary px-3 py-1.5 text-xs font-medium text-primary-foreground hover:opacity-90"
-              >
-                Merge Quantities
-              </button>
-              <button
-                type="button"
-                onClick={() =>
-                  applyImport(
-                    pendingDuplicate.rows,
-                    pendingDuplicate.fileHash,
-                    pendingDuplicate.fileName,
-                    "replace"
-                  )
-                }
-                className="rounded-md bg-destructive px-3 py-1.5 text-xs font-medium text-destructive-foreground hover:opacity-90"
-              >
-                Replace Previous Import
-              </button>
-            </div>
-          </div>
-        )}
-
-        {importHistory.length > 0 && (
-          <div className="text-xs text-muted-foreground space-y-1">
-            <p className="font-medium text-foreground">Recent Imports</p>
-            {importHistory.slice(0, 5).map((item) => (
-              <div key={item.fileHash} className="flex items-center justify-between border-t border-border/50 pt-1">
-                <span>
-                  {item.fileName} ({item.rowCount} rows &middot; {item.mode})
-                </span>
-                <code>{item.fileHash.slice(0, 10)}</code>
-              </div>
-            ))}
-          </div>
-        )}
-      </section>
+      <SupabaseWorkspaceBackup mode="shelf" />
 
       {/* Free Battle Box Detector & Shelf Stats */}
       <section className="rounded-lg border border-border bg-card p-5 space-y-4">
@@ -459,7 +200,7 @@ export default function AccountShelf() {
           <div>
             <h2 className="text-base font-semibold">Free Battle Box Detector &amp; Shelf Stats</h2>
             <p className="text-sm text-muted-foreground mt-0.5">
-              {totalCards} total copies &middot; {ownedMap.size} unique cards loaded
+              {privateInventory ? `${totalCards.toLocaleString()} total copies · ${ownedMap.size.toLocaleString()} unique card names` : "Sign in and import to view private inventory counts"}
             </p>
           </div>
           <button
@@ -484,7 +225,7 @@ export default function AccountShelf() {
 
         {ownedMap.size === 0 ? (
           <p className="text-xs text-muted-foreground">
-            Upload a CSV above to detect which Battle Box decks you can build from your shelf and find surplus &gt;4x duplicates.
+            Sign in to the private inventory above and complete an import to detect Battle Box coverage and personal duplicates. Inventory stays account-scoped.
           </p>
         ) : topBattleBoxMatches.length === 0 ? (
           <p className="text-xs text-muted-foreground">
@@ -496,15 +237,16 @@ export default function AccountShelf() {
               Top Battle Box Matches
             </p>
             <div className="grid gap-2 sm:grid-cols-2">
-              {topBattleBoxMatches.map(({ deck, owned, total }) => (
+              {topBattleBoxMatches.map(({ deck, owned, total, unmatched, percent }) => (
                 <Link
                   key={deck.id}
                   href={`/battle-box/${deck.id}`}
                   className="flex items-center justify-between rounded-md border border-border bg-background px-3 py-2 text-xs hover:border-primary"
                 >
                   <span className="font-semibold truncate pr-2">{deck.title}</span>
-                  <span className="shrink-0 font-mono font-bold text-emerald-700 dark:text-emerald-300">
-                    Owned {owned}/{total}
+                  <span className="shrink-0 text-right font-mono font-bold text-emerald-700 dark:text-emerald-300">
+                    <span className="block">{percent}% · {owned}/{total} owned</span>
+                    <span className="block text-[10px] font-normal text-muted-foreground">{unmatched} unmatched · unknown</span>
                   </span>
                 </Link>
               ))}
@@ -513,13 +255,40 @@ export default function AccountShelf() {
         )}
       </section>
 
+      <section className="rounded-lg border border-border bg-card p-5 space-y-3" aria-labelledby="private-duplicates-heading">
+        <div>
+          <h2 id="private-duplicates-heading" className="text-base font-semibold">Duplicates in your private inventory</h2>
+          <p className="mt-1 text-xs text-muted-foreground">Names and copy counts below are shown only inside your signed-in private inventory view.</p>
+        </div>
+        {!privateInventory ? (
+          <p className="text-xs text-muted-foreground">Ownership is unknown until you sign in and complete a private import.</p>
+        ) : duplicateCards.length === 0 ? (
+          <p className="text-xs text-muted-foreground">No card names have more than one copy in the loaded snapshot.</p>
+        ) : (
+          <ul className="grid gap-2 sm:grid-cols-2">
+            {duplicateCards.map((item) => (
+              <li key={item.name.toLowerCase()} className="flex items-center justify-between gap-3 border border-border bg-background px-3 py-2 text-xs">
+                <span className="truncate font-semibold">{item.name}</span>
+                <span className="shrink-0 font-mono text-muted-foreground">{item.copies} copies · {item.tradeCopies} marked tradeable</span>
+              </li>
+            ))}
+          </ul>
+        )}
+      </section>
+
+      <PodDuplicateSharing refreshKey={privateInventory} />
+      <div className="flex flex-wrap gap-2">
+        <Link href="/dupe-decks" className="inline-flex min-h-10 items-center border border-border bg-background px-3 py-2 text-xs font-semibold hover:border-primary">Open Dupe-Decks local builder</Link>
+        <Link href="/trade-pod" className="inline-flex min-h-10 items-center border border-border bg-background px-3 py-2 text-xs font-semibold hover:border-primary">Open private pod trade desk</Link>
+      </div>
+
       {/* Auto-Build 60-Card Battle Box From Surplus */}
       <section className="rounded-lg border border-border bg-card p-5 space-y-4">
         <div className="flex flex-wrap items-start justify-between gap-3">
           <div>
             <h2 className="text-base font-semibold">Auto-Build 60-Card Battle Box From Surplus</h2>
             <p className="text-sm text-muted-foreground mt-0.5">
-              Synthesize a 60-card Battle Box deck from your shelf inventory and save it to localStorage.
+              Preview a 60-card Battle Box deck from your private shelf. This calculation stays in this page session.
             </p>
           </div>
           <Link
@@ -569,12 +338,7 @@ export default function AccountShelf() {
                   {generatedDecks[0].landCount} lands ({generatedDecks[0].totalCards} total)
                 </p>
               </div>
-              <Link
-                href={`/battle-box/${generatedDecks[0].id}`}
-                className="text-xs font-medium text-primary hover:underline"
-              >
-                View Deck &rarr;
-              </Link>
+              <span className="text-xs text-muted-foreground">Private preview</span>
             </div>
 
             {generatedDecks[0].engines.length > 0 && (
@@ -638,7 +402,7 @@ export default function AccountShelf() {
         <div>
           <h2 className="text-base font-semibold">LocalStorage Backup</h2>
           <p className="text-sm text-muted-foreground">
-            1-click export or restore all <code className="text-xs">mtgtracker-*</code> local data as JSON.
+            Export or restore local app settings as JSON. Private inventory and inventory-derived decklists are excluded.
           </p>
         </div>
         <div className="flex items-center gap-2">

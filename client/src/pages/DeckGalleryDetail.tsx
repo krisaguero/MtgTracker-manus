@@ -25,11 +25,12 @@ import {
   type DeckGalleryTunedChild,
 } from "@/lib/deckGalleryTunedChildren";
 import {
-  loadShelfOwnedMap,
   computeOwnedDeckCount,
-  computeMissingCards,
+  computeUnmatchedCards,
   formatTcgplayerMassEntry,
 } from "@/lib/shelfInventoryMatcher";
+import { privateInventoryOwnedMap } from "@/lib/privateInventory";
+import { usePrivateInventory } from "@/contexts/PrivateInventoryContext";
 
 import { loadPodWorkspace, matchCardAcrossPod } from "@/lib/podTrading";
 import { getPreconUpgradeOptions, buildUpgradedDecklist, formatDecklistPlaintext } from "@/data/preconUpgrades";
@@ -49,7 +50,8 @@ export function DeckGalleryDetailView({
   const meta = getDeckGalleryDisplayMeta(entry); useEffect(() => { try { const key = "mtgtracker-recent-decks"; const slug = (entry as { slug?: string }).slug || entry.id; const commander = entry.commander || entry.helm?.commanders?.map((c) => c.name).filter(Boolean).join(" // ") || entry.helm?.label || ""; const raw = localStorage.getItem(key); const parsed = raw ? JSON.parse(raw) : []; const list = Array.isArray(parsed) ? parsed.filter((item): item is { slug: string; title: string; commander: string } => Boolean(item && typeof item.slug === "string" && item.slug !== slug)) : []; localStorage.setItem(key, JSON.stringify([{ slug, title: entry.title, commander }, ...list].slice(0, 5))); } catch {} }, [entry]);
   const roleReading = getDeckGalleryRoleReading(entry.id); const [helmLiveImages, setHelmLiveImages] = useState<Record<string, string>>({}); useEffect(() => { const commanders = entry.helm.commanders ?? []; const missing = commanders.filter(c => !getDeckGalleryCardImageUri(c.name, "art_crop")); if (!missing.length) return; let cancelled = false; for (const c of missing) { getMarketCardImageUrls(c.name).then(urls => { if (cancelled || !urls) return; const resolved = urls.normal ?? urls.small; if (resolved) { setHelmLiveImages(prev => (prev[c.name] === resolved ? prev : { ...prev, [c.name]: resolved })); } }); } return () => { cancelled = true; }; }, [entry]);
   const makesItHum = resolveMakesItHum({ deckId: entry.id, roleReading, cards: entry.main });
-  const shelfOwnedMap = useMemo(() => loadShelfOwnedMap(), []);
+  const { snapshot: privateInventory } = usePrivateInventory();
+  const shelfOwnedMap = useMemo(() => privateInventoryOwnedMap(privateInventory), [privateInventory]);
   const ownedMatch = useMemo(() => computeOwnedDeckCount(entry.main, shelfOwnedMap), [entry.main, shelfOwnedMap]);
   const isRobert = entry.group === "robert_title_credit";
   const backHref = galleryIndexHref(entry);
@@ -75,7 +77,7 @@ export function DeckGalleryDetailView({
   const [selectedOptionId, setSelectedOptionId] = useState<string>("");
   const [showUpgradedList, setShowUpgradedList] = useState(false);
   const [copiedUpgradedList, setCopiedUpgradedList] = useState(false);
-  const [copiedMissingCards, setCopiedMissingCards] = useState(false);
+  const [copiedUnmatchedCards, setCopiedUnmatchedCards] = useState(false);
 
   useEffect(() => {
     setSelectedOptionId(upgradeOptions[0]?.id ?? "");
@@ -100,14 +102,14 @@ export function DeckGalleryDetailView({
     return entry.main;
   }, [upgradedDecklist, activeUpgradeOption, entry.main]);
 
-  const missingUpgradeCards = useMemo(
-    () => computeMissingCards(upgradeTargetCards, shelfOwnedMap),
+  const unmatchedUpgradeCards = useMemo(
+    () => shelfOwnedMap ? computeUnmatchedCards(upgradeTargetCards, shelfOwnedMap) : [],
     [upgradeTargetCards, shelfOwnedMap]
   );
 
-  const missingUpgradeCount = useMemo(
-    () => missingUpgradeCards.reduce((sum, card) => sum + card.quantity, 0),
-    [missingUpgradeCards]
+  const unmatchedUpgradeCount = useMemo(
+    () => unmatchedUpgradeCards.reduce((sum, card) => sum + card.quantity, 0),
+    [unmatchedUpgradeCards]
   );
 
   const handleCopyUpgradedList = () => {
@@ -124,15 +126,16 @@ export function DeckGalleryDetailView({
     }
   };
 
-  const handleCopyMissingCards = () => {
-    const payload = formatTcgplayerMassEntry(missingUpgradeCards);
+  const handleCopyUnmatchedCards = () => {
+    if (!shelfOwnedMap) return;
+    const payload = formatTcgplayerMassEntry(unmatchedUpgradeCards);
     if (!payload) return;
     if (typeof navigator !== "undefined" && navigator.clipboard?.writeText) {
       navigator.clipboard
         .writeText(payload)
         .then(() => {
-          setCopiedMissingCards(true);
-          window.setTimeout(() => setCopiedMissingCards(false), 2000);
+          setCopiedUnmatchedCards(true);
+          window.setTimeout(() => setCopiedUnmatchedCards(false), 2000);
         })
         .catch(() => {});
     }
@@ -247,9 +250,10 @@ export function DeckGalleryDetailView({
               )}
               {ownedMatch && (
                 <span className="border border-emerald-700/40 bg-emerald-600/10 px-2 py-1 font-mono uppercase text-emerald-800 dark:text-emerald-300">
-                  Owned {ownedMatch.owned}/{ownedMatch.total}
+                  {Math.round((ownedMatch.owned / ownedMatch.total) * 100)}% owned · {ownedMatch.owned}/{ownedMatch.total}
                 </span>
               )}
+              {!privateInventory && <Link href="/shelf" className="border border-border bg-background px-2 py-1 font-mono uppercase text-muted-foreground underline">Coverage unknown · sign in at My Shelf</Link>}
               {isKeptSealedOnShelf && (
                 <span className="border border-amber-600/50 bg-amber-500/15 px-2 py-1 font-mono uppercase text-amber-900 dark:text-amber-200">
                   Kept Sealed on Shelf
@@ -344,7 +348,7 @@ export function DeckGalleryDetailView({
         </div>
 
         <div id="deck-workbench" className="scroll-mt-24">
-          {activeUpgradeOption && (<section aria-label="Precon Upgrade & Swerve Options" className="mt-8 border-2 border-primary bg-card p-5 sm:p-7">{upgradeOptions.length > 1 && (<div className="mb-5 flex flex-wrap gap-2 border-b border-border pb-4">{upgradeOptions.map((opt) => { const isActive = opt.id === activeUpgradeOption.id; return (<button key={opt.id} type="button" onClick={() => { setSelectedOptionId(opt.id); setShowUpgradedList(false); }} className={`inline-flex items-center gap-2 border-2 px-3 py-1.5 text-xs font-black transition ${isActive ? "border-primary bg-primary text-primary-foreground" : "border-border bg-background text-foreground hover:border-primary"}`}>{opt.tabLabel}</button>); })}</div>)}<div className="flex flex-wrap items-start justify-between gap-3"><div><p className="font-mono text-xs font-black uppercase tracking-[0.2em] text-primary">{activeUpgradeOption.eyebrow}</p><h2 className="mt-1 text-xl font-black tracking-tight sm:text-2xl">{activeUpgradeOption.title}</h2><p className="mt-2 max-w-3xl text-sm leading-6 text-muted-foreground">{activeUpgradeOption.decisionSummary}</p></div><div className="flex flex-wrap items-center gap-2"><span className={`border-2 px-3 py-1 text-xs font-black uppercase tracking-wide ${activeUpgradeOption.decision === "Buy for play" ? "border-emerald-500 bg-emerald-50 text-emerald-900 dark:bg-emerald-950/30 dark:text-emerald-100" : activeUpgradeOption.decision === "Wait" ? "border-amber-500 bg-amber-50 text-amber-900 dark:bg-amber-950/30 dark:text-amber-100" : activeUpgradeOption.decision === "Story Swerve" || activeUpgradeOption.decision === "2026 Tech" ? "border-primary bg-primary/10 text-primary" : "border-border bg-muted text-muted-foreground"}`}>{activeUpgradeOption.decision}</span><span className="border border-border bg-background px-3 py-1 font-mono text-xs font-bold">{activeUpgradeOption.totalBudgetLabel}</span></div></div>{activeUpgradeOption.swaps.length > 0 && (<div className="mt-4 border border-border bg-background p-4"><p className="font-mono text-[11px] font-black uppercase tracking-wider text-primary">Stock vs. Upgraded Diff ({activeUpgradeOption.swaps.length} swap{activeUpgradeOption.swaps.length === 1 ? "" : "s"})</p><div className="mt-2 grid gap-1.5 sm:grid-cols-2 font-mono text-xs">{activeUpgradeOption.swaps.map((swap) => (<div key={`diff-${swap.add}-${swap.cut}`} className="flex flex-col gap-0.5 border border-border/60 bg-card px-2.5 py-1.5"><span className="text-rose-700 dark:text-rose-300">- Cut: {swap.cut}</span><span className="text-emerald-700 dark:text-emerald-300">+ Add: {swap.add}</span></div>))}</div></div>)}{activeUpgradeOption.swaps.length > 0 ? (<div className="mt-4 grid gap-3 sm:grid-cols-2">{activeUpgradeOption.swaps.map((swap) => (<div key={`${swap.add}-${swap.cut}`} className="border border-border bg-background p-4"><div className="flex flex-wrap items-center justify-between gap-2"><p className="text-sm font-black text-emerald-700 dark:text-emerald-300">Add: {swap.add}</p><span className="border border-border bg-muted/50 px-2 py-0.5 font-mono text-[11px] font-bold">{swap.priceLabel}</span></div><p className="mt-1 text-xs font-bold text-rose-700 dark:text-rose-300">Cut: {swap.cut}</p><p className="mt-2 text-xs leading-5 text-muted-foreground">{swap.note}</p></div>))}</div>) : (<p className="mt-4 border border-border bg-background p-4 text-xs leading-5 text-muted-foreground">No card swaps recommended today—keep the stock list intact.</p>)}{activeUpgradeOption.synergyNotes && activeUpgradeOption.synergyNotes.length > 0 && (<div className="mt-4 border border-border bg-background p-4"><p className="font-mono text-[11px] font-black uppercase tracking-wider text-primary">Synergy &amp; Strategy Notes</p><ul className="mt-2 list-disc space-y-1.5 pl-4 text-xs leading-5 text-muted-foreground">{activeUpgradeOption.synergyNotes.map((note, idx) => (<li key={idx}>{note}</li>))}</ul></div>)}{activeUpgradeOption.sampleCore && activeUpgradeOption.sampleCore.length > 0 && (<div className="mt-4 border border-border bg-background p-4"><p className="font-mono text-[11px] font-black uppercase tracking-wider text-primary">{activeUpgradeOption.sampleCoreTitle || "25-Card Sample Core"}</p><ul className="mt-2 grid gap-1 sm:grid-cols-2 lg:grid-cols-3 text-xs text-foreground">{activeUpgradeOption.sampleCore.map((item, idx) => (<li key={idx} className="font-mono">{item}</li>))}</ul></div>)}<div className="mt-5 flex flex-wrap items-center gap-3"><Link href={`/blog/${activeUpgradeOption.articleSlug}`} className="inline-flex min-h-10 items-center gap-2 border-2 border-primary bg-primary px-4 py-2 text-xs font-black text-primary-foreground transition hover:opacity-90">{activeUpgradeOption.articleLinkLabel} <ArrowRight className="h-4 w-4" aria-hidden="true" /></Link>{activeUpgradeOption.pairedPreconSlug && activeUpgradeOption.pairedPreconName && (<Link href={`/deck-gallery/${activeUpgradeOption.pairedPreconSlug}`} className="inline-flex min-h-10 items-center gap-2 border-2 border-border bg-background px-4 py-2 text-xs font-black text-foreground transition hover:border-primary">Paired Precon: {activeUpgradeOption.pairedPreconName} <ArrowRight className="h-4 w-4" aria-hidden="true" /></Link>)}{activeUpgradeOption.hasUpgradedList && upgradedDecklist.length > 0 && (<><button type="button" onClick={() => setShowUpgradedList((prev) => !prev)} className="inline-flex min-h-10 items-center gap-2 border-2 border-border bg-background px-4 py-2 text-xs font-black text-foreground transition hover:border-primary">{showUpgradedList ? "Hide Upgraded 100-Card Decklist" : "View Upgraded 100-Card Decklist"}</button><button type="button" onClick={handleCopyUpgradedList} className="inline-flex min-h-10 items-center gap-2 border-2 border-border bg-background px-4 py-2 text-xs font-black text-foreground transition hover:border-primary">{copiedUpgradedList ? <><Check className="h-3.5 w-3.5 text-emerald-600" aria-hidden="true" /> Copied Plaintext</> : <><Copy className="h-3.5 w-3.5" aria-hidden="true" /> Copy Upgraded Decklist</>}</button></>)}<button type="button" onClick={handleCopyMissingCards} disabled={missingUpgradeCards.length === 0} className="inline-flex min-h-10 items-center gap-2 border-2 border-primary bg-primary/10 px-4 py-2 text-xs font-black text-primary transition hover:bg-primary hover:text-primary-foreground disabled:opacity-50">{copiedMissingCards ? <><Check className="h-3.5 w-3.5 text-emerald-600" aria-hidden="true" /> Copied Missing Cards!</> : <><Copy className="h-3.5 w-3.5" aria-hidden="true" /> {shelfOwnedMap ? `Copy Missing Cards (TCGplayer Mass Entry · ${missingUpgradeCount})` : `Copy Missing Cards (TCGplayer Mass Entry · ${upgradeTargetCards.reduce((s, c) => s + (c.quantity ?? 1), 0)})`}</>}</button></div>{activeUpgradeOption.hasUpgradedList && showUpgradedList && upgradedDecklist.length > 0 && (<div className="mt-5 border-2 border-border bg-background p-4"><div className="mb-3 flex flex-wrap items-center justify-between gap-2 border-b border-border pb-2"><h3 className="text-sm font-black uppercase tracking-wider">Upgraded 100-Card Decklist ({activeUpgradeOption.tabLabel})</h3><span className="font-mono text-[11px] font-bold text-primary">Highlighted = Newly Added</span></div><ul className="grid gap-1.5 sm:grid-cols-2 lg:grid-cols-3 text-xs">{upgradedDecklist.map((card, idx) => (<li key={`${card.name}-${idx}`} className={card.isNew ? "flex items-center justify-between border border-emerald-500 bg-emerald-50 px-2.5 py-1.5 font-bold text-emerald-950 dark:bg-emerald-950/30 dark:text-emerald-100" : "flex items-center justify-between border border-transparent px-2.5 py-1 text-foreground"}><span>{card.quantity} {card.name}</span>{card.isNew && <span className="ml-2 font-mono text-[10px] font-black uppercase text-emerald-700 dark:text-emerald-300">NEW</span>}</li>))}</ul></div>)}</section>)}
+          {activeUpgradeOption && (<section aria-label="Precon Upgrade & Swerve Options" className="mt-8 border-2 border-primary bg-card p-5 sm:p-7">{upgradeOptions.length > 1 && (<div className="mb-5 flex flex-wrap gap-2 border-b border-border pb-4">{upgradeOptions.map((opt) => { const isActive = opt.id === activeUpgradeOption.id; return (<button key={opt.id} type="button" onClick={() => { setSelectedOptionId(opt.id); setShowUpgradedList(false); }} className={`inline-flex items-center gap-2 border-2 px-3 py-1.5 text-xs font-black transition ${isActive ? "border-primary bg-primary text-primary-foreground" : "border-border bg-background text-foreground hover:border-primary"}`}>{opt.tabLabel}</button>); })}</div>)}<div className="flex flex-wrap items-start justify-between gap-3"><div><p className="font-mono text-xs font-black uppercase tracking-[0.2em] text-primary">{activeUpgradeOption.eyebrow}</p><h2 className="mt-1 text-xl font-black tracking-tight sm:text-2xl">{activeUpgradeOption.title}</h2><p className="mt-2 max-w-3xl text-sm leading-6 text-muted-foreground">{activeUpgradeOption.decisionSummary}</p></div><div className="flex flex-wrap items-center gap-2"><span className={`border-2 px-3 py-1 text-xs font-black uppercase tracking-wide ${activeUpgradeOption.decision === "Buy for play" ? "border-emerald-500 bg-emerald-50 text-emerald-900 dark:bg-emerald-950/30 dark:text-emerald-100" : activeUpgradeOption.decision === "Wait" ? "border-amber-500 bg-amber-50 text-amber-900 dark:bg-amber-950/30 dark:text-amber-100" : activeUpgradeOption.decision === "Story Swerve" || activeUpgradeOption.decision === "2026 Tech" ? "border-primary bg-primary/10 text-primary" : "border-border bg-muted text-muted-foreground"}`}>{activeUpgradeOption.decision}</span><span className="border border-border bg-background px-3 py-1 font-mono text-xs font-bold">{activeUpgradeOption.totalBudgetLabel}</span></div></div>{activeUpgradeOption.swaps.length > 0 && (<div className="mt-4 border border-border bg-background p-4"><p className="font-mono text-[11px] font-black uppercase tracking-wider text-primary">Stock vs. Upgraded Diff ({activeUpgradeOption.swaps.length} swap{activeUpgradeOption.swaps.length === 1 ? "" : "s"})</p><div className="mt-2 grid gap-1.5 sm:grid-cols-2 font-mono text-xs">{activeUpgradeOption.swaps.map((swap) => (<div key={`diff-${swap.add}-${swap.cut}`} className="flex flex-col gap-0.5 border border-border/60 bg-card px-2.5 py-1.5"><span className="text-rose-700 dark:text-rose-300">- Cut: {swap.cut}</span><span className="text-emerald-700 dark:text-emerald-300">+ Add: {swap.add}</span></div>))}</div></div>)}{activeUpgradeOption.swaps.length > 0 ? (<div className="mt-4 grid gap-3 sm:grid-cols-2">{activeUpgradeOption.swaps.map((swap) => (<div key={`${swap.add}-${swap.cut}`} className="border border-border bg-background p-4"><div className="flex flex-wrap items-center justify-between gap-2"><p className="text-sm font-black text-emerald-700 dark:text-emerald-300">Add: {swap.add}</p><span className="border border-border bg-muted/50 px-2 py-0.5 font-mono text-[11px] font-bold">{swap.priceLabel}</span></div><p className="mt-1 text-xs font-bold text-rose-700 dark:text-rose-300">Cut: {swap.cut}</p><p className="mt-2 text-xs leading-5 text-muted-foreground">{swap.note}</p></div>))}</div>) : (<p className="mt-4 border border-border bg-background p-4 text-xs leading-5 text-muted-foreground">No card swaps recommended today—keep the stock list intact.</p>)}{activeUpgradeOption.synergyNotes && activeUpgradeOption.synergyNotes.length > 0 && (<div className="mt-4 border border-border bg-background p-4"><p className="font-mono text-[11px] font-black uppercase tracking-wider text-primary">Synergy &amp; Strategy Notes</p><ul className="mt-2 list-disc space-y-1.5 pl-4 text-xs leading-5 text-muted-foreground">{activeUpgradeOption.synergyNotes.map((note, idx) => (<li key={idx}>{note}</li>))}</ul></div>)}{activeUpgradeOption.sampleCore && activeUpgradeOption.sampleCore.length > 0 && (<div className="mt-4 border border-border bg-background p-4"><p className="font-mono text-[11px] font-black uppercase tracking-wider text-primary">{activeUpgradeOption.sampleCoreTitle || "25-Card Sample Core"}</p><ul className="mt-2 grid gap-1 sm:grid-cols-2 lg:grid-cols-3 text-xs text-foreground">{activeUpgradeOption.sampleCore.map((item, idx) => (<li key={idx} className="font-mono">{item}</li>))}</ul></div>)}<div className="mt-5 flex flex-wrap items-center gap-3"><Link href={`/blog/${activeUpgradeOption.articleSlug}`} className="inline-flex min-h-10 items-center gap-2 border-2 border-primary bg-primary px-4 py-2 text-xs font-black text-primary-foreground transition hover:opacity-90">{activeUpgradeOption.articleLinkLabel} <ArrowRight className="h-4 w-4" aria-hidden="true" /></Link>{activeUpgradeOption.pairedPreconSlug && activeUpgradeOption.pairedPreconName && (<Link href={`/deck-gallery/${activeUpgradeOption.pairedPreconSlug}`} className="inline-flex min-h-10 items-center gap-2 border-2 border-border bg-background px-4 py-2 text-xs font-black text-foreground transition hover:border-primary">Paired Precon: {activeUpgradeOption.pairedPreconName} <ArrowRight className="h-4 w-4" aria-hidden="true" /></Link>)}{activeUpgradeOption.hasUpgradedList && upgradedDecklist.length > 0 && (<><button type="button" onClick={() => setShowUpgradedList((prev) => !prev)} className="inline-flex min-h-10 items-center gap-2 border-2 border-border bg-background px-4 py-2 text-xs font-black text-foreground transition hover:border-primary">{showUpgradedList ? "Hide Upgraded 100-Card Decklist" : "View Upgraded 100-Card Decklist"}</button><button type="button" onClick={handleCopyUpgradedList} className="inline-flex min-h-10 items-center gap-2 border-2 border-border bg-background px-4 py-2 text-xs font-black text-foreground transition hover:border-primary">{copiedUpgradedList ? <><Check className="h-3.5 w-3.5 text-emerald-600" aria-hidden="true" /> Copied Plaintext</> : <><Copy className="h-3.5 w-3.5" aria-hidden="true" /> Copy Upgraded Decklist</>}</button></>)}<button type="button" onClick={handleCopyUnmatchedCards} disabled={!shelfOwnedMap || unmatchedUpgradeCards.length === 0} className="inline-flex min-h-10 items-center gap-2 border-2 border-primary bg-primary/10 px-4 py-2 text-xs font-black text-primary transition hover:bg-primary hover:text-primary-foreground disabled:opacity-50">{copiedUnmatchedCards ? <><Check className="h-3.5 w-3.5 text-emerald-600" aria-hidden="true" /> Copied unmatched list!</> : <><Copy className="h-3.5 w-3.5" aria-hidden="true" /> {shelfOwnedMap ? `Copy unmatched list (review scans before buying · ${unmatchedUpgradeCount})` : "Unmatched unknown · sign in to My Shelf"}</>}</button></div>{activeUpgradeOption.hasUpgradedList && showUpgradedList && upgradedDecklist.length > 0 && (<div className="mt-5 border-2 border-border bg-background p-4"><div className="mb-3 flex flex-wrap items-center justify-between gap-2 border-b border-border pb-2"><h3 className="text-sm font-black uppercase tracking-wider">Upgraded 100-Card Decklist ({activeUpgradeOption.tabLabel})</h3><span className="font-mono text-[11px] font-bold text-primary">Highlighted = Newly Added</span></div><ul className="grid gap-1.5 sm:grid-cols-2 lg:grid-cols-3 text-xs">{upgradedDecklist.map((card, idx) => (<li key={`${card.name}-${idx}`} className={card.isNew ? "flex items-center justify-between border border-emerald-500 bg-emerald-50 px-2.5 py-1.5 font-bold text-emerald-950 dark:bg-emerald-950/30 dark:text-emerald-100" : "flex items-center justify-between border border-transparent px-2.5 py-1 text-foreground"}><span>{card.quantity} {card.name}</span>{card.isNew && <span className="ml-2 font-mono text-[10px] font-black uppercase text-emerald-700 dark:text-emerald-300">NEW</span>}</li>))}</ul></div>)}</section>)}
 
           {entry.id === "borg-cube-zero-dollar-collective" && (
             <section
@@ -433,7 +437,7 @@ export function DeckGalleryDetailView({
               <div className="mb-6 border border-border bg-card p-4">
                 <div className="flex flex-wrap items-center justify-between gap-2">
                   <div className="font-mono text-[10px] font-black uppercase tracking-[0.2em] text-primary">
-                    POD AVAILABILITY · CLANCEY &amp; ROBERT
+                    POD PREVIEW · SAMPLE DATA ONLY
                   </div>
                   <Link
                     href="/trade-pod"
@@ -442,6 +446,7 @@ export function DeckGalleryDetailView({
                     Open Pod Trade Desk →
                   </Link>
                 </div>
+                <p className="mt-2 text-[10px] text-muted-foreground">This legacy panel reads browser-local demo workspace data; it is not connected to private Supabase inventories or live member accounts.</p>
                 <div className="mt-2.5 flex flex-wrap gap-2">
                   {podHits.map((hit) => (
                     <span
@@ -542,8 +547,9 @@ export function DeckGalleryDetailView({
           </a>
           ; card imagery © Wizards of the Coast. Images do not identify a
           specific printing or imply ownership. The saved source rows remain the
-          reference for the exact list. No collection matches or
-          collection-derived suggestions appear here.
+          reference for the exact list. Owned coverage, when shown, is loaded only
+          from your authenticated private inventory in this tab. Pod results above
+          are labeled sample data and are not live member holdings.
         </footer>
 
         <nav

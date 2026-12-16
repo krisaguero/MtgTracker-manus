@@ -1,6 +1,6 @@
 import {
   getSupabasePublicConfig,
-  loadSupabaseWorkspaceSession,
+  getAuthorizedSupabaseSession as getAuthorizedWorkspaceSession,
   type SupabasePublicConfig,
   type SupabaseWorkspaceSession,
   type SupabaseSyncDependencies,
@@ -29,6 +29,7 @@ export type ImportPreview = {
 const APPROVED_URL = 'https://oahydekahatdhsxokomo.supabase.co';
 const MAX_BATCH = 100;
 const SOURCES: ImportSource[] = ['manabox', 'deckbox'];
+const defaultImportDependencies = (): SupabaseSyncDependencies => ({ localStorage: window.localStorage, sessionStorage: window.sessionStorage, fetcher: fetch });
 const norm = (v: unknown) => String(v ?? '').trim();
 const lower = (v: unknown) => norm(v).toLowerCase();
 const truth = (v: unknown) => new Set(['true', 't', 'yes', 'y', '1', 'x']).has(lower(v));
@@ -56,14 +57,27 @@ export async function previewPrivateInventory(files: ImportFile[]): Promise<Impo
 }
 
 export type ImportProgress = { batch: number; batches: number; cardsUploaded: number };
+export class PrivateInventoryReplacementRequiredError extends Error {
+  constructor() { super('These CSV files differ from the active private inventory. Confirm replacement before uploading.'); this.name = 'PrivateInventoryReplacementRequiredError'; }
+}
 const genericError = () => new Error('Private inventory import could not be completed.');
-export function getAuthorizedSupabaseSession(config: SupabasePublicConfig, dependencies: Pick<SupabaseSyncDependencies, 'sessionStorage' | 'fetcher'> = { sessionStorage: window.sessionStorage, fetcher: fetch }): Promise<SupabaseWorkspaceSession> { return (async () => { if (config.url !== APPROVED_URL) throw new Error('Import is unavailable for this project configuration.'); const session = loadSupabaseWorkspaceSession(dependencies.sessionStorage); if (!session) throw new Error('Sign in before importing private inventory.'); const r = await (dependencies.fetcher || fetch)(`${config.url}/auth/v1/user`, { headers: { apikey: config.anonKey, Authorization: `Bearer ${session.accessToken}` } }); if (!r.ok) throw new Error('The signed-in session could not be verified.'); const user = await r.json() as { id?: unknown }; if (user.id !== session.user.id) throw new Error('The signed-in session could not be verified.'); return session; })(); }
+export async function getAuthorizedSupabaseSession(config: SupabasePublicConfig, dependencies: SupabaseSyncDependencies = defaultImportDependencies()): Promise<SupabaseWorkspaceSession> {
+  if (config.url !== APPROVED_URL) throw new Error('Import is unavailable for this project configuration.');
+  const session = await getAuthorizedWorkspaceSession(config, dependencies);
+  const response = await (dependencies.fetcher || fetch)(`${config.url}/auth/v1/user`, {
+    headers: { apikey: config.anonKey, Authorization: `Bearer ${session.accessToken}` },
+  });
+  if (!response.ok) throw new Error('The signed-in session could not be verified.');
+  const user = await response.json() as { id?: unknown };
+  if (user.id !== session.user.id) throw new Error('The signed-in session could not be verified.');
+  return session;
+}
 const headers = (config: SupabasePublicConfig, session: SupabaseWorkspaceSession) => ({ apikey: config.anonKey, Authorization: `Bearer ${session.accessToken}`, 'Content-Type': 'application/json', Prefer: 'return=representation,resolution=merge-duplicates' });
 async function rest(config: SupabasePublicConfig, session: SupabaseWorkspaceSession, table: string, method: string, body: unknown, query = '', fetcher: typeof fetch = fetch) { const r = await fetcher(`${config.url}/rest/v1/${table}${query}`, { method, headers: headers(config, session), body: body === undefined ? undefined : JSON.stringify(body) }); if (!r.ok) throw genericError(); return r.status === 204 ? [] : r.json(); }
 async function readAll(config: SupabasePublicConfig, session: SupabaseWorkspaceSession, table: string, select: string, filter: string, fetcher: typeof fetch) { const out: any[] = []; for (let offset = 0; ; offset += MAX_BATCH) { const q = `?select=${encodeURIComponent(select)}&owner_id=eq.${encodeURIComponent(session.user.id)}${filter}&order=id.asc&limit=${MAX_BATCH}&offset=${offset}`; const r = await fetcher(`${config.url}/rest/v1/${table}${q}`, { headers: { apikey: config.anonKey, Authorization: `Bearer ${session.accessToken}` }, cache: 'no-store' }); if (!r.ok) throw genericError(); const page = await r.json() as any[]; if (!Array.isArray(page) || offset > 1000000) throw genericError(); out.push(...page); if (page.length < MAX_BATCH) return out; } }
 function uuidFromBytes(b: Uint8Array) { const x = Array.from(b.slice(0, 16)); x[6] = (x[6] & 15) | 64; x[8] = (x[8] & 63) | 128; const h = x.map(n => n.toString(16).padStart(2, '0')).join(''); return `${h.slice(0, 8)}-${h.slice(8, 12)}-${h.slice(12, 16)}-${h.slice(16, 20)}-${h.slice(20)}`; }
 async function stableUuid(seed: string) { return uuidFromBytes(new Uint8Array(await crypto.subtle.digest('SHA-256', new TextEncoder().encode(seed)))); }
-function canonical(value: unknown): string { if (Array.isArray(value)) return `[${value.map(canonical).join(',')}]`; if (value && typeof value === 'object') return `{${Object.entries(value).filter(([, v]) => v !== undefined).sort(([a], [b]) => a.localeCompare(b)).map(([key, v]) => `${JSON.stringify(key)}:${canonical(v)}`).join(',')}}`; return JSON.stringify(value); }
+function canonical(value: unknown): string { if (Array.isArray(value)) return `[${value.map(canonical).join(',')}]`; if (value && typeof value === 'object') return `{${Object.entries(value).filter(([, v]) => v !== undefined).sort(([a], [b]) => a.localeCompare(b)).map(([key, v]) => `${JSON.stringify(key)}:${canonical(v)}`).join(',')}}`; const serialized = JSON.stringify(value); return serialized === undefined ? 'undefined' : serialized; }
 function same(a: unknown, b: unknown) { return canonical(a) === canonical(b); }
 
 async function writeVerifiedBatch(config: SupabasePublicConfig, session: SupabaseWorkspaceSession, table: string, payload: Array<{ id: string }>, conflict: string, fetcher: typeof fetch) {
@@ -74,28 +88,130 @@ async function writeVerifiedBatch(config: SupabasePublicConfig, session: Supabas
   if (await checksum(payload) !== await checksum(returned)) throw genericError();
 }
 
-export async function uploadPrivateInventory(preview: ImportPreview, config: SupabasePublicConfig, dependencies: Pick<SupabaseSyncDependencies, 'sessionStorage' | 'fetcher'> = { sessionStorage: window.sessionStorage, fetcher: fetch }, onProgress?: (p: ImportProgress) => void) {
-  const session = await getAuthorizedSupabaseSession(config, dependencies); preview = await previewPrivateInventory(preview.files); const fetcher = dependencies.fetcher || fetch; const owner = session.user.id;
-  const imports = await readAll(config, session, 'mtg_inventory_imports', 'id,source_hash,source_name,source_csv,row_count,copy_count,status', '', fetcher);
-  const hashes = new Set(preview.sources.map(s => s.sourceHash)); if (imports.some(x => !hashes.has(x.source_hash))) throw new Error('Existing private inventory imports do not match these source files. Choose the same files or use a separate account.');
-  const expectedKeys = new Set(preview.cards.map(c => c.canonicalKey)); const existingCards = await readAll(config, session, 'mtg_inventory_cards', 'id,owner_id,identity_key,name,quantity,set_code,collector_number,scryfall_id,finish,language,condition,proxy,trade_quantity,provenance,merge_status', '', fetcher); if ((!imports.length && existingCards.length > 0) || existingCards.some(x => !expectedKeys.has(x.identity_key))) throw new Error('Existing private inventory cards do not match these source files. Choose the same files or use a separate account.');
-  const allComplete = preview.sources.every(source => imports.find(x => x.source_hash === source.sourceHash)?.status === 'complete'); const sourceIds: Record<string, string> = {}; const sourceFiles = new Map(preview.files.map(f => [f.source, f.file]));
-  for (const source of preview.sources) { const file = sourceFiles.get(source.source)!; const bytes = await file.arrayBuffer(); const old = imports.find(x => x.source_hash === source.sourceHash); const id = old?.id || await stableUuid(`import|${owner}|${source.sourceHash}`); sourceIds[source.sourceHash] = id; if (!old) { await rest(config, session, 'mtg_inventory_imports', 'POST', { id, owner_id: owner, source_name: source.fileName, source_hash: source.sourceHash, source_csv: await file.text(), row_count: source.rows, copy_count: source.copies, status: 'pending' }, '', fetcher); } else if (old.source_name !== source.fileName || old.row_count !== source.rows || old.copy_count !== source.copies || old.source_csv !== await file.text()) throw genericError();
-    if (!allComplete) { const put = await fetcher(`${config.url}/storage/v1/object/mtg-inventory-sources/${owner}/${source.sourceHash}.csv`, { method: 'POST', headers: { apikey: config.anonKey, Authorization: `Bearer ${session.accessToken}`, 'Content-Type': 'text/csv', 'x-upsert': 'true' }, body: bytes }); if (!put.ok) throw genericError(); }
-    const got = await fetcher(`${config.url}/storage/v1/object/mtg-inventory-sources/${owner}/${source.sourceHash}.csv`, { headers: { apikey: config.anonKey, Authorization: `Bearer ${session.accessToken}` } }); if (!got.ok || await sha256Bytes(await got.arrayBuffer()) !== source.sourceHash) throw genericError(); }
-  const allRows = (await Promise.all(preview.files.map(async f => { const source = preview.sources.find(s => s.source === f.source)!; const rows = records((await f.file.text()).replace(/^\uFEFF/, '')).map((r, i) => normalize(f.source, r, i + 1)); return rows.map(row => ({ source, row })); }))).flat();
-  const cardPayload = await Promise.all(preview.cards.map(async c => ({ id: await stableUuid(`card|${owner}|${c.canonicalKey}`), owner_id: owner, identity_key: c.canonicalKey, name: c.name, quantity: c.quantity, set_code: c.setCode || null, collector_number: c.collectorNumber || null, scryfall_id: c.scryfallId, finish: c.finish, language: c.language, condition: c.condition, proxy: c.modifierSignature.includes('proxy'), trade_quantity: c.tradeQuantity, provenance: c.provenance, merge_status: 'conservative_max' })));
-  for (let i = 0; i < cardPayload.length && !allComplete; i += MAX_BATCH) { await writeVerifiedBatch(config, session, 'mtg_inventory_cards', cardPayload.slice(i, i + MAX_BATCH), 'owner_id,identity_key', fetcher); onProgress?.({ batch: Math.floor(i / MAX_BATCH) + 1, batches: Math.ceil(cardPayload.length / MAX_BATCH), cardsUploaded: Math.min(i + MAX_BATCH, cardPayload.length) }); }
-  for (let i = 0; i < allRows.length && !allComplete; i += MAX_BATCH) { const payload = await Promise.all(allRows.slice(i, i + MAX_BATCH).map(async ({ source, row }) => ({ id: await stableUuid(`raw|${owner}|${source.sourceHash}|${row.sourceRow}`), owner_id: owner, import_id: sourceIds[source.sourceHash], source_row: row.sourceRow, quantity: row.quantity, identity_key: row.canonicalKey, raw_row: row.raw }))); await writeVerifiedBatch(config, session, 'mtg_inventory_import_rows', payload, 'import_id,source_row', fetcher); }
-  const verifyCards = await readAll(config, session, 'mtg_inventory_cards', 'id,owner_id,identity_key,name,quantity,set_code,collector_number,scryfall_id,finish,language,condition,proxy,trade_quantity,provenance,merge_status', '', fetcher); const byKey = new Map(verifyCards.map(x => [x.identity_key, x])); if (verifyCards.length !== cardPayload.length || cardPayload.some(x => { const y = byKey.get(x.identity_key); return !y || !same(x, y); })) throw genericError();
-  const verifyRows = await readAll(config, session, 'mtg_inventory_import_rows', 'id,import_id,source_row,quantity,identity_key,raw_row', '', fetcher); const expectedRows = await Promise.all(allRows.map(async ({ source, row }) => ({ id: await stableUuid(`raw|${owner}|${source.sourceHash}|${row.sourceRow}`), import_id: sourceIds[source.sourceHash], source_row: row.sourceRow, quantity: row.quantity, identity_key: row.canonicalKey, raw_row: row.raw }))); const rowById = new Map(verifyRows.map(row => [row.id, row])); if (verifyRows.length !== expectedRows.length || expectedRows.some(x => !same(x, rowById.get(x.id)))) throw genericError();
-  if (!allComplete) for (const source of preview.sources) { const id = sourceIds[source.sourceHash]; await rest(config, session, 'mtg_inventory_imports', 'PATCH', { status: 'complete' }, `?owner_id=eq.${encodeURIComponent(owner)}&id=eq.${encodeURIComponent(id)}`, fetcher); }
-  const completed = await readAll(config, session, 'mtg_inventory_imports', 'id,source_hash,source_name,source_csv,row_count,copy_count,status', '', fetcher);
+export async function uploadPrivateInventory(
+  preview: ImportPreview,
+  config: SupabasePublicConfig,
+  dependencies: SupabaseSyncDependencies = defaultImportDependencies(),
+  onProgress?: (p: ImportProgress) => void,
+  replacementConfirmed = false,
+) {
+  const session = await getAuthorizedSupabaseSession(config, dependencies);
+  preview = await previewPrivateInventory(preview.files);
+  const fetcher = dependencies.fetcher || fetch;
+  const owner = session.user.id;
+  const sourceHashes = preview.sources.map(source => source.sourceHash).sort();
+  const snapshotId = await stableUuid(`snapshot|${owner}|${sourceHashes.join('|')}`);
+  const activeSnapshots = await readAll(config, session, 'mtg_inventory_snapshots', 'id,status', '&status=eq.active', fetcher);
+  if (activeSnapshots.length > 1) throw genericError();
+  const activeSnapshotId = activeSnapshots[0]?.id as string | undefined;
+  if (activeSnapshotId && activeSnapshotId !== snapshotId && !replacementConfirmed) {
+    throw new PrivateInventoryReplacementRequiredError();
+  }
+
+  const targetSnapshots = await readAll(config, session, 'mtg_inventory_snapshots', 'id,status', `&id=eq.${encodeURIComponent(snapshotId)}`, fetcher);
+  if (targetSnapshots.length > 1) throw genericError();
+  if (targetSnapshots.length === 0) {
+    await rest(config, session, 'mtg_inventory_snapshots', 'POST', { id: snapshotId, owner_id: owner, status: 'staging' }, '', fetcher);
+  }
+
+  const importsFilter = `&snapshot_id=eq.${encodeURIComponent(snapshotId)}`;
+  const imports = await readAll(config, session, 'mtg_inventory_imports', 'id,snapshot_id,source_hash,source_name,source_csv,row_count,copy_count,status', importsFilter, fetcher);
+  const expectedHashes = new Set(sourceHashes);
+  if (imports.some(row => !expectedHashes.has(row.source_hash)) || imports.length > preview.sources.length) throw genericError();
+  const allComplete = preview.sources.every(source => imports.find(row => row.source_hash === source.sourceHash)?.status === 'complete');
+  const sourceIds: Record<string, string> = {};
+  const sourceFiles = new Map(preview.files.map(file => [file.source, file.file]));
+
+  for (const source of preview.sources) {
+    const file = sourceFiles.get(source.source)!;
+    const text = await file.text();
+    const bytes = await file.arrayBuffer();
+    const old = imports.find(row => row.source_hash === source.sourceHash);
+    const id = old?.id || await stableUuid(`import|${snapshotId}|${source.sourceHash}`);
+    sourceIds[source.sourceHash] = id;
+    if (!old) {
+      await rest(config, session, 'mtg_inventory_imports', 'POST', {
+        id, owner_id: owner, snapshot_id: snapshotId, source_name: source.fileName,
+        source_hash: source.sourceHash, source_csv: text, row_count: source.rows,
+        copy_count: source.copies, status: 'pending',
+      }, '', fetcher);
+    } else if (old.row_count !== source.rows || old.copy_count !== source.copies || old.source_csv !== text) {
+      throw genericError();
+    }
+
+    const storedObject = await fetcher(`${config.url}/storage/v1/object/mtg-inventory-sources/${owner}/${source.sourceHash}.csv`, {
+      method: 'POST', headers: { apikey: config.anonKey, Authorization: `Bearer ${session.accessToken}`, 'Content-Type': 'text/csv', 'x-upsert': 'true' }, body: bytes,
+    });
+    if (!storedObject.ok) throw genericError();
+    const verifiedObject = await fetcher(`${config.url}/storage/v1/object/mtg-inventory-sources/${owner}/${source.sourceHash}.csv`, {
+      headers: { apikey: config.anonKey, Authorization: `Bearer ${session.accessToken}` },
+    });
+    if (!verifiedObject.ok || await sha256Bytes(await verifiedObject.arrayBuffer()) !== source.sourceHash) throw genericError();
+  }
+
+  const allRows = (await Promise.all(preview.files.map(async file => {
+    const source = preview.sources.find(item => item.source === file.source)!;
+    const rows = records((await file.file.text()).replace(/^\uFEFF/, '')).map((raw, i) => normalize(file.source, raw, i + 1));
+    return rows.map(row => ({ source, row }));
+  }))).flat();
+  const cardPayload = await Promise.all(preview.cards.map(async card => ({
+    id: await stableUuid(`card|${snapshotId}|${card.canonicalKey}`), owner_id: owner, snapshot_id: snapshotId,
+    identity_key: card.canonicalKey, name: card.name, quantity: card.quantity,
+    set_code: card.setCode || null, collector_number: card.collectorNumber || null,
+    scryfall_id: card.scryfallId, finish: card.finish, language: card.language,
+    condition: card.condition, proxy: card.modifierSignature.includes('proxy'),
+    trade_quantity: card.tradeQuantity, provenance: card.provenance, merge_status: 'conservative_max',
+  })));
+
+  if (!allComplete) {
+    for (let i = 0; i < cardPayload.length; i += MAX_BATCH) {
+      await writeVerifiedBatch(config, session, 'mtg_inventory_cards', cardPayload.slice(i, i + MAX_BATCH), 'snapshot_id,identity_key', fetcher);
+      onProgress?.({ batch: Math.floor(i / MAX_BATCH) + 1, batches: Math.ceil(cardPayload.length / MAX_BATCH), cardsUploaded: Math.min(i + MAX_BATCH, cardPayload.length) });
+    }
+    for (let i = 0; i < allRows.length; i += MAX_BATCH) {
+      const payload = await Promise.all(allRows.slice(i, i + MAX_BATCH).map(async ({ source, row }) => ({
+        id: await stableUuid(`raw|${snapshotId}|${source.sourceHash}|${row.sourceRow}`), owner_id: owner,
+        import_id: sourceIds[source.sourceHash], source_row: row.sourceRow, quantity: row.quantity,
+        identity_key: row.canonicalKey, raw_row: row.raw,
+      })));
+      await writeVerifiedBatch(config, session, 'mtg_inventory_import_rows', payload, 'import_id,source_row', fetcher);
+    }
+  }
+
+  const verifyCards = await readAll(config, session, 'mtg_inventory_cards', 'id,owner_id,snapshot_id,identity_key,name,quantity,set_code,collector_number,scryfall_id,finish,language,condition,proxy,trade_quantity,provenance,merge_status', importsFilter, fetcher);
+  const byKey = new Map(verifyCards.map(row => [row.identity_key, row]));
+  if (verifyCards.length !== cardPayload.length || cardPayload.some(card => { const row = byKey.get(card.identity_key); return !row || !same(card, row); })) throw genericError();
+
+  const sourceImportIds = Object.values(sourceIds);
+  const importIdFilter = `&import_id=in.(${sourceImportIds.map(encodeURIComponent).join(',')})`;
+  const verifyRows = await readAll(config, session, 'mtg_inventory_import_rows', 'id,owner_id,import_id,source_row,quantity,identity_key,raw_row', importIdFilter, fetcher);
+  const expectedRows = await Promise.all(allRows.map(async ({ source, row }) => ({
+    id: await stableUuid(`raw|${snapshotId}|${source.sourceHash}|${row.sourceRow}`), owner_id: owner,
+    import_id: sourceIds[source.sourceHash], source_row: row.sourceRow, quantity: row.quantity,
+    identity_key: row.canonicalKey, raw_row: row.raw,
+  })));
+  const rowById = new Map(verifyRows.map(row => [row.id, row]));
+  if (verifyRows.length !== expectedRows.length || expectedRows.some(row => !same(row, rowById.get(row.id)))) throw genericError();
+
+  for (const source of preview.sources) {
+    const id = sourceIds[source.sourceHash];
+    await rest(config, session, 'mtg_inventory_imports', 'PATCH', { status: 'complete' }, `?owner_id=eq.${encodeURIComponent(owner)}&snapshot_id=eq.${encodeURIComponent(snapshotId)}&id=eq.${encodeURIComponent(id)}`, fetcher);
+  }
+  const completed = await readAll(config, session, 'mtg_inventory_imports', 'id,snapshot_id,source_hash,source_csv,row_count,copy_count,status', importsFilter, fetcher);
   if (completed.length !== preview.sources.length) throw genericError();
   for (const source of preview.sources) {
     const stored = completed.find(row => row.source_hash === source.sourceHash);
     if (!stored || stored.status !== 'complete' || stored.row_count !== source.rows || stored.copy_count !== source.copies || stored.source_csv !== await sourceFiles.get(source.source)!.text()) throw genericError();
   }
+
+  try {
+    await rest(config, session, 'rpc/activate_mtg_inventory_snapshot', 'POST', { p_snapshot_id: snapshotId }, '', fetcher);
+  } catch {
+    // A lost HTTP response can follow a committed transaction; re-read the active pointer before reporting failure.
+  }
+  const activeAfter = await readAll(config, session, 'mtg_inventory_snapshots', 'id,status', '&status=eq.active', fetcher);
+  if (activeAfter.length !== 1 || activeAfter[0].id !== snapshotId) throw genericError();
   return { sources: preview.sources.length, cards: preview.cards.length };
 }
+
 export { getSupabasePublicConfig, APPROVED_URL, MAX_BATCH };
