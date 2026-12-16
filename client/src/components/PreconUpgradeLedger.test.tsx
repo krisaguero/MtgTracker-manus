@@ -8,7 +8,7 @@ import {
   isPreconRadarLedger,
   type PreconRadarLedger,
 } from "@/lib/preconRadarLedger";
-import { tcgplayerCardSearchUrl } from "@/lib/preconMarketplaceLinks";
+import { buildTcgplayerCardSearchUrl } from "@/lib/affiliateLinks";
 
 const sampleLedger: PreconRadarLedger = {
   lastUpdated: "2026-12-16T08:41:00-07:00",
@@ -84,14 +84,20 @@ describe("Precon upgrade ledger", () => {
     expect(html).toContain("Penny watch validation");
     expect(html).toContain("Tracked precon cards (1)");
     expect(html).toContain("Abzan Armor");
-    expect(html).toContain("TCGplayer search (non-affiliate)");
+    expect(html).toContain("Shop on TCGplayer");
+    expect(html).toContain('rel="sponsored noopener noreferrer"');
   });
 
-  it("builds a standard TCGplayer card search without affiliate parameters", () => {
-    const url = new URL(tcgplayerCardSearchUrl("Doran, Besieged by Time"));
-    expect(url.origin).toBe("https://www.tcgplayer.com");
-    expect(url.searchParams.get("q")).toBe("Doran, Besieged by Time");
-    expect(url.searchParams.has("affiliate")).toBe(false);
-    expect(url.searchParams.has("utm_source")).toBe(false);
+  it("uses the configured Impact affiliate wrapper and route-tagged TCGplayer deep link", () => {
+    const link = buildTcgplayerCardSearchUrl("Doran, Besieged by Time", "precon-ledger", {
+      VITE_TCGPLAYER_AFFILIATE_BASE: "https://acme.svj.io/c/1416144/674249/8882?u={url}",
+    });
+    const redirect = new URL(link.href);
+    const target = new URL(redirect.searchParams.get("u") ?? "");
+    expect(link.isTracked).toBe(true);
+    expect(redirect.hostname).toBe("acme.svj.io");
+    expect(target.origin).toBe("https://www.tcgplayer.com");
+    expect(target.searchParams.get("q")).toBe("Doran, Besieged by Time");
+    expect(target.searchParams.get("utm_campaign")).toBe("precon-ledger");
   });
 });

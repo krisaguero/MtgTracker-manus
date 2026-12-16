@@ -130,7 +130,7 @@ const shippedItems = [
   {
     title: "My Shelf: private inventory and safe pod access",
     detail:
-      "Authenticated private-inventory snapshots and CSV imports; inventory counts; deck ownership and coverage; and confirmation before replacing a changed CSV pair. Pod sharing exposes duplicate card names and counts only, and every trade requires both parties to approve and complete it. Raw scans, scan-derived holdings, and personal account details stay private. Site OAuth and Supabase inventory sign-in are separate; true single sign-on and intended-account verification/linking remain outstanding, so sharing is not active for those accounts.",
+      "Authenticated private-inventory snapshots and CSV imports; inventory counts, set coverage, and changed-CSV replacement confirmation; local owned-precon markers kept separate from scanned holdings; account-backed current decks with explicit public-profile and per-deck feature gates; and mover matches calculated in-browser from a dated public snapshot. Pod sharing exposes duplicate names/counts only, and trades require both participants' approval and completion. Raw scans and scan-derived holdings stay private. Kris is active; Clancey and Robert's invitations are pending acceptance, identity linking is incomplete, and no private CSV snapshots are loaded.",
     href: "/shelf",
     label: "Open My Shelf",
   },
@@ -188,6 +188,11 @@ const plannedItems = [
       "The GitHub workflows support optional webhook delivery through repository secrets. Email, Discord, or Slack delivery still requires a configured destination and should be enabled only after the user chooses the channel.",
   },
   {
+    title: "Move Supabase auth email off the personal Gmail sender",
+    detail:
+      "Resend's published free tier lists 3,000 emails/month and a 100/day cap, but requires a verified domain the user owns. No sending domain has been provided, so the free provider account and SMTP settings are not configured. Next: choose an existing domain (no domain purchase assumed), create a separate auth subdomain, publish SPF/DKIM/DMARC, configure Supabase custom SMTP, test signup confirmation, email-code sign-in, and password reset, then set rate limits/CAPTCHA and monitor delivery. Keep email confirmation enabled and leave the current Gmail sender unchanged until then.",
+  },
+  {
     title: "Shared Battle Box review & publishing backend",
     detail:
       "Before any user-submitted build appears to other visitors, design and explicitly authorize a dedicated shared review/publishing backend with validation, moderation, privacy rules, and an attribution workflow. Builds may be featured or remixed only with visible author/source credit, and remixes must preserve the original author’s credit. The current form only saves a private browser draft or exports JSON; it does not publish. Supabase settings and schema are unchanged for this static feature.",
@@ -213,9 +218,9 @@ const plannedItems = [
       "My Shelf private-inventory snapshots/imports are shipped, but they are separate from the browser-local workspace and do not provide account-wide sync. Site OAuth and Supabase inventory sign-in remain separate; true single sign-on and verified linking for intended shared accounts are still outstanding. Any broader sync needs explicit consent, export, conflict handling, deletion and retention rules, and a local-only mode.",
   },
   {
-    title: "Community watchlist, without public user profiles",
+    title: "Opt-in community signals and profiles, privacy-first",
     detail:
-      "Let users separately opt in to anonymous card-level watch signals. Show aggregate watcher counts and changes over time—not usernames, personal watchlists, collection contents, or who owns a card.",
+      "Explore opt-in community watch signals and, separately, privacy-preserving public profiles. Start with aggregate card-level watcher counts and changes over time—not usernames, personal watchlists, collection contents, or who owns a card. Profile visibility remains an in-progress design choice requiring explicit consent and controls.",
   },
 ];
 
@@ -248,91 +253,37 @@ const majorFeaturesTimeline = [
   { title: "Market Watch, Movers & Precon Studio Cleanup", links: [{ href: "/market-watch", label: "Market Watch (/market-watch)" }, { href: "/precon-studio", label: "Precon Studio (/precon-studio)" }] },
 ];
 
-const buildTimeline = [
-  {
-    date: "Dec 16, 2026",
-    commit: "ecfca46",
-    title: "My Shelf shipped: private inventory and safe pod trades",
-    detail:
-      "Production release: authenticated private-inventory snapshots and CSV imports, inventory counts, deck ownership/coverage, changed-CSV replacement confirmation, duplicate-name/count-only pod sharing, and two-party trade approval/completion. Site OAuth remains separate from Supabase inventory sign-in; true single sign-on and intended shared-account verification/linking remain outstanding.",
-    status: "Shipped",
-    href: "/shelf",
-    label: "Open My Shelf",
-  },
-  {
-    date: "Dec 12, 2026",
-    commit: "v1.3",
-    title: "v1.3 Period Battle Boxes (5+2), Clancey Remote Care Package & Collection Telemetry",
-    detail:
-      "Shipped 5+2 Period Battle Boxes (Jank Tank & Clancey Remote Care Package with Era/Vibe filters and Copy Remote Kit), 32-Identity Color Pie Map, Deck Builder Persona, Skip-the-Box Tracker, Nightly Spoiler Sync, and 1-Click localStorage Backup JSON export/restore.",
-    status: "Major Milestone",
-    href: "/battle-box",
-    label: "Explore v1.3 Battle Boxes",
-  },
-  {
-    date: "Dec 11, 2026",
-    commit: "v1.2",
-    title: "v1.2 Ink & Grit + Midnight Playmat + Cross-Site Intelligence & Tabletop Workbench",
-    detail:
-      "Full v1.2 expansion: dual v1.2 Ink & Grit & Midnight Playmat themes, Cross-Site Intelligence (expanded SEARCH ⌘K across Sets, Blog, Commanders, Cards & Recent History, Market Watch, and Deck Archive Hall of Fame), and the Tabletop Workbench (DeckPlaytestWidgets 7-card Opening Hand tester & Print Pull-List, Makes It Hum engine flags, local deck notes/lending tracking, and the Commander Precon Swerve series).",
-    status: "Major Milestone",
-    href: "/",
-    label: "Explore v1.2 Live",
-  },
-  {
-    date: "Oct 31",
-    commit: "94820ec → 00f97a1",
-    title: "Collection intelligence became the foundation",
-    detail: "Cross-precon coverage, conflict-aware workspace sync, automatic full-deck detection, and authoritative color identities turned the tracker from a card catalog into a collection-aware operating system.",
-    status: "Shipped",
-    href: "/precon-collection",
-    label: "Open collection command center",
-  },
-  {
-    date: "Nov 1",
-    commit: "1937593 → e2d3151",
-    title: "Invisible Woman became a real upgrade project",
-    detail: "The Fantastic Four work gained a detailed Wall conversion path, card spotlight imagery, budget lanes, and an editorial explanation of why Invisible Woman wants toughness-based pressure rather than generic goodstuff.",
-    status: "Shipped",
-    href: "/blog/invisible-woman-build-the-wall",
-    label: "Read the Invisible Woman article",
-  },
-  {
-    date: "Nov 1",
-    commit: "10d068b → 61ab8cb",
-    title: "Transfers and announcements became repeatable workflows",
-    detail: "The Simic/Dimir transfer optimizer, spoiler/precon announcement watcher, and cross-deck upgrade bridges established the next-action layer: move cards internally before buying more.",
-    status: "Shipped",
-    href: "/precon-portfolio",
-    label: "Open the portfolio workspace",
-  },
-  {
-    date: "Nov 2",
-    commit: "dc36d49 → d6e6cc6",
-    title: "Market Watch was compressed into a decision terminal",
-    detail: "Recovered daily reports now feed weekly digests and a compact 25-mover terminal, replacing a long text wall with a surface for sorting, scanning, and drilling into history.",
-    status: "Shipped",
-    href: "/market-watch",
-    label: "Open Market Watch",
-  },
-  {
-    date: "Nov 2",
-    commit: "c9e541b → 16b7a6a",
-    title: "The deck-change loop reached testable 100-card diffs",
-    detail: "The bridge planner now reserves source-deck copies, the final diff builder validates one- and two-commander products, and synthetic swaps can be run across the archived precon universe before a physical import.",
-    status: "Shipped",
-    href: "/precon-portfolio",
-    label: "Run a deck diff simulation",
-  },
-  {
-    date: "Next",
-    commit: "Roadmap ECO-06",
-    title: "Finish the scanner-agnostic intake hub",
-    detail: "The next high-impact build is a single import preview for ManaBox and other deck/collection exports, with parse errors, duplicate handling, metadata-loss reporting, and exact-printing review before commit.",
-    status: "Next build",
-    href: "/collection",
-    label: "Open collection intake",
-  },
+type VerifiedMilestone = { date: string; commit?: string; title: string; detail: string; path: string; sourceHref?: string; route?: { href: string; label: string } };
+
+const buildTimeline: VerifiedMilestone[] = [
+  { date: "Jul 28, 2026 · release note", title: "v1.1.0 · Commander Passport, active builds & purchase planning", detail: "The dated changelog records active-deck win/tuning notes, Next Best Purchases, and the dual-inventory Dupe-Decks/Arena-Morph toolset. This is a release-note date, not a deployment timestamp.", path: "CHANGELOG.md · [1.1.0] — 2026-07-28", sourceHref: "https://github.com/krisaguero/MtgTracker-manus/blob/main/CHANGELOG.md" },
+  { date: "Aug 20, 2026 · release note", title: "v1.2.0 · daily market pipeline & collection-aware precon views", detail: "The dated changelog records the MTGJSON daily movers collector, generated snapshots, collection-aware hide-owned filtering, Commander precon decklists, and reliability fixes. This is a release-note date, not a deployment timestamp.", path: "CHANGELOG.md · [1.2.0] — 2026-08-20", sourceHref: "https://github.com/krisaguero/MtgTracker-manus/blob/main/CHANGELOG.md" },
+  { date: "Aug 22, 2026 · release notes", title: "v1.2.1–v1.2.3 · artwork, pricing coverage & archive reliability", detail: "Three dated changelog entries record improved card artwork, market/index coverage, deduplicated Commander printings, and regression-tested collection and image loading. These are release-note dates, not deployment timestamps.", path: "CHANGELOG.md · [1.2.1–1.2.3] — 2026-08-22", sourceHref: "https://github.com/krisaguero/MtgTracker-manus/blob/main/CHANGELOG.md" },
+  { date: "Oct 16, 2026 · release note", title: "v1.2.4 · source-dated market intelligence & production roadmap", detail: "The dated changelog records separated market-data windows, read-only historical research with source dates, privacy safeguards, and roadmap status boundaries. This is a release-note date, not a deployment timestamp.", path: "CHANGELOG.md · [1.2.4] — 2026-10-16", sourceHref: "https://github.com/krisaguero/MtgTracker-manus/blob/main/CHANGELOG.md" },
+  { date: "Oct 15, 2026 · 19:55:34 -0700", commit: "8169a09cca54fcd21a455a5e503c49fd8aa239b3", title: "Private workspace backup and market updates", detail: "Added private workspace authentication/backup surfaces, local data controls, and market-data updates. The timestamp is the verified commit time; source history does not prove a production deployment.", path: "client/src/components/SupabaseWorkspaceBackup.tsx · client/src/lib/supabaseWorkspaceSync.ts · client/src/lib/dailyPostEngine.ts" },
+  { date: "Oct 16, 2026 · 06:53:55 -0700", commit: "4ff5326184b905e3c6c2f74788ad483a2f613c05", title: "Privacy-safe precon upgrade guides", detail: "Added privacy-safe precon upgrade-guide data and UI with research provenance, tests, and Commander Deck integration. Implementation/source evidence only; deployment is not evidenced.", path: "client/src/data/commanderPreconUpgradeGuides.ts · client/src/components/PreconUpgradePaths.tsx" },
+  { date: "Oct 16, 2026 · 16:55:58 -0700", commit: "c397ea02c461f353c79d7e28e902777063228367", title: "Privacy-first collection and duplicate tooling foundation", detail: "Added ManaBox parser code/tests, local collection integration, the Dupe-Decks page, and duplicate-engine tests. Implementation/source evidence only; deployment is not evidenced.", path: "client/src/lib/manaboxParser.ts · client/src/lib/dupeDecksEngine.ts · client/src/pages/Collection.tsx", route: { href: "/collection", label: "Collection tools" } },
+  { date: "Oct 16, 2026 · 19:58 -0700", commit: "d396b41130fee14e9388fd1925ed4339762bbf032", title: "Market-data trust and initial-load weight release commit", detail: "Improved market-data trust and initial-load weight with provenance labels, a dated read-only Market Watch snapshot, separated historical reports, paused synthetic morning-report behavior, and source-dated mover rows. Release/source evidence only; not proof of production deployment.", path: "release commit · market-data and loading files", route: { href: "/market-watch", label: "Market Watch" } },
+  { date: "Oct 17, 2026 · 14:25:44 -0700", commit: "81ba59b504388d2efad4f98bf8cfb5fd3877a080", title: "Audited historical replay and Notion read-only evidence added", detail: "Added audited historical dip replay and outcome-evidence artifacts, including verified-history JSON and UI. The authorized Notion prediction-review check is read-only; pending records remain separate from the tracker-generated ledger.", path: "client/public/verified-history-evidence.json · client/src/components/VerifiedHistoricalEvidence.tsx" },
+  { date: "Oct 17, 2026 · 15:08:34 -0700", commit: "67f0a5b7a22ccd428b810d7ced1801603de7e842", title: "Dated market chronology and signal route unified", detail: "Unified dated reports into a market chronology, added the October 16 brief, and updated the archive/research feed. Route paths are source evidence, not proof of production reachability.", path: "client/src/data/marketChronology.ts · client/src/pages/MarketResearchFeed.tsx", route: { href: "/market-reports", label: "Market reports" } },
+  { date: "Oct 17, 2026 · 17:32:33 -0700", commit: "267941ecf3e579abc651e54a3da16ff7c33abe6e", title: "Custom Marchesa 60-card Brawlternative preview", detail: "Expanded Brawlternative with Marchesa, the Black Rose as a custom 60-card Grixis Commander-preview deck. It is explicitly not official Brawl or regulation Commander.", path: "client/src/data/brawlBox2026.json · client/src/pages/BrawlBox.tsx", route: { href: "/brawl-box", label: "Brawl Box" } },
+  { date: "Oct 17, 2026 · 21:13:05 -0700", commit: "551b365d84fa3478d63ef2ebba2464b4c98ed04a", title: "Taigam and labeled public Brawlternative work in progress", detail: "Added Taigam-related publication updates, reviewed deck data, unresolved-name handling, and publication/detail-page tests. Count, identity, strategy, and work-in-progress caveats remain explicit.", path: "client/src/data/brawlBox2026.json · client/src/pages/BrawlDeckDetail.tsx", route: { href: "/brawl-box", label: "Brawl Box" } },
+  { date: "Oct 18, 2026 · 08:02:05 -0700", commit: "4f07b4cc1c8e55e366b40e05edf87f0e56604de9", title: "Retro Battle Box detail pages and visual strategy bundles", detail: "Introduced the Battle Box deck-detail route, strategy/reference data, visual spoiler support, and validation for shared casual 1v1 non-Commander lists.", path: "client/src/App.tsx · client/src/pages/BattleBoxDeckDetail.tsx", route: { href: "/battle-box", label: "Battle Box" } },
+  { date: "Oct 18, 2026 · 11:07:57 -0700", commit: "ab5f3a7093f15e08fa7ac80637fa2d2ba603d2c4", title: "Private collection directory and owner-only inventory import", detail: "Expanded collection import into a private directory workflow with owner-only inventory support, provenance/storage helpers, set-directory pages, and duplicate-engine updates. Route paths are source evidence, not live-route proof.", path: "client/src/components/PrivateInventoryImport.tsx · client/src/pages/CollectionSetDirectory.tsx", route: { href: "/collection/sets", label: "Set directory" } },
+  { date: "Oct 31, 2026 · 15:11:29 +0000", commit: "0530d74c5d7896db8e3baad6d7221389c5af87e3", title: "Complete decks detected from card inventory", detail: "Added focused complete-deck detection from card inventory and wired it into Commander precon library/deck views. Source evidence only; deployment is not evidenced.", path: "client/src/lib/inventoryDeckCompletion.ts · client/src/pages/CommanderPreconLibrary.tsx" },
+  { date: "Nov 2, 2026 · 00:34:22 +0000", commit: "d6e6cc625dba24655823e6ac0911ca57bcca684f", title: "Compact 25-mover watch terminal added", detail: "Added an asynchronously loaded Market Watch terminal with 25 ranked movers, filtering, sorting, expandable research context, and dated deep dives. Deployment is not evidenced.", path: "client/src/components/MarketWatchTerminal.tsx · client/src/pages/MarketResearchFeed.tsx", route: { href: "/market-watch", label: "Market Watch" } },
+  { date: "Nov 2, 2026 · 02:51:53 +0000", commit: "18fcc87d0c65447c7795f90dc66db63719fed8a3", title: "Final 100-card precon deck diff builder", detail: "Added exact additions/cuts from verified bridge surplus, Commander size and singleton warnings, and final-list export in the precon portfolio workspace.", path: "client/src/lib/deckDiffBuilder.ts · client/src/components/DeckDiffBuilder.tsx", route: { href: "/precon-portfolio", label: "Precon portfolio" } },
+  { date: "Nov 7, 2026 · 16:38:37 -0700", commit: "7e1845e54a5ddd7fd091ff22e7d4fa4a58745732", title: "Approved Deck Gallery and Robogles showcase", detail: "Added the public Deck Gallery dataset, page, tests, navigation, and route definitions. Source route evidence is not production deployment evidence.", path: "client/public/data/deck-gallery.json · client/src/pages/DeckGallery.tsx", route: { href: "/deck-gallery", label: "Deck Gallery" } },
+  { date: "Nov 7, 2026 · 22:00:26 -0700", commit: "20e750d54a67356fb4a31b41f4d8f24fb184098b", title: "Public deck browsing and mobile layouts improved", detail: "Expanded Commander and gallery browsing, image fallback/URI support, and public browse state with focused tests. No production deployment evidence was found.", path: "client/src/pages/CommanderLibrary.tsx · client/src/pages/DeckGalleryDetail.tsx", route: { href: "/deck-gallery", label: "Browse decks" } },
+  { date: "Nov 9, 2026 · 03:50:17 +0000", commit: "5b82a57149e3e9a7127eb615212a666bca75e53c", title: "Separate Star Trek Brawlternative Box page", detail: "Created ten custom 60-card concepts and four starter builds with explicit 25-life/no-commander-damage house rules, separate from the Star Trek Campaign Box.", path: "client/src/pages/StarTrekBrawlternativeBox.tsx", route: { href: "/star-trek-brawlternative-box", label: "Star Trek Brawlternative" } },
+  { date: "Nov 10, 2026 · 13:33:33 +0000", commit: "38a1f8719a22ad9049a09e5344c486beb252ecc9", title: "Public Deckbox archive layer explained", detail: "Documented the transparent Deckbox source layer while excluding private inventory, ownership, reservations, account workspace data, and collection-derived recommendations.", path: "client/src/pages/DeckboxArchiveWhyPublicNov10.tsx", route: { href: "/market-report/deckbox-archive-why-public-2026-11-10", label: "Read archive note" } },
+  { date: "Dec 12, 2026 · 16:33:41 -0700", commit: "80fd79a6df47f40390f0d3ac7a7eee7d443112ed", title: "Account Shelf CSV inventory importer", detail: "Added local CSV inventory import, duplicate-file detection, merge/replace handling, import history, local JSON backup/restore, and a local-shelf/optional-cloud-backup distinction.", path: "client/src/pages/AccountShelf.tsx", route: { href: "/shelf", label: "My Shelf" } },
+  { date: "Dec 12, 2026 · 16:35:40 -0700", commit: "d54de7dd2c2b7d80503c8f9d9b77cda38629f1f7", title: "My Shelf route wiring", detail: "Wired AccountShelf into /shelf. Source route registration is not proof that the route is deployed or reachable in production.", path: "client/src/App.tsx · /shelf", route: { href: "/shelf", label: "Open source route" } },
+  { date: "Dec 12, 2026 · 17:20:44 -0700", commit: "1b796e34758ac777253a06648cf7ad6e40be1ffc", title: "All Commander precons merged into the gallery loader", detail: "Broadened Commander discovery with archive and MTGJSON precon catalog entries, normalized slugs, deduplication, and 100-card lists with commanders included.", path: "client/src/lib/deckGallery.ts · commander archive and MTGJSON catalog", route: { href: "/deck-gallery", label: "Open gallery" } },
+  { date: "Dec 14, 2026 · 20:57:31 -0700", commit: "292f0333d8d3b60dbf281e3e7b6440878e74241a", title: "Commander concept shelf added to Deck Gallery", detail: "Added the concept shelf component/page, shared data, tests, and /deck-gallery/concepts route integration. Route evidence is not deployment evidence.", path: "client/src/pages/DeckGalleryConcepts.tsx · client/src/components/SharedConceptShelf.tsx", route: { href: "/deck-gallery/concepts", label: "Concept shelf" } },
+  { date: "Dec 16, 2026 · 09:17:12 -0700", commit: "64133e31a0f81c5a0135749ade61c4c80165bddd", title: "Living precon radar ledger wired into market pages", detail: "Added the public precon radar ledger, parser/UI, and integrations into Commander Market Index, Daily Movers, and Market Desk. No successful production deployment is claimed.", path: "client/public/data/precon-radar-ledger.json · client/src/lib/preconRadarLedger.ts · client/src/components/PreconUpgradeLedger.tsx", route: { href: "/movers", label: "Daily Movers" } },
+  { date: "Dec 16, 2026 · 11:36:09 -0700", commit: "ecfca46ad6c3372da22addfb0d8830de10ddb744", title: "Private inventory snapshots and safe pod access/trades", detail: "Added private snapshots, owner-scoped inventory handling, duplicate name/count-only sharing, preference controls, row-level security, and two-party trade procedures. Repository history contains no deployment record proving rollout.", path: "supabase/migrations/20261216000000_private_inventory_snapshots.sql · client/src/pages/PodTradingHub.tsx", route: { href: "/shelf", label: "My Shelf" } },
+  { date: "Dec 16, 2026 · 12:42:00 -0700", commit: "268966ad0e370f6285f753fc3b1ab29090d92159", title: "Password and email-code authentication for My Shelf", detail: "Extended workspace sync/auth with password sign-in, account creation, email-code/link sign-in, password setting, and session-backed private inventory access. Credentials and account data are not included; deployment is not evidenced.", path: "client/src/lib/supabaseWorkspaceSync.ts · client/src/components/SupabaseWorkspaceBackup.tsx", route: { href: "/shelf", label: "My Shelf" } },
 ];
 
 function SectionLabel({ children }: { children: React.ReactNode }) {
@@ -487,13 +438,13 @@ const COMMANDER_IDENTITIES: ReadonlyArray<{ code: string; name: string; group: s
                   {productionCommitSha ||
                     "provided by the Vercel production build"}
                 </code>
-                . My Shelf is live: private inventory snapshots/imports, inventory counts and deck ownership/coverage, changed-CSV replacement confirmation, duplicate-name/count-only sharing, and two-party trade approval/completion. Site OAuth and Supabase inventory sign-in are separate; true single sign-on and intended-account verification/linking remain outstanding, so those accounts are not active for sharing. This roadmap shows feature status only; it does not expose scans, scan-derived holdings, or personal account details.
+                . Repository evidence includes private inventory snapshots/imports, inventory counts and deck ownership/coverage, changed-CSV replacement confirmation, duplicate-name/count-only sharing, and two-party trade approval/completion. This page does not claim those source milestones are deployed. Site OAuth and Supabase inventory sign-in are separate; true single sign-on and intended-account verification/linking remain outstanding, so those accounts are not active for sharing. This roadmap shows feature status only; it does not expose scans, scan-derived holdings, or personal account details.
               </p>
             </div>
           </div>
           <div className="mt-7 flex flex-wrap gap-2 font-mono text-[10px] font-black uppercase tracking-wider">
             <span className="inline-flex items-center gap-2 border border-emerald-600/50 bg-emerald-600/5 px-3 py-2 text-emerald-700 dark:text-emerald-400">
-              <CheckCircle2 className="h-3.5 w-3.5" /> Live in production
+              <CheckCircle2 className="h-3.5 w-3.5" /> Feature status
             </span>
             <span className="inline-flex items-center gap-2 border border-amber-600/50 bg-amber-600/5 px-3 py-2 text-amber-700 dark:text-amber-400">
               <HardDrive className="h-3.5 w-3.5" /> Private data boundary
@@ -513,12 +464,12 @@ const COMMANDER_IDENTITIES: ReadonlyArray<{ code: string; name: string; group: s
           <div className="flex flex-wrap items-end justify-between gap-4">
             <div>
               <SectionLabel>Progress snapshot · source of truth</SectionLabel>
-              <h2 id="progress-heading" className="mt-1 text-2xl font-black">What is live, next, and still being designed</h2>
+              <h2 id="progress-heading" className="mt-1 text-2xl font-black">What is implemented, next, and still being designed</h2>
             </div>
-            <Link href="#implemented-heading" className="inline-flex items-center gap-2 border border-primary px-3 py-2 font-mono text-[10px] font-black uppercase tracking-wider text-primary hover:bg-primary hover:text-primary-foreground">Browse shipped work <ArrowRight className="h-3.5 w-3.5" /></Link>
+            <Link href="#implemented-heading" className="inline-flex items-center gap-2 border border-primary px-3 py-2 font-mono text-[10px] font-black uppercase tracking-wider text-primary hover:bg-primary hover:text-primary-foreground">Browse implemented work <ArrowRight className="h-3.5 w-3.5" /></Link>
           </div>
           <div className="mt-5 grid gap-px border border-border bg-border sm:grid-cols-3">
-            <div className="bg-background p-4"><p className="font-mono text-[10px] font-black uppercase tracking-widest text-emerald-700 dark:text-emerald-400">Shipped surfaces</p><p className="mt-1 text-3xl font-black">{shippedItems.length}</p><p className="mt-1 text-xs text-muted-foreground">Available in production</p></div>
+            <div className="bg-background p-4"><p className="font-mono text-[10px] font-black uppercase tracking-widest text-emerald-700 dark:text-emerald-400">Implemented surfaces</p><p className="mt-1 text-3xl font-black">{shippedItems.length}</p><p className="mt-1 text-xs text-muted-foreground">Documented in current product source</p></div>
             <div className="bg-background p-4"><p className="font-mono text-[10px] font-black uppercase tracking-widest text-amber-700 dark:text-amber-400">Next proposals</p><p className="mt-1 text-3xl font-black">{plannedItems.length}</p><p className="mt-1 text-xs text-muted-foreground">Not promised or silently active</p></div>
             <div className="bg-background p-4"><p className="font-mono text-[10px] font-black uppercase tracking-widest text-primary">Ecosystem queue</p><p className="mt-1 text-3xl font-black">{ecosystemBuildQueue.length}</p><p className="mt-1 text-xs text-muted-foreground">Tracked ownership-layer items</p></div>
           </div>
@@ -533,9 +484,9 @@ const COMMANDER_IDENTITIES: ReadonlyArray<{ code: string; name: string; group: s
               <h2 id="timeline-heading" className="mt-1 text-2xl font-black sm:text-3xl">How the tracker got here</h2>
             </div>
           </div>
-          <p className="mb-6 max-w-4xl text-sm leading-6 text-muted-foreground">This is the working history behind the current product—not a list of disconnected ideas. Each milestone points to the live surface or article that explains what changed, while the final entry turns the next unfinished roadmap item into a concrete action.</p>
+          <p className="mb-6 max-w-4xl text-sm leading-6 text-muted-foreground">Verified origin/main commits and dated changelog releases, ordered chronologically. Commit timestamps and release-note dates are not necessarily deployment dates. GitHub links point to exact commits when available; changelog links support release-note milestones. Route links are source-registered product surfaces, not live-route claims.</p>
           <div className="relative space-y-4 border-l-2 border-primary/25 pl-5 sm:pl-7">
-            {buildTimeline.map(item => <article key={`${item.date}-${item.title}`} className="relative border border-border bg-card p-4 sm:p-5"><span className="absolute -left-[29px] top-5 h-3 w-3 border-2 border-primary bg-background sm:-left-[37px]" aria-hidden="true" /><div className="flex flex-wrap items-center gap-2 font-mono text-[10px] font-black uppercase tracking-widest"><span className="text-primary">{item.date}</span><span className="text-muted-foreground">{item.commit}</span><span className={`border px-2 py-1 ${item.status === 'Shipped' ? 'border-emerald-600/40 bg-emerald-600/5 text-emerald-700' : 'border-amber-600/40 bg-amber-600/5 text-amber-700'}`}>{item.status}</span></div><h3 className="mt-3 text-lg font-black sm:text-xl">{item.title}</h3><p className="mt-2 text-sm leading-6 text-muted-foreground">{item.detail}</p><Link href={item.href} className="mt-4 inline-flex items-center gap-2 border border-primary px-3 py-2 font-mono text-[10px] font-black uppercase text-primary hover:bg-primary hover:text-primary-foreground">{item.label} <ArrowRight className="h-3.5 w-3.5" /></Link></article>)}
+            {buildTimeline.map((item, index) => <article key={`${item.commit ?? item.sourceHref ?? item.title}-${item.title}`} className="group relative border border-border/80 bg-card/90 p-4 shadow-sm transition-all hover:-translate-y-0.5 hover:border-primary/60 hover:shadow-lg sm:p-5"><span className="absolute -left-[29px] top-6 h-3 w-3 rounded-full border-2 border-primary bg-background shadow-[0_0_0_4px_hsl(var(--background))] sm:-left-[37px]" aria-hidden="true" /><div className="flex flex-wrap items-center gap-2 font-mono text-[10px] font-black uppercase tracking-widest"><span className="text-primary">{item.date}</span><span className="border border-border bg-background px-2 py-1 text-muted-foreground">#{String(index + 1).padStart(2, "0")}</span><span className="border border-sky-600/40 bg-sky-600/5 px-2 py-1 text-sky-700 dark:text-sky-400">{item.commit ? "Commit" : "Release note"}</span></div><h3 className="mt-3 text-lg font-black sm:text-xl">{item.title}</h3><p className="mt-2 text-sm leading-6 text-muted-foreground">{item.detail}</p><p className="mt-3 text-xs leading-5 text-muted-foreground"><span className="font-mono font-bold uppercase tracking-wider text-foreground">Evidence:</span> {item.path}</p><div className="mt-4 flex flex-wrap gap-2">{item.commit && <a href={`https://github.com/krisaguero/MtgTracker-manus/commit/${item.commit}`} target="_blank" rel="noreferrer" className="inline-flex min-h-10 items-center gap-2 border border-primary bg-primary/10 px-3 py-2 font-mono text-[10px] font-black uppercase text-primary hover:bg-primary hover:text-primary-foreground">GitHub commit <GitBranch className="h-3.5 w-3.5" /></a>}{item.sourceHref && <a href={item.sourceHref} target="_blank" rel="noreferrer" className="inline-flex min-h-10 items-center gap-2 border border-border px-3 py-2 font-mono text-[10px] font-black uppercase text-foreground hover:border-primary hover:text-primary">Changelog source <ArrowRight className="h-3.5 w-3.5" /></a>}{item.route && <Link href={item.route.href} className="inline-flex min-h-10 items-center gap-2 border border-border px-3 py-2 font-mono text-[10px] font-black uppercase text-foreground hover:border-primary hover:text-primary">{item.route.label} <ArrowRight className="h-3.5 w-3.5" /></Link>}</div></article>)}
           </div>
         </section>
 
@@ -550,7 +501,7 @@ const COMMANDER_IDENTITIES: ReadonlyArray<{ code: string; name: string; group: s
           <div className="grid gap-3 md:grid-cols-2">
             {majorFeaturesTimeline.map((feature, index) => (
               <article key={feature.title} className="border border-border bg-background p-4">
-                <p className="font-mono text-[10px] font-black uppercase tracking-widest text-primary">Milestone {String(index + 1).padStart(2, "0")} · Shipped</p>
+                <p className="font-mono text-[10px] font-black uppercase tracking-widest text-primary">Milestone {String(index + 1).padStart(2, "0")} · Documented</p>
                 <h3 className="mt-2 text-base font-black">{feature.title}</h3>
                 <div className="mt-3 flex flex-wrap gap-2">
                   {feature.links.map(link => (
@@ -672,7 +623,7 @@ const COMMANDER_IDENTITIES: ReadonlyArray<{ code: string; name: string; group: s
           <div className="mb-4 flex items-center gap-3">
             <CheckCircle2 className="h-5 w-5 text-emerald-600" />
             <div>
-              <SectionLabel>Shipped · current production</SectionLabel>
+              <SectionLabel>Implemented · source/product notes</SectionLabel>
               <h2 id="implemented-heading" className="mt-1 text-2xl font-black">
                 Implemented checklist
               </h2>

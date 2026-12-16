@@ -17,7 +17,10 @@ VALID = {
     "budgetRules": {"defaultDailySpend": 0, "maxDeliveredBudget": 15, "pennyWatchCeiling": 1, "budgetUpgradeCeiling": 3, "preferredFinish": "Cheapest Nonfoil"},
     "mechanicsAndRules": [{"id": "m1", "name": "Flow", "type": "New Mechanic", "status": "Unconfirmed", "impactedPrecons": ["Deck"]}],
     "victories": [{"date": "2026-12-16", "type": "Test", "title": "Title", "description": "Description"}],
-    "trackedCards": [{"cardName": "Card", "collectorNumber": "SET #1", "finish": "nonfoil", "targetPrecons": ["Deck"], "firstSeenDate": "2026-12-16", "reportsMentioned": 1, "firstPrice": 0.1, "latestPrice": 0.2, "status": "Buy for play", "notes": "Note"}],
+    "trackedCards": [
+        {"cardName": f"Card {index}", "collectorNumber": f"SET #{index}", "finish": "nonfoil", "targetPrecons": ["Deck"], "firstSeenDate": "2026-12-16", "reportsMentioned": 1, "firstPrice": 0.1, "latestPrice": 0.2, "status": "Buy for play", "notes": "Note"}
+        for index in range(1, 19)
+    ],
 }
 
 
@@ -34,7 +37,18 @@ class LedgerTests(unittest.TestCase):
         path = Path(__file__).parents[2] / "client/public/data/precon-radar-ledger.json"
         feed = extract_feed("Section 5: Live JSON Feed (precon-radar-ledger.json)\n" + path.read_text())
         self.assertTrue(feed["lastUpdated"])
-        self.assertIsInstance(feed["trackedCards"], list)
+        self.assertEqual(len(feed["trackedCards"]), 18)
+
+    def test_rejects_wrong_tracked_card_count_and_duplicate_printing(self):
+        too_few = copy.deepcopy(VALID)
+        too_few["trackedCards"] = too_few["trackedCards"][:-1]
+        with self.assertRaises(FeedError):
+            extract_feed(document(too_few))
+
+        duplicates = copy.deepcopy(VALID)
+        duplicates["trackedCards"][1] = copy.deepcopy(duplicates["trackedCards"][0])
+        with self.assertRaises(FeedError):
+            extract_feed(document(duplicates))
 
     def test_allows_schema_optional_mechanic_fields(self):
         feed = copy.deepcopy(VALID)

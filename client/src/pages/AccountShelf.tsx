@@ -3,7 +3,15 @@ import { Check, Copy } from "lucide-react";
 import { Link } from "wouter";
 import { SupabaseWorkspaceBackup } from "@/components/SupabaseWorkspaceBackup";
 import { PodDuplicateSharing } from "@/components/PodDuplicateSharing";
+import { ShelfDeckPlanner } from "@/components/ShelfDeckPlanner";
+import { ShelfSetCoverage } from "@/components/ShelfSetCoverage";
+import { ShelfOwnedPrecons } from "@/components/ShelfOwnedPrecons";
+import { ShelfCurrentDecks } from "@/components/ShelfCurrentDecks";
+import { ShelfMoverHighlights } from "@/components/ShelfMoverHighlights";
 import { usePrivateInventory } from "@/contexts/PrivateInventoryContext";
+import { loadOwnedPrecons, OWNED_PRECONS_CHANGED_EVENT } from "@/lib/preconInventory";
+import preconColorIdentities from "@/data/preconColorIdentities.json";
+import { summarizeOwnedPreconAchievements } from "@/lib/shelfRpgStats";
 import { computeOwnedDeckCount } from "@/lib/shelfInventoryMatcher";
 import { buildUnifiedBattleBox } from "@/lib/unifiedBattleBox";
 import type { UnifiedBattleBoxDeck } from "@/lib/unifiedBattleBox";
@@ -14,6 +22,8 @@ import {
 const PROXY_ENABLED_KEY = "mtgtracker-proxy-enabled";
 
 export default function AccountShelf() {
+  const [activeTab, setActiveTab] = useState<"collection" | "decks">("collection");
+  const [ownedPreconMarkers, setOwnedPreconMarkers] = useState(() => loadOwnedPrecons());
   const [proxyEnabled, setProxyEnabled] = useState<boolean>(() => {
     try {
       return localStorage.getItem(PROXY_ENABLED_KEY) === "true";
@@ -23,12 +33,22 @@ export default function AccountShelf() {
   });
   const { snapshot: privateInventory } = usePrivateInventory();
   const inventorySummary = privateInventory?.cards ?? [];
+  useEffect(() => {
+    const refreshOwnedPrecons = () => setOwnedPreconMarkers(loadOwnedPrecons());
+    window.addEventListener("storage", refreshOwnedPrecons);
+    window.addEventListener(OWNED_PRECONS_CHANGED_EVENT, refreshOwnedPrecons);
+    return () => {
+      window.removeEventListener("storage", refreshOwnedPrecons);
+      window.removeEventListener(OWNED_PRECONS_CHANGED_EVENT, refreshOwnedPrecons);
+    };
+  }, []);
   const [statusMessage, setStatusMessage] = useState<string>("");
   const [copiedCarePackage, setCopiedCarePackage] = useState<boolean>(false);
   const [seedTheme, setSeedTheme] = useState<SurplusSeedTheme>("auto");
   const [generatedDecks, setGeneratedDecks] = useState<UnifiedBattleBoxDeck[]>([]);
   const [isGeneratingBox, setIsGeneratingBox] = useState<boolean>(false);
   const [generationNote, setGenerationNote] = useState<string>("");
+  const [planUnmatched, setPlanUnmatched] = useState<Array<{ name: string; quantity: number }>>([]);
   const handleGenerateBattleBox = async () => {
     if (inventorySummary.length === 0 || isGeneratingBox) return;
     setIsGeneratingBox(true);
@@ -92,17 +112,22 @@ export default function AccountShelf() {
   };
 
   const totalCards = inventorySummary.reduce((sum, item) => sum + item.quantity, 0);
+  const physicalCopies = inventorySummary.reduce((sum, item) => sum + (item.proxy ? 0 : Math.max(0, Number(item.quantity) || 0)), 0);
+  const preconAchievements = useMemo(() => summarizeOwnedPreconAchievements(ownedPreconMarkers, preconColorIdentities.records), [ownedPreconMarkers]);
 
   const ownedMap = useMemo(() => {
     const map = new Map<string, number>();
     for (const row of inventorySummary) {
+      if (row.proxy) continue;
       const key = String(row?.name ?? "").trim().toLowerCase();
       if (!key) continue;
-      const qty = Math.max(1, Number(row?.quantity ?? 1) || 1);
+      const qty = Math.max(0, Number(row?.quantity ?? 0) || 0);
+      if (!qty) continue;
       map.set(key, (map.get(key) ?? 0) + qty);
     }
     return map;
   }, [inventorySummary]);
+  const collectionStats = privateInventory ? { totalCopies: physicalCopies, uniqueNames: ownedMap.size } : null;
 
   const surplusDuplicates = useMemo(() => {
     const totals = new Map<string, { name: string; quantity: number }>();
@@ -192,7 +217,34 @@ export default function AccountShelf() {
         </div>
       )}
 
+      <div role="tablist" aria-label="My Shelf sections" className="grid grid-cols-2 gap-2 rounded-2xl border border-border bg-muted/50 p-2">
+        <button type="button" role="tab" aria-selected={activeTab === "collection"} onClick={() => setActiveTab("collection")} className={`min-h-12 rounded-xl px-4 text-sm font-bold transition-colors ${activeTab === "collection" ? "bg-card text-foreground shadow-sm" : "text-muted-foreground hover:bg-card/70"}`}>Collection &amp; precons</button>
+        <button type="button" role="tab" aria-selected={activeTab === "decks"} onClick={() => setActiveTab("decks")} className={`min-h-12 rounded-xl px-4 text-sm font-bold transition-colors ${activeTab === "decks" ? "bg-card text-foreground shadow-sm" : "text-muted-foreground hover:bg-card/70"}`}>Current decks &amp; profile</button>
+      </div>
+
+      {activeTab === "decks" ? <ShelfCurrentDecks collectionStats={collectionStats} preconAchievements={preconAchievements} ownedMap={privateInventory ? ownedMap : null} /> : <>
+      <nav aria-label="Shelf tools" className="rounded-lg border border-border bg-card p-4 space-y-3">
+        <h2 className="text-base font-semibold">Plan, collect &amp; trade</h2>
+        <p className="text-xs leading-5 text-muted-foreground">Your signed-in shelf stays private. Collection and Dupe-Decks use separate browser-local data; they do not automatically contain your shelf scans.</p>
+        <div className="flex flex-wrap gap-2">
+          <a href="#deck-coordination" className="inline-flex min-h-10 items-center border border-primary bg-primary/10 px-3 py-2 text-xs font-semibold text-primary hover:bg-primary hover:text-primary-foreground">Compare two decks</a>
+          <a href="#friend-duplicates" className="inline-flex min-h-10 items-center border border-border bg-background px-3 py-2 text-xs font-semibold hover:border-primary">Friend duplicates &amp; sharing</a>
+          <Link href="/trade-pod" className="inline-flex min-h-10 items-center border border-border bg-background px-3 py-2 text-xs font-semibold hover:border-primary">Pod trade desk</Link>
+          <Link href="/dupe-decks" className="inline-flex min-h-10 items-center border border-border bg-background px-3 py-2 text-xs font-semibold hover:border-primary">Dupe-Decks builder</Link>
+          <Link href="/collection" className="inline-flex min-h-10 items-center border border-border bg-background px-3 py-2 text-xs font-semibold hover:border-primary">Local collection</Link>
+          <Link href="/collection/sets" className="inline-flex min-h-10 items-center border border-border bg-background px-3 py-2 text-xs font-semibold hover:border-primary">Set checklists</Link>
+          <Link href="/precons" className="inline-flex min-h-10 items-center border border-border bg-background px-3 py-2 text-xs font-semibold hover:border-primary">Owned precon checklist</Link>
+          <Link href="/movers#precon-upgrade-ledger" className="inline-flex min-h-10 items-center border border-border bg-background px-3 py-2 text-xs font-semibold hover:border-primary">Movers &amp; precon ledger</Link>
+        </div>
+      </nav>
+
       <SupabaseWorkspaceBackup mode="shelf" />
+      <ShelfOwnedPrecons ownedPrecons={ownedPreconMarkers} />
+      <ShelfMoverHighlights inventory={privateInventory ? inventorySummary : null} />
+
+      <ShelfDeckPlanner ownedMap={privateInventory ? ownedMap : null} onUnmatchedChange={setPlanUnmatched} />
+      <PodDuplicateSharing refreshKey={privateInventory} unmatchedCards={planUnmatched} />
+      <ShelfSetCoverage snapshot={privateInventory} />
 
       {/* Free Battle Box Detector & Shelf Stats */}
       <section className="rounded-lg border border-border bg-card p-5 space-y-4">
@@ -275,12 +327,6 @@ export default function AccountShelf() {
           </ul>
         )}
       </section>
-
-      <PodDuplicateSharing refreshKey={privateInventory} />
-      <div className="flex flex-wrap gap-2">
-        <Link href="/dupe-decks" className="inline-flex min-h-10 items-center border border-border bg-background px-3 py-2 text-xs font-semibold hover:border-primary">Open Dupe-Decks local builder</Link>
-        <Link href="/trade-pod" className="inline-flex min-h-10 items-center border border-border bg-background px-3 py-2 text-xs font-semibold hover:border-primary">Open private pod trade desk</Link>
-      </div>
 
       {/* Auto-Build 60-Card Battle Box From Surplus */}
       <section className="rounded-lg border border-border bg-card p-5 space-y-4">
@@ -419,6 +465,7 @@ export default function AccountShelf() {
           </label>
         </div>
       </section>
+      </>}
     </div>
   );
 }

@@ -1,6 +1,6 @@
 import React, { useEffect, useState } from "react";
 import { ArrowUpRight, CircleDollarSign, ExternalLink, Sparkles } from "lucide-react";
-import { tcgplayerCardSearchUrl } from "@/lib/preconMarketplaceLinks";
+import { buildTcgplayerCardSearchUrl } from "@/lib/affiliateLinks";
 import {
   budgetTierForPrice,
   isPreconRadarLedger,
@@ -101,8 +101,8 @@ function LedgerBody({ data }: { data: LedgerData }) {
               <p className="mt-2 text-xs leading-5"><strong>Target precons:</strong> {card.targetPrecons.join(" · ")}</p>
               <p className="mt-1 text-xs leading-5 text-muted-foreground">{card.status} · {card.reportsMentioned} reports · First seen {card.firstSeenDate}</p>
               <p className="mt-1 text-xs leading-5 text-muted-foreground">{card.notes}</p>
-              <a href={tcgplayerCardSearchUrl(card.cardName)} target="_blank" rel="noopener noreferrer" className="mt-3 inline-flex items-center gap-1 font-mono text-[10px] font-bold uppercase text-primary hover:underline">
-                TCGplayer search (non-affiliate) <ArrowUpRight className="h-3 w-3" aria-hidden="true" />
+              <a href={buildTcgplayerCardSearchUrl(card.cardName, 'precon-ledger').href} target="_blank" rel="sponsored noopener noreferrer" className="mt-3 inline-flex items-center gap-1 font-mono text-[10px] font-bold uppercase text-primary hover:underline">
+                Shop on TCGplayer <ArrowUpRight className="h-3 w-3" aria-hidden="true" />
               </a>
             </article>
           ))}
@@ -142,7 +142,7 @@ export function PreconUpgradeLedger({ initialData }: { initialData?: LedgerData 
   }, [initialData]);
 
   return (
-    <section className="mt-8 border-2 border-primary/40 bg-card p-4 sm:p-6" aria-label="Precon upgrade and market movers ledger">
+    <section id="precon-upgrade-ledger" className="mt-8 scroll-mt-4 border-2 border-primary/40 bg-card p-4 sm:p-6" aria-label="Precon upgrade and market movers ledger">
       <div className="flex flex-wrap items-start justify-between gap-3 border-b border-border pb-4">
         <div>
           <p className="font-mono text-[10px] font-black uppercase tracking-[0.18em] text-primary">Living precon ledger</p>

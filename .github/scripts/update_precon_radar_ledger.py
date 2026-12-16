@@ -109,11 +109,18 @@ def validate_feed(feed: Any, *, label: str = "feed") -> dict[str, Any]:
             _string(obj.get(key), f"{label}.victories[{index}].{key}")
 
     cards = _list(root["trackedCards"], f"{label}.trackedCards")
+    if len(cards) != 18:
+        raise FeedError(f"{label}.trackedCards must contain exactly 18 rows")
+    card_identities: set[tuple[str, str]] = set()
     for index, item in enumerate(cards):
         obj = _object(item, f"{label}.trackedCards[{index}]")
         prefix = f"{label}.trackedCards[{index}]"
         for key in ("cardName", "collectorNumber", "finish", "firstSeenDate", "status", "notes"):
             _string(obj.get(key), f"{prefix}.{key}")
+        identity = (obj["cardName"].strip().casefold(), obj["collectorNumber"].strip().casefold())
+        if identity in card_identities:
+            raise FeedError(f"{prefix} duplicates a tracked card and printing")
+        card_identities.add(identity)
         _string_list(obj.get("targetPrecons"), f"{prefix}.targetPrecons")
         if not obj["targetPrecons"]:
             raise FeedError(f"{prefix}.targetPrecons must contain at least one string")
