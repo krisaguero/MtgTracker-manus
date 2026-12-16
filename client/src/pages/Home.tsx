@@ -30,6 +30,8 @@ import {
   formatHomePreconSummary,
 } from "@/lib/homePreconSummary";
 import { getCatalogPage } from "@/lib/homeCatalogPagination";
+import { SignedInHomeAlerts } from "@/components/SignedInHomeAlerts";
+import { filterPublicSpoilerHighlights } from "@/lib/ownedPreconAlerts";
 import {
   DEFAULT_HOME_CATALOG_STATE,
   HOME_CATALOG_STATE_KEY,
@@ -494,6 +496,10 @@ export default function Home() {
       cancelled = true;
     };
   }, []);
+  const publicSpoilerHighlights = useMemo(
+    () => filterPublicSpoilerHighlights(spoilerRadar?.highlights),
+    [spoilerRadar]
+  );
   return (
     <div className="home-page min-h-screen bg-background text-foreground">
 
@@ -569,15 +575,16 @@ export default function Home() {
             </Link>
           </div>
         </section>
-        {spoilerRadar && !spoilerRadar.quietDay && (spoilerRadar.highlights?.length ?? 0) > 0 && (
+        <SignedInHomeAlerts spoilerRadar={spoilerRadar} />
+        {spoilerRadar && !spoilerRadar.quietDay && publicSpoilerHighlights.length > 0 && (
           <section
-            aria-label="New for Your Shelf"
+            aria-label="Public spoiler radar"
             className="mb-4 border-2 border-border bg-card p-3 shadow-sm"
           >
             <div className="flex flex-wrap items-center justify-between gap-2 border-b border-border pb-2">
               <div className="flex items-center gap-2">
                 <span className="font-mono text-[10px] font-black uppercase tracking-[0.18em] text-primary">
-                  New for Your Shelf
+                  Public Spoiler Radar
                 </span>
                 {spoilerRadar.updatedAt && (
                   <span className="font-mono text-[10px] text-muted-foreground">
@@ -590,7 +597,7 @@ export default function Home() {
               </span>
             </div>
             <div className="mt-2 grid gap-2 sm:grid-cols-2 lg:grid-cols-3">
-              {spoilerRadar.highlights!.slice(0, 6).map((card) => (
+              {publicSpoilerHighlights.slice(0, 6).map((card) => (
                 <div
                   key={`${card.set}-${card.name}`}
                   className="flex items-baseline justify-between gap-2 border border-border/70 bg-background px-2.5 py-1.5 text-xs"
