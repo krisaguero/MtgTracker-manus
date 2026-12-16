@@ -19,6 +19,7 @@ import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { formatRadarDate, preconReleaseRadar } from '@/data/preconReleaseRadar';
 import { preconIsPreorder, preconMarketplaceLinks } from '@/lib/preconMarketplaceLinks';
+import { buildTcgplayerCardSearchUrl } from '@/lib/affiliateLinks';
 import { PreconColorBarometer } from '@/components/PreconColorBarometer';
 import preconColorIdentities from '@/data/preconColorIdentities.json';
 
@@ -69,7 +70,7 @@ function buildExtendedPreconLibrary(commanderDecklists: RawCommanderDeck[]): Pre
     ...deck,
     slug,
     msrp,
-    orderUrl: `https://www.tcgplayer.com/search/magic/product?q=${encodeURIComponent(deck.name + ' commander deck')}`,
+    orderUrl: buildTcgplayerCardSearchUrl(`${deck.name} commander deck`, 'commander-library').href,
     isPartner,
     isCollectorEdition,
     guild: colorCategory,

@@ -1,3 +1,4 @@
+import { buildTcgplayerCardSearchUrl } from '@/lib/affiliateLinks';
 import {
   AlertTriangle,
   CalendarClock,
@@ -86,7 +87,7 @@ function ProductCard({ product }: { product: Product }) {
       )}
       <div className="mt-4 flex flex-wrap gap-2 border-t border-border pt-3">
         <a
-          href={`https://www.tcgplayer.com/search/magic/product?productLineName=magic&q=${marketplace(product.retailerSearchName)}`}
+          href={buildTcgplayerCardSearchUrl(product.retailerSearchName, 'q4-release-risk').href}
           target="_blank"
           rel="noreferrer"
           className="inline-flex items-center gap-1 border border-border px-2 py-2 font-mono text-[10px] font-black uppercase hover:border-primary"

@@ -4,6 +4,7 @@ import { Sparkles, ShoppingBag, ArrowRight, Check, Upload } from 'lucide-react';
 import type { OwnedCard } from '@/lib/manaboxParser';
 import { resolveCardPrice } from '@/lib/marketPriceIndex';
 import { useCommanderArchive } from '@/lib/commanderArchive';
+import { buildTcgplayerMassEntryUrl } from '@/lib/affiliateLinks';
 
 export function NextBestPurchases({ collection, onOpenImportModal }: { collection: OwnedCard[]; onOpenImportModal: () => void }) {
   const { decks: commanderDecklists } = useCommanderArchive();
@@ -96,7 +97,7 @@ export function NextBestPurchases({ collection, onOpenImportModal }: { collectio
     navigator.clipboard.writeText(massEntryText);
     setCopiedSuccess(true);
     setTimeout(() => setCopiedSuccess(false), 3000);
-    window.open('https://www.tcgplayer.com/massentry', '_blank');
+    window.open(buildTcgplayerMassEntryUrl('next-best-purchases').href, '_blank', 'noopener,noreferrer');
   };
 
   return (

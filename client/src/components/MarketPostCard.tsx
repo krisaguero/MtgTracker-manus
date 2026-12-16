@@ -2,6 +2,7 @@ import React from 'react';
 import { ArrowRight, BookOpen, ExternalLink, History, ShoppingBag } from 'lucide-react';
 import { MarketCardPreview } from './MarketCardPreview';
 import './market-post-card.css';
+import { buildTcgplayerCardSearchUrl } from '@/lib/affiliateLinks';
 
 export function marketCardLinks(name: string) {
   const encoded = encodeURIComponent(name.trim());
@@ -9,7 +10,7 @@ export function marketCardLinks(name: string) {
     profile: `/card/${encoded}`,
     history: `/card/${encoded}#market-history`,
     printings: `/card/${encoded}#printings`,
-    tcgplayer: `https://www.tcgplayer.com/search/magic/product?productLineName=magic&q=${encoded}`,
+    tcgplayer: buildTcgplayerCardSearchUrl(name, 'market-card').href,
     cardkingdom: `https://www.cardkingdom.com/catalog/search?search=header&filter%5Bname%5D=${encoded}`,
     scryfall: `https://scryfall.com/search?q=${encodeURIComponent(`!"${name.trim()}"`)}&unique=prints`,
   };
@@ -17,13 +18,14 @@ export function marketCardLinks(name: string) {
 
 export function MarketBuyActions({ name }: { name: string }) {
   const links = marketCardLinks(name);
+  const tcgplayerLink = buildTcgplayerCardSearchUrl(name, 'market-card');
   return <div className="market-post-buy" aria-label={`Buy ${name} online`}>
     <p className="market-post-kicker"><ShoppingBag size={16} aria-hidden="true" /> Buy Online · physical cards</p>
     <div className="market-post-retailers">
-      <a href={links.tcgplayer} target="_blank" rel="noopener noreferrer" className="market-post-buy-button" aria-label={`Buy ${name} on TCGplayer`}>Buy on TCGplayer <ExternalLink size={15} aria-hidden="true" /></a>
-      <a href={links.cardkingdom} target="_blank" rel="noopener noreferrer" className="market-post-buy-button" aria-label={`Buy ${name} on Card Kingdom`}>Buy on Card Kingdom <ExternalLink size={15} aria-hidden="true" /></a>
+      <a href={tcgplayerLink.href} target="_blank" rel="sponsored noopener noreferrer" className="market-post-buy-button" aria-label={`Buy ${name} on TCGplayer`}>Buy on TCGplayer <ExternalLink size={15} aria-hidden="true" /></a>
+      <details className="market-post-secondary-retailer"><summary>More retailers</summary><a href={links.cardkingdom} target="_blank" rel="noopener noreferrer" aria-label={`Compare ${name} on Card Kingdom`}>Compare on Card Kingdom <ExternalLink size={13} aria-hidden="true" /></a></details>
     </div>
-    <p className="market-post-purchase-note">Opens a card-name search, not a cart or order. Choose the exact printing, finish, condition, quantity, and shipping at the retailer; current price and stock are not guaranteed.</p>
+    <p className="market-post-purchase-note">{tcgplayerLink.isTracked ? 'We may earn a commission if you purchase through this TCGplayer link. ' : 'This TCGplayer link is currently untracked and we earn no commission from it. '}Opens a card-name search, not a cart or order. Choose the exact printing, finish, condition, quantity, and shipping at the retailer; current price and stock are not guaranteed.</p>
   </div>;
 }
 

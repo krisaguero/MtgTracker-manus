@@ -1,12 +1,14 @@
 import { ArrowRight } from 'lucide-react';
 import { Link } from 'wouter';
+import { buildTcgplayerMassEntryUrl } from '@/lib/affiliateLinks';
 
 export function SiteFooter() {
+  const affiliateTracking = buildTcgplayerMassEntryUrl('footer').isTracked;
   return (
     <footer className="border-t-2 border-border bg-muted/20 px-4 py-4 sm:px-8" aria-label="Site footer">
       <div className="mx-auto flex max-w-7xl flex-col gap-3 text-xs text-muted-foreground">
         <p>
-          <strong className="text-foreground">MTG Tracker</strong> · created by Kris Aguero · collection data stays browser-local by default. TCGplayer buttons currently open direct, untracked searches; no affiliate tracking is active.
+          <strong className="text-foreground">MTG Tracker</strong> · created by Kris Aguero · collection data stays browser-local by default. {affiliateTracking ? 'We may earn a commission on qualifying TCGplayer purchases at no extra cost to you.' : 'Our TCGplayer retailer-link tool currently uses direct, untracked links.'}
         </p>
         <p>Unofficial Fan Content permitted under the Fan Content Policy. Not approved or endorsed by Wizards of the Coast.</p>
         <nav className="flex flex-wrap items-center gap-x-4 gap-y-2 font-mono text-[10px] font-black uppercase tracking-wider" aria-label="Footer links">

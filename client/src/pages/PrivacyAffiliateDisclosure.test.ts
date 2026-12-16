@@ -35,11 +35,11 @@ describe("privacy and affiliate disclosures", () => {
     expect(privacy).toMatch(/No advertising or retargeting\s+pixel is configured/);
     expect(privacy).toContain("During a temporary public test");
     expect(affiliate).toContain("no affiliate tracking is active");
-    expect(affiliate).toContain("no Impact tracking parameter, Impact script");
-    expect(affiliate).toContain("If a real Impact configuration is added");
-    expect(footer).toContain(
-      "direct, untracked searches; no affiliate tracking is active"
-    );
+    expect(affiliate).toContain("buildTcgplayerMassEntryUrl");
+    expect(affiliate).toContain("at no extra cost to you");
+    expect(footer).toContain("buildTcgplayerMassEntryUrl");
+    expect(footer).toContain("direct, untracked links");
+    expect(footer).toContain("at no extra cost to you");
     expect(footer).toContain('href="/privacy"');
     expect(footer).toContain('href="/affiliate-disclosure"');
     expect(footer).toContain("created by Kris Aguero");
@@ -49,6 +49,6 @@ describe("privacy and affiliate disclosures", () => {
   it("includes the public Impact website-verification tag", () => {
     const html = read("client/index.html");
     expect(html).toContain('name="impact-site-verification"');
-    expect(html).toContain('value="6d8e941f-91a5-4c02-a900-aca3f74da2a0"');
+    expect(html).toContain('value="c9a4d04c-2d87-4b5b-a8dd-4f6996c19f2f"');
   });
 });

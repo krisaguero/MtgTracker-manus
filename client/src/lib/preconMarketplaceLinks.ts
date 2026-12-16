@@ -1,3 +1,5 @@
+import { buildTcgplayerCardSearchUrl } from './affiliateLinks';
+
 export type PreconMarketplace = 'amazon' | 'tcgplayer' | 'cardkingdom' | 'ebay';
 
 export interface PreconMarketplaceLink {
@@ -35,6 +37,7 @@ export function preconMarketplaceLinks(name: string, releaseDate?: string | null
   const amazon = new URL(`https://www.amazon.com/s?k=${query}`);
   if (amazonTag) amazon.searchParams.set('tag', amazonTag);
   const preorder = preconIsPreorder(releaseDate);
+  const tcgplayer = buildTcgplayerCardSearchUrl(`${name} Commander deck`, 'precon-marketplace');
   return [
     {
       marketplace: 'amazon',
@@ -43,7 +46,7 @@ export function preconMarketplaceLinks(name: string, releaseDate?: string | null
       isAffiliate: Boolean(amazonTag),
       disclosure: amazonTag ? 'Affiliate link' : 'Add VITE_AMAZON_ASSOCIATE_TAG to enable affiliate attribution',
     },
-    { marketplace: 'tcgplayer', label: preorder ? 'TCGplayer preorder search' : 'TCGplayer market', href: `https://www.tcgplayer.com/search/magic/product?productLineName=magic&q=${query}`, isAffiliate: false },
+    { marketplace: 'tcgplayer', label: preorder ? 'TCGplayer preorder search' : 'TCGplayer market', ...tcgplayer, isAffiliate: tcgplayer.isTracked },
     { marketplace: 'cardkingdom', label: 'Card Kingdom', href: `https://www.cardkingdom.com/catalog/search?search=header&filter%5Bname%5D=${query}`, isAffiliate: false },
     { marketplace: 'ebay', label: 'eBay sold/search', href: `https://www.ebay.com/sch/i.html?_nkw=${query}`, isAffiliate: false },
   ];

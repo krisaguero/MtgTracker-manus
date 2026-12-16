@@ -3,6 +3,7 @@ import { ShoppingCart, ExternalLink, Download, Check, Filter } from 'lucide-reac
 import { getMissingCardsForDeck, formatCardKingdomShoppingList, formatTcgplayerShoppingList, downloadTextFile, type MissingCardItem } from '@/lib/collectionAnalytics';
 import type { ScryfallCard } from '@/hooks/useSetDetail';
 import { resolveCardPrice } from '@/lib/marketPriceIndex';
+import { buildTcgplayerMassEntryUrl } from '@/lib/affiliateLinks';
 
 interface CardEntryRef {
   card: ScryfallCard;
@@ -123,6 +124,7 @@ export function MissingCardsSinglesSection({ deckName, commanderEntries, deckEnt
 
   const ckText = formatCardKingdomShoppingList(visibleMissing);
   const tcgText = formatTcgplayerShoppingList(visibleMissing);
+  const massEntryLink = buildTcgplayerMassEntryUrl('missing-cards');
   const massEntryText = visibleMissing.map((item) => `${item.missing} ${item.name}`).join('\n');
 
   return (
@@ -182,14 +184,7 @@ export function MissingCardsSinglesSection({ deckName, commanderEntries, deckEnt
         </label>
 
         <div className="flex flex-wrap gap-2">
-          <button
-            type="button"
-            onClick={() => handleCopy('ck', ckText)}
-            className="border-2 border-border bg-card px-3 py-1.5 font-mono text-xs font-bold uppercase hover:border-primary inline-flex items-center gap-1.5"
-          >
-            {copiedStore === 'ck' ? <Check className="h-3.5 w-3.5 text-emerald-500" /> : <ShoppingCart className="h-3.5 w-3.5" />}
-            {copiedStore === 'ck' ? 'Copied for Card Kingdom' : 'Copy for Card Kingdom'}
-          </button>
+          <details className="basis-full order-last text-xs text-muted-foreground"><summary className="cursor-pointer font-bold">More retailers</summary><button type="button" onClick={() => handleCopy('ck', ckText)} className="mt-2 underline">{copiedStore === 'ck' ? 'Copied for Card Kingdom' : 'Copy Card Kingdom comparison list'}</button></details>
           <button
             type="button"
             onClick={() => handleCopy('tcg', tcgText)}
@@ -214,17 +209,18 @@ export function MissingCardsSinglesSection({ deckName, commanderEntries, deckEnt
             <Download className="h-3.5 w-3.5" /> Download Mass Entry .txt
           </button>
           <a
-            href="https://www.tcgplayer.com/massentry"
+            href={massEntryLink.href}
             target="_blank"
-            rel="noopener noreferrer"
+            rel="sponsored noopener noreferrer"
             onClick={(e) => {
               // Automatically copy the mass entry text to clipboard so user can instantly paste it into TCGplayer Mass Entry
               navigator.clipboard.writeText(massEntryText).catch(() => {});
             }}
             className="border-2 border-emerald-600 bg-emerald-600 text-white px-4 py-1.5 font-mono text-xs font-bold uppercase hover:bg-emerald-700 transition-colors inline-flex items-center gap-1.5 shadow-sm"
           >
-            <ShoppingCart className="h-3.5 w-3.5" /> Open TCGplayer Cart (Auto-Copy List) <ExternalLink className="h-3 w-3" />
+            <ShoppingCart className="h-3.5 w-3.5" /> Open TCGplayer Mass Entry (Auto-Copy List) <ExternalLink className="h-3 w-3" />
           </a>
+          <span className="basis-full text-[10px] text-muted-foreground">{massEntryLink.isTracked ? 'We may earn a commission if you purchase through this link.' : 'Untracked fallback link; we earn no commission from it.'}</span>
         </div>
       </div>
 

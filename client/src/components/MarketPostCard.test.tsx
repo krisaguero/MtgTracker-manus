@@ -26,7 +26,9 @@ describe('MarketPostCard SSR contract', () => {
     expect(links.profile).toBe(`/card/${encoded}`);
     expect(links.history).toBe(`/card/${encoded}#market-history`);
     expect(links.printings).toBe(`/card/${encoded}#printings`);
-    expect(links.tcgplayer).toBe(`https://www.tcgplayer.com/search/magic/product?productLineName=magic&q=${encoded}`);
+    expect(new URL(links.tcgplayer).searchParams.get('q')).toBe(unusualName);
+    expect(links.tcgplayer).toContain('utm_source=mtgtracker');
+    expect(links.tcgplayer).toContain('utm_campaign=market-card');
     expect(links.cardkingdom).toBe(`https://www.cardkingdom.com/catalog/search?search=header&filter%5Bname%5D=${encoded}`);
     expect(links.profile).toContain('%2F');
     expect(links.profile).toContain('%C3%86');
@@ -36,16 +38,17 @@ describe('MarketPostCard SSR contract', () => {
     expect(markup).toContain(`href="/card/${ssrEncoded}"`);
     expect(markup).toContain(`href="/card/${ssrEncoded}#market-history"`);
     expect(markup).toContain(`href="/card/${ssrEncoded}#printings"`);
-    expect(markup).toContain(`q=${ssrEncoded}`);
+    expect(markup).toContain('q=Mishra%27s+%2F%2F+Workshop%2F%C3%86ther+%E6%BC%A2');
     expect(markup).toContain(`filter%5Bname%5D=${ssrEncoded}`);
   });
 
-  it('renders two prominent Buy Online CTAs as search links, never a cart/order flow', () => {
+  it('renders a prominent TCGplayer CTA and demotes Card Kingdom to More retailers', () => {
     const markup = renderToStaticMarkup(<MarketBuyActions name="Rhystic Study" />);
-    expect(markup.match(/class="market-post-buy-button"/g)).toHaveLength(2);
+    expect(markup.match(/class="market-post-buy-button"/g)).toHaveLength(1);
     expect(markup).toContain('Buy on TCGplayer');
-    expect(markup).toContain('Buy on Card Kingdom');
-    expect(markup).toContain('productLineName=magic&amp;q=Rhystic%20Study');
+    expect(markup).toContain('More retailers');
+    expect(markup).toContain('Compare on Card Kingdom');
+    expect(markup).toContain('productLineName=magic&amp;q=Rhystic+Study');
     expect(markup).toContain('filter%5Bname%5D=Rhystic%20Study');
     expect(markup).toContain('Opens a card-name search, not a cart or order');
     expect(markup).not.toContain('/cart');

@@ -6,6 +6,7 @@ import { invisibleWomanUpgrades } from './PreconPortfolioWorkspace';
 import { collectionIdentity, loadOwnedCollection, type OwnedCard } from '@/lib/manaboxParser';
 import { loadPortfolioServiceState, markPurchasePriceAlertsRead, releaseReservation, reserveCard, savePortfolioServiceState, setPlanDecision, syncPurchasePriceWatches, type PlanDecision, type PortfolioServiceState } from '@/lib/portfolioService';
 import { fetchPurchasePrices } from '@/lib/purchasePriceTracker';
+import { buildTcgplayerCardSearchUrl } from '@/lib/affiliateLinks';
 
 type RowStatus = 'owned' | 'conflict' | 'missing' | 'buy' | 'defer' | 'transfer';
 const TARGET_DECK = 'msc/the-fantastic-four';
@@ -15,7 +16,7 @@ function cardLinks(name: string) {
   const query = encodeURIComponent(name);
   return [
     { label: 'Scryfall', href: `https://scryfall.com/search?q=${encodeURIComponent(`!"${name}"`)}&unique=prints` },
-    { label: 'TCGplayer', href: `https://www.tcgplayer.com/search/magic/product?productLineName=magic&q=${query}` },
+    { label: 'TCGplayer', ...buildTcgplayerCardSearchUrl(name, 'focused-plan') },
     { label: 'Card Kingdom', href: `https://www.cardkingdom.com/catalog/search?search=header&filter%5Bname%5D=${query}` },
     { label: 'eBay', href: `https://www.ebay.com/sch/i.html?_nkw=${query}` },
   ];

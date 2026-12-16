@@ -83,7 +83,8 @@ export default function Privacy() {
             </p>
             <p className="mt-3 text-muted-foreground">
               Some features call outside services when you use them: Scryfall
-              for card data and images; TCGplayer for a direct search link; and,
+              for card data and images; TCGplayer for retailer links, which may
+              go through Impact if affiliate tracking is configured; and,
               if separately enabled, Supabase for an explicit sign-in and manual
               workspace backup or restore. Signing in does not by itself upload
               the local workspace. AI, voice, or map tools have their own

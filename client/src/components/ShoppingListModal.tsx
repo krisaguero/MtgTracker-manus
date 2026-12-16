@@ -4,6 +4,7 @@ import { useState } from 'react';
 import { Button } from '@/components/ui/button';
 import { getMissingCardsForDeck, formatCardKingdomShoppingList, formatTcgplayerShoppingList, formatMissingCardsCsv, formatMissingCardsText, downloadTextFile } from '@/lib/collectionAnalytics';
 import { Clipboard, Check, X, ShoppingCart, ExternalLink, Download } from 'lucide-react';
+import { buildTcgplayerMassEntryUrl } from '@/lib/affiliateLinks';
 
 interface CardRef {
   name: string;
@@ -31,6 +32,7 @@ export function ShoppingListModal({ isOpen, onClose, deckName, commanderCards, m
   const ckText = formatCardKingdomShoppingList(visibleMissingCards);
   const tcgText = formatTcgplayerShoppingList(visibleMissingCards);
   const fileSlug = deckName.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/(^-|-$)/g, '') || 'commander-deck';
+  const massEntryLink = buildTcgplayerMassEntryUrl('shopping-list');
   const exportSuffix = excludeBasicLands ? '-no-basic-lands' : '';
 
   function handleDownload(format: 'csv' | 'txt') {
@@ -86,11 +88,7 @@ export function ShoppingListModal({ isOpen, onClose, deckName, commanderCards, m
           {visibleMissingCards.length > 0 && (
             <>
               <div className="flex flex-wrap items-center gap-3">
-                <Button variant="default" size="sm" className="gap-2" onClick={() => handleCopy('ck', ckText)}>
-                  {copiedFormat === 'ck' ? <Check className="h-4 w-4" /> : <Clipboard className="h-4 w-4" />}
-                  {copiedFormat === 'ck' ? 'Copied for Card Kingdom' : 'Copy for Card Kingdom Bulk Order'}
-                </Button>
-                <Button variant="outline" size="sm" className="gap-2" onClick={() => handleCopy('tcg', tcgText)}>
+                <Button variant="default" size="sm" className="gap-2" onClick={() => handleCopy('tcg', tcgText)}>
                   {copiedFormat === 'tcg' ? <Check className="h-4 w-4" /> : <Clipboard className="h-4 w-4" />}
                   {copiedFormat === 'tcg' ? 'Copied for TCGplayer' : 'Copy for TCGplayer Mass Entry'}
                 </Button>
@@ -100,14 +98,10 @@ export function ShoppingListModal({ isOpen, onClose, deckName, commanderCards, m
                 <Button variant="outline" size="sm" className="gap-2" onClick={() => handleDownload('txt')}>
                   <Download className="h-4 w-4" /> Download Text
                 </Button>
-                <a
-                  href="https://www.cardkingdom.com/builder"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="inline-flex items-center gap-1.5 text-xs font-semibold text-primary hover:underline ml-auto"
-                >
-                  Open Card Kingdom Deck Builder <ExternalLink className="h-3 w-3" />
+                <a href={massEntryLink.href} target="_blank" rel="sponsored noopener noreferrer" className="inline-flex items-center gap-1.5 text-xs font-semibold text-primary hover:underline ml-auto">
+                  Open in TCGplayer Mass Entry <ExternalLink className="h-3 w-3" />
                 </a>
+                <details className="basis-full text-xs text-muted-foreground"><summary className="cursor-pointer font-semibold">More retailers</summary><button type="button" onClick={() => handleCopy('ck', ckText)} className="mt-2 underline">Copy Card Kingdom bulk-order list</button></details>
               </div>
 
               <div className="max-h-64 overflow-y-auto border border-border bg-background p-3 font-mono text-xs">

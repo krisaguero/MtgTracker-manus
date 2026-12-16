@@ -1,4 +1,5 @@
 // Design philosophy: hard-edged MTG editorial interface with full-width card discovery, visible colored status chips, and no hover layer covering card art.
+import { buildTcgplayerCardSearchUrl } from '@/lib/affiliateLinks';
 import { useMemo, useState } from 'react';
 import { ArrowDownRight, ArrowDownUp, ArrowLeft, ArrowUpRight, Minus, Search, Sparkles } from 'lucide-react';
 import { Link, useParams } from 'wouter';
@@ -74,7 +75,7 @@ function CatalogCard({ card, highlightValue = false, valueRank }: { card: Scryfa
   const isNew = isNewCard(card);
   const movement = getPriceMovement(card);
   const name = encodeURIComponent(card.name);
-  const tcgUrl = `https://www.tcgplayer.com/search/all/product?q=${name}`;
+  const tcgUrl = buildTcgplayerCardSearchUrl(card.name, 'precon-catalog').href;
   const ckUrl = `https://www.cardkingdom.com/catalog/search?search=header&filter%5Bname%5D=${name}`;
   return <article className={`group relative overflow-hidden border-2 bg-card transition-colors hover:border-primary ${highlightValue ? 'border-amber-500 shadow-[0_0_0_2px_rgba(245,158,11,0.18)]' : isNew ? 'border-primary/70' : 'border-border'}`}>
     {highlightValue && <div className="absolute right-0 top-0 z-10 border-b border-l border-amber-500 bg-amber-400 px-2 py-1 text-[10px] font-black uppercase tracking-wider text-amber-950">Top {valueRank}</div>}
