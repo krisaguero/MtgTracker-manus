@@ -128,6 +128,13 @@ const shippedItems = [
       "Import a ManaBox CSV or text list, resolve printing matches, and use local ownership across set and Commander views. Collection rows stay in this browser unless a user separately chooses the manual backup flow.",
   },
   {
+    title: "My Shelf: private inventory and safe pod access",
+    detail:
+      "Authenticated private-inventory snapshots and CSV imports; inventory counts; deck ownership and coverage; and confirmation before replacing a changed CSV pair. Pod sharing exposes duplicate card names and counts only, and every trade requires both parties to approve and complete it. Raw scans, scan-derived holdings, and personal account details stay private. Site OAuth and Supabase inventory sign-in are separate; true single sign-on and intended-account verification/linking remain outstanding, so sharing is not active for those accounts.",
+    href: "/shelf",
+    label: "Open My Shelf",
+  },
+  {
     title: "Collection and Commander workspace",
     detail:
       "Set goals, exact-variant wishlists, duplicate/trade piles, Commander Passport records, saved precon lists, duel inventories, valuation history, and deck workshop tools are available locally. Continuous account sync is not enabled.",
@@ -157,10 +164,10 @@ const shippedItems = [
 ];
 
 const privateDataBoundaryItems = [
-  "Collection rows, scans, order/proxy queues, and other user-specific records are not part of the public market datasets or static site bundles. Local workspace features remain browser-based by default.",
+  "Raw scans, scan-derived holdings, and personal account details remain private and are never included in public roadmap or market bundles. My Shelf inventory is account-gated; pod sharing exposes duplicate card names and counts only.",
   "BYOK keys are session-scoped and are not embedded in public data. AI generation requires the user to opt in and explicitly generate; collection card names are not sent in that provider request.",
-  "Optional Supabase workspace backup is separate, off by default, and transfers data only after a user signs in and presses a backup or restore action. This release does not change its behavior or Supabase settings/schema.",
-  "The existing signed-in import flow may send a minimal import fingerprint/count record; it does not upload collection card rows. This release leaves that endpoint behavior unchanged.",
+  "My Shelf private-inventory snapshots/imports and the manual workspace JSON backup are separate flows. Inventory access uses Supabase inventory sign-in; manual JSON export/restore remains browser-local and user-triggered.",
+  "Site OAuth and Supabase inventory sign-in are separate: true single sign-on and intended shared-account verification/linking are not complete, so those accounts are not yet active for pod sharing.",
   "The new public Market Watch snapshot contains only dated research, exact-printing signal fields, official announcements, review outcomes, and public citations. Workspace IDs, relations, and personal records are excluded.",
 ];
 
@@ -203,7 +210,7 @@ const plannedItems = [
   {
     title: "Managed account sync beyond manual backup",
     detail:
-      "The app offers a separate, opt-in manual Supabase backup; it does not continuously sync. Any future sync experience needs explicit consent, export, conflict handling, deletion and retention rules, and a local-only mode. Signing in must never silently upload a collection.",
+      "My Shelf private-inventory snapshots/imports are shipped, but they are separate from the browser-local workspace and do not provide account-wide sync. Site OAuth and Supabase inventory sign-in remain separate; true single sign-on and verified linking for intended shared accounts are still outstanding. Any broader sync needs explicit consent, export, conflict handling, deletion and retention rules, and a local-only mode.",
   },
   {
     title: "Community watchlist, without public user profiles",
@@ -227,6 +234,7 @@ const ecosystemBuildQueue = [
   { title: "Import interoperability test harness", detail: "Show parsed, resolved, ambiguous, rejected, duplicate, and metadata-lost records for every supported source before the user commits an import." },
 ];
 const majorFeaturesTimeline = [
+  { title: "My Shelf · Private inventory snapshots, ownership coverage & safe pod trades", links: [{ href: "/shelf", label: "Open My Shelf" }] },
 { title: "v1.3 Period Battle Boxes (5+2), Clancey Remote Care Package, 32-Identity Color Pie Map, Deck Builder Persona, Skip-the-Box Tracker & Nightly Spoiler Sync", links: [{ href: "/battle-box", label: "Battle Box (/battle-box)" }, { href: "/roadmap", label: "Roadmap (/roadmap)" }] },
   { title: "Homepage Catalog-First Redesign", links: [{ href: "/", label: "Homepage (/)" }] },
   { title: "v1.2 Ink & Grit + Midnight Playmat + Cross-Site Intelligence & Tabletop Workbench", links: [{ href: "/", label: "Explore v1.2 (/)" }] },
@@ -241,6 +249,16 @@ const majorFeaturesTimeline = [
 ];
 
 const buildTimeline = [
+  {
+    date: "Dec 16, 2026",
+    commit: "ecfca46",
+    title: "My Shelf shipped: private inventory and safe pod trades",
+    detail:
+      "Production release: authenticated private-inventory snapshots and CSV imports, inventory counts, deck ownership/coverage, changed-CSV replacement confirmation, duplicate-name/count-only pod sharing, and two-party trade approval/completion. Site OAuth remains separate from Supabase inventory sign-in; true single sign-on and intended shared-account verification/linking remain outstanding.",
+    status: "Shipped",
+    href: "/shelf",
+    label: "Open My Shelf",
+  },
   {
     date: "Dec 12, 2026",
     commit: "v1.3",
@@ -446,7 +464,7 @@ const COMMANDER_IDENTITIES: ReadonlyArray<{ code: string; name: string; group: s
       <header className="border-b-2 border-border bg-card">
         <div className="mx-auto max-w-7xl px-4 py-6 sm:px-8 sm:py-12">
           <SectionLabel>
-            Product roadmap · build history through November 2, 2026
+            Product roadmap · build history through December 16, 2026
           </SectionLabel>
           <div className="mt-4 grid gap-6 lg:grid-cols-[minmax(0,1fr)_310px] lg:items-end">
             <div>
@@ -469,9 +487,7 @@ const COMMANDER_IDENTITIES: ReadonlyArray<{ code: string; name: string; group: s
                   {productionCommitSha ||
                     "provided by the Vercel production build"}
                 </code>
-                . This release updates public roadmap and market-data
-                disclosures only; it does not change user data, backup behavior,
-                production records, or Supabase settings/schema.
+                . My Shelf is live: private inventory snapshots/imports, inventory counts and deck ownership/coverage, changed-CSV replacement confirmation, duplicate-name/count-only sharing, and two-party trade approval/completion. Site OAuth and Supabase inventory sign-in are separate; true single sign-on and intended-account verification/linking remain outstanding, so those accounts are not active for sharing. This roadmap shows feature status only; it does not expose scans, scan-derived holdings, or personal account details.
               </p>
             </div>
           </div>
@@ -684,11 +700,10 @@ const COMMANDER_IDENTITIES: ReadonlyArray<{ code: string; name: string; group: s
             ))}
           </div>
           <p className="mt-4 border-l-2 border-amber-500 bg-amber-500/5 px-4 py-3 text-sm leading-6 text-muted-foreground">
-            Public market and roadmap files contain no user inventory, scans,
-            order/proxy queues, BYOK keys, or workspace records. Collection rows
-            stay browser-local by default; the separate manual backup and
-            minimal signed-in import metadata are described below and are
-            unchanged by this release.
+            Public market and roadmap files contain no user inventory, raw scans,
+            scan-derived holdings, personal account details, order/proxy queues,
+            BYOK keys, or workspace records. My Shelf's private inventory and
+            the browser-local workspace backup are separate flows.
           </p>
         </section>
 
@@ -708,9 +723,9 @@ const COMMANDER_IDENTITIES: ReadonlyArray<{ code: string; name: string; group: s
             </div>
             <p className="mt-3 text-sm leading-6 text-muted-foreground">
               The public site publishes shared card/product reference data and
-              source-dated research—not personal workspace records.
-              Browser-local defaults and existing explicit transfer paths are
-              distinguished below.
+              source-dated research—not private inventory or personal workspace
+              records. My Shelf is account-gated; only duplicate names and counts
+              are shared in the pod view.
             </p>
             <ul className="mt-4 space-y-3">
               {privateDataBoundaryItems.map(item => (
@@ -731,31 +746,33 @@ const COMMANDER_IDENTITIES: ReadonlyArray<{ code: string; name: string; group: s
             <div className="flex items-center gap-3">
               <ShieldCheck className="h-5 w-5 text-sky-700 dark:text-sky-400" />
               <div>
-                <SectionLabel>Staging only · synthetic data</SectionLabel>
+                <SectionLabel>Production schema · staging checks remain separate</SectionLabel>
                 <h2 className="mt-1 text-2xl font-black">
                   Cloud ownership checks
                 </h2>
               </div>
             </div>
             <p className="mt-3 text-sm leading-6 text-muted-foreground">
-              A separate approved Supabase staging project has a four-table
-              collections/decks schema with row-level security and synthetic
-              fixtures. All 38 isolation checks passed.
+              The private-inventory and safe pod-sharing migrations are applied
+              to the primary Supabase project. Separate staging checks use a
+              synthetic four-table collections/decks fixture; the reported 38
+              isolation checks are not proof of production capacity or intended
+              account linking.
             </p>
             <ul className="mt-4 space-y-3 text-sm leading-6 text-muted-foreground">
               <li className="flex gap-3">
                 <LockKeyhole className="mt-1 h-4 w-4 shrink-0 text-sky-700 dark:text-sky-400" />
                 <span>
                   Staging ownership policies are tested against cross-user
-                  access; this is not a production launch.
+                  access; they do not establish true single sign-on or verify
+                  intended shared-member accounts.
                 </span>
               </li>
               <li className="flex gap-3">
                 <Database className="mt-1 h-4 w-4 shrink-0 text-sky-700 dark:text-sky-400" />
                 <span>
-                  The populated production Supabase project is untouched. No
-                  real user records or collection contents were copied to
-                  staging.
+                  Staging remains separate and synthetic. No real user records
+                  or collection contents were copied there.
                 </span>
               </li>
               <li className="flex gap-3">
@@ -798,10 +815,10 @@ const COMMANDER_IDENTITIES: ReadonlyArray<{ code: string; name: string; group: s
                     Today
                   </p>
                   <p className="mt-2 text-sm leading-6">
-                    The collection and personal mover watchlist use browser{" "}
-                    <code>localStorage</code>, which has browser-dependent
-                    quotas. That is fine for modest lists, but not a promise of
-                    unlimited capacity.
+                    The legacy collection and personal mover watchlist use
+                    browser <code>localStorage</code>, which has
+                    browser-dependent quotas. My Shelf snapshots use a separate
+                    authenticated inventory flow.
                   </p>
                 </div>
                 <div className="border border-border bg-background p-4">
@@ -816,7 +833,7 @@ const COMMANDER_IDENTITIES: ReadonlyArray<{ code: string; name: string; group: s
                 </div>
                 <div className="border border-border bg-background p-4">
                   <p className="font-mono text-[10px] font-black uppercase tracking-widest text-primary">
-                    If cloud sync is added
+                    If broader workspace sync is added
                   </p>
                   <p className="mt-2 text-sm leading-6">
                     Sync selected structured rows only after an explicit opt-in.
@@ -829,9 +846,11 @@ const COMMANDER_IDENTITIES: ReadonlyArray<{ code: string; name: string; group: s
                 Practical answer: typical collections are manageable when
                 modeled as compact card records, but browser quota and the
                 Supabase plan must be measured—not assumed. Local-first
-                workspace tools are live; continuous account sync is not
-                offered, while a separate manual backup remains optional and
-                user-triggered.
+                collection and mover tools remain browser-based. My Shelf
+                separately offers authenticated private-inventory snapshots;
+                true single sign-on and account-wide continuous workspace sync
+                are not offered. Manual localStorage backup remains optional
+                and user-triggered.
               </p>
             </div>
           </div>
@@ -982,9 +1001,11 @@ const COMMANDER_IDENTITIES: ReadonlyArray<{ code: string; name: string; group: s
         <footer className="border-t border-border pt-5 text-xs leading-5 text-muted-foreground">
           Roadmap status is a snapshot, not a delivery promise. Current
           production functionality is separated from private-data handling,
-          synthetic staging validation, and future proposals. This release
-          changes public copy and static market data only; it does not modify
-          user records, backup behavior, or Supabase settings/schema.
+          synthetic staging validation, and future proposals. My Shelf is live,
+          while site OAuth and Supabase inventory sign-in remain separate and
+          intended-account linking/true single sign-on are pending. This page
+          shows feature-level status only; private scans, holdings, and personal
+          account details are not shown.
         </footer>
       </main>
     </div>

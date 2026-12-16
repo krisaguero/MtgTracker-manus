@@ -14,15 +14,27 @@ describe('product roadmap page', () => {
     const page = read('client/src/pages/Roadmap.tsx');
     expect(page).toContain('Live in production');
     expect(page).toContain('Production privacy boundary');
-    expect(page).toContain('Staging only · synthetic data');
+    expect(page).toContain('Production schema · staging checks remain separate');
     expect(page).toContain('Not implemented · proposals');
     expect(page).toContain('__PRODUCTION_GIT_COMMIT_SHA__');
     expect(page).not.toContain('75a8455');
-    expect(page).toContain('All 38 isolation checks passed');
-    expect(page).toContain('does not change user data, backup behavior');
+    expect(page).toContain('reported 38');
+    expect(page).toContain('primary Supabase project');
     expect(page).toContain('order/proxy queues');
     expect(page).toContain('BYOK keys');
-    expect(page).toContain('import fingerprint/count');
+    expect(page).toContain('duplicate card names and counts only');
+  });
+
+  it('records the shipped My Shelf features and remaining account-linking prerequisite', () => {
+    const page = read('client/src/pages/Roadmap.tsx');
+    expect(page).toContain('My Shelf shipped: private inventory and safe pod trades');
+    expect(page).toContain('ecfca46');
+    expect(page).toContain('changed-CSV replacement confirmation');
+    expect(page).toContain('two-party trade approval/completion');
+    expect(page).toContain('true single sign-on');
+    expect(page).toContain('not active for sharing');
+    expect(page).toContain('scan-derived holdings');
+    expect(page).toContain('href: "/shelf"');
   });
 
   it('explains CSV scale and proposes an opt-in aggregate community watchlist', () => {
