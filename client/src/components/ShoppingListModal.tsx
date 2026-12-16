@@ -98,7 +98,7 @@ export function ShoppingListModal({ isOpen, onClose, deckName, commanderCards, m
                 <Button variant="outline" size="sm" className="gap-2" onClick={() => handleDownload('txt')}>
                   <Download className="h-4 w-4" /> Download Text
                 </Button>
-                <a href={massEntryLink.href} target="_blank" rel="sponsored noopener noreferrer" className="inline-flex items-center gap-1.5 text-xs font-semibold text-primary hover:underline ml-auto">
+                <a href={massEntryLink.href} target="_blank" rel={massEntryLink.isTracked ? 'sponsored noopener noreferrer' : 'noopener noreferrer'} className="inline-flex items-center gap-1.5 text-xs font-semibold text-primary hover:underline ml-auto">
                   Open in TCGplayer Mass Entry <ExternalLink className="h-3 w-3" />
                 </a>
                 <details className="basis-full text-xs text-muted-foreground"><summary className="cursor-pointer font-semibold">More retailers</summary><button type="button" onClick={() => handleCopy('ck', ckText)} className="mt-2 underline">Copy Card Kingdom bulk-order list</button></details>

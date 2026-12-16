@@ -22,7 +22,7 @@ export function MarketBuyActions({ name }: { name: string }) {
   return <div className="market-post-buy" aria-label={`Buy ${name} online`}>
     <p className="market-post-kicker"><ShoppingBag size={16} aria-hidden="true" /> Buy Online · physical cards</p>
     <div className="market-post-retailers">
-      <a href={tcgplayerLink.href} target="_blank" rel="sponsored noopener noreferrer" className="market-post-buy-button" aria-label={`Buy ${name} on TCGplayer`}>Buy on TCGplayer <ExternalLink size={15} aria-hidden="true" /></a>
+      <a href={tcgplayerLink.href} target="_blank" rel={tcgplayerLink.isTracked ? 'sponsored noopener noreferrer' : 'noopener noreferrer'} className="market-post-buy-button" aria-label={`Buy ${name} on TCGplayer`}>Buy on TCGplayer <ExternalLink size={15} aria-hidden="true" /></a>
       <details className="market-post-secondary-retailer"><summary>More retailers</summary><a href={links.cardkingdom} target="_blank" rel="noopener noreferrer" aria-label={`Compare ${name} on Card Kingdom`}>Compare on Card Kingdom <ExternalLink size={13} aria-hidden="true" /></a></details>
     </div>
     <p className="market-post-purchase-note">{tcgplayerLink.isTracked ? 'We may earn a commission if you purchase through this TCGplayer link. ' : 'This TCGplayer link is currently untracked and we earn no commission from it. '}Opens a card-name search, not a cart or order. Choose the exact printing, finish, condition, quantity, and shipping at the retailer; current price and stock are not guaranteed.</p>

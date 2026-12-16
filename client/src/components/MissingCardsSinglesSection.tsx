@@ -211,7 +211,7 @@ export function MissingCardsSinglesSection({ deckName, commanderEntries, deckEnt
           <a
             href={massEntryLink.href}
             target="_blank"
-            rel="sponsored noopener noreferrer"
+            rel={massEntryLink.isTracked ? 'sponsored noopener noreferrer' : 'noopener noreferrer'}
             onClick={(e) => {
               // Automatically copy the mass entry text to clipboard so user can instantly paste it into TCGplayer Mass Entry
               navigator.clipboard.writeText(massEntryText).catch(() => {});

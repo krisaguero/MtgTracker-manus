@@ -12,6 +12,7 @@ const TCGPLAYER_HOSTS = new Set(['tcgplayer.com', 'www.tcgplayer.com']);
 const IMPACT_HOST_SUFFIXES = ['.sjv.io', '.svj.io', '.pxf.io'];
 const DEFAULT_TCGPLAYER_SEARCH = 'https://www.tcgplayer.com/search/magic/product';
 const DEFAULT_TCGPLAYER_MASS_ENTRY = 'https://www.tcgplayer.com/massentry';
+const DEFAULT_TCGPLAYER_PRODUCT_BASE = 'https://www.tcgplayer.com/product/';
 
 function configuredEnv(env: AffiliateLinkEnv = import.meta.env as AffiliateLinkEnv): { affiliateBase: string } {
   return {
@@ -88,6 +89,25 @@ export function buildTcgplayerCardSearchUrl(cardName: string, route = 'card-sear
   url.searchParams.set('productLineName', 'magic');
   url.searchParams.set('q', cardName.trim());
   return buildTcgplayerUrl(url, route, env);
+}
+
+/**
+ * Exact-printing TCGplayer product link when a numeric TCGplayer product ID is
+ * available (e.g. from Scryfall's `tcgplayer_id`), safely falling back to a
+ * tracked card search URL when omitted or invalid.
+ */
+export function buildTcgplayerProductUrl(
+  tcgplayerId?: number | string | null,
+  cardNameFallback = '',
+  route = 'card-product',
+  env: AffiliateLinkEnv = import.meta.env as AffiliateLinkEnv,
+): AffiliateLink {
+  const normalized = tcgplayerId == null ? '' : String(tcgplayerId).trim();
+  const productId = Number(normalized);
+  if (/^\d+$/.test(normalized) && Number.isSafeInteger(productId) && productId > 0) {
+    return buildTcgplayerUrl(`${DEFAULT_TCGPLAYER_PRODUCT_BASE}${productId}`, route, env);
+  }
+  return buildTcgplayerCardSearchUrl(cardNameFallback, route, env);
 }
 
 export function buildTcgplayerMassEntryUrl(route = 'mass-entry', env: AffiliateLinkEnv = import.meta.env as AffiliateLinkEnv): AffiliateLink {

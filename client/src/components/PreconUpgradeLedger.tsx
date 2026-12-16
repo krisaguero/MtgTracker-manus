@@ -101,7 +101,7 @@ function LedgerBody({ data }: { data: LedgerData }) {
               <p className="mt-2 text-xs leading-5"><strong>Target precons:</strong> {card.targetPrecons.join(" · ")}</p>
               <p className="mt-1 text-xs leading-5 text-muted-foreground">{card.status} · {card.reportsMentioned} reports · First seen {card.firstSeenDate}</p>
               <p className="mt-1 text-xs leading-5 text-muted-foreground">{card.notes}</p>
-              <a href={buildTcgplayerCardSearchUrl(card.cardName, 'precon-ledger').href} target="_blank" rel="sponsored noopener noreferrer" className="mt-3 inline-flex items-center gap-1 font-mono text-[10px] font-bold uppercase text-primary hover:underline">
+              <a href={buildTcgplayerCardSearchUrl(card.cardName, 'precon-ledger').href} target="_blank" rel={buildTcgplayerCardSearchUrl(card.cardName, 'precon-ledger').isTracked ? 'sponsored noopener noreferrer' : 'noopener noreferrer'} className="mt-3 inline-flex items-center gap-1 font-mono text-[10px] font-bold uppercase text-primary hover:underline">
                 Shop on TCGplayer <ArrowUpRight className="h-3 w-3" aria-hidden="true" />
               </a>
             </article>

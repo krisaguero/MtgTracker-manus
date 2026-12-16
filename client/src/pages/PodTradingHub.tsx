@@ -1,5 +1,6 @@
 import { useCallback, useEffect, useState } from 'react';
 import { InternalPageNav } from '@/components/InternalPageNav';
+import { PodTradeBalancePanel } from '@/components/PodTradeBalancePanel';
 import {
   createPodTrade,
   listPodMembers,
@@ -18,6 +19,7 @@ export default function PodTradingHub() {
   const [loading, setLoading] = useState(true);
   const [working, setWorking] = useState(false);
   const [error, setError] = useState<string | null>(null);
+  const [accountId, setAccountId] = useState('');
   const [toMemberId, setToMemberId] = useState('');
   const [cardName, setCardName] = useState('');
   const [setCode, setSetCode] = useState('');
@@ -30,6 +32,7 @@ export default function PodTradingHub() {
     setError(null);
     try {
       const { config, session, settings } = await loadPodSharingSettings();
+      setAccountId(session.user.id);
       const next: PodView[] = [];
       for (const setting of settings) {
         const [members, trades] = await Promise.all([
@@ -130,7 +133,7 @@ export default function PodTradingHub() {
               <label className="grid gap-1 text-xs font-medium">Quantity
                 <input type="number" min={1} max={100} step={1} value={quantity} onChange={event => setQuantity(Number(event.target.value))} required className="min-h-10 border border-border bg-background px-3 text-sm" />
               </label>
-              <label className="grid gap-1 text-xs font-medium">Optional estimated value (USD)
+              <label className="grid gap-1 text-xs font-medium">Optional estimated value per card (USD)
                 <input type="number" min={0} step="0.01" value={price} onChange={event => setPrice(event.target.value)} className="min-h-10 border border-border bg-background px-3 text-sm" />
               </label>
               <label className="grid gap-1 text-xs font-medium">Note (optional)
@@ -145,6 +148,15 @@ export default function PodTradingHub() {
               <div><h2 className="text-base font-semibold">{pod.setting.pod_name}</h2><p className="text-xs text-muted-foreground">Signed in as {pod.setting.display_name}</p></div>
               <button type="button" onClick={() => void reload()} disabled={working} className="min-h-9 border border-border px-3 text-xs font-medium hover:border-primary">Refresh proposals</button>
             </div>
+            <div className="mt-4">
+              <PodTradeBalancePanel
+                podName={pod.setting.pod_name}
+                accountId={accountId}
+                myMemberId={pod.setting.member_id}
+                members={pod.members}
+                trades={pod.trades}
+              />
+            </div>
             {pod.trades.length === 0 ? <p className="mt-4 text-xs text-muted-foreground">No trade proposals yet.</p>
               : <ul className="mt-4 divide-y divide-border border border-border">{pod.trades.map(trade => {
                 const isFrom = trade.from_member_id === pod.setting.member_id;
@@ -153,7 +165,7 @@ export default function PodTradingHub() {
                 const bothApproved = Boolean(trade.from_approved_at && trade.to_approved_at);
                 return <li key={trade.id} className="p-3">
                   <div className="flex flex-wrap items-start justify-between gap-3">
-                    <div><p className="text-sm font-semibold">{trade.quantity}× {trade.card_name}{trade.set_code ? ` · ${trade.set_code}` : ''}</p><p className="mt-1 text-xs text-muted-foreground">{memberName(pod, trade.from_member_id)} → {memberName(pod, trade.to_member_id)}{trade.price_usd > 0 ? ` · about $${Number(trade.price_usd).toFixed(2)}` : ''}</p>{trade.note && <p className="mt-1 text-xs">{trade.note}</p>}</div>
+                    <div><p className="text-sm font-semibold">{trade.quantity}× {trade.card_name}{trade.set_code ? ` · ${trade.set_code}` : ''}</p><p className="mt-1 text-xs text-muted-foreground">{memberName(pod, trade.from_member_id)} → {memberName(pod, trade.to_member_id)}{trade.price_usd > 0 ? ` · about $${Number(trade.price_usd).toFixed(2)} each / $${(Number(trade.price_usd) * trade.quantity).toFixed(2)} total` : ''}</p>{trade.note && <p className="mt-1 text-xs">{trade.note}</p>}</div>
                     <span className="border border-border px-2 py-1 font-mono text-[10px] font-bold">{trade.status}</span>
                   </div>
                   {trade.status === 'PROPOSED' && <>

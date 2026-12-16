@@ -1,7 +1,7 @@
 import { createElement } from "react";
 import { renderToStaticMarkup } from "react-dom/server";
 import { readFileSync } from "node:fs";
-import { describe, expect, it } from "vitest";
+import { afterEach, describe, expect, it, vi } from "vitest";
 import { PreconUpgradeLedger } from "./PreconUpgradeLedger";
 import {
   budgetTierForPrice,
@@ -9,6 +9,8 @@ import {
   type PreconRadarLedger,
 } from "@/lib/preconRadarLedger";
 import { buildTcgplayerCardSearchUrl } from "@/lib/affiliateLinks";
+
+afterEach(() => vi.unstubAllEnvs());
 
 const sampleLedger: PreconRadarLedger = {
   lastUpdated: "2026-12-16T08:41:00-07:00",
@@ -74,6 +76,7 @@ describe("Precon upgrade ledger", () => {
   });
 
   it("renders the temporary ownership disclosure, MoxLedger byline, and all data groups", () => {
+    vi.stubEnv("VITE_TCGPLAYER_AFFILIATE_BASE", "");
     const html = renderToStaticMarkup(createElement(PreconUpgradeLedger, { initialData: sampleLedger }));
     expect(html).toContain("Temporary public test");
     expect(html).toContain("owned-precon matches are visible");
@@ -85,7 +88,8 @@ describe("Precon upgrade ledger", () => {
     expect(html).toContain("Tracked precon cards (1)");
     expect(html).toContain("Abzan Armor");
     expect(html).toContain("Shop on TCGplayer");
-    expect(html).toContain('rel="sponsored noopener noreferrer"');
+    expect(html).toContain('rel="noopener noreferrer"');
+    expect(html).not.toContain('rel="sponsored noopener noreferrer"');
   });
 
   it("uses the configured Impact affiliate wrapper and route-tagged TCGplayer deep link", () => {

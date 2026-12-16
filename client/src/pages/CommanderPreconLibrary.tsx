@@ -792,20 +792,29 @@ export default function CommanderPreconLibrary() {
                     <Check className="h-3.5 w-3.5" /> {isManuallyOwned ? 'Sealed Owned · Toggle Off' : 'Quick-Mark Sealed Owned'}
                   </button>
                   <button type="button" onClick={() => beginAcquisition(deck)} className="col-span-2 border border-primary/60 bg-primary/5 py-2 text-center font-mono text-[10px] font-bold uppercase tracking-wider text-primary hover:bg-primary/10">{ownedPrecons.some((owned) => owned.deckSlug.toLowerCase() === deck.slug.toLowerCase() && owned.costBasisUsd !== undefined) ? 'Update acquisition / gain' : 'Track acquisition cost'}</button>
-                  <div className="col-span-2 grid grid-cols-2 gap-2 border-t border-border pt-3 sm:grid-cols-4">
-                    {preconMarketplaceLinks(deck.name, deck.release_date).map((marketplace) => (
+                  <div className="col-span-2 flex flex-wrap items-center gap-2 border-t border-border pt-3">
+                    {preconMarketplaceLinks(deck.name, deck.release_date).slice(0, 1).map((marketplace) => (
                       <a
                         key={marketplace.marketplace}
                         href={marketplace.href}
                         target="_blank"
                         rel={marketplace.isAffiliate ? 'sponsored noopener noreferrer' : 'noopener noreferrer'}
                         title={marketplace.disclosure || marketplace.label}
-                        className="inline-flex min-h-8 items-center justify-center gap-1 border border-border bg-background px-2 py-1 text-center font-mono text-[10px] font-bold uppercase tracking-tight hover:border-primary hover:text-primary"
+                        className="inline-flex min-h-8 items-center justify-center gap-1 border border-primary bg-primary px-3 py-1 text-center font-mono text-[10px] font-bold uppercase tracking-tight text-primary-foreground hover:opacity-90"
                       >
-                        <ShoppingBag className="h-3 w-3" />
-                        {marketplace.marketplace === 'cardkingdom' ? 'CK' : marketplace.marketplace === 'tcgplayer' ? 'TCG' : marketplace.marketplace === 'ebay' ? 'eBay' : 'Amazon'}
+                        <ShoppingBag className="h-3 w-3" /> {marketplace.label}
                       </a>
                     ))}
+                    <details className="border border-border bg-background px-2 py-1">
+                      <summary className="cursor-pointer font-mono text-[10px] font-bold uppercase tracking-tight text-muted-foreground">More retailers</summary>
+                      <div className="mt-2 flex flex-wrap gap-2">
+                        {preconMarketplaceLinks(deck.name, deck.release_date).slice(1).map((marketplace) => (
+                          <a key={marketplace.marketplace} href={marketplace.href} target="_blank" rel={marketplace.isAffiliate ? 'sponsored noopener noreferrer' : 'noopener noreferrer'} title={marketplace.disclosure || marketplace.label} className="inline-flex min-h-8 items-center border border-border px-2 py-1 font-mono text-[10px] font-bold uppercase hover:border-primary hover:text-primary">
+                            {marketplace.label}
+                          </a>
+                        ))}
+                      </div>
+                    </details>
                   </div>
                 </div>
               </div>

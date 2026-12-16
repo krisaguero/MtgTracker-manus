@@ -1,5 +1,10 @@
 import { describe, expect, it } from 'vitest';
-import { buildTcgplayerCardSearchUrl, buildTcgplayerMassEntryUrl, buildTcgplayerUrl } from './affiliateLinks';
+import {
+  buildTcgplayerCardSearchUrl,
+  buildTcgplayerMassEntryUrl,
+  buildTcgplayerProductUrl,
+  buildTcgplayerUrl,
+} from './affiliateLinks';
 
 const validImpactBase = 'https://track.sjv.io/click?u={url}';
 
@@ -26,6 +31,30 @@ describe('affiliateLinks', () => {
     expect(link.isTracked).toBe(false);
     expect(url.origin).toBe('https://www.tcgplayer.com');
     expect(url.searchParams.has('affiliateId')).toBe(false);
+  });
+
+  it('builds exact-printing product URLs when given a valid numeric tcgplayer_id', () => {
+    const link = buildTcgplayerProductUrl(123456, 'Sol Ring', 'card-detail', {
+      VITE_TCGPLAYER_AFFILIATE_BASE: validImpactBase,
+    });
+    expect(link.isTracked).toBe(true);
+    expect(link.href).toContain('https%3A%2F%2Fwww.tcgplayer.com%2Fproduct%2F123456');
+    expect(link.href).toContain('utm_campaign%3Dcard-detail');
+  });
+
+  it('falls back to tracked card search when tcgplayer_id is missing or invalid', () => {
+    const link = buildTcgplayerProductUrl('abc', 'Sol Ring', 'card-detail', {});
+    const url = directUrl(link);
+    expect(link.isTracked).toBe(false);
+    expect(url.pathname).toBe('/search/magic/product');
+    expect(url.searchParams.get('q')).toBe('Sol Ring');
+  });
+
+  it('rejects unsafe numeric product IDs and falls back to card search', () => {
+    const link = buildTcgplayerProductUrl('999999999999999999999999', 'Sol Ring', 'card-detail', {});
+    const url = directUrl(link);
+    expect(url.pathname).toBe('/search/magic/product');
+    expect(url.searchParams.get('q')).toBe('Sol Ring');
   });
 
   it('tracks only with a validated Impact URL template using the u placeholder', () => {

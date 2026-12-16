@@ -366,26 +366,28 @@ export default function CommanderDeck() {
               >
                 {isSavedDeck ? "Remove local copy" : "Save deck locally"}
               </Button>
-              {preconMarketplaceLinks(data.name, data.releaseDate)
-                .slice(0, 3)
-                .map(marketplace => (
-                  <a
-                    key={marketplace.marketplace}
-                    href={marketplace.href}
-                    target="_blank"
-                    rel={
-                      marketplace.isAffiliate
-                        ? "sponsored noopener noreferrer"
-                        : "noopener noreferrer"
-                    }
-                    className="border border-border bg-background px-2.5 py-2 font-mono text-[10px] font-bold uppercase hover:border-primary hover:text-primary"
-                    title={marketplace.disclosure || marketplace.label}
-                  >
-                    {marketplace.marketplace === "tcgplayer"
-                      ? "TCGplayer"
-                      : marketplace.label}
-                  </a>
-                ))}
+              {preconMarketplaceLinks(data.name, data.releaseDate).slice(0, 1).map(marketplace => (
+                <a
+                  key={marketplace.marketplace}
+                  href={marketplace.href}
+                  target="_blank"
+                  rel={marketplace.isAffiliate ? "sponsored noopener noreferrer" : "noopener noreferrer"}
+                  className="border border-primary bg-primary px-3 py-2 font-mono text-[10px] font-bold uppercase text-primary-foreground hover:opacity-90"
+                  title={marketplace.disclosure || marketplace.label}
+                >
+                  {marketplace.label}
+                </a>
+              ))}
+              <details className="border border-border bg-background px-2.5 py-2 text-xs">
+                <summary className="cursor-pointer font-mono text-[10px] font-bold uppercase">More retailers</summary>
+                <div className="mt-2 flex flex-wrap gap-2">
+                  {preconMarketplaceLinks(data.name, data.releaseDate).slice(1).map(marketplace => (
+                    <a key={marketplace.marketplace} href={marketplace.href} target="_blank" rel={marketplace.isAffiliate ? "sponsored noopener noreferrer" : "noopener noreferrer"} className="border border-border px-2 py-1 font-mono text-[10px] font-bold uppercase hover:border-primary hover:text-primary" title={marketplace.disclosure || marketplace.label}>
+                      {marketplace.label}
+                    </a>
+                  ))}
+                </div>
+              </details>
             </div>
           </div>
         </div>
