@@ -73,4 +73,4 @@ Supplied trade-balance and TCGplayer changes reviewed and implemented on `5ecc80
 | Date | Commit / PR | Owner | Summary |
 | --- | --- | --- | --- |
 | 2026-12-16 | `268966a` | Cue | Added email code + password auth for `/shelf`, safe pod sharing migrations (`20261216000000` & `20261216000100`). |
-| 2026-12-16 | Pending | Gemini → Cue | Created `docs/CUE_HANDOFF.md`, `.github/ISSUE_TEMPLATE/cue-handoff.md`, and Phase 1 patch (`mtgtracker-pod-trade-balance-and-tcgplayer-fixes.patch`). |
+| 2026-12-16 | `4680b5ac24c62fe973c99719254e854e6c53cc65` / [draft PR #9](https://github.com/krisaguero/MtgTracker-manus/pull/9) | Gemini → Cue | Implemented Phase 1 TCGplayer safeguards and Pod balance foundation; added the GitHub-first handoff hub and issue template. |
