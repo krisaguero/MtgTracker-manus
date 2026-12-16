@@ -4,6 +4,7 @@ from __future__ import annotations
 
 import argparse
 import json
+import math
 import os
 import tempfile
 from datetime import datetime
@@ -24,7 +25,7 @@ def _timestamp(value: Any, label: str) -> datetime:
         parsed = datetime.fromisoformat(value.strip().replace("Z", "+00:00"))
     except ValueError as exc:
         raise FeedError(f"{label}.lastUpdated is not valid ISO-8601") from exc
-    if parsed.tzinfo is None:
+    if parsed.tzinfo is None or parsed.utcoffset() is None:
         raise FeedError(f"{label}.lastUpdated must include a timezone")
     return parsed
 
@@ -46,6 +47,23 @@ def _list(value: Any, label: str) -> list[Any]:
     return value
 
 
+def _number(value: Any, label: str, *, nonnegative: bool = False) -> None:
+    if isinstance(value, bool) or not isinstance(value, (int, float)) or not math.isfinite(value):
+        raise FeedError(f"{label} must be a finite number")
+    if nonnegative and value < 0:
+        raise FeedError(f"{label} must be a non-negative number")
+
+
+def _string_list(value: Any, label: str) -> None:
+    values = _list(value, label)
+    if any(not isinstance(item, str) or not item.strip() for item in values):
+        raise FeedError(f"{label} must contain non-empty strings")
+
+
+def _reject_nonfinite(value: str) -> None:
+    raise FeedError(f"JSON numeric constant {value} is not finite")
+
+
 def validate_feed(feed: Any, *, label: str = "feed") -> dict[str, Any]:
     root = _object(feed, label)
     required = {"lastUpdated", "posture", "rulesetVersion", "budgetRules", "mechanicsAndRules", "victories", "trackedCards"}
@@ -58,20 +76,31 @@ def validate_feed(feed: Any, *, label: str = "feed") -> dict[str, Any]:
 
     budget = _object(root["budgetRules"], f"{label}.budgetRules")
     for key in ("defaultDailySpend", "maxDeliveredBudget", "pennyWatchCeiling", "budgetUpgradeCeiling"):
-        if not isinstance(budget.get(key), (int, float)) or isinstance(budget.get(key), bool):
-            raise FeedError(f"{label}.budgetRules.{key} must be a number")
+        _number(budget.get(key), f"{label}.budgetRules.{key}", nonnegative=True)
     _string(budget.get("preferredFinish"), f"{label}.budgetRules.preferredFinish")
 
     mechanics = _list(root["mechanicsAndRules"], f"{label}.mechanicsAndRules")
+    optional_text = ("sourceSet", "projectedRelease", "effectiveDate", "rulesText", "strategicNotes")
     for index, item in enumerate(mechanics):
         obj = _object(item, f"{label}.mechanicsAndRules[{index}]")
-        for key in ("id", "name", "type", "status", "impactedPrecons"):
-            if key == "impactedPrecons":
-                values = _list(obj.get(key), f"{label}.mechanicsAndRules[{index}].{key}")
-                if any(not isinstance(value, str) for value in values):
-                    raise FeedError(f"{label}.mechanicsAndRules[{index}].{key} must contain strings")
-            else:
-                _string(obj.get(key), f"{label}.mechanicsAndRules[{index}].{key}")
+        prefix = f"{label}.mechanicsAndRules[{index}]"
+        for key in ("id", "name", "type", "status"):
+            _string(obj.get(key), f"{prefix}.{key}")
+        for key in optional_text:
+            if key in obj:
+                _string(obj[key], f"{prefix}.{key}")
+        if "changes" in obj:
+            changes = _object(obj["changes"], f"{prefix}.changes")
+            for change_key, change_value in changes.items():
+                _string(change_key, f"{prefix}.changes key")
+                if isinstance(change_value, str):
+                    _string(change_value, f"{prefix}.changes.{change_key}")
+                elif isinstance(change_value, list):
+                    _string_list(change_value, f"{prefix}.changes.{change_key}")
+                else:
+                    raise FeedError(f"{prefix}.changes.{change_key} must be a string or string array")
+        if "impactedPrecons" in obj:
+            _string_list(obj["impactedPrecons"], f"{prefix}.impactedPrecons")
 
     victories = _list(root["victories"], f"{label}.victories")
     for index, item in enumerate(victories):
@@ -85,14 +114,13 @@ def validate_feed(feed: Any, *, label: str = "feed") -> dict[str, Any]:
         prefix = f"{label}.trackedCards[{index}]"
         for key in ("cardName", "collectorNumber", "finish", "firstSeenDate", "status", "notes"):
             _string(obj.get(key), f"{prefix}.{key}")
-        targets = _list(obj.get("targetPrecons"), f"{prefix}.targetPrecons")
-        if not targets or any(not isinstance(value, str) or not value.strip() for value in targets):
+        _string_list(obj.get("targetPrecons"), f"{prefix}.targetPrecons")
+        if not obj["targetPrecons"]:
             raise FeedError(f"{prefix}.targetPrecons must contain at least one string")
-        if not isinstance(obj.get("reportsMentioned"), int) or isinstance(obj.get("reportsMentioned"), bool) or obj["reportsMentioned"] < 0:
+        if not isinstance(obj.get("reportsMentioned"), int) or isinstance(obj["reportsMentioned"], bool) or obj["reportsMentioned"] < 0:
             raise FeedError(f"{prefix}.reportsMentioned must be a non-negative integer")
         for key in ("firstPrice", "latestPrice"):
-            if not isinstance(obj.get(key), (int, float)) or isinstance(obj.get(key), bool) or obj[key] < 0:
-                raise FeedError(f"{prefix}.{key} must be a non-negative number")
+            _number(obj.get(key), f"{prefix}.{key}", nonnegative=True)
     return root
 
 
@@ -110,7 +138,6 @@ def _balanced_json_after_heading(text: str) -> str:
         except json.JSONDecodeError:
             continue
         if isinstance(value, dict):
-            # raw_decode stops at the balanced closing brace, even with trailing document text.
             return text[start : start + end]
     raise FeedError("no valid object follows the requested heading")
 
@@ -120,14 +147,14 @@ def extract_feed(text: str) -> dict[str, Any]:
         raise FeedError("source must be text")
     try:
         raw = _balanced_json_after_heading(text)
-        return validate_feed(json.loads(raw), label="source")
+        return validate_feed(json.loads(raw, parse_constant=_reject_nonfinite), label="source")
     except json.JSONDecodeError as exc:
         raise FeedError("source JSON is invalid") from exc
 
 
 def load_feed(path: Path, label: str) -> dict[str, Any]:
     try:
-        return validate_feed(json.loads(path.read_text(encoding="utf-8")), label=label)
+        return validate_feed(json.loads(path.read_text(encoding="utf-8"), parse_constant=_reject_nonfinite), label=label)
     except FileNotFoundError:
         raise
     except (OSError, json.JSONDecodeError) as exc:
@@ -141,7 +168,7 @@ def update_file(source_text: str, target: Path) -> bool:
         if _timestamp(source["lastUpdated"], "source") <= _timestamp(existing["lastUpdated"], "existing feed"):
             return False
     target.parent.mkdir(parents=True, exist_ok=True)
-    payload = json.dumps(source, indent=2, ensure_ascii=False) + "\n"
+    payload = json.dumps(source, indent=2, ensure_ascii=False, allow_nan=False) + "\n"
     fd, temporary = tempfile.mkstemp(prefix=f".{target.name}.", dir=target.parent)
     try:
         with os.fdopen(fd, "w", encoding="utf-8") as handle:

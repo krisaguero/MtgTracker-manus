@@ -52,7 +52,7 @@ describe('application route map', () => {
     }
   });
 
-  it('registers the private Deck Brewery route and navigation link', () => {
+  it('registers the private Deck Brewery route and public brewery navigation links', () => {
     const source = readFileSync(resolve(process.cwd(), 'client/src/App.tsx'), 'utf8');
     const dynamicSetIndex = source.indexOf("path={'/:setCode'}");
     const publicBreweryIndex = source.indexOf("path={'/deck-brewery/reviews'}");
@@ -75,7 +75,8 @@ describe('application route map', () => {
     const navigation = readFileSync(resolve(process.cwd(), 'client/src/components/InternalPageNav.tsx'), 'utf8');
     expect(navigation).toContain("href: '/deck-brewery/reviews', label: 'Deck Brewery Reviews'");
     expect(navigation).toContain("href: '/deck-brewery/matchups', label: 'Brewery Matchups'");
-    expect(navigation).toContain("href: '/deck-brewery', label: 'Private Brewery Workspace'");
+    const brewery = readFileSync(resolve(process.cwd(), 'client/src/pages/DeckBrewery.tsx'), 'utf8');
+    expect(brewery).toContain('Your private Brewery shelf is empty');
   });
 
   it('registers the public Deck Matrix as a lazy route before the dynamic set route', () => {
@@ -124,14 +125,32 @@ describe('application route map', () => {
 
   it('features the current editorial and deck-release homepage section', () => {
     const home = readFileSync(resolve(process.cwd(), 'client/src/pages/Home.tsx'), 'utf8');
-    const battleBox = readFileSync(resolve(process.cwd(), 'client/src/pages/RetroBattleBox.tsx'), 'utf8');
+    const battleBox = readFileSync(resolve(process.cwd(), 'client/src/pages/BattleBoxDeckDetail.tsx'), 'utf8');
     const navigation = readFileSync(resolve(process.cwd(), 'client/src/components/InternalPageNav.tsx'), 'utf8');
     expect(home).toContain('Recent Articles &amp; Deck Releases');
     expect(home).toContain('Featured Deck Releases');
     expect(home).toContain('href="/battle-box"');
-    expect(battleBox).toContain('same for every visitor');
-    expect(battleBox).toContain('every remix keeps the original author credited');
+    expect(battleBox).toMatch(/same static list\s+for every visitor/);
+    expect(battleBox).toMatch(/submissions and remixes must retain their original author\s+and source credit/);
     expect(navigation).toContain("href: '/battle-box', label: 'Battle Box'");
+  });
+  it('registers the Arena and sitemap before the dynamic set route and in navigation and XML', () => {
+    const source = readFileSync(resolve(process.cwd(), 'client/src/App.tsx'), 'utf8');
+    const navigation = readFileSync(resolve(process.cwd(), 'client/src/components/InternalPageNav.tsx'), 'utf8');
+    const sitemap = readFileSync(resolve(process.cwd(), 'client/src/pages/SiteMap.tsx'), 'utf8');
+    const xml = readFileSync(resolve(process.cwd(), 'client/public/sitemap.xml'), 'utf8');
+    const dynamicSetIndex = source.indexOf("path={'/:setCode'}");
+    for (const route of ['/arena-duel', '/sitemap']) {
+      const routeIndex = source.indexOf(`path="${route}"`);
+      expect(routeIndex).toBeGreaterThan(-1);
+      expect(routeIndex).toBeLessThan(dynamicSetIndex);
+      expect(navigation).toContain(`href: '${route}'`);
+      expect(xml).toContain(`https://mtg-tracker-manus-current.vercel.app${route}</loc>`);
+    }
+    expect(sitemap).toContain("href: '/arena-duel'");
+    for (const privateRoute of ['/private-deck-brewery', '/deck-brewery', '/shelf']) {
+      expect(xml).not.toContain(`https://mtg-tracker-manus-current.vercel.app${privateRoute}</loc>`);
+    }
   });
   it('features Brawlternatives on its dedicated page and keeps local how-to resources linked', () => {
     const brawlPage = readFileSync(resolve(process.cwd(), 'client/src/pages/BrawlBox.tsx'), 'utf8');

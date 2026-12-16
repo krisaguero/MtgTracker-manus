@@ -12,6 +12,11 @@ const SITEMAP_GROUPS: SitemapGroup[] = [
     description: 'Recently shipped hubs, duel tooling, and pod collaboration routes.',
     items: [
       {
+        href: '/arena-duel',
+        label: 'AI Arena Auto-Battler',
+        note: 'Run seeded one-on-one deck simulations with optional battle narration.',
+      },
+      {
         href: '/scenarios',
         label: 'Campaign Scenarios & Lorebook',
         note: 'Multiverse Sidekick campaign scenarios paired with custom-set decklists.',

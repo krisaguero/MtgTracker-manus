@@ -1,4 +1,6 @@
+import copy
 import json
+import math
 import tempfile
 import unittest
 from pathlib import Path
@@ -20,7 +22,7 @@ VALID = {
 
 
 def document(feed=VALID, heading="Section 5: Live JSON Feed (precon-radar-ledger.json)"):
-    return f"Apps Script\n{heading}\n{json.dumps(feed)}\nSection 6: trailing text\n"
+    return f"Apps Script\n{heading}\n{json.dumps(feed, allow_nan=True)}\nSection 6: trailing text\n"
 
 
 class LedgerTests(unittest.TestCase):
@@ -28,19 +30,57 @@ class LedgerTests(unittest.TestCase):
         text = "Section 5: Live JSON Feed (precon-radar-ledger.json)\nnot json\n" + document()
         self.assertEqual(extract_feed(text)["lastUpdated"], VALID["lastUpdated"])
 
-    def test_rejects_invalid_shape_and_timestamp(self):
-        for bad in ({**VALID, "trackedCards": "nope"}, {**VALID, "lastUpdated": "not-a-time"}):
+    def test_parses_actual_current_public_feed(self):
+        path = Path(__file__).parents[2] / "client/public/data/precon-radar-ledger.json"
+        feed = extract_feed("Section 5: Live JSON Feed (precon-radar-ledger.json)\n" + path.read_text())
+        self.assertTrue(feed["lastUpdated"])
+        self.assertIsInstance(feed["trackedCards"], list)
+
+    def test_allows_schema_optional_mechanic_fields(self):
+        feed = copy.deepcopy(VALID)
+        feed["mechanicsAndRules"][0].update({
+            "sourceSet": "SET",
+            "projectedRelease": "2027-01-01",
+            "effectiveDate": "2026-12-16",
+            "rulesText": "Draw a card.",
+            "changes": {"added": ["Card"], "summary": "Text"},
+            "strategicNotes": "Note",
+        })
+        self.assertEqual(extract_feed(document(feed))["mechanicsAndRules"][0]["changes"]["added"], ["Card"])
+
+    def test_rejects_invalid_shape_timestamp_optional_nested_and_numbers(self):
+        cases = [
+            {**VALID, "trackedCards": "nope"},
+            {**VALID, "lastUpdated": "not-a-time"},
+        ]
+        for key, value in (("sourceSet", None), ("changes", {"bad": {"nested": True}}), ("impactedPrecons", [""])):
+            bad = copy.deepcopy(VALID)
+            bad["mechanicsAndRules"][0][key] = value
+            cases.append(bad)
+        for budget_key, value in (("defaultDailySpend", math.inf), ("maxDeliveredBudget", -1), ("pennyWatchCeiling", math.nan)):
+            bad = copy.deepcopy(VALID)
+            bad["budgetRules"][budget_key] = value
+            cases.append(bad)
+        bad = copy.deepcopy(VALID)
+        bad["trackedCards"][0]["latestPrice"] = -0.01
+        cases.append(bad)
+        for bad in cases:
             with self.assertRaises(FeedError):
                 extract_feed(document(bad))
 
-    def test_newer_source_writes_and_stale_source_preserves(self):
+    def test_rejects_nonfinite_json_constant(self):
+        with self.assertRaises(FeedError):
+            extract_feed(document().replace("0, \"maxDeliveredBudget\"", "NaN, \"maxDeliveredBudget\""))
+
+    def test_newer_only_writes_and_stale_or_equal_preserves(self):
         with tempfile.TemporaryDirectory() as directory:
             target = Path(directory) / "feed.json"
             self.assertTrue(update_file(document(), target))
             original = target.read_text()
-            stale = {**VALID, "lastUpdated": "2026-12-16T08:40:59-07:00"}
-            self.assertFalse(update_file(document(stale), target))
-            self.assertEqual(target.read_text(), original)
+            for timestamp in ("2026-12-16T08:41:00Z", "2026-12-16T08:40:59-07:00"):
+                candidate = {**VALID, "lastUpdated": timestamp}
+                self.assertFalse(update_file(document(candidate), target))
+                self.assertEqual(target.read_text(), original)
             newer = {**VALID, "lastUpdated": "2026-12-16T08:42:00-07:00"}
             self.assertTrue(update_file(document(newer), target))
             self.assertEqual(json.loads(target.read_text())["lastUpdated"], newer["lastUpdated"])

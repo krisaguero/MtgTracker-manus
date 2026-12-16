@@ -10,7 +10,7 @@ For any future MtgTracker repository sync or content update:
 4. Validate the Section 5 JSON fields (`lastUpdated`, `posture`, `rulesetVersion`, `budgetRules`, `mechanicsAndRules`, `victories`, and `trackedCards`) before syncing. Do not write changes back to the Doc or its Apps Script unless explicitly asked.
 5. Keep the budget rules intact: $0 default daily spend, $15 maximum delivered budget, under $1 for Penny Watch, under $3 for Budget Upgrade, and Cheapest Nonfoil.
 
-No unattended schedule is part of this workflow; perform the source comparison when a repository sync or content update is requested.
+Use the existing scheduled/manual morning GitHub job for unattended repository updates, or perform the same source comparison manually when a repository sync or content update is requested. Do not add another schedule. The Apps Script source publisher does not have access to GitHub's built-in token; only the GitHub Actions job may use its narrowly scoped `GITHUB_TOKEN` to update `main`.
 
 ## Ownership and public display
 
