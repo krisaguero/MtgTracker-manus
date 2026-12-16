@@ -25,15 +25,65 @@ function allKeys(value: unknown): string[] {
 }
 
 describe("approved public Deck Gallery payload", () => {
-  it("contains the approved 148 archive entries and 18 Robogles title-credit entries", () => {
+  it("contains the approved archive entries and 18 Robogles title-credit entries", () => {
     expect(payload.schemaVersion).toBe(1);
-    expect(payload.entries).toHaveLength(166);
+    expect(payload.entries).toHaveLength(175);
     expect(
       payload.entries.filter(entry => entry.group === "robert_title_credit")
     ).toHaveLength(18);
     expect(
       payload.entries.filter(entry => entry.group !== "robert_title_credit")
-    ).toHaveLength(148);
+    ).toHaveLength(157);
+  });
+
+  it("preserves both public Moxfield Krang builds, all zones, and source evidence", () => {
+    const source = payload.entries.find(entry => entry.id === "deck-moxfield-krang-secret-izzet");
+    const optimized = payload.entries.find(entry => entry.id === "deck-moxfield-saheeli-krang-optimized");
+    expect(source).toBeDefined();
+    expect(optimized).toBeDefined();
+    expect(source).toMatchObject({
+      title: "krang secret izzet ",
+      mainCopies: 182,
+      mainRows: 135,
+      sideboardCopies: 16,
+      sideboardRows: 16,
+      commander: "Saheeli, the Gifted",
+    });
+    expect(optimized).toMatchObject({
+      title: "Saheeli+Krang (Optimized)",
+      mainCopies: 99,
+      mainRows: 87,
+      sideboardCopies: 1,
+      sideboardRows: 1,
+      commander: "Saheeli, the Gifted",
+    });
+    expect(source?.sourceZones).toEqual(expect.objectContaining({
+      commander: [{ name: "Saheeli, the Gifted", quantity: 1 }],
+    }));
+    expect(source?.sourceZones?.maybeboard.reduce((sum, card) => sum + card.quantity, 0)).toBe(149);
+    expect(optimized?.sourceZones).toEqual(expect.objectContaining({
+      commander: [{ name: "Saheeli, the Gifted", quantity: 1 }],
+      maybeboard: [],
+    }));
+    expect(optimized?.main.filter(card => card.name === "Saheeli, the Gifted")).toEqual([
+      { name: "Saheeli, the Gifted", quantity: 1 },
+    ]);
+    expect(source?.main.some(card => card.name === "Krang, Utrom Warlord")).toBe(true);
+    expect(optimized?.main.some(card => card.name === "Krang, Utrom Warlord")).toBe(true);
+    expect(source?.helm.commanders.map(card => card.name)).toEqual(["Saheeli, the Gifted"]);
+    expect(optimized?.helm.commanders.map(card => card.name)).toEqual(["Saheeli, the Gifted"]);
+    expect(optimized?.helm.note).toContain("not a partner pair");
+    expect(optimized?.helm.note).toContain("both commander zone and mainboard");
+    expect(source?.creditLine).toContain("Magic handle krisaguero");
+    expect(optimized?.creditLine).toContain("Magic handle krisaguero");
+    expect(source?.helm.evidence[0]).toEqual({
+      label: "Public Moxfield source",
+      url: "https://moxfield.com/decks/c5TDM1EW8UO4Kwp-X1ee3A",
+    });
+    expect(optimized?.helm.evidence[0]).toEqual({
+      label: "Public Moxfield source",
+      url: "https://moxfield.com/decks/6wzj6_DNt02Ib20__duHxQ",
+    });
   });
 
   it("contains no Deckbox record IDs, permission queue, source archive metadata, or collection matches", () => {
@@ -107,7 +157,7 @@ describe("approved public Deck Gallery payload", () => {
   });
 
   it("puts over-target and incomplete source lists on the WIP page after the correction", () => {
-    expect(payload.entries.filter(isDeckGalleryWip)).toHaveLength(120);
+    expect(payload.entries.filter(isDeckGalleryWip)).toHaveLength(122);
   });
 
   it("uses the safe public group vocabulary for every source list", () => {
@@ -141,14 +191,17 @@ describe("approved public Deck Gallery payload", () => {
 
       const checkLocation = (card: {
         name: string;
-        sourceLocation: "main" | "sideboard" | "not_in_source";
+        sourceLocation: "main" | "sideboard" | "commander" | "not_in_source";
         proposedZoneMove: boolean;
       }) => {
         const inMain = entry.main.some(source => source.name === card.name);
         const inSideboard = entry.sideboard.some(
           source => source.name === card.name
         );
-        const expectedLocation = inMain
+        const inCommander = entry.sourceZones?.commander.some(source => source.name === card.name) ?? false;
+        const expectedLocation = inCommander
+          ? "commander"
+          : inMain
           ? "main"
           : inSideboard
             ? "sideboard"
@@ -157,7 +210,7 @@ describe("approved public Deck Gallery payload", () => {
           expectedLocation
         );
         expect(card.proposedZoneMove, `${entry.title}: ${card.name}`).toBe(
-          inMain || inSideboard
+          !inCommander && (inMain || inSideboard)
         );
       };
       entry.helm.commanders.forEach(checkLocation);

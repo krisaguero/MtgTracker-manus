@@ -107,7 +107,7 @@ describe("individual public Deck Gallery pages", () => {
   );
 
   it("reconciles every approved source count without duplicate category names or category/remainder overlap", () => {
-    expect(payload.entries).toHaveLength(166);
+    expect(payload.entries).toHaveLength(175);
     for (const deck of payload.entries) {
       const reading = getDeckGalleryRoleReading(deck.id);
       expect(reading, deck.id).toBeDefined();
@@ -307,7 +307,7 @@ describe("individual public Deck Gallery pages", () => {
     expect(catalog).toContain("detailHref={buildPublicBrowseHref(");
     expect(catalog).toContain("`/deck-gallery/${entry.id}`");
     expect(catalog).toContain("Visual deck page");
-    expect(payload.entries).toHaveLength(166);
+    expect(payload.entries).toHaveLength(175);
     expect(payload.entries.every(deck => deck.helm)).toBe(true);
     expect(
       payload.entries.every(deck =>
@@ -316,5 +316,39 @@ describe("individual public Deck Gallery pages", () => {
         )
       )
     ).toBe(true);
+  });
+
+  it("renders both Moxfield source links and every preserved source zone in the detail view", () => {
+    const source = payload.entries.find(candidate => candidate.id === "deck-moxfield-krang-secret-izzet");
+    const optimized = payload.entries.find(candidate => candidate.id === "deck-moxfield-saheeli-krang-optimized");
+    if (!source || !optimized) throw new Error("Missing imported Moxfield entries");
+    const sourceHtml = page(source);
+    const optimizedHtml = page(optimized);
+    expect(sourceHtml).toContain("https://moxfield.com/decks/c5TDM1EW8UO4Kwp-X1ee3A");
+    expect(sourceHtml).toContain("Preserved source zones");
+    expect(sourceHtml).toContain("Commander zone");
+    expect(sourceHtml).toContain("Maybeboard");
+    expect(sourceHtml).toContain("149 copies");
+    expect(sourceHtml).toContain("Saheeli, the Gifted");
+    expect(optimizedHtml).toContain("https://moxfield.com/decks/6wzj6_DNt02Ib20__duHxQ");
+    expect(optimizedHtml).toContain("duplicated commander risk");
+    expect(optimizedHtml).toContain("both commander zone and mainboard");
+    expect(optimizedHtml).toContain("Krang, Utrom Warlord");
+    expect(optimizedHtml).toContain("99 saved main copies");
+    expect(optimizedHtml).toContain("1 saved sideboard copies");
+  });
+
+  it("uses a lower-density desktop card grid while retaining two columns on mobile", () => {
+    const source = payload.entries.find(candidate => candidate.id === "deck-moxfield-krang-secret-izzet");
+    if (!source) throw new Error("Missing imported Moxfield entry");
+    const roleReading = readFileSync(
+      resolve(process.cwd(), "client/src/components/DeckGalleryRoleReading.tsx"),
+      "utf8"
+    );
+    const html = page(source);
+    expect(roleReading).toContain("grid-cols-2 gap-4 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4");
+    expect(roleReading).not.toContain("lg:grid-cols-4 xl:grid-cols-5");
+    expect(roleReading).toContain('<div className="mt-4 grid gap-4">');
+    expect(html).toContain("grid-cols-2 gap-4 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4");
   });
 });

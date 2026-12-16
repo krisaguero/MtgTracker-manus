@@ -75,6 +75,8 @@ const activeUri = !failed && imageUri ? imageUri : !liveFailed ? liveUri : undef
 function sourceLocationText(card: DeckGalleryHelmCard) {
   if (card.sourceLocation === "not_in_source")
     return "Not present in source list";
+  if (card.sourceLocation === "commander")
+    return "Present in the source commander zone · source row retained";
   const section = card.sourceLocation === "main" ? "Main" : "Sideboard";
   return card.proposedZoneMove
     ? `Proposed zone move: ${section} → command zone · source row retained`

@@ -8,9 +8,14 @@ export type DeckGalleryCard = {
   printing?: string;
 };
 
+export type DeckGallerySourceZones = {
+  commander: DeckGalleryCard[];
+  maybeboard: DeckGalleryCard[];
+};
+
 export type DeckGalleryHelmCard = {
   name: string;
-  sourceLocation: "main" | "sideboard" | "not_in_source";
+  sourceLocation: "main" | "sideboard" | "commander" | "not_in_source";
   proposedZoneMove: boolean;
 };
 
@@ -29,6 +34,7 @@ export type DeckGalleryHelm = {
   status: "assigned" | "not_a_commander_deck" | "unconfirmed";
   confidence:
     | "official_precon"
+    | "source_commander"
     | "strongly_supported_partner_pair"
     | "best_fit_inferred"
     | "not_applicable"
@@ -73,6 +79,7 @@ export type DeckGalleryEntry = {
   helm: DeckGalleryHelm;
   main: DeckGalleryCard[];
   sideboard: DeckGalleryCard[];
+  sourceZones?: DeckGallerySourceZones;
 };
 
 export type DeckGalleryPayload = {

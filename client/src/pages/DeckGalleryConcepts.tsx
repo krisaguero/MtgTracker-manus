@@ -50,8 +50,9 @@ export default function DeckGalleryConcepts() {
         aria-labelledby="concept-lineup-heading"
       >
         <div className="mb-4 border-l-4 border-primary bg-muted/50 p-4 text-sm leading-6">
-          <strong>Seven separate concepts.</strong> This lineup is not mixed
-          into the completed Commander roster, archive list, or archive counts.
+          <strong>Eight separate concepts.</strong> This lineup is not mixed
+          into the archive list or archive counts. Linked builds and possible
+          matches let you explore related lists without changing the concepts.
         </div>
         <h2
           id="concept-lineup-heading"
@@ -61,8 +62,9 @@ export default function DeckGalleryConcepts() {
         </h2>
         <SharedConceptCards />
         <p className="mt-5 border-t-2 border-border pt-4 text-xs leading-5 text-muted-foreground">
-          Only the supplied concept metadata is shown. No card lists or
-          confirmed household-inventory matches were supplied or added.
+          Automatic matches use commander names, not confirmed ownership,
+          progress, or legality. Some commander assignments are inferred from
+          their source lists, and related energy builds may use a different commander.
           Shredder&apos;s CONCEPT label is an inferred safe default from the
           prior build, not a user-verified status.
         </p>

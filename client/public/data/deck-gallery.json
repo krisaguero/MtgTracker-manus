@@ -63419,6 +63419,3287 @@
           }
         ]
       }
+    },
+    {
+      "id": "deck-moxfield-krang-secret-izzet",
+      "slug": "deck-moxfield-krang-secret-izzet",
+      "title": "krang secret izzet ",
+      "commander": "Saheeli, the Gifted",
+      "colors": [
+        "U",
+        "R"
+      ],
+      "format": "Commander",
+      "source": "Moxfield",
+      "category": "moxfield-public",
+      "cardCount": 182,
+      "decklist": [
+        {
+          "name": "Island",
+          "quantity": 19
+        },
+        {
+          "name": "Mountain",
+          "quantity": 17
+        },
+        {
+          "name": "Arcane Signet",
+          "quantity": 1
+        },
+        {
+          "name": "Emry, Lurker of the Loch",
+          "quantity": 1
+        },
+        {
+          "name": "Thrill of Possibility",
+          "quantity": 1
+        },
+        {
+          "name": "Swan Song",
+          "quantity": 1
+        },
+        {
+          "name": "Cathartic Reunion",
+          "quantity": 1
+        },
+        {
+          "name": "Coldsteel Heart",
+          "quantity": 1
+        },
+        {
+          "name": "Contagion Clasp",
+          "quantity": 1
+        },
+        {
+          "name": "Counterspell",
+          "quantity": 1
+        },
+        {
+          "name": "Daretti, Scrap Savant",
+          "quantity": 1
+        },
+        {
+          "name": "Faithless Looting",
+          "quantity": 1
+        },
+        {
+          "name": "Foundry Inspector",
+          "quantity": 1
+        },
+        {
+          "name": "Frantic Search",
+          "quantity": 1
+        },
+        {
+          "name": "Lightning Greaves",
+          "quantity": 1
+        },
+        {
+          "name": "Mind Stone",
+          "quantity": 1
+        },
+        {
+          "name": "Negate",
+          "quantity": 1
+        },
+        {
+          "name": "Skullclamp",
+          "quantity": 1
+        },
+        {
+          "name": "Sol Ring",
+          "quantity": 1
+        },
+        {
+          "name": "Solemn Simulacrum",
+          "quantity": 1
+        },
+        {
+          "name": "Temple of the False God",
+          "quantity": 1
+        },
+        {
+          "name": "Thought Vessel",
+          "quantity": 1
+        },
+        {
+          "name": "Thoughtcast",
+          "quantity": 1
+        },
+        {
+          "name": "Thran Dynamo",
+          "quantity": 1
+        },
+        {
+          "name": "Whir of Invention",
+          "quantity": 1
+        },
+        {
+          "name": "Fellwar Stone",
+          "quantity": 1
+        },
+        {
+          "name": "Mystic Forge",
+          "quantity": 1
+        },
+        {
+          "name": "Blasphemous Act",
+          "quantity": 1
+        },
+        {
+          "name": "Everflowing Chalice",
+          "quantity": 1
+        },
+        {
+          "name": "Exotic Orchard",
+          "quantity": 1
+        },
+        {
+          "name": "Fire Diamond",
+          "quantity": 1
+        },
+        {
+          "name": "Goblin Welder",
+          "quantity": 1
+        },
+        {
+          "name": "Ichor Wellspring",
+          "quantity": 1
+        },
+        {
+          "name": "Mycosynth Wellspring",
+          "quantity": 1
+        },
+        {
+          "name": "Swiftfoot Boots",
+          "quantity": 1
+        },
+        {
+          "name": "Wurmcoil Engine",
+          "quantity": 1
+        },
+        {
+          "name": "Brudiclad, Telchor Engineer",
+          "quantity": 1
+        },
+        {
+          "name": "Loyal Apprentice",
+          "quantity": 1
+        },
+        {
+          "name": "Hedron Archive",
+          "quantity": 1
+        },
+        {
+          "name": "Izzet Boilerworks",
+          "quantity": 1
+        },
+        {
+          "name": "Reality Shift",
+          "quantity": 1
+        },
+        {
+          "name": "Etherium Sculptor",
+          "quantity": 1
+        },
+        {
+          "name": "Sharding Sphinx",
+          "quantity": 1
+        },
+        {
+          "name": "Rapid Hybridization",
+          "quantity": 1
+        },
+        {
+          "name": "Genesis Chamber",
+          "quantity": 1
+        },
+        {
+          "name": "Pia and Kiran Nalaar",
+          "quantity": 1
+        },
+        {
+          "name": "Thopter Spy Network",
+          "quantity": 1
+        },
+        {
+          "name": "Prismatic Lens",
+          "quantity": 1
+        },
+        {
+          "name": "Tamiyo's Journal",
+          "quantity": 1
+        },
+        {
+          "name": "Desolate Lighthouse",
+          "quantity": 1
+        },
+        {
+          "name": "Izzet Signet",
+          "quantity": 1
+        },
+        {
+          "name": "Combustible Gearhulk",
+          "quantity": 1
+        },
+        {
+          "name": "Padeem, Consul of Innovation",
+          "quantity": 1
+        },
+        {
+          "name": "Saheeli's Artistry",
+          "quantity": 1
+        },
+        {
+          "name": "Abrade",
+          "quantity": 1
+        },
+        {
+          "name": "Reverse Engineer",
+          "quantity": 1
+        },
+        {
+          "name": "Efficient Construction",
+          "quantity": 1
+        },
+        {
+          "name": "Mechanized Production",
+          "quantity": 1
+        },
+        {
+          "name": "Servo Schematic",
+          "quantity": 1
+        },
+        {
+          "name": "Cyclonic Rift",
+          "quantity": 1
+        },
+        {
+          "name": "Cascade Bluffs",
+          "quantity": 1
+        },
+        {
+          "name": "Academy Ruins",
+          "quantity": 1
+        },
+        {
+          "name": "Contagion Engine",
+          "quantity": 1
+        },
+        {
+          "name": "Bolt Bend",
+          "quantity": 1
+        },
+        {
+          "name": "Lazotep Plating",
+          "quantity": 1
+        },
+        {
+          "name": "Saheeli, Sublime Artificer",
+          "quantity": 1
+        },
+        {
+          "name": "Goblin Engineer",
+          "quantity": 1
+        },
+        {
+          "name": "Talisman of Creativity",
+          "quantity": 1
+        },
+        {
+          "name": "Shared Animosity",
+          "quantity": 1
+        },
+        {
+          "name": "Bident of Thassa",
+          "quantity": 1
+        },
+        {
+          "name": "Vandalblast",
+          "quantity": 1
+        },
+        {
+          "name": "Utvara Hellkite",
+          "quantity": 1
+        },
+        {
+          "name": "Shimmer Myr",
+          "quantity": 1
+        },
+        {
+          "name": "Thopter Assembly",
+          "quantity": 1
+        },
+        {
+          "name": "Sky Diamond",
+          "quantity": 1
+        },
+        {
+          "name": "Jhoira's Familiar",
+          "quantity": 1
+        },
+        {
+          "name": "Jhoira, Weatherlight Captain",
+          "quantity": 1
+        },
+        {
+          "name": "Pongify",
+          "quantity": 1
+        },
+        {
+          "name": "Trash for Treasure",
+          "quantity": 1
+        },
+        {
+          "name": "Vedalken Archmage",
+          "quantity": 1
+        },
+        {
+          "name": "Stubborn Denial",
+          "quantity": 1
+        },
+        {
+          "name": "Storm the Vault // Vault of Catlacan",
+          "quantity": 1
+        },
+        {
+          "name": "Sai, Master Thopterist",
+          "quantity": 1
+        },
+        {
+          "name": "Training Center",
+          "quantity": 1
+        },
+        {
+          "name": "Riverglide Pathway // Lavaglide Pathway",
+          "quantity": 1
+        },
+        {
+          "name": "Magda, Brazen Outlaw",
+          "quantity": 1
+        },
+        {
+          "name": "Prismari Command",
+          "quantity": 1
+        },
+        {
+          "name": "Storm-Kiln Artist",
+          "quantity": 1
+        },
+        {
+          "name": "Expressive Iteration",
+          "quantity": 1
+        },
+        {
+          "name": "Mistvault Bridge",
+          "quantity": 1
+        },
+        {
+          "name": "Silverbluff Bridge",
+          "quantity": 1
+        },
+        {
+          "name": "Strike It Rich",
+          "quantity": 1
+        },
+        {
+          "name": "Treasure Vault",
+          "quantity": 1
+        },
+        {
+          "name": "Unexpected Windfall",
+          "quantity": 1
+        },
+        {
+          "name": "Stormcarved Coast",
+          "quantity": 1
+        },
+        {
+          "name": "Big Score",
+          "quantity": 1
+        },
+        {
+          "name": "Slip Out the Back",
+          "quantity": 1
+        },
+        {
+          "name": "Third Path Iconoclast",
+          "quantity": 1
+        },
+        {
+          "name": "Liberator, Urza's Battlethopter",
+          "quantity": 1
+        },
+        {
+          "name": "Portal to Phyrexia",
+          "quantity": 1
+        },
+        {
+          "name": "Cityscape Leveler",
+          "quantity": 1
+        },
+        {
+          "name": "The One Ring",
+          "quantity": 1
+        },
+        {
+          "name": "Lórien Revealed",
+          "quantity": 1
+        },
+        {
+          "name": "Syr Ginger, the Meal Ender",
+          "quantity": 1
+        },
+        {
+          "name": "Flick a Coin",
+          "quantity": 1
+        },
+        {
+          "name": "Collector's Vault",
+          "quantity": 1
+        },
+        {
+          "name": "Saheeli, the Sun's Brilliance",
+          "quantity": 1
+        },
+        {
+          "name": "Diamond Pick-Axe",
+          "quantity": 1
+        },
+        {
+          "name": "Demand Answers",
+          "quantity": 1
+        },
+        {
+          "name": "Kozilek's Unsealing",
+          "quantity": 1
+        },
+        {
+          "name": "Raphael's Technique",
+          "quantity": 1
+        },
+        {
+          "name": "Donatello, Gadget Master",
+          "quantity": 1
+        },
+        {
+          "name": "Donatello, Mutant Mechanic",
+          "quantity": 1
+        },
+        {
+          "name": "Does Machines",
+          "quantity": 1
+        },
+        {
+          "name": "Don & Raph, Hard Science",
+          "quantity": 1
+        },
+        {
+          "name": "Ravenous Robots",
+          "quantity": 1
+        },
+        {
+          "name": "Chrome Dome",
+          "quantity": 1
+        },
+        {
+          "name": "Krang, Utrom Warlord",
+          "quantity": 1
+        },
+        {
+          "name": "Technodrome",
+          "quantity": 1
+        },
+        {
+          "name": "Henchbots",
+          "quantity": 1
+        },
+        {
+          "name": "Fugitive Droid",
+          "quantity": 1
+        },
+        {
+          "name": "Brilliance Unleashed",
+          "quantity": 1
+        },
+        {
+          "name": "Command Tower",
+          "quantity": 2
+        },
+        {
+          "name": "Darksteel Citadel",
+          "quantity": 2
+        },
+        {
+          "name": "Great Furnace",
+          "quantity": 2
+        },
+        {
+          "name": "Reliquary Tower",
+          "quantity": 2
+        },
+        {
+          "name": "Rogue's Passage",
+          "quantity": 2
+        },
+        {
+          "name": "Temple of Epiphany",
+          "quantity": 2
+        },
+        {
+          "name": "Buried Ruin",
+          "quantity": 2
+        },
+        {
+          "name": "Shivan Reef",
+          "quantity": 2
+        },
+        {
+          "name": "Steam Vents",
+          "quantity": 2
+        },
+        {
+          "name": "Inventors' Fair",
+          "quantity": 2
+        },
+        {
+          "name": "Spire of Industry",
+          "quantity": 2
+        },
+        {
+          "name": "Seat of the Synod",
+          "quantity": 2
+        },
+        {
+          "name": "Sulfur Falls",
+          "quantity": 2
+        }
+      ],
+      "cards": [
+        {
+          "name": "Island",
+          "quantity": 19
+        },
+        {
+          "name": "Mountain",
+          "quantity": 17
+        },
+        {
+          "name": "Arcane Signet",
+          "quantity": 1
+        },
+        {
+          "name": "Emry, Lurker of the Loch",
+          "quantity": 1
+        },
+        {
+          "name": "Thrill of Possibility",
+          "quantity": 1
+        },
+        {
+          "name": "Swan Song",
+          "quantity": 1
+        },
+        {
+          "name": "Cathartic Reunion",
+          "quantity": 1
+        },
+        {
+          "name": "Coldsteel Heart",
+          "quantity": 1
+        },
+        {
+          "name": "Contagion Clasp",
+          "quantity": 1
+        },
+        {
+          "name": "Counterspell",
+          "quantity": 1
+        },
+        {
+          "name": "Daretti, Scrap Savant",
+          "quantity": 1
+        },
+        {
+          "name": "Faithless Looting",
+          "quantity": 1
+        },
+        {
+          "name": "Foundry Inspector",
+          "quantity": 1
+        },
+        {
+          "name": "Frantic Search",
+          "quantity": 1
+        },
+        {
+          "name": "Lightning Greaves",
+          "quantity": 1
+        },
+        {
+          "name": "Mind Stone",
+          "quantity": 1
+        },
+        {
+          "name": "Negate",
+          "quantity": 1
+        },
+        {
+          "name": "Skullclamp",
+          "quantity": 1
+        },
+        {
+          "name": "Sol Ring",
+          "quantity": 1
+        },
+        {
+          "name": "Solemn Simulacrum",
+          "quantity": 1
+        },
+        {
+          "name": "Temple of the False God",
+          "quantity": 1
+        },
+        {
+          "name": "Thought Vessel",
+          "quantity": 1
+        },
+        {
+          "name": "Thoughtcast",
+          "quantity": 1
+        },
+        {
+          "name": "Thran Dynamo",
+          "quantity": 1
+        },
+        {
+          "name": "Whir of Invention",
+          "quantity": 1
+        },
+        {
+          "name": "Fellwar Stone",
+          "quantity": 1
+        },
+        {
+          "name": "Mystic Forge",
+          "quantity": 1
+        },
+        {
+          "name": "Blasphemous Act",
+          "quantity": 1
+        },
+        {
+          "name": "Everflowing Chalice",
+          "quantity": 1
+        },
+        {
+          "name": "Exotic Orchard",
+          "quantity": 1
+        },
+        {
+          "name": "Fire Diamond",
+          "quantity": 1
+        },
+        {
+          "name": "Goblin Welder",
+          "quantity": 1
+        },
+        {
+          "name": "Ichor Wellspring",
+          "quantity": 1
+        },
+        {
+          "name": "Mycosynth Wellspring",
+          "quantity": 1
+        },
+        {
+          "name": "Swiftfoot Boots",
+          "quantity": 1
+        },
+        {
+          "name": "Wurmcoil Engine",
+          "quantity": 1
+        },
+        {
+          "name": "Brudiclad, Telchor Engineer",
+          "quantity": 1
+        },
+        {
+          "name": "Loyal Apprentice",
+          "quantity": 1
+        },
+        {
+          "name": "Hedron Archive",
+          "quantity": 1
+        },
+        {
+          "name": "Izzet Boilerworks",
+          "quantity": 1
+        },
+        {
+          "name": "Reality Shift",
+          "quantity": 1
+        },
+        {
+          "name": "Etherium Sculptor",
+          "quantity": 1
+        },
+        {
+          "name": "Sharding Sphinx",
+          "quantity": 1
+        },
+        {
+          "name": "Rapid Hybridization",
+          "quantity": 1
+        },
+        {
+          "name": "Genesis Chamber",
+          "quantity": 1
+        },
+        {
+          "name": "Pia and Kiran Nalaar",
+          "quantity": 1
+        },
+        {
+          "name": "Thopter Spy Network",
+          "quantity": 1
+        },
+        {
+          "name": "Prismatic Lens",
+          "quantity": 1
+        },
+        {
+          "name": "Tamiyo's Journal",
+          "quantity": 1
+        },
+        {
+          "name": "Desolate Lighthouse",
+          "quantity": 1
+        },
+        {
+          "name": "Izzet Signet",
+          "quantity": 1
+        },
+        {
+          "name": "Combustible Gearhulk",
+          "quantity": 1
+        },
+        {
+          "name": "Padeem, Consul of Innovation",
+          "quantity": 1
+        },
+        {
+          "name": "Saheeli's Artistry",
+          "quantity": 1
+        },
+        {
+          "name": "Abrade",
+          "quantity": 1
+        },
+        {
+          "name": "Reverse Engineer",
+          "quantity": 1
+        },
+        {
+          "name": "Efficient Construction",
+          "quantity": 1
+        },
+        {
+          "name": "Mechanized Production",
+          "quantity": 1
+        },
+        {
+          "name": "Servo Schematic",
+          "quantity": 1
+        },
+        {
+          "name": "Cyclonic Rift",
+          "quantity": 1
+        },
+        {
+          "name": "Cascade Bluffs",
+          "quantity": 1
+        },
+        {
+          "name": "Academy Ruins",
+          "quantity": 1
+        },
+        {
+          "name": "Contagion Engine",
+          "quantity": 1
+        },
+        {
+          "name": "Bolt Bend",
+          "quantity": 1
+        },
+        {
+          "name": "Lazotep Plating",
+          "quantity": 1
+        },
+        {
+          "name": "Saheeli, Sublime Artificer",
+          "quantity": 1
+        },
+        {
+          "name": "Goblin Engineer",
+          "quantity": 1
+        },
+        {
+          "name": "Talisman of Creativity",
+          "quantity": 1
+        },
+        {
+          "name": "Shared Animosity",
+          "quantity": 1
+        },
+        {
+          "name": "Bident of Thassa",
+          "quantity": 1
+        },
+        {
+          "name": "Vandalblast",
+          "quantity": 1
+        },
+        {
+          "name": "Utvara Hellkite",
+          "quantity": 1
+        },
+        {
+          "name": "Shimmer Myr",
+          "quantity": 1
+        },
+        {
+          "name": "Thopter Assembly",
+          "quantity": 1
+        },
+        {
+          "name": "Sky Diamond",
+          "quantity": 1
+        },
+        {
+          "name": "Jhoira's Familiar",
+          "quantity": 1
+        },
+        {
+          "name": "Jhoira, Weatherlight Captain",
+          "quantity": 1
+        },
+        {
+          "name": "Pongify",
+          "quantity": 1
+        },
+        {
+          "name": "Trash for Treasure",
+          "quantity": 1
+        },
+        {
+          "name": "Vedalken Archmage",
+          "quantity": 1
+        },
+        {
+          "name": "Stubborn Denial",
+          "quantity": 1
+        },
+        {
+          "name": "Storm the Vault // Vault of Catlacan",
+          "quantity": 1
+        },
+        {
+          "name": "Sai, Master Thopterist",
+          "quantity": 1
+        },
+        {
+          "name": "Training Center",
+          "quantity": 1
+        },
+        {
+          "name": "Riverglide Pathway // Lavaglide Pathway",
+          "quantity": 1
+        },
+        {
+          "name": "Magda, Brazen Outlaw",
+          "quantity": 1
+        },
+        {
+          "name": "Prismari Command",
+          "quantity": 1
+        },
+        {
+          "name": "Storm-Kiln Artist",
+          "quantity": 1
+        },
+        {
+          "name": "Expressive Iteration",
+          "quantity": 1
+        },
+        {
+          "name": "Mistvault Bridge",
+          "quantity": 1
+        },
+        {
+          "name": "Silverbluff Bridge",
+          "quantity": 1
+        },
+        {
+          "name": "Strike It Rich",
+          "quantity": 1
+        },
+        {
+          "name": "Treasure Vault",
+          "quantity": 1
+        },
+        {
+          "name": "Unexpected Windfall",
+          "quantity": 1
+        },
+        {
+          "name": "Stormcarved Coast",
+          "quantity": 1
+        },
+        {
+          "name": "Big Score",
+          "quantity": 1
+        },
+        {
+          "name": "Slip Out the Back",
+          "quantity": 1
+        },
+        {
+          "name": "Third Path Iconoclast",
+          "quantity": 1
+        },
+        {
+          "name": "Liberator, Urza's Battlethopter",
+          "quantity": 1
+        },
+        {
+          "name": "Portal to Phyrexia",
+          "quantity": 1
+        },
+        {
+          "name": "Cityscape Leveler",
+          "quantity": 1
+        },
+        {
+          "name": "The One Ring",
+          "quantity": 1
+        },
+        {
+          "name": "Lórien Revealed",
+          "quantity": 1
+        },
+        {
+          "name": "Syr Ginger, the Meal Ender",
+          "quantity": 1
+        },
+        {
+          "name": "Flick a Coin",
+          "quantity": 1
+        },
+        {
+          "name": "Collector's Vault",
+          "quantity": 1
+        },
+        {
+          "name": "Saheeli, the Sun's Brilliance",
+          "quantity": 1
+        },
+        {
+          "name": "Diamond Pick-Axe",
+          "quantity": 1
+        },
+        {
+          "name": "Demand Answers",
+          "quantity": 1
+        },
+        {
+          "name": "Kozilek's Unsealing",
+          "quantity": 1
+        },
+        {
+          "name": "Raphael's Technique",
+          "quantity": 1
+        },
+        {
+          "name": "Donatello, Gadget Master",
+          "quantity": 1
+        },
+        {
+          "name": "Donatello, Mutant Mechanic",
+          "quantity": 1
+        },
+        {
+          "name": "Does Machines",
+          "quantity": 1
+        },
+        {
+          "name": "Don & Raph, Hard Science",
+          "quantity": 1
+        },
+        {
+          "name": "Ravenous Robots",
+          "quantity": 1
+        },
+        {
+          "name": "Chrome Dome",
+          "quantity": 1
+        },
+        {
+          "name": "Krang, Utrom Warlord",
+          "quantity": 1
+        },
+        {
+          "name": "Technodrome",
+          "quantity": 1
+        },
+        {
+          "name": "Henchbots",
+          "quantity": 1
+        },
+        {
+          "name": "Fugitive Droid",
+          "quantity": 1
+        },
+        {
+          "name": "Brilliance Unleashed",
+          "quantity": 1
+        },
+        {
+          "name": "Command Tower",
+          "quantity": 2
+        },
+        {
+          "name": "Darksteel Citadel",
+          "quantity": 2
+        },
+        {
+          "name": "Great Furnace",
+          "quantity": 2
+        },
+        {
+          "name": "Reliquary Tower",
+          "quantity": 2
+        },
+        {
+          "name": "Rogue's Passage",
+          "quantity": 2
+        },
+        {
+          "name": "Temple of Epiphany",
+          "quantity": 2
+        },
+        {
+          "name": "Buried Ruin",
+          "quantity": 2
+        },
+        {
+          "name": "Shivan Reef",
+          "quantity": 2
+        },
+        {
+          "name": "Steam Vents",
+          "quantity": 2
+        },
+        {
+          "name": "Inventors' Fair",
+          "quantity": 2
+        },
+        {
+          "name": "Spire of Industry",
+          "quantity": 2
+        },
+        {
+          "name": "Seat of the Synod",
+          "quantity": 2
+        },
+        {
+          "name": "Sulfur Falls",
+          "quantity": 2
+        }
+      ],
+      "group": "owner_wip_offbeat",
+      "creditLine": "Public Moxfield build by Magic handle krisaguero · source author credit preserved · https://moxfield.com/decks/c5TDM1EW8UO4Kwp-X1ee3A",
+      "savedFormat": "Commander",
+      "displayStatus": "WIP / offbeat source list",
+      "mainCopies": 182,
+      "mainRows": 135,
+      "sideboardCopies": 16,
+      "sideboardRows": 16,
+      "contextualTarget": 100,
+      "sourceSectionsOmitted": false,
+      "sourceZones": {
+        "commander": [
+          {
+            "name": "Saheeli, the Gifted",
+            "quantity": 1
+          }
+        ],
+        "maybeboard": [
+          {
+            "name": "Island",
+            "quantity": 11
+          },
+          {
+            "name": "Mountain",
+            "quantity": 9
+          },
+          {
+            "name": "Arcane Signet",
+            "quantity": 1
+          },
+          {
+            "name": "Command Tower",
+            "quantity": 1
+          },
+          {
+            "name": "Shimmer Dragon",
+            "quantity": 1
+          },
+          {
+            "name": "Thrill of Possibility",
+            "quantity": 1
+          },
+          {
+            "name": "Cathartic Reunion",
+            "quantity": 1
+          },
+          {
+            "name": "Chaos Warp",
+            "quantity": 1
+          },
+          {
+            "name": "Counterspell",
+            "quantity": 1
+          },
+          {
+            "name": "Daretti, Scrap Savant",
+            "quantity": 1
+          },
+          {
+            "name": "Darksteel Citadel",
+            "quantity": 1
+          },
+          {
+            "name": "Faithless Looting",
+            "quantity": 1
+          },
+          {
+            "name": "Foundry Inspector",
+            "quantity": 1
+          },
+          {
+            "name": "Frantic Search",
+            "quantity": 1
+          },
+          {
+            "name": "Great Furnace",
+            "quantity": 1
+          },
+          {
+            "name": "Lightning Greaves",
+            "quantity": 1
+          },
+          {
+            "name": "Mind Stone",
+            "quantity": 1
+          },
+          {
+            "name": "Reliquary Tower",
+            "quantity": 1
+          },
+          {
+            "name": "Rogue's Passage",
+            "quantity": 1
+          },
+          {
+            "name": "Sol Ring",
+            "quantity": 1
+          },
+          {
+            "name": "Thought Vessel",
+            "quantity": 1
+          },
+          {
+            "name": "Thoughtcast",
+            "quantity": 1
+          },
+          {
+            "name": "Thran Dynamo",
+            "quantity": 1
+          },
+          {
+            "name": "Whir of Invention",
+            "quantity": 1
+          },
+          {
+            "name": "Temple of Epiphany",
+            "quantity": 1
+          },
+          {
+            "name": "Blasphemous Act",
+            "quantity": 1
+          },
+          {
+            "name": "Buried Ruin",
+            "quantity": 1
+          },
+          {
+            "name": "Goblin Welder",
+            "quantity": 1
+          },
+          {
+            "name": "Myr Battlesphere",
+            "quantity": 1
+          },
+          {
+            "name": "Swiftfoot Boots",
+            "quantity": 1
+          },
+          {
+            "name": "Wurmcoil Engine",
+            "quantity": 1
+          },
+          {
+            "name": "Brudiclad, Telchor Engineer",
+            "quantity": 1
+          },
+          {
+            "name": "Loyal Apprentice",
+            "quantity": 1
+          },
+          {
+            "name": "Saheeli, the Gifted",
+            "quantity": 1
+          },
+          {
+            "name": "Hedron Archive",
+            "quantity": 1
+          },
+          {
+            "name": "Shivan Reef",
+            "quantity": 1
+          },
+          {
+            "name": "Etherium Sculptor",
+            "quantity": 1
+          },
+          {
+            "name": "Pia and Kiran Nalaar",
+            "quantity": 1
+          },
+          {
+            "name": "Thopter Spy Network",
+            "quantity": 1
+          },
+          {
+            "name": "Izzet Signet",
+            "quantity": 1
+          },
+          {
+            "name": "Steam Vents",
+            "quantity": 1
+          },
+          {
+            "name": "Padeem, Consul of Innovation",
+            "quantity": 1
+          },
+          {
+            "name": "Abrade",
+            "quantity": 1
+          },
+          {
+            "name": "Spire of Industry",
+            "quantity": 1
+          },
+          {
+            "name": "Cyclonic Rift",
+            "quantity": 1
+          },
+          {
+            "name": "Cascade Bluffs",
+            "quantity": 1
+          },
+          {
+            "name": "Seat of the Synod",
+            "quantity": 1
+          },
+          {
+            "name": "Lazotep Plating",
+            "quantity": 1
+          },
+          {
+            "name": "Saheeli, Sublime Artificer",
+            "quantity": 1
+          },
+          {
+            "name": "Goblin Engineer",
+            "quantity": 1
+          },
+          {
+            "name": "Talisman of Creativity",
+            "quantity": 1
+          },
+          {
+            "name": "Vandalblast",
+            "quantity": 1
+          },
+          {
+            "name": "Shimmer Myr",
+            "quantity": 1
+          },
+          {
+            "name": "Jhoira's Familiar",
+            "quantity": 1
+          },
+          {
+            "name": "Jhoira, Weatherlight Captain",
+            "quantity": 1
+          },
+          {
+            "name": "Trash for Treasure",
+            "quantity": 1
+          },
+          {
+            "name": "Vedalken Archmage",
+            "quantity": 1
+          },
+          {
+            "name": "Stubborn Denial",
+            "quantity": 1
+          },
+          {
+            "name": "Sulfur Falls",
+            "quantity": 1
+          },
+          {
+            "name": "Sai, Master Thopterist",
+            "quantity": 1
+          },
+          {
+            "name": "Magda, Brazen Outlaw",
+            "quantity": 1
+          },
+          {
+            "name": "Prismari Command",
+            "quantity": 1
+          },
+          {
+            "name": "Storm-Kiln Artist",
+            "quantity": 1
+          },
+          {
+            "name": "Liquimetal Torque",
+            "quantity": 1
+          },
+          {
+            "name": "Strike It Rich",
+            "quantity": 1
+          },
+          {
+            "name": "Unexpected Windfall",
+            "quantity": 1
+          },
+          {
+            "name": "Cyberdrive Awakener",
+            "quantity": 1
+          },
+          {
+            "name": "Big Score",
+            "quantity": 1
+          },
+          {
+            "name": "Slip Out the Back",
+            "quantity": 1
+          },
+          {
+            "name": "Third Path Iconoclast",
+            "quantity": 1
+          },
+          {
+            "name": "Liberator, Urza's Battlethopter",
+            "quantity": 1
+          },
+          {
+            "name": "Encroaching Mycosynth",
+            "quantity": 1
+          },
+          {
+            "name": "The One Ring",
+            "quantity": 1
+          },
+          {
+            "name": "Lórien Revealed",
+            "quantity": 1
+          },
+          {
+            "name": "Flick a Coin",
+            "quantity": 1
+          },
+          {
+            "name": "Collector's Vault",
+            "quantity": 1
+          },
+          {
+            "name": "Saheeli, the Sun's Brilliance",
+            "quantity": 1
+          },
+          {
+            "name": "Diamond Pick-Axe",
+            "quantity": 1
+          },
+          {
+            "name": "Demand Answers",
+            "quantity": 1
+          },
+          {
+            "name": "Kozilek's Unsealing",
+            "quantity": 1
+          },
+          {
+            "name": "Nesting Bot",
+            "quantity": 1
+          },
+          {
+            "name": "Krang, Master Mind",
+            "quantity": 1
+          },
+          {
+            "name": "Ravenous Robots",
+            "quantity": 1
+          },
+          {
+            "name": "Chrome Dome",
+            "quantity": 1
+          },
+          {
+            "name": "Krang, Utrom Warlord",
+            "quantity": 1
+          },
+          {
+            "name": "Mouser Foundry",
+            "quantity": 1
+          },
+          {
+            "name": "Baxter Stockman",
+            "quantity": 1
+          },
+          {
+            "name": "Master Transmuter",
+            "quantity": 2
+          },
+          {
+            "name": "Inventors' Fair",
+            "quantity": 2
+          },
+          {
+            "name": "Kuldotha Forgemaster",
+            "quantity": 2
+          },
+          {
+            "name": "Fabricate",
+            "quantity": 2
+          },
+          {
+            "name": "Bolt Bend",
+            "quantity": 2
+          },
+          {
+            "name": "Training Center",
+            "quantity": 2
+          },
+          {
+            "name": "Expressive Iteration",
+            "quantity": 2
+          },
+          {
+            "name": "Resculpt",
+            "quantity": 2
+          },
+          {
+            "name": "Audacious Reshapers",
+            "quantity": 2
+          },
+          {
+            "name": "Stormcarved Coast",
+            "quantity": 2
+          },
+          {
+            "name": "Professional Face-Breaker",
+            "quantity": 2
+          },
+          {
+            "name": "Oliphaunt",
+            "quantity": 2
+          },
+          {
+            "name": "Cast into the Fire",
+            "quantity": 2
+          },
+          {
+            "name": "Stern Scolding",
+            "quantity": 2
+          },
+          {
+            "name": "Waterwind Scout",
+            "quantity": 2
+          },
+          {
+            "name": "Frogmyr Enforcer",
+            "quantity": 2
+          },
+          {
+            "name": "Triplicate Titan",
+            "quantity": 3
+          },
+          {
+            "name": "Rise and Shine",
+            "quantity": 3
+          },
+          {
+            "name": "March of Swirling Mist",
+            "quantity": 3
+          },
+          {
+            "name": "Prized Statue",
+            "quantity": 3
+          }
+        ]
+      },
+      "helm": {
+        "status": "assigned",
+        "confidence": "source_commander",
+        "label": "Saheeli, the Gifted",
+        "commanders": [
+          {
+            "name": "Saheeli, the Gifted",
+            "sourceLocation": "commander",
+            "proposedZoneMove": false
+          }
+        ],
+        "note": "Saheeli, the Gifted is the actual commander. Krang, Utrom Warlord remains in the mainboard; this is not a partner pair.",
+        "evidence": [
+          {
+            "label": "Public Moxfield source",
+            "url": "https://moxfield.com/decks/c5TDM1EW8UO4Kwp-X1ee3A"
+          }
+        ]
+      },
+      "main": [
+        {
+          "name": "Island",
+          "quantity": 19
+        },
+        {
+          "name": "Mountain",
+          "quantity": 17
+        },
+        {
+          "name": "Arcane Signet",
+          "quantity": 1
+        },
+        {
+          "name": "Emry, Lurker of the Loch",
+          "quantity": 1
+        },
+        {
+          "name": "Thrill of Possibility",
+          "quantity": 1
+        },
+        {
+          "name": "Swan Song",
+          "quantity": 1
+        },
+        {
+          "name": "Cathartic Reunion",
+          "quantity": 1
+        },
+        {
+          "name": "Coldsteel Heart",
+          "quantity": 1
+        },
+        {
+          "name": "Contagion Clasp",
+          "quantity": 1
+        },
+        {
+          "name": "Counterspell",
+          "quantity": 1
+        },
+        {
+          "name": "Daretti, Scrap Savant",
+          "quantity": 1
+        },
+        {
+          "name": "Faithless Looting",
+          "quantity": 1
+        },
+        {
+          "name": "Foundry Inspector",
+          "quantity": 1
+        },
+        {
+          "name": "Frantic Search",
+          "quantity": 1
+        },
+        {
+          "name": "Lightning Greaves",
+          "quantity": 1
+        },
+        {
+          "name": "Mind Stone",
+          "quantity": 1
+        },
+        {
+          "name": "Negate",
+          "quantity": 1
+        },
+        {
+          "name": "Skullclamp",
+          "quantity": 1
+        },
+        {
+          "name": "Sol Ring",
+          "quantity": 1
+        },
+        {
+          "name": "Solemn Simulacrum",
+          "quantity": 1
+        },
+        {
+          "name": "Temple of the False God",
+          "quantity": 1
+        },
+        {
+          "name": "Thought Vessel",
+          "quantity": 1
+        },
+        {
+          "name": "Thoughtcast",
+          "quantity": 1
+        },
+        {
+          "name": "Thran Dynamo",
+          "quantity": 1
+        },
+        {
+          "name": "Whir of Invention",
+          "quantity": 1
+        },
+        {
+          "name": "Fellwar Stone",
+          "quantity": 1
+        },
+        {
+          "name": "Mystic Forge",
+          "quantity": 1
+        },
+        {
+          "name": "Blasphemous Act",
+          "quantity": 1
+        },
+        {
+          "name": "Everflowing Chalice",
+          "quantity": 1
+        },
+        {
+          "name": "Exotic Orchard",
+          "quantity": 1
+        },
+        {
+          "name": "Fire Diamond",
+          "quantity": 1
+        },
+        {
+          "name": "Goblin Welder",
+          "quantity": 1
+        },
+        {
+          "name": "Ichor Wellspring",
+          "quantity": 1
+        },
+        {
+          "name": "Mycosynth Wellspring",
+          "quantity": 1
+        },
+        {
+          "name": "Swiftfoot Boots",
+          "quantity": 1
+        },
+        {
+          "name": "Wurmcoil Engine",
+          "quantity": 1
+        },
+        {
+          "name": "Brudiclad, Telchor Engineer",
+          "quantity": 1
+        },
+        {
+          "name": "Loyal Apprentice",
+          "quantity": 1
+        },
+        {
+          "name": "Hedron Archive",
+          "quantity": 1
+        },
+        {
+          "name": "Izzet Boilerworks",
+          "quantity": 1
+        },
+        {
+          "name": "Reality Shift",
+          "quantity": 1
+        },
+        {
+          "name": "Etherium Sculptor",
+          "quantity": 1
+        },
+        {
+          "name": "Sharding Sphinx",
+          "quantity": 1
+        },
+        {
+          "name": "Rapid Hybridization",
+          "quantity": 1
+        },
+        {
+          "name": "Genesis Chamber",
+          "quantity": 1
+        },
+        {
+          "name": "Pia and Kiran Nalaar",
+          "quantity": 1
+        },
+        {
+          "name": "Thopter Spy Network",
+          "quantity": 1
+        },
+        {
+          "name": "Prismatic Lens",
+          "quantity": 1
+        },
+        {
+          "name": "Tamiyo's Journal",
+          "quantity": 1
+        },
+        {
+          "name": "Desolate Lighthouse",
+          "quantity": 1
+        },
+        {
+          "name": "Izzet Signet",
+          "quantity": 1
+        },
+        {
+          "name": "Combustible Gearhulk",
+          "quantity": 1
+        },
+        {
+          "name": "Padeem, Consul of Innovation",
+          "quantity": 1
+        },
+        {
+          "name": "Saheeli's Artistry",
+          "quantity": 1
+        },
+        {
+          "name": "Abrade",
+          "quantity": 1
+        },
+        {
+          "name": "Reverse Engineer",
+          "quantity": 1
+        },
+        {
+          "name": "Efficient Construction",
+          "quantity": 1
+        },
+        {
+          "name": "Mechanized Production",
+          "quantity": 1
+        },
+        {
+          "name": "Servo Schematic",
+          "quantity": 1
+        },
+        {
+          "name": "Cyclonic Rift",
+          "quantity": 1
+        },
+        {
+          "name": "Cascade Bluffs",
+          "quantity": 1
+        },
+        {
+          "name": "Academy Ruins",
+          "quantity": 1
+        },
+        {
+          "name": "Contagion Engine",
+          "quantity": 1
+        },
+        {
+          "name": "Bolt Bend",
+          "quantity": 1
+        },
+        {
+          "name": "Lazotep Plating",
+          "quantity": 1
+        },
+        {
+          "name": "Saheeli, Sublime Artificer",
+          "quantity": 1
+        },
+        {
+          "name": "Goblin Engineer",
+          "quantity": 1
+        },
+        {
+          "name": "Talisman of Creativity",
+          "quantity": 1
+        },
+        {
+          "name": "Shared Animosity",
+          "quantity": 1
+        },
+        {
+          "name": "Bident of Thassa",
+          "quantity": 1
+        },
+        {
+          "name": "Vandalblast",
+          "quantity": 1
+        },
+        {
+          "name": "Utvara Hellkite",
+          "quantity": 1
+        },
+        {
+          "name": "Shimmer Myr",
+          "quantity": 1
+        },
+        {
+          "name": "Thopter Assembly",
+          "quantity": 1
+        },
+        {
+          "name": "Sky Diamond",
+          "quantity": 1
+        },
+        {
+          "name": "Jhoira's Familiar",
+          "quantity": 1
+        },
+        {
+          "name": "Jhoira, Weatherlight Captain",
+          "quantity": 1
+        },
+        {
+          "name": "Pongify",
+          "quantity": 1
+        },
+        {
+          "name": "Trash for Treasure",
+          "quantity": 1
+        },
+        {
+          "name": "Vedalken Archmage",
+          "quantity": 1
+        },
+        {
+          "name": "Stubborn Denial",
+          "quantity": 1
+        },
+        {
+          "name": "Storm the Vault // Vault of Catlacan",
+          "quantity": 1
+        },
+        {
+          "name": "Sai, Master Thopterist",
+          "quantity": 1
+        },
+        {
+          "name": "Training Center",
+          "quantity": 1
+        },
+        {
+          "name": "Riverglide Pathway // Lavaglide Pathway",
+          "quantity": 1
+        },
+        {
+          "name": "Magda, Brazen Outlaw",
+          "quantity": 1
+        },
+        {
+          "name": "Prismari Command",
+          "quantity": 1
+        },
+        {
+          "name": "Storm-Kiln Artist",
+          "quantity": 1
+        },
+        {
+          "name": "Expressive Iteration",
+          "quantity": 1
+        },
+        {
+          "name": "Mistvault Bridge",
+          "quantity": 1
+        },
+        {
+          "name": "Silverbluff Bridge",
+          "quantity": 1
+        },
+        {
+          "name": "Strike It Rich",
+          "quantity": 1
+        },
+        {
+          "name": "Treasure Vault",
+          "quantity": 1
+        },
+        {
+          "name": "Unexpected Windfall",
+          "quantity": 1
+        },
+        {
+          "name": "Stormcarved Coast",
+          "quantity": 1
+        },
+        {
+          "name": "Big Score",
+          "quantity": 1
+        },
+        {
+          "name": "Slip Out the Back",
+          "quantity": 1
+        },
+        {
+          "name": "Third Path Iconoclast",
+          "quantity": 1
+        },
+        {
+          "name": "Liberator, Urza's Battlethopter",
+          "quantity": 1
+        },
+        {
+          "name": "Portal to Phyrexia",
+          "quantity": 1
+        },
+        {
+          "name": "Cityscape Leveler",
+          "quantity": 1
+        },
+        {
+          "name": "The One Ring",
+          "quantity": 1
+        },
+        {
+          "name": "Lórien Revealed",
+          "quantity": 1
+        },
+        {
+          "name": "Syr Ginger, the Meal Ender",
+          "quantity": 1
+        },
+        {
+          "name": "Flick a Coin",
+          "quantity": 1
+        },
+        {
+          "name": "Collector's Vault",
+          "quantity": 1
+        },
+        {
+          "name": "Saheeli, the Sun's Brilliance",
+          "quantity": 1
+        },
+        {
+          "name": "Diamond Pick-Axe",
+          "quantity": 1
+        },
+        {
+          "name": "Demand Answers",
+          "quantity": 1
+        },
+        {
+          "name": "Kozilek's Unsealing",
+          "quantity": 1
+        },
+        {
+          "name": "Raphael's Technique",
+          "quantity": 1
+        },
+        {
+          "name": "Donatello, Gadget Master",
+          "quantity": 1
+        },
+        {
+          "name": "Donatello, Mutant Mechanic",
+          "quantity": 1
+        },
+        {
+          "name": "Does Machines",
+          "quantity": 1
+        },
+        {
+          "name": "Don & Raph, Hard Science",
+          "quantity": 1
+        },
+        {
+          "name": "Ravenous Robots",
+          "quantity": 1
+        },
+        {
+          "name": "Chrome Dome",
+          "quantity": 1
+        },
+        {
+          "name": "Krang, Utrom Warlord",
+          "quantity": 1
+        },
+        {
+          "name": "Technodrome",
+          "quantity": 1
+        },
+        {
+          "name": "Henchbots",
+          "quantity": 1
+        },
+        {
+          "name": "Fugitive Droid",
+          "quantity": 1
+        },
+        {
+          "name": "Brilliance Unleashed",
+          "quantity": 1
+        },
+        {
+          "name": "Command Tower",
+          "quantity": 2
+        },
+        {
+          "name": "Darksteel Citadel",
+          "quantity": 2
+        },
+        {
+          "name": "Great Furnace",
+          "quantity": 2
+        },
+        {
+          "name": "Reliquary Tower",
+          "quantity": 2
+        },
+        {
+          "name": "Rogue's Passage",
+          "quantity": 2
+        },
+        {
+          "name": "Temple of Epiphany",
+          "quantity": 2
+        },
+        {
+          "name": "Buried Ruin",
+          "quantity": 2
+        },
+        {
+          "name": "Shivan Reef",
+          "quantity": 2
+        },
+        {
+          "name": "Steam Vents",
+          "quantity": 2
+        },
+        {
+          "name": "Inventors' Fair",
+          "quantity": 2
+        },
+        {
+          "name": "Spire of Industry",
+          "quantity": 2
+        },
+        {
+          "name": "Seat of the Synod",
+          "quantity": 2
+        },
+        {
+          "name": "Sulfur Falls",
+          "quantity": 2
+        }
+      ],
+      "sideboard": [
+        {
+          "name": "Chaos Warp",
+          "quantity": 1
+        },
+        {
+          "name": "Meteor Golem",
+          "quantity": 1
+        },
+        {
+          "name": "Myr Battlesphere",
+          "quantity": 1
+        },
+        {
+          "name": "Idol of Oblivion",
+          "quantity": 1
+        },
+        {
+          "name": "Mirrorworks",
+          "quantity": 1
+        },
+        {
+          "name": "Resculpt",
+          "quantity": 1
+        },
+        {
+          "name": "Cyberdrive Awakener",
+          "quantity": 1
+        },
+        {
+          "name": "Encroaching Mycosynth",
+          "quantity": 1
+        },
+        {
+          "name": "Krang, Master Mind",
+          "quantity": 1
+        },
+        {
+          "name": "The Ooze",
+          "quantity": 1
+        },
+        {
+          "name": "The Cloning of Shredder",
+          "quantity": 1
+        },
+        {
+          "name": "Turtle Van",
+          "quantity": 1
+        },
+        {
+          "name": "Spicy Oatmeal Pizza",
+          "quantity": 1
+        },
+        {
+          "name": "Donatello, Way with Machines",
+          "quantity": 1
+        },
+        {
+          "name": "Mouser Foundry",
+          "quantity": 1
+        },
+        {
+          "name": "Mouser Mark III",
+          "quantity": 1
+        }
+      ]
+    },
+    {
+      "id": "deck-moxfield-saheeli-krang-optimized",
+      "slug": "deck-moxfield-saheeli-krang-optimized",
+      "title": "Saheeli+Krang (Optimized)",
+      "commander": "Saheeli, the Gifted",
+      "colors": [
+        "U",
+        "R"
+      ],
+      "format": "Commander",
+      "source": "Moxfield",
+      "category": "moxfield-public",
+      "cardCount": 99,
+      "decklist": [
+        {
+          "name": "Island",
+          "quantity": 7
+        },
+        {
+          "name": "Mountain",
+          "quantity": 7
+        },
+        {
+          "name": "Arcane Signet",
+          "quantity": 1
+        },
+        {
+          "name": "Command Tower",
+          "quantity": 1
+        },
+        {
+          "name": "Emry, Lurker of the Loch",
+          "quantity": 1
+        },
+        {
+          "name": "Swan Song",
+          "quantity": 1
+        },
+        {
+          "name": "Counterspell",
+          "quantity": 1
+        },
+        {
+          "name": "Daretti, Scrap Savant",
+          "quantity": 1
+        },
+        {
+          "name": "Darksteel Citadel",
+          "quantity": 1
+        },
+        {
+          "name": "Frantic Search",
+          "quantity": 1
+        },
+        {
+          "name": "Great Furnace",
+          "quantity": 1
+        },
+        {
+          "name": "Lightning Greaves",
+          "quantity": 1
+        },
+        {
+          "name": "Reliquary Tower",
+          "quantity": 1
+        },
+        {
+          "name": "Rogue's Passage",
+          "quantity": 1
+        },
+        {
+          "name": "Sol Ring",
+          "quantity": 1
+        },
+        {
+          "name": "Solemn Simulacrum",
+          "quantity": 1
+        },
+        {
+          "name": "Thought Vessel",
+          "quantity": 1
+        },
+        {
+          "name": "Thoughtcast",
+          "quantity": 1
+        },
+        {
+          "name": "Whir of Invention",
+          "quantity": 1
+        },
+        {
+          "name": "Temple of Epiphany",
+          "quantity": 1
+        },
+        {
+          "name": "Mystic Forge",
+          "quantity": 1
+        },
+        {
+          "name": "Blasphemous Act",
+          "quantity": 1
+        },
+        {
+          "name": "Everflowing Chalice",
+          "quantity": 1
+        },
+        {
+          "name": "Exotic Orchard",
+          "quantity": 1
+        },
+        {
+          "name": "Goblin Welder",
+          "quantity": 1
+        },
+        {
+          "name": "Ichor Wellspring",
+          "quantity": 1
+        },
+        {
+          "name": "Swiftfoot Boots",
+          "quantity": 1
+        },
+        {
+          "name": "Wurmcoil Engine",
+          "quantity": 1
+        },
+        {
+          "name": "Loyal Apprentice",
+          "quantity": 1
+        },
+        {
+          "name": "Saheeli, the Gifted",
+          "quantity": 1
+        },
+        {
+          "name": "Izzet Boilerworks",
+          "quantity": 1
+        },
+        {
+          "name": "Shivan Reef",
+          "quantity": 1
+        },
+        {
+          "name": "Sharding Sphinx",
+          "quantity": 1
+        },
+        {
+          "name": "Genesis Chamber",
+          "quantity": 1
+        },
+        {
+          "name": "Thopter Spy Network",
+          "quantity": 1
+        },
+        {
+          "name": "Desolate Lighthouse",
+          "quantity": 1
+        },
+        {
+          "name": "Izzet Signet",
+          "quantity": 1
+        },
+        {
+          "name": "Steam Vents",
+          "quantity": 1
+        },
+        {
+          "name": "Combustible Gearhulk",
+          "quantity": 1
+        },
+        {
+          "name": "Inventors' Fair",
+          "quantity": 1
+        },
+        {
+          "name": "Padeem, Consul of Innovation",
+          "quantity": 1
+        },
+        {
+          "name": "Saheeli's Artistry",
+          "quantity": 1
+        },
+        {
+          "name": "Reverse Engineer",
+          "quantity": 1
+        },
+        {
+          "name": "Efficient Construction",
+          "quantity": 1
+        },
+        {
+          "name": "Servo Schematic",
+          "quantity": 1
+        },
+        {
+          "name": "Spire of Industry",
+          "quantity": 1
+        },
+        {
+          "name": "Cyclonic Rift",
+          "quantity": 1
+        },
+        {
+          "name": "Cascade Bluffs",
+          "quantity": 1
+        },
+        {
+          "name": "Academy Ruins",
+          "quantity": 1
+        },
+        {
+          "name": "Seat of the Synod",
+          "quantity": 1
+        },
+        {
+          "name": "Bolt Bend",
+          "quantity": 1
+        },
+        {
+          "name": "Lazotep Plating",
+          "quantity": 1
+        },
+        {
+          "name": "Saheeli, Sublime Artificer",
+          "quantity": 1
+        },
+        {
+          "name": "Goblin Engineer",
+          "quantity": 1
+        },
+        {
+          "name": "Talisman of Creativity",
+          "quantity": 1
+        },
+        {
+          "name": "Shared Animosity",
+          "quantity": 1
+        },
+        {
+          "name": "Bident of Thassa",
+          "quantity": 1
+        },
+        {
+          "name": "Mirrorworks",
+          "quantity": 1
+        },
+        {
+          "name": "Shimmer Myr",
+          "quantity": 1
+        },
+        {
+          "name": "Thopter Assembly",
+          "quantity": 1
+        },
+        {
+          "name": "Jhoira, Weatherlight Captain",
+          "quantity": 1
+        },
+        {
+          "name": "Stubborn Denial",
+          "quantity": 1
+        },
+        {
+          "name": "Sulfur Falls",
+          "quantity": 1
+        },
+        {
+          "name": "Sai, Master Thopterist",
+          "quantity": 1
+        },
+        {
+          "name": "Riverglide Pathway // Lavaglide Pathway",
+          "quantity": 1
+        },
+        {
+          "name": "Expressive Iteration",
+          "quantity": 1
+        },
+        {
+          "name": "Mistvault Bridge",
+          "quantity": 1
+        },
+        {
+          "name": "Silverbluff Bridge",
+          "quantity": 1
+        },
+        {
+          "name": "Treasure Vault",
+          "quantity": 1
+        },
+        {
+          "name": "Unexpected Windfall",
+          "quantity": 1
+        },
+        {
+          "name": "Stormcarved Coast",
+          "quantity": 1
+        },
+        {
+          "name": "Big Score",
+          "quantity": 1
+        },
+        {
+          "name": "Slip Out the Back",
+          "quantity": 1
+        },
+        {
+          "name": "Third Path Iconoclast",
+          "quantity": 1
+        },
+        {
+          "name": "Liberator, Urza's Battlethopter",
+          "quantity": 1
+        },
+        {
+          "name": "Portal to Phyrexia",
+          "quantity": 1
+        },
+        {
+          "name": "Cityscape Leveler",
+          "quantity": 1
+        },
+        {
+          "name": "The One Ring",
+          "quantity": 1
+        },
+        {
+          "name": "Saheeli, the Sun's Brilliance",
+          "quantity": 1
+        },
+        {
+          "name": "Demand Answers",
+          "quantity": 1
+        },
+        {
+          "name": "Donatello, Gadget Master",
+          "quantity": 1
+        },
+        {
+          "name": "Donatello, Mutant Mechanic",
+          "quantity": 1
+        },
+        {
+          "name": "Don & Raph, Hard Science",
+          "quantity": 1
+        },
+        {
+          "name": "Ravenous Robots",
+          "quantity": 1
+        },
+        {
+          "name": "Krang, Utrom Warlord",
+          "quantity": 1
+        },
+        {
+          "name": "Turtle Van",
+          "quantity": 1
+        },
+        {
+          "name": "Technodrome",
+          "quantity": 1
+        }
+      ],
+      "cards": [
+        {
+          "name": "Island",
+          "quantity": 7
+        },
+        {
+          "name": "Mountain",
+          "quantity": 7
+        },
+        {
+          "name": "Arcane Signet",
+          "quantity": 1
+        },
+        {
+          "name": "Command Tower",
+          "quantity": 1
+        },
+        {
+          "name": "Emry, Lurker of the Loch",
+          "quantity": 1
+        },
+        {
+          "name": "Swan Song",
+          "quantity": 1
+        },
+        {
+          "name": "Counterspell",
+          "quantity": 1
+        },
+        {
+          "name": "Daretti, Scrap Savant",
+          "quantity": 1
+        },
+        {
+          "name": "Darksteel Citadel",
+          "quantity": 1
+        },
+        {
+          "name": "Frantic Search",
+          "quantity": 1
+        },
+        {
+          "name": "Great Furnace",
+          "quantity": 1
+        },
+        {
+          "name": "Lightning Greaves",
+          "quantity": 1
+        },
+        {
+          "name": "Reliquary Tower",
+          "quantity": 1
+        },
+        {
+          "name": "Rogue's Passage",
+          "quantity": 1
+        },
+        {
+          "name": "Sol Ring",
+          "quantity": 1
+        },
+        {
+          "name": "Solemn Simulacrum",
+          "quantity": 1
+        },
+        {
+          "name": "Thought Vessel",
+          "quantity": 1
+        },
+        {
+          "name": "Thoughtcast",
+          "quantity": 1
+        },
+        {
+          "name": "Whir of Invention",
+          "quantity": 1
+        },
+        {
+          "name": "Temple of Epiphany",
+          "quantity": 1
+        },
+        {
+          "name": "Mystic Forge",
+          "quantity": 1
+        },
+        {
+          "name": "Blasphemous Act",
+          "quantity": 1
+        },
+        {
+          "name": "Everflowing Chalice",
+          "quantity": 1
+        },
+        {
+          "name": "Exotic Orchard",
+          "quantity": 1
+        },
+        {
+          "name": "Goblin Welder",
+          "quantity": 1
+        },
+        {
+          "name": "Ichor Wellspring",
+          "quantity": 1
+        },
+        {
+          "name": "Swiftfoot Boots",
+          "quantity": 1
+        },
+        {
+          "name": "Wurmcoil Engine",
+          "quantity": 1
+        },
+        {
+          "name": "Loyal Apprentice",
+          "quantity": 1
+        },
+        {
+          "name": "Saheeli, the Gifted",
+          "quantity": 1
+        },
+        {
+          "name": "Izzet Boilerworks",
+          "quantity": 1
+        },
+        {
+          "name": "Shivan Reef",
+          "quantity": 1
+        },
+        {
+          "name": "Sharding Sphinx",
+          "quantity": 1
+        },
+        {
+          "name": "Genesis Chamber",
+          "quantity": 1
+        },
+        {
+          "name": "Thopter Spy Network",
+          "quantity": 1
+        },
+        {
+          "name": "Desolate Lighthouse",
+          "quantity": 1
+        },
+        {
+          "name": "Izzet Signet",
+          "quantity": 1
+        },
+        {
+          "name": "Steam Vents",
+          "quantity": 1
+        },
+        {
+          "name": "Combustible Gearhulk",
+          "quantity": 1
+        },
+        {
+          "name": "Inventors' Fair",
+          "quantity": 1
+        },
+        {
+          "name": "Padeem, Consul of Innovation",
+          "quantity": 1
+        },
+        {
+          "name": "Saheeli's Artistry",
+          "quantity": 1
+        },
+        {
+          "name": "Reverse Engineer",
+          "quantity": 1
+        },
+        {
+          "name": "Efficient Construction",
+          "quantity": 1
+        },
+        {
+          "name": "Servo Schematic",
+          "quantity": 1
+        },
+        {
+          "name": "Spire of Industry",
+          "quantity": 1
+        },
+        {
+          "name": "Cyclonic Rift",
+          "quantity": 1
+        },
+        {
+          "name": "Cascade Bluffs",
+          "quantity": 1
+        },
+        {
+          "name": "Academy Ruins",
+          "quantity": 1
+        },
+        {
+          "name": "Seat of the Synod",
+          "quantity": 1
+        },
+        {
+          "name": "Bolt Bend",
+          "quantity": 1
+        },
+        {
+          "name": "Lazotep Plating",
+          "quantity": 1
+        },
+        {
+          "name": "Saheeli, Sublime Artificer",
+          "quantity": 1
+        },
+        {
+          "name": "Goblin Engineer",
+          "quantity": 1
+        },
+        {
+          "name": "Talisman of Creativity",
+          "quantity": 1
+        },
+        {
+          "name": "Shared Animosity",
+          "quantity": 1
+        },
+        {
+          "name": "Bident of Thassa",
+          "quantity": 1
+        },
+        {
+          "name": "Mirrorworks",
+          "quantity": 1
+        },
+        {
+          "name": "Shimmer Myr",
+          "quantity": 1
+        },
+        {
+          "name": "Thopter Assembly",
+          "quantity": 1
+        },
+        {
+          "name": "Jhoira, Weatherlight Captain",
+          "quantity": 1
+        },
+        {
+          "name": "Stubborn Denial",
+          "quantity": 1
+        },
+        {
+          "name": "Sulfur Falls",
+          "quantity": 1
+        },
+        {
+          "name": "Sai, Master Thopterist",
+          "quantity": 1
+        },
+        {
+          "name": "Riverglide Pathway // Lavaglide Pathway",
+          "quantity": 1
+        },
+        {
+          "name": "Expressive Iteration",
+          "quantity": 1
+        },
+        {
+          "name": "Mistvault Bridge",
+          "quantity": 1
+        },
+        {
+          "name": "Silverbluff Bridge",
+          "quantity": 1
+        },
+        {
+          "name": "Treasure Vault",
+          "quantity": 1
+        },
+        {
+          "name": "Unexpected Windfall",
+          "quantity": 1
+        },
+        {
+          "name": "Stormcarved Coast",
+          "quantity": 1
+        },
+        {
+          "name": "Big Score",
+          "quantity": 1
+        },
+        {
+          "name": "Slip Out the Back",
+          "quantity": 1
+        },
+        {
+          "name": "Third Path Iconoclast",
+          "quantity": 1
+        },
+        {
+          "name": "Liberator, Urza's Battlethopter",
+          "quantity": 1
+        },
+        {
+          "name": "Portal to Phyrexia",
+          "quantity": 1
+        },
+        {
+          "name": "Cityscape Leveler",
+          "quantity": 1
+        },
+        {
+          "name": "The One Ring",
+          "quantity": 1
+        },
+        {
+          "name": "Saheeli, the Sun's Brilliance",
+          "quantity": 1
+        },
+        {
+          "name": "Demand Answers",
+          "quantity": 1
+        },
+        {
+          "name": "Donatello, Gadget Master",
+          "quantity": 1
+        },
+        {
+          "name": "Donatello, Mutant Mechanic",
+          "quantity": 1
+        },
+        {
+          "name": "Don & Raph, Hard Science",
+          "quantity": 1
+        },
+        {
+          "name": "Ravenous Robots",
+          "quantity": 1
+        },
+        {
+          "name": "Krang, Utrom Warlord",
+          "quantity": 1
+        },
+        {
+          "name": "Turtle Van",
+          "quantity": 1
+        },
+        {
+          "name": "Technodrome",
+          "quantity": 1
+        }
+      ],
+      "group": "owner_wip_offbeat",
+      "creditLine": "Public Moxfield build by Magic handle krisaguero · source author credit preserved · https://moxfield.com/decks/6wzj6_DNt02Ib20__duHxQ",
+      "savedFormat": "Commander",
+      "displayStatus": "WIP / offbeat source list",
+      "mainCopies": 99,
+      "mainRows": 87,
+      "sideboardCopies": 1,
+      "sideboardRows": 1,
+      "contextualTarget": 100,
+      "sourceSectionsOmitted": false,
+      "sourceZones": {
+        "commander": [
+          {
+            "name": "Saheeli, the Gifted",
+            "quantity": 1
+          }
+        ],
+        "maybeboard": []
+      },
+      "helm": {
+        "status": "assigned",
+        "confidence": "source_commander",
+        "label": "Saheeli, the Gifted",
+        "commanders": [
+          {
+            "name": "Saheeli, the Gifted",
+            "sourceLocation": "commander",
+            "proposedZoneMove": false
+          }
+        ],
+        "note": "Saheeli, the Gifted is the actual commander. Krang, Utrom Warlord remains in the mainboard; this is not a partner pair. The optimized source also contains Saheeli in both commander zone and mainboard; that duplication is preserved and is a duplicated commander risk.",
+        "evidence": [
+          {
+            "label": "Public Moxfield source",
+            "url": "https://moxfield.com/decks/6wzj6_DNt02Ib20__duHxQ"
+          }
+        ]
+      },
+      "main": [
+        {
+          "name": "Island",
+          "quantity": 7
+        },
+        {
+          "name": "Mountain",
+          "quantity": 7
+        },
+        {
+          "name": "Arcane Signet",
+          "quantity": 1
+        },
+        {
+          "name": "Command Tower",
+          "quantity": 1
+        },
+        {
+          "name": "Emry, Lurker of the Loch",
+          "quantity": 1
+        },
+        {
+          "name": "Swan Song",
+          "quantity": 1
+        },
+        {
+          "name": "Counterspell",
+          "quantity": 1
+        },
+        {
+          "name": "Daretti, Scrap Savant",
+          "quantity": 1
+        },
+        {
+          "name": "Darksteel Citadel",
+          "quantity": 1
+        },
+        {
+          "name": "Frantic Search",
+          "quantity": 1
+        },
+        {
+          "name": "Great Furnace",
+          "quantity": 1
+        },
+        {
+          "name": "Lightning Greaves",
+          "quantity": 1
+        },
+        {
+          "name": "Reliquary Tower",
+          "quantity": 1
+        },
+        {
+          "name": "Rogue's Passage",
+          "quantity": 1
+        },
+        {
+          "name": "Sol Ring",
+          "quantity": 1
+        },
+        {
+          "name": "Solemn Simulacrum",
+          "quantity": 1
+        },
+        {
+          "name": "Thought Vessel",
+          "quantity": 1
+        },
+        {
+          "name": "Thoughtcast",
+          "quantity": 1
+        },
+        {
+          "name": "Whir of Invention",
+          "quantity": 1
+        },
+        {
+          "name": "Temple of Epiphany",
+          "quantity": 1
+        },
+        {
+          "name": "Mystic Forge",
+          "quantity": 1
+        },
+        {
+          "name": "Blasphemous Act",
+          "quantity": 1
+        },
+        {
+          "name": "Everflowing Chalice",
+          "quantity": 1
+        },
+        {
+          "name": "Exotic Orchard",
+          "quantity": 1
+        },
+        {
+          "name": "Goblin Welder",
+          "quantity": 1
+        },
+        {
+          "name": "Ichor Wellspring",
+          "quantity": 1
+        },
+        {
+          "name": "Swiftfoot Boots",
+          "quantity": 1
+        },
+        {
+          "name": "Wurmcoil Engine",
+          "quantity": 1
+        },
+        {
+          "name": "Loyal Apprentice",
+          "quantity": 1
+        },
+        {
+          "name": "Saheeli, the Gifted",
+          "quantity": 1
+        },
+        {
+          "name": "Izzet Boilerworks",
+          "quantity": 1
+        },
+        {
+          "name": "Shivan Reef",
+          "quantity": 1
+        },
+        {
+          "name": "Sharding Sphinx",
+          "quantity": 1
+        },
+        {
+          "name": "Genesis Chamber",
+          "quantity": 1
+        },
+        {
+          "name": "Thopter Spy Network",
+          "quantity": 1
+        },
+        {
+          "name": "Desolate Lighthouse",
+          "quantity": 1
+        },
+        {
+          "name": "Izzet Signet",
+          "quantity": 1
+        },
+        {
+          "name": "Steam Vents",
+          "quantity": 1
+        },
+        {
+          "name": "Combustible Gearhulk",
+          "quantity": 1
+        },
+        {
+          "name": "Inventors' Fair",
+          "quantity": 1
+        },
+        {
+          "name": "Padeem, Consul of Innovation",
+          "quantity": 1
+        },
+        {
+          "name": "Saheeli's Artistry",
+          "quantity": 1
+        },
+        {
+          "name": "Reverse Engineer",
+          "quantity": 1
+        },
+        {
+          "name": "Efficient Construction",
+          "quantity": 1
+        },
+        {
+          "name": "Servo Schematic",
+          "quantity": 1
+        },
+        {
+          "name": "Spire of Industry",
+          "quantity": 1
+        },
+        {
+          "name": "Cyclonic Rift",
+          "quantity": 1
+        },
+        {
+          "name": "Cascade Bluffs",
+          "quantity": 1
+        },
+        {
+          "name": "Academy Ruins",
+          "quantity": 1
+        },
+        {
+          "name": "Seat of the Synod",
+          "quantity": 1
+        },
+        {
+          "name": "Bolt Bend",
+          "quantity": 1
+        },
+        {
+          "name": "Lazotep Plating",
+          "quantity": 1
+        },
+        {
+          "name": "Saheeli, Sublime Artificer",
+          "quantity": 1
+        },
+        {
+          "name": "Goblin Engineer",
+          "quantity": 1
+        },
+        {
+          "name": "Talisman of Creativity",
+          "quantity": 1
+        },
+        {
+          "name": "Shared Animosity",
+          "quantity": 1
+        },
+        {
+          "name": "Bident of Thassa",
+          "quantity": 1
+        },
+        {
+          "name": "Mirrorworks",
+          "quantity": 1
+        },
+        {
+          "name": "Shimmer Myr",
+          "quantity": 1
+        },
+        {
+          "name": "Thopter Assembly",
+          "quantity": 1
+        },
+        {
+          "name": "Jhoira, Weatherlight Captain",
+          "quantity": 1
+        },
+        {
+          "name": "Stubborn Denial",
+          "quantity": 1
+        },
+        {
+          "name": "Sulfur Falls",
+          "quantity": 1
+        },
+        {
+          "name": "Sai, Master Thopterist",
+          "quantity": 1
+        },
+        {
+          "name": "Riverglide Pathway // Lavaglide Pathway",
+          "quantity": 1
+        },
+        {
+          "name": "Expressive Iteration",
+          "quantity": 1
+        },
+        {
+          "name": "Mistvault Bridge",
+          "quantity": 1
+        },
+        {
+          "name": "Silverbluff Bridge",
+          "quantity": 1
+        },
+        {
+          "name": "Treasure Vault",
+          "quantity": 1
+        },
+        {
+          "name": "Unexpected Windfall",
+          "quantity": 1
+        },
+        {
+          "name": "Stormcarved Coast",
+          "quantity": 1
+        },
+        {
+          "name": "Big Score",
+          "quantity": 1
+        },
+        {
+          "name": "Slip Out the Back",
+          "quantity": 1
+        },
+        {
+          "name": "Third Path Iconoclast",
+          "quantity": 1
+        },
+        {
+          "name": "Liberator, Urza's Battlethopter",
+          "quantity": 1
+        },
+        {
+          "name": "Portal to Phyrexia",
+          "quantity": 1
+        },
+        {
+          "name": "Cityscape Leveler",
+          "quantity": 1
+        },
+        {
+          "name": "The One Ring",
+          "quantity": 1
+        },
+        {
+          "name": "Saheeli, the Sun's Brilliance",
+          "quantity": 1
+        },
+        {
+          "name": "Demand Answers",
+          "quantity": 1
+        },
+        {
+          "name": "Donatello, Gadget Master",
+          "quantity": 1
+        },
+        {
+          "name": "Donatello, Mutant Mechanic",
+          "quantity": 1
+        },
+        {
+          "name": "Don & Raph, Hard Science",
+          "quantity": 1
+        },
+        {
+          "name": "Ravenous Robots",
+          "quantity": 1
+        },
+        {
+          "name": "Krang, Utrom Warlord",
+          "quantity": 1
+        },
+        {
+          "name": "Turtle Van",
+          "quantity": 1
+        },
+        {
+          "name": "Technodrome",
+          "quantity": 1
+        }
+      ],
+      "sideboard": [
+        {
+          "name": "Brudiclad, Telchor Engineer",
+          "quantity": 1
+        }
+      ]
     }
   ]
 }

@@ -1,3 +1,4 @@
+import React from "react";
 import { Link } from "wouter";
 import type { MakeItHumPick } from "@/lib/makesItHum";
 

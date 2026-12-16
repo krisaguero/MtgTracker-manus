@@ -17,7 +17,12 @@ import { type MakeItHumPick, getMakesItHumMap, resolveMakesItHum } from "@/lib/m
 
 type DeckSourceView = Pick<
   DeckGalleryEntry,
-  "id" | "main" | "sideboard" | "mainCopies" | "sideboardCopies"
+  | "id"
+  | "main"
+  | "sideboard"
+  | "mainCopies"
+  | "sideboardCopies"
+  | "sourceZones"
 >;
 type ViewMode = "categories" | "saved-order";
 
@@ -46,7 +51,7 @@ function CardGrid({
     }, [cards]);
     if (!cards.length) return null;
   return( 
-    <ul className="mt-4 grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-4 xl:grid-cols-5">
+    <ul className="mt-4 grid grid-cols-2 gap-4 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
       {cards.map(card => { const humPick = makesItHumMap.get(card.name.trim().toLowerCase()); return (
         <li
           key={card.name}
@@ -105,7 +110,7 @@ function CategorySection({
       <h3 className="border-b-2 border-border pb-2 text-xl font-black tracking-tight">
         {title}
       </h3>
-      <div className="mt-4 grid gap-4 lg:grid-cols-2">
+      <div className="mt-4 grid gap-4">
         {categories.map(category => (
           <CategoryGroup key={category.id} category={category} makesItHumMap={makesItHumMap} />
         ))}
@@ -208,8 +213,20 @@ function ExactSavedOrderList({ entry, makesItHumMap }: { entry: DeckSourceView ;
     <div className="mt-6 grid gap-5 border-t-2 border-border pt-5 lg:grid-cols-2">
       {rows(`Main deck · ${entry.mainCopies} copies`, entry.main)}
       {rows(`Sideboard · ${entry.sideboardCopies} copies`, entry.sideboard)}
+      {entry.sourceZones && (
+        <>
+          {rows(
+            `Commander zone · ${entry.sourceZones.commander.reduce((total, card) => total + card.quantity, 0)} copies`,
+            entry.sourceZones.commander
+          )}
+          {rows(
+            `Maybeboard · ${entry.sourceZones.maybeboard.reduce((total, card) => total + card.quantity, 0)} copies`,
+            entry.sourceZones.maybeboard
+          )}
+        </>
+      )}
       <p className="text-xs leading-5 text-muted-foreground lg:col-span-2">
-        This is the complete list in the saved source order, with original rows and quantities unchanged. Main deck and sideboard remain separate. Contextual counts are not legality or completion checks.
+        This is the complete list in the saved source order, with original rows and quantities unchanged. Main deck, sideboard, commander zone, and maybeboard remain separate. Contextual counts are not legality or completion checks.
       </p>
     </div>
   );
@@ -301,7 +318,7 @@ const makesItHumMap = getMakesItHumMap(effectivePicks);
           </button>
         </div>
         <p className="mt-2 max-w-4xl text-sm leading-6 text-muted-foreground">
-          Categories combine clear deck themes with EDHREC-style functional roles such as lands, ramp, draw, removal, protection, recursion, and tokens. Each card name appears in at most one category within its zone. These are editorial groupings, not categories supplied by the Deckbox list’s author. Switch views to see the complete source list in its exact saved order.
+          Categories combine clear deck themes with EDHREC-style functional roles such as lands, ramp, draw, removal, protection, recursion, and tokens. Each card name appears in at most one category within its zone. These are editorial groupings, not categories supplied by the source list’s author. Switch views to see the complete source list in its exact saved order.
         </p>
       </header>
       {commanderNames.length > 0 && (
@@ -319,6 +336,29 @@ const makesItHumMap = getMakesItHumMap(effectivePicks);
             Named mechanic and commander packages stay primary. Functional roles below explain the supporting shell around this helm rather than replacing the deck’s identity.
           </p>
         </div>
+      )}
+      {entry.sourceZones && (
+        <section className="mt-4 border border-amber-500/60 bg-amber-500/5 p-4" aria-label="Preserved source zones">
+          <h3 className="font-mono text-[10px] font-black uppercase tracking-[0.18em] text-primary">
+            Preserved source zones
+          </h3>
+          <div className="mt-2 grid gap-3 sm:grid-cols-2">
+            <div>
+              <p className="text-xs font-black uppercase tracking-wider">Commander zone</p>
+              <p className="mt-1 text-sm leading-5">
+                {entry.sourceZones.commander.map(card => `${card.quantity}× ${card.name}`).join(", ") || "No exported rows."}
+              </p>
+            </div>
+            <div>
+              <p className="text-xs font-black uppercase tracking-wider">Maybeboard</p>
+              <p className="mt-1 text-sm leading-5">
+                {entry.sourceZones.maybeboard.length
+                  ? `${entry.sourceZones.maybeboard.reduce((total, card) => total + card.quantity, 0)} copies · ${entry.sourceZones.maybeboard.length} rows (available in exact saved-order view)`
+                  : "No exported rows."}
+              </p>
+            </div>
+          </div>
+        </section>
       )}
       <DeckGalleryCardPresentation entry={entry} reading={reading} view={view} makesItHumMap={makesItHumMap} />
     </section>
