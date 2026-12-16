@@ -152,6 +152,11 @@ export default function ScenariosHub() {
                     <strong>Table twist:</strong> {scenario.twist}
                   </p>
                   <details className="mt-4 border-t border-border pt-3">
+                    <div className="mb-2 flex items-center justify-between gap-2">
+                      <Link href={`/arena-duel?seed=${encodeURIComponent(scenario.arena_duel_seed)}&scenario=${encodeURIComponent(scenario.id)}`} className="inline-flex items-center border border-primary bg-primary px-3 py-1.5 font-mono text-[10px] font-black uppercase tracking-wider text-primary-foreground hover:opacity-90">
+                        Launch in AI Arena →
+                      </Link>
+                    </div>
                     <summary className="cursor-pointer font-mono text-[10px] font-black uppercase tracking-wider text-primary">
                       Arena duel seed
                     </summary>

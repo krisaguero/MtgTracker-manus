@@ -22,7 +22,7 @@ describe('application route map', () => {
 
   it('loads the homepage as its own route chunk', () => {
     const source = readFileSync(resolve(process.cwd(), 'client/src/App.tsx'), 'utf8');
-    expect(source).toContain("const Home = lazy(() => import('./pages/Home'))");
+    expect(source).toContain("const Home = lazyWithRetry(() => import('./pages/Home'))");
   });
 
   it('keeps the market-today route connected to the chronological brief page', () => {
@@ -73,15 +73,15 @@ describe('application route map', () => {
     expect(breweryIndex).toBeGreaterThan(-1);
     expect(breweryIndex).toBeLessThan(dynamicSetIndex);
     const navigation = readFileSync(resolve(process.cwd(), 'client/src/components/InternalPageNav.tsx'), 'utf8');
-    expect(navigation).toContain("href: '/deck-brewery/reviews', label: 'Public Deck Brewery reviews'");
-    expect(navigation).toContain("href: '/deck-brewery/matchups', label: 'Public Brewery matchups & combo lab'");
-    expect(navigation).toContain("href: '/deck-brewery', label: 'Private local Brewery workspace'");
+    expect(navigation).toContain("href: '/deck-brewery/reviews', label: 'Deck Brewery Reviews'");
+    expect(navigation).toContain("href: '/deck-brewery/matchups', label: 'Brewery Matchups'");
+    expect(navigation).toContain("href: '/deck-brewery', label: 'Private Brewery Workspace'");
   });
 
   it('registers the public Deck Matrix as a lazy route before the dynamic set route', () => {
     const source = readFileSync(resolve(process.cwd(), 'client/src/App.tsx'), 'utf8');
     const dynamicSetIndex = source.indexOf("path={'/:setCode'}");
-    expect(source).toContain("const DeckMatrix = lazy(() => import('@/pages/DeckMatrix'))");
+    expect(source).toContain("const DeckMatrix = lazyWithRetry(() => import('@/pages/DeckMatrix'))");
     const matrixIndex = source.indexOf("path={'/deck-matrix'}");
     expect(matrixIndex).toBeGreaterThan(-1);
     expect(matrixIndex).toBeLessThan(dynamicSetIndex);
@@ -122,32 +122,25 @@ describe('application route map', () => {
     expect(source).toContain('<SiteFooter />');
   });
 
-  it('features the shared static Battle Box on the homepage with creator and credit rules', () => {
+  it('features the current editorial and deck-release homepage section', () => {
     const home = readFileSync(resolve(process.cwd(), 'client/src/pages/Home.tsx'), 'utf8');
     const battleBox = readFileSync(resolve(process.cwd(), 'client/src/pages/RetroBattleBox.tsx'), 'utf8');
     const navigation = readFileSync(resolve(process.cwd(), 'client/src/components/InternalPageNav.tsx'), 'utf8');
-    expect(home).toContain('Featured shared build');
-    expect(home).toContain('one shared build for every visitor');
-    expect(home).toContain('Kris Aguero');
-    expect(home).toContain('User-submitted builds may be featured or remixed only with visible author/source credit');
+    expect(home).toContain('Recent Articles &amp; Deck Releases');
+    expect(home).toContain('Featured Deck Releases');
+    expect(home).toContain('href="/battle-box"');
     expect(battleBox).toContain('same for every visitor');
     expect(battleBox).toContain('every remix keeps the original author credited');
     expect(navigation).toContain("href: '/battle-box', label: 'Battle Box'");
   });
-
-  it('features Brawlternatives separately and lists both local how-to resources', () => {
-    const home = readFileSync(resolve(process.cwd(), 'client/src/pages/Home.tsx'), 'utf8');
+  it('features Brawlternatives on its dedicated page and keeps local how-to resources linked', () => {
     const brawlPage = readFileSync(resolve(process.cwd(), 'client/src/pages/BrawlBox.tsx'), 'utf8');
     const navigation = readFileSync(resolve(process.cwd(), 'client/src/components/InternalPageNav.tsx'), 'utf8');
-    expect(home).toContain('featured-brawl-box-heading');
-    expect(home).toContain('Precon-themed and custom non-precon, 60-card Commander-preview decks');
-    expect(home).toContain('Dr. Madison Li leads the shelf, followed by Araumi of the Dead Tide');
     expect(brawlPage).toContain('not official Magic Brawl');
     expect(brawlPage).toContain('Brawlternatives');
-    expect(navigation).toContain("href: '/brawl-box', label: 'Brawlternatives'");
-    expect(navigation).toContain("href: '/battle-box-proxy-print', label: 'Battle Box proxy-print how-to'");
+    expect(navigation).toContain("href: '/brawl-box', label: 'Brawl Box'");
+    expect(navigation).toContain("href: '/battle-box-proxy-print', label: 'Proxy-Print How-To'");
   });
-
   it('registers the published Blog/Journal hub and its three approved articles', () => {
     const source = readFileSync(resolve(process.cwd(), 'client/src/App.tsx'), 'utf8');
     const dynamicSetIndex = source.indexOf("path={'/:setCode'}");

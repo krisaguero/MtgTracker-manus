@@ -6,6 +6,8 @@ import { appRouter } from "../routers.js";
 import { createContext } from "./context.js";
 import { registerBattleBoxSynthesizeRoute } from "./battleBoxSynthesize.js";
 import { registerDuelParseRoute } from "./duelParse.js";
+import { registerDuelSimulateRoute } from "./duelSimulate.js";
+import { registerDuelNarrateRoute } from "./duelNarrate.js";
 
 /**
  * API-only Express application shared by local development and Vercel Functions.
@@ -21,6 +23,8 @@ export function createApiApp(): Express {
   registerOAuthRoutes(app);
   registerBattleBoxSynthesizeRoute(app);
   registerDuelParseRoute(app);
+  registerDuelSimulateRoute(app);
+  registerDuelNarrateRoute(app);
 
   const trpcMiddleware = createExpressMiddleware({
     router: appRouter,
