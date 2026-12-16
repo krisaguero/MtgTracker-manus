@@ -36,13 +36,13 @@ Supplied trade-balance and TCGplayer changes reviewed and implemented on `5ecc80
 - [x] Tests: focused affiliate-link, precon-link, trade-balance, and ledger tests pass (33 tests across 4 files).
 
 ### Validation Notes (2026-12-16)
-- `pnpm check` passed and `pnpm build` succeeded with existing large-chunk/dynamic-import warnings.
-- Full suite: 64 failed / 16 files, 699 passed / 138 files. The pre-patch base also had 64 failures / 16 files (690 passed / 137 files); all 33 focused tests for the changed behaviors pass. Failures include stale roadmap copy, imported market snapshots dated November while tests expect October, and Deck Gallery expectations for custom `Borg Cube` image data. Preserve the import data until its source is reviewed; do not merge until the full-suite gate is addressed.
+- Latest main validation: `pnpm check` passed with pinned pnpm 10.4.1, `pnpm build` succeeded with existing chunk/dynamic-import warnings, 26 focused affiliate/disclosure tests and 8 importer tests passed, and workflow YAML assertions passed.
+- Full suite: 64 failed / 16 files, 699 passed / 138 files. The pre-patch base also had 64 failures / 16 files (690 passed / 137 files). Failures include stale roadmap copy, imported market snapshots dated November while tests expect October, and Deck Gallery expectations for custom `Borg Cube` image data. Preserve imported data until its source is reviewed; the broader suite was not rerun for the owner-directed main push.
 - Living Ledger Section 5 remains at `2026-12-16T08:41:00-07:00`, matching the source document; no refresh was needed.
 - Production has no valid `VITE_TCGPLAYER_AFFILIATE_BASE` Impact template configured. TCGplayer links remain direct and untracked; sponsored metadata is only applied when the link builder confirms tracking.
 
 ### Phase 2 — Monetization & Remaining Wiring
-- [ ] Wire `affiliateLinks.ts` into `DailyMovers.tsx`, `DeckGalleryDetail.tsx`, and `ArenaDuelPage.tsx` (`CardDetail.tsx` already uses `MarketBuyActions`).
+- [x] Wire `affiliateLinks.ts` into `DailyMovers.tsx`, `DeckGalleryDetail.tsx`, and `ArenaDuelPage.tsx` (`CardDetail.tsx` already uses `MarketBuyActions`).
 - [ ] Configure `VITE_TCGPLAYER_AFFILIATE_BASE` in Vercel once Impact approves the tracking template.
 - [ ] Verify `/affiliate-disclosure` and `/privacy` stay accurate after tracking goes live.
 
@@ -52,6 +52,16 @@ Supplied trade-balance and TCGplayer changes reviewed and implemented on `5ecc80
 - [ ] 2-way mutual match finder and 3-way triangle trade solver across Kris, Clancey, and Robert.
 - [ ] 72-hour card holds, `TRADE` / `LOAN` / `GIFT` / `IOU` entry kinds, and trade-time price snapshot Supabase migration.
 - [ ] Post-trade market drift card (`Since We Traded`) and 7-day `>=20%` spike warnings before confirming.
+
+### Phase 3.5 — Multi-Player Envelope Bundling & Bulk-Trade Worthiness (Queued)
+Goal: Make mailing cards across friends (PWE / bubble mailer) worth the postage while preventing duplicate bulk swaps. Extends `client/src/lib/podTradeBalance.ts` and `client/src/pages/PodTradingHub.tsx` (zero new Supabase migration required for the initial MVP).
+
+- [ ] **Shipping-Threshold Staging Queue:** Configurable per-pod minimum before marking a swap `Ready to Mail` (default `$10–$15` PWE, `$35–$50` tracked bubble mailer). Smaller swaps stay staged with a progress bar (`$X.XX / $15.00 threshold`).
+- [ ] **“Pad This Envelope” & Owned-Copy Filter:** Suggest 4–8 cheap (`$0.25–$2.00`) extras matching the recipient’s wishlist or deck gaps, privately filtered via `podPrivacy.ts` so cards the recipient already owns are excluded.
+- [ ] **Envelope Slot Counter & Batch Mail Day:** Track approximate PWE slot capacity (~6–8 sleeved cards before parcel rate) and group pending trades into a single “Mail Day” pull checklist per recipient.
+- [ ] **Bulk Theme Packs & 3-Way Chain Routing:** Support flat-priced mini-bundles (e.g., 10–15 commons/uncommons as one trade line) and surface 3-way triangle/pass-along routes to cut total envelopes across 3+ pod members.
+- [ ] **Postage Credit & Cost-vs.-TCGplayer Sanity Check:** Optional flat shipping credit (`$1.00` PWE / `$5.00` tracked) inside `computePodPeerTabs`, plus a side-by-side hint comparing mail value vs. buying online via `buildTcgplayerMassEntryUrl`.
+- [ ] **Lightweight Mail-Status Chip:** Per-envelope `Packed` → `Mailed` → `Received` status (with optional tracking number).
 
 ### Phase 4 — Account, Precon & Third-Party Sync
 - [ ] Owned-vs-missing deck diff (`In Shelf` / `In Another Deck` / `Held by Pod` / `Need to Buy`).
@@ -73,4 +83,6 @@ Supplied trade-balance and TCGplayer changes reviewed and implemented on `5ecc80
 | Date | Commit / PR | Owner | Summary |
 | --- | --- | --- | --- |
 | 2026-12-16 | `268966a` | Cue | Added email code + password auth for `/shelf`, safe pod sharing migrations (`20261216000000` & `20261216000100`). |
-| 2026-12-16 | `4680b5ac24c62fe973c99719254e854e6c53cc65` / [draft PR #9](https://github.com/krisaguero/MtgTracker-manus/pull/9) | Gemini → Cue | Implemented Phase 1 TCGplayer safeguards and Pod balance foundation; added the GitHub-first handoff hub and issue template. |
+| 2026-12-16 | `4680b5ac24c62fe973c99719254e854e6c53cc65` / [PR #9 (merged)](https://github.com/krisaguero/MtgTracker-manus/pull/9) | Gemini → Cue | Implemented Phase 1 TCGplayer safeguards and Pod balance foundation; added the GitHub-first handoff hub and issue template. |
+| 2026-12-16 | `abecfda` | Cue | Completed Phase 2 affiliate-link wiring and added the daily Section 5 sync workflow; affiliate tracking remains unconfigured. |
+| 2026-12-16 | Pending | Gemini → Cue | Added the Phase 3.5 Multi-Player Envelope Bundling & Bulk-Trade Worthiness spec. |
