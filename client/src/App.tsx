@@ -132,6 +132,8 @@ const MarketDesk = lazyWithRetry(() => import('@/pages/MarketDesk'));
 const TabletopPaperSpotlight = lazyWithRetry(() => import('@/pages/TabletopPaperSpotlight'));
 const BlogJournal = lazyWithRetry(() => import('@/pages/BlogJournal'));
 const AccountShelf = lazyWithRetry(() => import('@/pages/AccountShelf'));
+const Privacy = lazyWithRetry(() => import('@/pages/Privacy'));
+const AffiliateDisclosure = lazyWithRetry(() => import('@/pages/AffiliateDisclosure'));
 
 function Router() {
   return (
@@ -174,7 +176,9 @@ function Router() {
         <Route path="/market-report" component={MarketReport} />
         <Route path="/blog/:slug" component={BlogJournal} />
         <Route path="/blog" component={BlogJournal} />
-      <Route path="/shelf" component={AccountShelf} />
+        <Route path="/privacy" component={Privacy} />
+        <Route path="/affiliate-disclosure" component={AffiliateDisclosure} />
+        <Route path="/shelf" component={AccountShelf} />
         <Route path="/dupe-decks" component={DupeDecks} />
         <Route path="/duel-battle-box" component={DuelBattleBoxArticle} />
         <Route path="/battle-box" component={RetroBattleBox} />

@@ -126,6 +126,18 @@ const tucked_navigation: SiteItem[] = [
       },
     ],
   },
+  {
+    type: 'group',
+    id: 'site-information',
+    label: 'Site information',
+    sections: [{
+      title: 'Policies',
+      links: [
+        { href: '/privacy', label: 'Privacy' },
+        { href: '/affiliate-disclosure', label: 'Affiliate Disclosure' },
+      ],
+    }],
+  },
   { type: 'link', href: '/blog', label: 'Blog' },
 ];
 

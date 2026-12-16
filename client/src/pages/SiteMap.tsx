@@ -76,6 +76,8 @@ const SITEMAP_GROUPS: SitemapGroup[] = [
       { href: '/market-desk', label: 'Market Desk', note: 'Market research desk.' },
       { href: '/blog', label: 'Blog & Guides', note: 'Editorial guides and Precon Swerve series.' },
       { href: '/roadmap', label: 'Roadmap', note: 'Product roadmap and upcoming builds.' },
+      { href: '/privacy', label: 'Privacy', note: 'How the site handles local data and optional services.' },
+      { href: '/affiliate-disclosure', label: 'Affiliate Disclosure', note: 'Retailer links and commissions.' },
     ],
   },
 ];
