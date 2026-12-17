@@ -1176,18 +1176,18 @@
     "era": "Cross-era Soldier and anthem mix",
     "summary": "Make a board of Soldiers, reward coordinated attacks, and use clean white answers to keep the formation intact.",
     "engines": [
-      [
-        "Raise the Alarm",
-        "Adds two bodies at instant speed for formation payoffs."
-      ],
-      [
-        "Honor the Pure",
-        "Turns a wide white board into a meaningful combat clock."
-      ],
-      [
-        "Captain of the Watch",
-        "Closes the curve with Soldiers, vigilance, and a team-wide anthem."
-      ]
+      {
+        "card": "Raise the Alarm",
+        "reason": "Adds two bodies at instant speed for formation payoffs."
+      },
+      {
+        "card": "Honor the Pure",
+        "reason": "Turns a wide white board into a meaningful combat clock."
+      },
+      {
+        "card": "Captain of the Watch",
+        "reason": "Closes the curve with Soldiers, vigilance, and a team-wide anthem."
+      }
     ],
     "groups": [
       {
@@ -1562,18 +1562,18 @@
     "era": "Cross-era Island control",
     "summary": "Develop evasive threats, trade efficiently on the stack, and turn card selection into a late-game air force.",
     "engines": [
-      [
-        "Delver of Secrets",
-        "A cheap evasive threat that rewards a spell-dense shell."
-      ],
-      [
-        "Counterspell",
-        "Keeps the opponent from converting a tempo loss into a stable board."
-      ],
-      [
-        "Talrand, Sky Summoner",
-        "Turns spell velocity into evasive pressure."
-      ]
+      {
+        "card": "Delver of Secrets",
+        "reason": "A cheap evasive threat that rewards a spell-dense shell."
+      },
+      {
+        "card": "Counterspell",
+        "reason": "Keeps the opponent from converting a tempo loss into a stable board."
+      },
+      {
+        "card": "Talrand, Sky Summoner",
+        "reason": "Turns spell velocity into evasive pressure."
+      }
     ],
     "groups": [
       {
@@ -1938,18 +1938,18 @@
     "era": "Cross-era graveyard pressure",
     "summary": "Trade creatures, recur the graveyard, and turn every sacrifice into a resource swing.",
     "engines": [
-      [
-        "Gravecrawler",
-        "A repeatable body for sacrifice and recursion."
-      ],
-      [
-        "Undead Warchief",
-        "Makes the Zombie curve cheaper and more threatening."
-      ],
-      [
-        "Grave Pact",
-        "Turns creature trades into a board-control engine."
-      ]
+      {
+        "card": "Gravecrawler",
+        "reason": "A repeatable body for sacrifice and recursion."
+      },
+      {
+        "card": "Undead Warchief",
+        "reason": "Makes the Zombie curve cheaper and more threatening."
+      },
+      {
+        "card": "Grave Pact",
+        "reason": "Turns creature trades into a board-control engine."
+      }
     ],
     "groups": [
       {
@@ -2314,18 +2314,18 @@
     "era": "Cross-era red spell suite",
     "summary": "Spend mana efficiently on direct damage, attack with spell-fueled threats, and finish before the opponent stabilizes.",
     "engines": [
-      [
-        "Lightning Bolt",
-        "The cleanest early answer and reach spell."
-      ],
-      [
-        "Monastery Swiftspear",
-        "Converts every cheap noncreature spell into combat pressure."
-      ],
-      [
-        "Eidolon of the Great Revel",
-        "Punishes low-cost spell chains from either player."
-      ]
+      {
+        "card": "Lightning Bolt",
+        "reason": "The cleanest early answer and reach spell."
+      },
+      {
+        "card": "Monastery Swiftspear",
+        "reason": "Converts every cheap noncreature spell into combat pressure."
+      },
+      {
+        "card": "Eidolon of the Great Revel",
+        "reason": "Punishes low-cost spell chains from either player."
+      }
     ],
     "groups": [
       {
@@ -2675,18 +2675,18 @@
     "era": "Cross-era Forest pressure",
     "summary": "Accelerate mana, deploy oversized creatures, and use trample and fight effects to turn board presence into inevitability.",
     "engines": [
-      [
-        "Llanowar Elves",
-        "Moves the deck from setup to pressure a turn early."
-      ],
-      [
-        "Leatherback Baloth",
-        "A high-power early body that makes combat matter."
-      ],
-      [
-        "Overrun",
-        "Converts a wide board into a decisive finishing attack."
-      ]
+      {
+        "card": "Llanowar Elves",
+        "reason": "Moves the deck from setup to pressure a turn early."
+      },
+      {
+        "card": "Leatherback Baloth",
+        "reason": "A high-power early body that makes combat matter."
+      },
+      {
+        "card": "Overrun",
+        "reason": "Converts a wide board into a decisive finishing attack."
+      }
     ],
     "groups": [
       {
