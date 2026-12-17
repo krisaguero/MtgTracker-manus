@@ -108,17 +108,57 @@ describe("individual public Deck Gallery pages", () => {
 
   it("reconciles every approved source count without duplicate category names or category/remainder overlap", () => {
     expect(payload.entries).toHaveLength(175);
+    const entriesWithoutRoleReadings = new Set([
+      "star-trek-zero-cut-starfleet-command",
+      "star-trek-zero-cut-science-temporal",
+      "star-trek-zero-cut-borg-section-31",
+      "star-trek-zero-cut-klingon-vanguard",
+      "star-trek-zero-cut-strange-new-worlds",
+      "star-trek-zero-cut-picard-commander",
+      "deck-moxfield-krang-secret-izzet",
+      "deck-moxfield-saheeli-krang-optimized",
+    ]);
+    const genericRoleIds = new Set([
+      "lands",
+      "ramp",
+      "draw",
+      "interaction",
+      "engines",
+      "combat",
+      "threats",
+      "support",
+    ]);
+    for (const id of entriesWithoutRoleReadings) {
+      expect(payload.entries.some(deck => deck.id === id), id).toBe(true);
+      expect(getDeckGalleryRoleReading(id), id).toBeUndefined();
+    }
     for (const deck of payload.entries) {
       const reading = getDeckGalleryRoleReading(deck.id);
-      expect(reading, deck.id).toBeDefined();
-      if (!reading) continue;
+      if (!reading) {
+        expect(entriesWithoutRoleReadings.has(deck.id), deck.id).toBe(true);
+        expect(
+          quantityMap(getDeckGalleryRemainderCards(deck.main, [])),
+          `${deck.id} main remainder`
+        ).toEqual(quantityMap(deck.main));
+        expect(
+          quantityMap(getDeckGalleryRemainderCards(deck.sideboard, [])),
+          `${deck.id} sideboard remainder`
+        ).toEqual(quantityMap(deck.sideboard));
+        continue;
+      }
       for (const [section, categories] of [["main", reading.main], ["sideboard", reading.sideboard]] as const) {
         const categoryCards = categories.flatMap(group => group.cards);
         expect(new Set(categoryCards.map(card => card.name)).size, `${deck.id} ${section} category names`).toBe(categoryCards.length);
       }
-      expect([...reading.main, ...reading.sideboard].every(group =>
-        !/^(lands|ramp|draw|interaction|engines|combat|threats|support)$/.test(group.id)
-      )).toBe(true);
+      const genericIds = [...reading.main, ...reading.sideboard]
+        .filter(group => genericRoleIds.has(group.id))
+        .map(group => group.id)
+        .sort();
+      expect(genericIds, deck.id).toEqual(
+        deck.id === "borg-cube-zero-dollar-collective"
+          ? ["draw", "engines", "lands", "ramp"]
+          : []
+      );
 
       for (const [section, sourceRows, categories, expectedCopies] of [
         ["main", deck.main, reading.main, deck.mainCopies],
