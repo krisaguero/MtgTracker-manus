@@ -1,5 +1,6 @@
 import { beforeAll, describe, expect, it } from 'vitest';
 import { commanderDecklistsData } from '@/data/commanderDecklistsData';
+import commanderCardPriceSnapshot from '@/data/commanderCardPriceSnapshot.json';
 import { allLinkedMarketMovers, moversForCard, moversForSet, marketMoverArticleHref, suppliedSignalsForCard, suppliedSignalsForSet } from '@/lib/marketMoverLinks';
 import { getPreconMarketContext } from '@/lib/preconMarketContext';
 import { loadMarketPriceIndex, resolveDeckMarketValue } from '@/lib/marketPriceIndex';
@@ -25,10 +26,17 @@ describe('market mover linkage and Commander price lineage', () => {
   });
 
   it('uses real mover rows for precon context instead of name hashes', () => {
-    const [mover] = allLinkedMarketMovers();
-    const context = getPreconMarketContext([{ name: mover.name, set_code: mover.setCode }]);
+    const mover = allLinkedMarketMovers().find((candidate) => {
+      const latest = commanderCardPriceSnapshot.records.filter((record) =>
+        record.name?.toLowerCase() === candidate.name.toLowerCase() &&
+        record.set_code?.toLowerCase() === candidate.setCode.toLowerCase()
+      );
+      return latest.length === 1 && typeof latest[0].usd === 'number' && latest[0].usd > 0;
+    });
+    expect(mover).toBeDefined();
+    const context = getPreconMarketContext([{ name: mover!.name, set_code: mover!.setCode }]);
     expect(context.totalHighlightedCards).toBeGreaterThan(0);
-    expect(context.highlights[0].articleHref).toBe(mover.articleHref);
+    expect(context.highlights[0].articleHref).toBe(mover!.articleHref);
     expect(context.highlights[0].currentUsd).toBeGreaterThan(0);
   });
 

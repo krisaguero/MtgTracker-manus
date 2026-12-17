@@ -10,13 +10,25 @@ describe("shared market price index", () => {
   });
 
   it("resolves a known daily snapshot signal with source and timestamp", () => {
-    const signal = dailyMarketSnapshot.signals.find(
-      record => record.name && Number(record.currentUsd) > 0
-    );
+    const signal = dailyMarketSnapshot.signals.find(record => {
+      if (!record.name || !record.setCode || Number(record.currentUsd) <= 0) return false;
+      const latest = commanderCardPriceSnapshot.records.filter(
+        candidate =>
+          candidate.name?.toLowerCase() === record.name.toLowerCase() &&
+          candidate.set_code?.toLowerCase() === record.setCode.toLowerCase()
+      );
+      return latest.length === 1 && typeof latest[0].usd === "number" && latest[0].usd > 0;
+    });
     expect(signal).toBeDefined();
     const price = resolveCardPrice(signal!.name, signal!.setCode);
     expect(price).not.toBeNull();
     expect(price?.usd).toBeGreaterThan(0);
+    const latest = commanderCardPriceSnapshot.records.find(
+      candidate =>
+        candidate.name?.toLowerCase() === signal!.name.toLowerCase() &&
+        candidate.set_code?.toLowerCase() === signal!.setCode.toLowerCase()
+    );
+    expect(price?.usd).toBe(latest?.usd);
     expect(price?.source).toBeTruthy();
     expect(price?.updatedAt).toBeTruthy();
   });
