@@ -6,25 +6,25 @@ const read = (path: string) =>
   readFileSync(resolve(process.cwd(), path), "utf8").replace(/\s+/g, " ");
 
 describe("site-wide navigation and homepage catalogs", () => {
-  it("provides an accessible mobile menu organized around player goals and a compact market entry", () => {
+  it("keeps shared navigation accessible and market links grouped in the shared menus", () => {
     const navigation = read("client/src/components/InternalPageNav.tsx");
     const marketHub = read("client/src/pages/MarketHub.tsx");
-    expect(navigation).toContain('aria-label="Main site navigation"');
+    expect(navigation).toContain('aria-label="Primary navigation"');
     expect(navigation).toContain(
       "aria-label={openMobileMenu ? 'Close navigation menu' : 'Open navigation menu'}"
     );
-    expect(navigation).toContain('aria-controls="mobile-site-navigation"');
+    expect(navigation).toContain('aria-controls="mobile-site-nav"');
     expect(navigation).toContain("aria-expanded={openMobileMenu}");
     expect(navigation).toContain(
-      "{ href: '/movers', label: 'Current movers' }"
+      "{ href: '/movers', label: 'Current Movers' }"
     );
-    expect(navigation).toContain("id: 'collect'");
-    expect(navigation).toContain("{ href: '/limited', label: 'Sealed & draft pool' }");
-    expect(navigation).toContain("{ href: '/markets', label: 'All market research & tools' }");
+    expect(navigation).toContain("id: 'collection'");
+    expect(navigation).toContain("{ href: '/limited', label: 'Sealed & Draft Pool' }");
+    expect(navigation).toContain("{ href: '/markets', label: 'All Market Tools' }");
     expect(marketHub).toContain("['/movers/confirmed', 'Imported report · confirmed']");
     expect(marketHub).toContain("['/signal-matrix-article', 'Featured signal matrix']");
     expect(navigation).toContain(
-      "{ href: '/market-reports', label: 'Report archive' }"
+      "{ href: '/market-reports', label: 'Report Archive' }"
     );
     expect(navigation).toContain("event.key === 'Escape'");
   });
@@ -44,17 +44,20 @@ describe("site-wide navigation and homepage catalogs", () => {
     expect(home).toContain("currentSetsPage.items.map");
     expect(home).toContain('label="Commander precons"');
     expect(home).toContain('label="Recent sets"');
-    expect(home).toContain('aria-label="Start by player goal"');
-    expect(home).toContain('title: "Build / tune Commander"');
-    expect(home).toContain('title: "Build from a pool"');
+    expect(home).toContain('aria-label="Start here"');
+    expect(home).toContain('href="/deck-gallery"');
+    expect(home).toContain('href="/battle-box"');
+    expect(home).toContain('href="/blog"');
+    expect(home).toContain("Browse Chronological Precons &amp; Sets");
+    expect(home).toContain("Pull 60-Card Battle Boxes");
   });
 
-  it("keeps Commander discovery represented once in the homepage goal grid", () => {
+  it("keeps one Deck Archive entry in the homepage start section and dedicated Commander shelves", () => {
     const home = read("client/src/pages/Home.tsx");
     const commander = read("client/src/pages/CommanderLibrary.tsx");
-    expect(home).toContain('href: "/deck-gallery"');
-    expect(home).toContain("Explore Commander ideas");
-    expect(home).toContain("Brewery reviews");
+    const startHere = home.match(/<section aria-label="Start here".*?<\/section>/)?.[0] ?? "";
+    expect(startHere.match(/href="\/deck-gallery"/g) ?? []).toHaveLength(1);
+    expect(startHere).toContain("Browse Chronological Precons &amp; Sets");
     expect(commander).toContain('aria-label="Public Commander deck shelves"');
     expect(commander).toContain('href="/deck-gallery"');
     expect(commander).toContain('href="/deck-brewery/reviews"');
@@ -96,17 +99,17 @@ describe("site-wide navigation and homepage catalogs", () => {
     const setCard = read("client/src/components/SetCard.tsx");
     const cue = read("client/src/components/MarketDataCue.tsx");
     const preconCard = read("client/src/components/HomePreconCard.tsx");
-    expect(home).toContain("<MarketDataCue status={marketDataStatus}");
+    expect(home).toContain("marketDataStatus={marketDataStatus}");
     expect(home).toContain("marketDataStatusFromIndex(");
     expect(home).toContain("Boolean(preconEquitySummary)");
     expect(setCard).toContain("<MarketDataCue status={marketDataStatus}");
     expect(cue).toContain("quotes as of");
     expect(cue).toContain("last refreshed");
-    expect(home).toContain("commanderPriceSnapshotRefreshedAt");
+    expect(home).toContain("marketPriceRefreshedAt={marketPriceSnapshot.refreshedAt}");
     expect(setCard).toContain("aria-expanded={isExpanded}");
     expect(setCard).toContain("sm:text-right");
     expect(setCard).not.toContain("precon.approxValue");
-    expect(home).toContain("flex flex-col gap-3 sm:flex-row");
+    expect(home).toContain("grid gap-3 md:grid-cols-3");
     expect(home).toContain("marketValue={preconEquityByProduct.get(");
     expect(home).toContain("grid gap-5 sm:grid-cols-2");
     expect(preconCard).toContain("min-w-0 flex-col");
@@ -114,11 +117,12 @@ describe("site-wide navigation and homepage catalogs", () => {
     expect(preconCard).toContain("missing");
   });
 
-  it("keeps phone set controls in two columns and delays the two-column set grid until tablet width", () => {
+  it("keeps catalog controls responsive and starts the two-column set grid at tablet width", () => {
     const home = read("client/src/pages/Home.tsx");
     const setCard = read("client/src/components/SetCard.tsx");
-    expect(home).toContain("grid w-full grid-cols-2 gap-2 sm:flex");
-    expect(home).toContain("col-span-2 inline-flex min-h-11");
+    expect(home).toContain("flex flex-col gap-2 border-2 border-border bg-card p-2.5 shadow-sm lg:flex-row");
+    expect(home).toContain('aria-label="Homepage catalog"');
+    expect(home).toContain("flex flex-wrap items-center gap-2");
     expect(home).toContain("grid gap-4 md:grid-cols-2 xl:grid-cols-3");
     expect(setCard).toContain("h-11 w-11");
     expect(setCard).toContain("src={set.icon_svg_uri}");
