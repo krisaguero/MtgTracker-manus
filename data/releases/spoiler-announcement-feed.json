@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "kind": "official-spoiler-announcement-feed",
-  "asOf": "2026-12-16",
+  "asOf": "2026-12-17",
   "sourceUrl": "https://magic.wizards.com/en/news",
   "records": [
     {
@@ -47,5 +47,5 @@
       "source": "DailyMTG"
     }
   ],
-  "previousRecordCount": 4
+  "previousRecordCount": 6
 }
