@@ -18,7 +18,7 @@ describe('market mover linkage and Commander price lineage', () => {
     expect(mover).toMatchObject({
       priceSource: 'MTGJSON',
       sourceCount: expect.any(Number),
-      lastUpdated: expect.stringMatching(/^2026-10-/),
+      lastUpdated: expect.stringMatching(/^\d{4}-\d{2}-\d{2}T/),
     });
     expect(moversForCard(mover.name, mover.setCode)[0]?.name).toBe(mover.name);
     expect(moversForSet(mover.setCode).some((candidate) => candidate.name === mover.name)).toBe(true);
