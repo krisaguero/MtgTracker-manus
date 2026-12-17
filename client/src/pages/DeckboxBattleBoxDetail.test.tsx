@@ -14,6 +14,7 @@ import {
 } from "@/lib/deckGalleryRoles";
 import { DeckboxBattleBoxTiles } from "@/components/DeckboxBattleBoxLibrary";
 import { DeckboxBattleBoxDetailView } from "./DeckboxBattleBoxDetail";
+import { getDeckGalleryCardImageUri } from "@/lib/deckGalleryImageUris";
 
 const payload = JSON.parse(
   readFileSync(
@@ -24,6 +25,11 @@ const payload = JSON.parse(
 const entries = getDeckboxBattleBoxEntries(payload);
 const escapeHtml = (value: string) => renderToStaticMarkup(<>{value}</>);
 const expectedIds = [
+  "star-trek-zero-cut-starfleet-command",
+  "star-trek-zero-cut-science-temporal",
+  "star-trek-zero-cut-borg-section-31",
+  "star-trek-zero-cut-klingon-vanguard",
+  "star-trek-zero-cut-strange-new-worlds",
   "deck-black-grave-delrach-sac",
   "deck-black-aggro-sinister-zombie",
   "deck-black-shadow-rack",
@@ -45,7 +51,7 @@ function quantityMap(rows: { name: string; quantity: number }[]) {
 }
 
 describe("Deckbox 60-card Battle Box references", () => {
-  it("includes only the six explicitly reviewed non-Commander source rows and fails closed on incomplete changes", () => {
+  it("includes only the eleven explicitly reviewed non-Commander source rows and fails closed on incomplete changes", () => {
     expect(metadata.map(item => item.deckId)).toEqual(expectedIds);
     expect(entries.map(entry => entry.id)).toEqual(expectedIds);
     for (const entry of entries) {
@@ -79,18 +85,50 @@ describe("Deckbox 60-card Battle Box references", () => {
     );
   });
 
+  it("maps the supplied Khan spelling to the verified Scryfall TRK #154 image", () => {
+    const source = payload.entries.find(entry => entry.id === "star-trek-zero-cut-klingon-vanguard");
+    const card = source?.main.find(item => item.name === "Khaaaaaaaaaaannn!");
+    expect(card?.printing).toBe("TRK");
+    expect(getDeckGalleryCardImageUri(card?.name ?? "")).toBe(
+      "https://cards.scryfall.io/normal/front/2/2/22c60c17-74ec-460b-bf7a-e56e42239826.jpg?1785981536"
+    );
+  });
+
   it("keeps categories exclusive and reconciles every public source section with its remainder", () => {
+    const genericRoleIds = new Set(["lands", "ramp", "draw", "interaction", "engines", "combat", "threats", "support"]);
+    const entriesWithoutRoleReadings = new Set([
+      "star-trek-zero-cut-starfleet-command",
+      "star-trek-zero-cut-science-temporal",
+      "star-trek-zero-cut-borg-section-31",
+      "star-trek-zero-cut-klingon-vanguard",
+      "star-trek-zero-cut-strange-new-worlds",
+      "star-trek-zero-cut-picard-commander",
+      "deck-moxfield-krang-secret-izzet",
+      "deck-moxfield-saheeli-krang-optimized",
+    ]);
+    for (const id of entriesWithoutRoleReadings)
+      expect(getDeckGalleryRoleReading(id), id).toBeUndefined();
     for (const source of payload.entries) {
       const reading = getDeckGalleryRoleReading(source.id);
-      expect(reading, source.id).toBeDefined();
-      if (!reading) continue;
+      if (!reading) {
+        expect(entriesWithoutRoleReadings.has(source.id), source.id).toBe(true);
+        expect(quantityMap(getDeckGalleryRemainderCards(source.main, []))).toEqual(quantityMap(source.main));
+        expect(quantityMap(getDeckGalleryRemainderCards(source.sideboard, []))).toEqual(quantityMap(source.sideboard));
+        continue;
+      }
       for (const [section, groups] of [["main", reading.main], ["sideboard", reading.sideboard]] as const) {
         const categoryCards = groups.flatMap(group => group.cards);
         expect(new Set(categoryCards.map(card => card.name)).size, `${source.id} ${section} categories`).toBe(categoryCards.length);
       }
-      expect([...reading.main, ...reading.sideboard].every(group =>
-        !/^(lands|ramp|draw|interaction|engines|combat|threats|support)$/.test(group.id)
-      )).toBe(true);
+      const genericIds = [...reading.main, ...reading.sideboard]
+        .filter(group => genericRoleIds.has(group.id))
+        .map(group => group.id)
+        .sort();
+      expect(genericIds, source.id).toEqual(
+        source.id === "borg-cube-zero-dollar-collective"
+          ? ["draw", "engines", "lands", "ramp"]
+          : []
+      );
       for (const [section, rows, copies, groups] of [
         ["main", source.main, source.mainCopies, reading.main],
         ["sideboard", source.sideboard, source.sideboardCopies, reading.sideboard],
@@ -120,7 +158,7 @@ describe("Deckbox 60-card Battle Box references", () => {
     expect(html).toContain("Categories");
     expect(html).toContain("Show exact saved-order list");
     expect(html).not.toContain("Exact saved-order list · Main deck");
-    expect(html).toContain("not categories supplied by the Deckbox list’s author");
+    expect(html).toContain("not categories supplied by the source list’s author");
     expect(html.match(/<img\b/g) ?? []).toHaveLength(
       distinctSourceCards
     );
@@ -160,7 +198,7 @@ describe("Deckbox 60-card Battle Box references", () => {
     expect(html).not.toContain("api.scryfall.com/cards/named");
     expect(html).toContain("https://cards.scryfall.io/normal/");
     expect(html).toContain("Deckbox 60-card Battle Box references");
-    expect(html).toContain("6 saved lists");
+    expect(html).toContain(`${entries.length} saved lists`);
     for (const entry of entries) {
       expect(html).toContain(escapeHtml(entry.sourceTitle));
       expect(html).toContain(`/battle-box/deckbox/${entry.id}`);

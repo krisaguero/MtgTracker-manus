@@ -1,10 +1,12 @@
 import galleryImageData from "@/data/deckGalleryImageUris.json";
 import breweryImageData from "@/data/deckBreweryImageUris.json";
+import deckboxImageData from "@/data/deckboxBattleBoxImageUris.json";
 import type { CardImageSize, CardImageUriMap } from "@/lib/cardImageUris";
 import { getCardImageUri } from "@/lib/cardImageUris";
 
 const imageUris = {
   ...breweryImageData.imageUris,
+  ...deckboxImageData.imageUris,
   ...galleryImageData.imageUris,
 } as CardImageUriMap;
 
