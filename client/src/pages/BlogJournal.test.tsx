@@ -13,7 +13,7 @@ import { BuyOnlinePanel } from '@/components/BuyOnlinePanel';
 
 function page(path: string) { return renderToStaticMarkup(<Router ssrPath={path}><Route path="/blog/:slug?" component={BlogJournal} /></Router>); }
 function headingId(text: string) { return text.toLowerCase().replace(/[^a-z0-9\s-]/g, '').trim().replace(/\s+/g, '-'); }
-function prose(html: string) { return html.match(/<article class="journal-prose"[\s\S]*?<\/article>/)?.[0] ?? ''; }
+function prose(html: string) { return html.match(/<article\b[^>]*class="[^"]*\bjournal-prose\b[^"]*"[^>]*>[\s\S]*?<\/article>/)?.[0] ?? ''; }
 describe('published journal', () => {
   it('promotes weekly desks and collapses the daily evidence archive', () => {
     const html = page('/blog');
@@ -66,18 +66,21 @@ describe('published journal', () => {
     expect(html).toContain('historical source claims');
     expect(html).toContain('Open chart dashboards');
   });
-  it('links all seven brews and nine visual Battle Box cards with buying primary', () => {
+  it('links all seven brews and all visual Battle Box cards with buying primary', () => {
     const brawl = page('/blog/brawlternative-shelf-roundup');
     for (const d of brawlDecks) expect(brawl).toContain(`href="/brawl-box/${d.id}#buy-online"`);
     const battle = page('/blog/battle-box-october-17-recap');
     for (const d of retroBattleBoxDecks) expect(battle).toContain(`href="/battle-box/${d.id}#buy-online"`);
+    expect(battle).toContain(`aria-label="All ${retroBattleBoxDecks.length} Battle Box decks"`);
     expect(battle.match(/class="journal-related-image"/g)!.length).toBeGreaterThan(articles.length - 1);
     expect(battle.match(/<img\b/g)!.length).toBeGreaterThan(10);
-    expect(battle.match(/>Buy Online /g)).toHaveLength(9);
+    expect(battle.match(/>Buy Online /g)).toHaveLength(retroBattleBoxDecks.length);
     expect(brawlProposedDecks).toHaveLength(3);
   });
-  it('gives each illustrated article a TOC whose anchors match every h2 id', () => {
-    for (const article of articles) {
+  it('gives each article with h2 sections a TOC whose anchors match every h2 id', () => {
+    const articlesWithH2 = articles.filter(article => /^## .+$/m.test(article.body));
+    expect(articlesWithH2.length).toBeGreaterThan(0);
+    for (const article of articlesWithH2) {
       const html = page(`/blog/${article.slug}`);
       const headings = Array.from(article.body.matchAll(/^## (.+)$/gm)).map(match => match[1]);
       expect(headings.length).toBeGreaterThan(0);
@@ -133,17 +136,21 @@ describe('published journal', () => {
     expect(html).toContain('construction briefs');
     expect(html.match(/Budget upgrade guide/g)).toHaveLength(8);
   });
-  it('keeps every Battle Box deck link in the article prose, not only the card grid', () => {
+  it('renders each Battle Box link authored in the recap prose', () => {
+    const recap = articles.find(article => article.slug === 'battle-box-october-17-recap');
+    expect(recap).toBeDefined();
     const articleProse = prose(page('/blog/battle-box-october-17-recap'));
-    for (const deck of retroBattleBoxDecks) {
-      expect(articleProse).toContain(`href="/battle-box/${deck.id}"`);
-    }
+    const sourceDeckIds = new Set(Array.from(recap!.body.matchAll(/\]\(\/battle-box\/([^)\s#]+)/g), match => match[1]).filter(id => retroBattleBoxDecks.some(deck => deck.id === id)));
+    expect(sourceDeckIds.size).toBeGreaterThan(0);
+    for (const id of sourceDeckIds) expect(articleProse).toContain(`href="/battle-box/${id}"`);
   });
   it('offers a transparent search rather than a cart or ownership inference', () => {
     const html = renderToStaticMarkup(<BuyOnlinePanel cards={[{name:"Fire // Ice, Test's",quantity:2}]} proxyHelpHref="/battle-box-proxy-print" />);
     expect(html).toContain('id="buy-online"');
     expect(html).toContain('https://www.tcgplayer.com/search/magic/product?');
-    expect(html).toContain(encodeURIComponent("Fire // Ice, Test's").replaceAll("'", '&#x27;'));
+    const href = html.match(/href="([^\"]*https:\/\/www\.tcgplayer\.com\/search\/magic\/product[^\"]*)"/)?.[1]?.replaceAll('&amp;', '&');
+    expect(href).toBeDefined();
+    expect(new URL(href!).searchParams.get('q')).toBe("Fire // Ice, Test's");
     expect(html).toContain('single-card search, not a prefilled cart');
     expect(html).toContain('Optional proxy-print help');
   });

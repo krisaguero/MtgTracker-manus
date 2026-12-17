@@ -73,7 +73,7 @@ function Shell({ children }: { children: React.ReactNode }) {
 }
 function DeckCards({ type }: { type: 'brawl' | 'battle' }) {
   const cards = type === 'brawl' ? brawlCards : battleCards;
-  return <section id="deck-library" className="mt-10 scroll-mt-24 border-t-2 border-border pt-8" aria-label={type === 'brawl' ? 'All seven Brawlternative decks' : 'All nine Battle Box decks'}>
+  return <section id="deck-library" className="mt-10 scroll-mt-24 border-t-2 border-border pt-8" aria-label={`All ${cards.length} ${type === 'brawl' ? 'Brawlternative' : 'Battle Box'} decks`}>
     <h2 className="text-3xl font-black">{type === 'brawl' ? 'Explore every Brawlternative' : 'Pick your next matchup'}</h2>
     <p className="mt-3 text-sm leading-6 text-muted-foreground">Representative card imagery from Scryfall, © Wizards of the Coast. Art is not a printing or ownership claim. Buy Online opens the deck's shopping section; it does not place an order.</p>
     <div className="mt-5 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">{cards.map(deck => <article key={deck.id} className="flex min-w-0 flex-col overflow-hidden border-2 border-border bg-card">
