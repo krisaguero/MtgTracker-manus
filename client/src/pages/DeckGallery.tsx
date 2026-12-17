@@ -14,6 +14,8 @@ import {
   type DeckGalleryPayload,
 } from "@/lib/deckGallery";
 import { SharedConceptShelfFeature } from "@/components/SharedConceptShelf";
+import { DeckGalleryFocusCardPreview } from "@/components/DeckGalleryFocusCardPreview";
+import { getDeckGalleryFocusCard } from "@/lib/deckGalleryFocusCard";
 
 type GalleryMode = "catalog" | "wip" | "robogles"; type EraFilter = "all" | "c13-c15" | "c16-c18" | "2020-2024" | "2025-2026"; const ERA_FILTERS: { id: EraFilter; label: string }[] = [{ id: "all", label: "All Eras" }, { id: "c13-c15", label: "C13–C15" }, { id: "c16-c18", label: "C16–C18" }, { id: "2020-2024", label: "2020–2024" }, { id: "2025-2026", label: "2025–2026" }]; type RecentDeckItem = { slug: string; title: string; commander?: string }; const RECENT_DECKS_STORAGE_KEY = "mtgtracker-recent-decks";
 type QuickFilter = "all" | "ready-to-play" | "precons-all" | "precon-swerve" | "featured" | "commander" | "brawlternative";
@@ -354,8 +356,14 @@ function getDeckStatusSignal(entry: DeckGalleryEntry): "THEORYCRAFT" | "PRECON S
   onToggleCompare: () => void;
 }) {
   const meta = getDeckGalleryDisplayMeta(entry);
+  const focusCard = getDeckGalleryFocusCard(entry);
   const isRobert = isRobertEntry(entry);
   const compact = density === "compact"; const statusSignal = getDeckStatusSignal(entry);
+  const cardLayout = focusCard
+    ? compact
+      ? "grid grid-cols-[3.75rem_minmax(0,1fr)] gap-3 sm:gap-4"
+      : "grid grid-cols-[5rem_minmax(0,1fr)] gap-3 sm:gap-4"
+    : "";
   return (
     <article
       id={entry.id}
@@ -363,8 +371,13 @@ function getDeckStatusSignal(entry: DeckGalleryEntry): "THEORYCRAFT" | "PRECON S
         isCompared ? "border-primary ring-2 ring-primary/20" : "border-border"
       } ${compact ? "p-3" : "p-4 sm:p-5"}`}
     >
-      <div className="flex flex-wrap items-start justify-between gap-3">
+      <div className={cardLayout}>
+        {focusCard && (
+          <DeckGalleryFocusCardPreview focus={focusCard} density={density} />
+        )}
         <div className="min-w-0">
+          <div className="flex flex-wrap items-start justify-between gap-3">
+            <div className="min-w-0">
           <div className="flex flex-wrap gap-2 text-[11px] font-bold">
             <span
               className={`border px-2 py-1 ${isRobert ? "border-violet-400 bg-violet-50 text-violet-900 dark:bg-violet-950/40 dark:text-violet-100" : "border-emerald-400 bg-emerald-50 text-emerald-900 dark:bg-emerald-950/30 dark:text-emerald-100"}`}
@@ -421,8 +434,8 @@ function getDeckStatusSignal(entry: DeckGalleryEntry): "THEORYCRAFT" | "PRECON S
           >
             Direct link
           </a>
+          </div>
         </div>
-      </div>
 
       <div className="mt-3 flex flex-wrap gap-x-4 gap-y-1 text-xs text-muted-foreground">
         <span>
@@ -465,6 +478,8 @@ function getDeckStatusSignal(entry: DeckGalleryEntry): "THEORYCRAFT" | "PRECON S
           className={`h-4 w-4 transition-transform ${open ? "rotate-180" : ""}`}
         />
       </button>
+        </div>
+      </div>
       {open && (
         <div
           id={`list-${entry.id}`}

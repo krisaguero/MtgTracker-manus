@@ -19,6 +19,9 @@ const payload = JSON.parse(
   )
 ) as DeckGalleryPayload;
 const imageUris = imageData.imageUris as CardImageUriMap;
+const unresolvedNames = new Set(
+  (imageData.unresolvedNames ?? []).map(normalizeCardImageName)
+);
 const breweryImageUris = breweryImageData.imageUris as CardImageUriMap;
 
 const reviewPayload = JSON.parse(
@@ -68,14 +71,21 @@ function approvedBreweryAndShowdownNames() {
 }
 
 describe("approved public Deck Gallery image map", () => {
-  it("contains only names from public source rows and public helm notes", () => {
+  it("accounts for every public source name as mapped art or an explicit Scryfall miss", () => {
     const expectedKeys = Array.from(approvedPublicNames(), normalizeCardImageName).sort();
-    expect(Object.keys(imageUris).sort()).toEqual(expectedKeys);
+    const mappedKeys = Object.keys(imageUris);
+    const unresolvedKeys = Array.from(unresolvedNames).sort();
+    expect([...mappedKeys, ...unresolvedKeys].sort()).toEqual(expectedKeys);
+    expect(new Set([...mappedKeys, ...unresolvedKeys]).size).toBe(
+      mappedKeys.length + unresolvedKeys.length
+    );
+    for (const key of unresolvedKeys) expect(imageUris[key]).toBeUndefined();
   });
 
   it("resolves every approved public source and helm image directly from the Scryfall CDN", () => {
     for (const name of approvedPublicNames()) {
       const imageUri = getDeckGalleryCardImageUri(name, "normal");
+      if (unresolvedNames.has(normalizeCardImageName(name)) && !imageUri) continue;
       expect(imageUri, name).toBeTruthy();
       expect(imageUri, name).toMatch(/^https:\/\/cards\.scryfall\.io\//);
     }
@@ -93,6 +103,10 @@ describe("approved public Deck Gallery image map", () => {
   it("provides small, normal, and large direct-CDN variants for responsive Gallery art", () => {
     for (const name of approvedPublicNames()) {
       const sourceSet = getPublicCardImageSrcSet(name);
+      if (unresolvedNames.has(normalizeCardImageName(name)) && !getPublicCardImageUri(name, "normal")) {
+        expect(sourceSet, name).toBeUndefined();
+        continue;
+      }
       expect(sourceSet, name).toBeDefined();
       expect(sourceSet, name).toMatch(/^https:\/\/cards\.scryfall\.io\/small\/.+ 146w, https:\/\/cards\.scryfall\.io\/normal\/.+ 488w, https:\/\/cards\.scryfall\.io\/large\/.+ 672w$/);
     }
