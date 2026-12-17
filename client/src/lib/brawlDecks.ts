@@ -101,7 +101,7 @@ export const cardImage = (name: string) => cardReference(name)?.imageUrl ?? getD
 export const cardRecord = (name: string) => cardReference(name)?.scryfallUrl ?? cardSearch(name);
 export const cardImageFallback = (name: string) => {
   const record = cardReference(name);
-  return record ? `https://api.scryfall.com/cards/${record.id}?format=image&version=normal` : (getDeckGalleryCardImageUri(name, 'normal') ?? `https://api.scryfall.com/cards/named?exact=${encodeURIComponent(name)}&format=image&version=normal`);
+  return record ? `https://api.scryfall.com/cards/${record.id}?format=image&version=normal` : getDeckGalleryCardImageUri(name, 'normal');
 };
 export const cardPrintingLabel = (name: string) => {
   const record = cardReference(name);
