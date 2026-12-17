@@ -90,6 +90,19 @@ export default function BrawlBox() {
             audit. Marchesa’s notes clarify card interactions without changing
             the supplied card copies.
           </p>
+          <p className="mt-2 text-[10px] leading-5 text-muted-foreground">
+            Representative card images from{" "}
+            <a
+              className="underline"
+              href="https://scryfall.com/"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              Scryfall
+            </a>
+            , not proof of ownership. Card imagery © Wizards of the Coast.
+            Printing details and deck credits remain on each deck page.
+          </p>
         </div>{" "}
       </header>
       <main className="mx-auto max-w-7xl space-y-8 px-4 py-7 sm:px-8 sm:py-10">
