@@ -186,8 +186,9 @@ export const samplePreconUpgradeGuides: CommanderPreconUpgradeGuide[] = [
     swaps: [], sourceUrls: ['https://edhrec.com/articles/most-wanted-thunder-junction-precon-upgrade-guide', 'https://edhrec.com/precon/most-wanted', 'https://magic.wizards.com/en/news/announcements/outlaws-of-thunder-junction-commander-decklists'], sourceLabel: 'EDHREC budget upgrade guide', preconUrl: 'https://edhrec.com/precon/most-wanted',
     coverage: 'partial', coverageNote: 'The earlier sample verifies budget-minded, in-theme adds and a same-precon alternate; paired Top 25 swaps have not been researched for this page yet.',
   }),
+];
 
-
+export const dailyPreconUpgradeGuides: CommanderPreconUpgradeGuide[] = [
 sampleGuide({
   id: 'daily-adaptive-enchantment-2026-11-11', setCode: 'c18', deckName: 'Adaptive Enchantment', commanderNames: ['Estrid, the Masked'],
   theme: "Strict $50 revisit: keep Estrid's enchantment-and-untap identity, then repair the card-flow bottleneck with efficient enchantress pieces.",
@@ -216,7 +217,7 @@ sampleGuide({
 }),
 ];
 const generatedGuides = (generated.guides ?? []) as CommanderPreconUpgradeGuide[];
-export const commanderPreconUpgradeGuides: CommanderPreconUpgradeGuide[] = [...samplePreconUpgradeGuides, ...generatedGuides];
+export const commanderPreconUpgradeGuides: CommanderPreconUpgradeGuide[] = [...samplePreconUpgradeGuides, ...dailyPreconUpgradeGuides, ...generatedGuides];
 export const upgradeResearchComplete = generated.researchComplete === true;
 
 export function normalizeUpgradeCardName(value: string): string {

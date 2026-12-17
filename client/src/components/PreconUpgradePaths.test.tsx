@@ -1,7 +1,7 @@
 import React from 'react';
 import { renderToStaticMarkup } from 'react-dom/server';
 import { describe, expect, it } from 'vitest';
-import { getCommanderPreconUpgradeGuide, getUpgradeOwnership, samplePreconUpgradeGuides } from '@/data/commanderPreconUpgradeGuides';
+import { dailyPreconUpgradeGuides, getCommanderPreconUpgradeGuide, getUpgradeOwnership, samplePreconUpgradeGuides } from '@/data/commanderPreconUpgradeGuides';
 import { PreconUpgradePaths } from './PreconUpgradePaths';
 
 describe('precon upgrade path prototype', () => {
@@ -13,6 +13,16 @@ describe('precon upgrade path prototype', () => {
       expect(guide.preconUrl).toMatch(/^https:\/\/edhrec\.com\/precon\//);
       expect(guide.alternatePaths.length).toBeGreaterThan(0);
       expect(guide.swaps.length).toBeLessThanOrEqual(25);
+      expect(getCommanderPreconUpgradeGuide({ setCode: guide.setCode, deckName: guide.deckName, commanderNames: guide.commanderNames })).toBe(guide);
+    }
+  });
+
+  it('keeps dated updates separate from the ten samples and in the lookup catalog', () => {
+    expect(dailyPreconUpgradeGuides.map(({ id }) => id)).toEqual([
+      'daily-adaptive-enchantment-2026-11-11',
+      'daily-calling-all-angels-2026-11-11',
+    ]);
+    for (const guide of dailyPreconUpgradeGuides) {
       expect(getCommanderPreconUpgradeGuide({ setCode: guide.setCode, deckName: guide.deckName, commanderNames: guide.commanderNames })).toBe(guide);
     }
   });
