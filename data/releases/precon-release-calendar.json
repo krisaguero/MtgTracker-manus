@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "kind": "precon-release-calendar",
-  "sourceBuildDate": "2026-12-16",
+  "sourceBuildDate": "2026-12-17",
   "asOf": "2026-12-17",
   "window": {
     "pastDays": 180,
@@ -35,7 +35,7 @@
       ],
       "officialSourceUrl": null,
       "notes": null,
-      "sourceBuildDate": "2026-12-16"
+      "sourceBuildDate": "2026-12-17"
     },
     {
       "id": "MSC:AvengersAssembleCollectorSEdition_MSC",
@@ -64,7 +64,7 @@
       ],
       "officialSourceUrl": null,
       "notes": null,
-      "sourceBuildDate": "2026-12-16"
+      "sourceBuildDate": "2026-12-17"
     },
     {
       "id": "MSC:DoomPrevails_MSC",
@@ -93,7 +93,7 @@
       ],
       "officialSourceUrl": null,
       "notes": null,
-      "sourceBuildDate": "2026-12-16"
+      "sourceBuildDate": "2026-12-17"
     },
     {
       "id": "MSC:DoomPrevailsCollectorSEdition_MSC",
@@ -122,7 +122,7 @@
       ],
       "officialSourceUrl": null,
       "notes": null,
-      "sourceBuildDate": "2026-12-16"
+      "sourceBuildDate": "2026-12-17"
     },
     {
       "id": "MSC:TheFantasticFour_MSC",
@@ -151,7 +151,7 @@
       ],
       "officialSourceUrl": null,
       "notes": null,
-      "sourceBuildDate": "2026-12-16"
+      "sourceBuildDate": "2026-12-17"
     },
     {
       "id": "MSC:TheFantasticFourCollectorSEdition_MSC",
@@ -180,7 +180,7 @@
       ],
       "officialSourceUrl": null,
       "notes": null,
-      "sourceBuildDate": "2026-12-16"
+      "sourceBuildDate": "2026-12-17"
     },
     {
       "id": "MSC:WakandaForever_MSC",
@@ -209,7 +209,7 @@
       ],
       "officialSourceUrl": null,
       "notes": null,
-      "sourceBuildDate": "2026-12-16"
+      "sourceBuildDate": "2026-12-17"
     },
     {
       "id": "MSC:WakandaForeverCollectorSEdition_MSC",
@@ -238,7 +238,7 @@
       ],
       "officialSourceUrl": null,
       "notes": null,
-      "sourceBuildDate": "2026-12-16"
+      "sourceBuildDate": "2026-12-17"
     },
     {
       "id": "SLD:HatsuneMiku_SLD",
@@ -267,7 +267,7 @@
       ],
       "officialSourceUrl": null,
       "notes": null,
-      "sourceBuildDate": "2026-12-16"
+      "sourceBuildDate": "2026-12-17"
     },
     {
       "id": "SLD:OddsAndEnds_SLD",
@@ -296,7 +296,7 @@
       ],
       "officialSourceUrl": null,
       "notes": null,
-      "sourceBuildDate": "2026-12-16"
+      "sourceBuildDate": "2026-12-17"
     },
     {
       "id": "FDC:CallingAllAngels_FDC",
@@ -325,7 +325,7 @@
       ],
       "officialSourceUrl": null,
       "notes": null,
-      "sourceBuildDate": "2026-12-16"
+      "sourceBuildDate": "2026-12-17"
     },
     {
       "id": "FDC:KeenEngineering_FDC",
@@ -354,7 +354,7 @@
       ],
       "officialSourceUrl": null,
       "notes": null,
-      "sourceBuildDate": "2026-12-16"
+      "sourceBuildDate": "2026-12-17"
     },
     {
       "id": "FRC:MultiverseReforged_FRC",
@@ -383,7 +383,7 @@
       ],
       "officialSourceUrl": null,
       "notes": null,
-      "sourceBuildDate": "2026-12-16"
+      "sourceBuildDate": "2026-12-17"
     },
     {
       "id": "FDC:ReignOfDragons_FDC",
@@ -412,7 +412,7 @@
       ],
       "officialSourceUrl": null,
       "notes": null,
-      "sourceBuildDate": "2026-12-16"
+      "sourceBuildDate": "2026-12-17"
     },
     {
       "id": "FDC:TramplesaurusRex_FDC",
@@ -441,7 +441,7 @@
       ],
       "officialSourceUrl": null,
       "notes": null,
-      "sourceBuildDate": "2026-12-16"
+      "sourceBuildDate": "2026-12-17"
     },
     {
       "id": "FDC:WretchedRanks_FDC",
@@ -470,7 +470,7 @@
       ],
       "officialSourceUrl": null,
       "notes": null,
-      "sourceBuildDate": "2026-12-16"
+      "sourceBuildDate": "2026-12-17"
     },
     {
       "id": "TRC:FederationFleet_TRC",
@@ -499,7 +499,7 @@
       ],
       "officialSourceUrl": null,
       "notes": null,
-      "sourceBuildDate": "2026-12-16"
+      "sourceBuildDate": "2026-12-17"
     },
     {
       "id": "TRC:FederationFleetCollectorSEdition_TRC",
@@ -528,7 +528,7 @@
       ],
       "officialSourceUrl": null,
       "notes": null,
-      "sourceBuildDate": "2026-12-16"
+      "sourceBuildDate": "2026-12-17"
     },
     {
       "id": "TRC:KlingonFury_TRC",
@@ -557,7 +557,7 @@
       ],
       "officialSourceUrl": null,
       "notes": null,
-      "sourceBuildDate": "2026-12-16"
+      "sourceBuildDate": "2026-12-17"
     },
     {
       "id": "TRC:KlingonFuryCollectorSEdition_TRC",
@@ -586,7 +586,7 @@
       ],
       "officialSourceUrl": null,
       "notes": null,
-      "sourceBuildDate": "2026-12-16"
+      "sourceBuildDate": "2026-12-17"
     },
     {
       "id": "TRC:LandingParty_TRC",
@@ -615,7 +615,7 @@
       ],
       "officialSourceUrl": null,
       "notes": null,
-      "sourceBuildDate": "2026-12-16"
+      "sourceBuildDate": "2026-12-17"
     },
     {
       "id": "TRC:LandingPartyCollectorSEdition_TRC",
@@ -644,7 +644,7 @@
       ],
       "officialSourceUrl": null,
       "notes": null,
-      "sourceBuildDate": "2026-12-16"
+      "sourceBuildDate": "2026-12-17"
     },
     {
       "id": "TRC:WeAreTheBorg_TRC",
@@ -673,7 +673,7 @@
       ],
       "officialSourceUrl": null,
       "notes": null,
-      "sourceBuildDate": "2026-12-16"
+      "sourceBuildDate": "2026-12-17"
     },
     {
       "id": "TRC:WeAreTheBorgCollectorSEdition_TRC",
@@ -702,7 +702,7 @@
       ],
       "officialSourceUrl": null,
       "notes": null,
-      "sourceBuildDate": "2026-12-16"
+      "sourceBuildDate": "2026-12-17"
     }
   ]
 }

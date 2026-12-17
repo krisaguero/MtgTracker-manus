@@ -1,7 +1,657 @@
 {
   "schemaVersion": 1,
-  "updatedAt": "2026-12-17T12:46:17.487Z",
+  "updatedAt": "2026-12-17T18:55:12.373Z",
   "records": [
+    {
+      "id": "2026-12-17-constructed-format-watch:1:cma:238",
+      "dateKey": "2026-12-17",
+      "postId": "2026-12-17-constructed-format-watch",
+      "prompt": "Assess Akoum Refuge (CMA 238) for a 14-day market direction and precon/third-party demand risk.",
+      "name": "Akoum Refuge",
+      "setCode": "cma",
+      "collectorNumber": "238",
+      "entryUsd": 0.37,
+      "action": "MONITOR",
+      "thesis": "Commander decklist; rose 85.0% since the prior saved observation across 2 available price sources.",
+      "prediction": {
+        "horizonDays": 14,
+        "expectedDirection": "UP",
+        "projectedPctRange": [
+          8,
+          24
+        ],
+        "model": "granular-v2 momentum bands; not a verified AI forecast",
+        "rangeFormula": "14-day range selected by direction and absolute observed momentum: <1%, 1–3%, 3–5%, 5–8%, 8–12%, 12–20%, 20–30%, or ≥30%",
+        "confidence": "Developing",
+        "openedAt": "2026-12-17",
+        "evaluationDate": "2026-12-31"
+      },
+      "outcome": null
+    },
+    {
+      "id": "2026-12-17-constructed-format-watch:2:ltc:301",
+      "dateKey": "2026-12-17",
+      "postId": "2026-12-17-constructed-format-watch",
+      "prompt": "Assess Command Tower (LTC 301) for a 14-day market direction and precon/third-party demand risk.",
+      "name": "Command Tower",
+      "setCode": "ltc",
+      "collectorNumber": "301",
+      "entryUsd": 0.37,
+      "action": "WAIT_FOR_DIP",
+      "thesis": "Commander decklist; fell 55.4% since the prior saved observation across 2 available price sources.",
+      "prediction": {
+        "horizonDays": 14,
+        "expectedDirection": "DOWN",
+        "projectedPctRange": [
+          -24,
+          -8
+        ],
+        "model": "granular-v2 momentum bands; not a verified AI forecast",
+        "rangeFormula": "14-day range selected by direction and absolute observed momentum: <1%, 1–3%, 3–5%, 5–8%, 8–12%, 12–20%, 20–30%, or ≥30%",
+        "confidence": "Developing",
+        "openedAt": "2026-12-17",
+        "evaluationDate": "2026-12-31"
+      },
+      "outcome": null
+    },
+    {
+      "id": "2026-12-17-constructed-format-watch:3:ltc:322",
+      "dateKey": "2026-12-17",
+      "postId": "2026-12-17-constructed-format-watch",
+      "prompt": "Assess Path of Ancestry (LTC 322) for a 14-day market direction and precon/third-party demand risk.",
+      "name": "Path of Ancestry",
+      "setCode": "ltc",
+      "collectorNumber": "322",
+      "entryUsd": 0.37,
+      "action": "WAIT_FOR_DIP",
+      "thesis": "Commander decklist; fell 46.4% since the prior saved observation across 2 available price sources.",
+      "prediction": {
+        "horizonDays": 14,
+        "expectedDirection": "DOWN",
+        "projectedPctRange": [
+          -24,
+          -8
+        ],
+        "model": "granular-v2 momentum bands; not a verified AI forecast",
+        "rangeFormula": "14-day range selected by direction and absolute observed momentum: <1%, 1–3%, 3–5%, 5–8%, 8–12%, 12–20%, 20–30%, or ≥30%",
+        "confidence": "Developing",
+        "openedAt": "2026-12-17",
+        "evaluationDate": "2026-12-31"
+      },
+      "outcome": null
+    },
+    {
+      "id": "2026-12-17-constructed-format-watch:4:fic:377",
+      "dateKey": "2026-12-17",
+      "postId": "2026-12-17-constructed-format-watch",
+      "prompt": "Assess Brushland (FIC 377) for a 14-day market direction and precon/third-party demand risk.",
+      "name": "Brushland",
+      "setCode": "fic",
+      "collectorNumber": "377",
+      "entryUsd": 0.54,
+      "action": "MONITOR",
+      "thesis": "Commander decklist; rose 46.0% since the prior saved observation across 2 available price sources.",
+      "prediction": {
+        "horizonDays": 14,
+        "expectedDirection": "UP",
+        "projectedPctRange": [
+          8,
+          24
+        ],
+        "model": "granular-v2 momentum bands; not a verified AI forecast",
+        "rangeFormula": "14-day range selected by direction and absolute observed momentum: <1%, 1–3%, 3–5%, 5–8%, 8–12%, 12–20%, 20–30%, or ≥30%",
+        "confidence": "Developing",
+        "openedAt": "2026-12-17",
+        "evaluationDate": "2026-12-31"
+      },
+      "outcome": null
+    },
+    {
+      "id": "2026-12-17-constructed-format-watch:5:fic:390",
+      "dateKey": "2026-12-17",
+      "postId": "2026-12-17-constructed-format-watch",
+      "prompt": "Assess Exotic Orchard (FIC 390) for a 14-day market direction and precon/third-party demand risk.",
+      "name": "Exotic Orchard",
+      "setCode": "fic",
+      "collectorNumber": "390",
+      "entryUsd": 0.32,
+      "action": "MONITOR",
+      "thesis": "Commander decklist; rose 45.5% since the prior saved observation across 2 available price sources.",
+      "prediction": {
+        "horizonDays": 14,
+        "expectedDirection": "UP",
+        "projectedPctRange": [
+          8,
+          24
+        ],
+        "model": "granular-v2 momentum bands; not a verified AI forecast",
+        "rangeFormula": "14-day range selected by direction and absolute observed momentum: <1%, 1–3%, 3–5%, 5–8%, 8–12%, 12–20%, 20–30%, or ≥30%",
+        "confidence": "Developing",
+        "openedAt": "2026-12-17",
+        "evaluationDate": "2026-12-31"
+      },
+      "outcome": null
+    },
+    {
+      "id": "2026-12-17-constructed-format-watch:6:dsc:184",
+      "dateKey": "2026-12-17",
+      "postId": "2026-12-17-constructed-format-watch",
+      "prompt": "Assess Hornet Queen (DSC 184) for a 14-day market direction and precon/third-party demand risk.",
+      "name": "Hornet Queen",
+      "setCode": "dsc",
+      "collectorNumber": "184",
+      "entryUsd": 0.38,
+      "action": "WAIT_FOR_DIP",
+      "thesis": "Commander decklist; fell 43.3% since the prior saved observation across 2 available price sources.",
+      "prediction": {
+        "horizonDays": 14,
+        "expectedDirection": "DOWN",
+        "projectedPctRange": [
+          -24,
+          -8
+        ],
+        "model": "granular-v2 momentum bands; not a verified AI forecast",
+        "rangeFormula": "14-day range selected by direction and absolute observed momentum: <1%, 1–3%, 3–5%, 5–8%, 8–12%, 12–20%, 20–30%, or ≥30%",
+        "confidence": "Developing",
+        "openedAt": "2026-12-17",
+        "evaluationDate": "2026-12-31"
+      },
+      "outcome": null
+    },
+    {
+      "id": "2026-12-17-constructed-format-watch:7:msc:269",
+      "dateKey": "2026-12-17",
+      "postId": "2026-12-17-constructed-format-watch",
+      "prompt": "Assess Sulfur Falls (MSC 269) for a 14-day market direction and precon/third-party demand risk.",
+      "name": "Sulfur Falls",
+      "setCode": "msc",
+      "collectorNumber": "269",
+      "entryUsd": 0.39,
+      "action": "WAIT_FOR_DIP",
+      "thesis": "Commander decklist; fell 42.6% since the prior saved observation across 2 available price sources.",
+      "prediction": {
+        "horizonDays": 14,
+        "expectedDirection": "DOWN",
+        "projectedPctRange": [
+          -24,
+          -8
+        ],
+        "model": "granular-v2 momentum bands; not a verified AI forecast",
+        "rangeFormula": "14-day range selected by direction and absolute observed momentum: <1%, 1–3%, 3–5%, 5–8%, 8–12%, 12–20%, 20–30%, or ≥30%",
+        "confidence": "Developing",
+        "openedAt": "2026-12-17",
+        "evaluationDate": "2026-12-31"
+      },
+      "outcome": null
+    },
+    {
+      "id": "2026-12-17-constructed-format-watch:8:msc:191",
+      "dateKey": "2026-12-17",
+      "postId": "2026-12-17-constructed-format-watch",
+      "prompt": "Assess Arcane Signet (MSC 191) for a 14-day market direction and precon/third-party demand risk.",
+      "name": "Arcane Signet",
+      "setCode": "msc",
+      "collectorNumber": "191",
+      "entryUsd": 0.59,
+      "action": "WAIT_FOR_DIP",
+      "thesis": "Commander decklist; fell 38.5% since the prior saved observation across 2 available price sources.",
+      "prediction": {
+        "horizonDays": 14,
+        "expectedDirection": "DOWN",
+        "projectedPctRange": [
+          -24,
+          -8
+        ],
+        "model": "granular-v2 momentum bands; not a verified AI forecast",
+        "rangeFormula": "14-day range selected by direction and absolute observed momentum: <1%, 1–3%, 3–5%, 5–8%, 8–12%, 12–20%, 20–30%, or ≥30%",
+        "confidence": "Developing",
+        "openedAt": "2026-12-17",
+        "evaluationDate": "2026-12-31"
+      },
+      "outcome": null
+    },
+    {
+      "id": "2026-12-17-constructed-format-watch:9:fic:375",
+      "dateKey": "2026-12-17",
+      "postId": "2026-12-17-constructed-format-watch",
+      "prompt": "Assess Battlefield Forge (FIC 375) for a 14-day market direction and precon/third-party demand risk.",
+      "name": "Battlefield Forge",
+      "setCode": "fic",
+      "collectorNumber": "375",
+      "entryUsd": 0.26,
+      "action": "MONITOR",
+      "thesis": "Commander decklist; rose 36.8% since the prior saved observation across 2 available price sources.",
+      "prediction": {
+        "horizonDays": 14,
+        "expectedDirection": "UP",
+        "projectedPctRange": [
+          8,
+          24
+        ],
+        "model": "granular-v2 momentum bands; not a verified AI forecast",
+        "rangeFormula": "14-day range selected by direction and absolute observed momentum: <1%, 1–3%, 3–5%, 5–8%, 8–12%, 12–20%, 20–30%, or ≥30%",
+        "confidence": "Developing",
+        "openedAt": "2026-12-17",
+        "evaluationDate": "2026-12-31"
+      },
+      "outcome": null
+    },
+    {
+      "id": "2026-12-17-constructed-format-watch:10:eoc:147",
+      "dateKey": "2026-12-17",
+      "postId": "2026-12-17-constructed-format-watch",
+      "prompt": "Assess Adarkar Wastes (EOC 147) for a 14-day market direction and precon/third-party demand risk.",
+      "name": "Adarkar Wastes",
+      "setCode": "eoc",
+      "collectorNumber": "147",
+      "entryUsd": 0.61,
+      "action": "MONITOR",
+      "thesis": "Commander decklist; rose 35.6% since the prior saved observation across 2 available price sources.",
+      "prediction": {
+        "horizonDays": 14,
+        "expectedDirection": "UP",
+        "projectedPctRange": [
+          8,
+          24
+        ],
+        "model": "granular-v2 momentum bands; not a verified AI forecast",
+        "rangeFormula": "14-day range selected by direction and absolute observed momentum: <1%, 1–3%, 3–5%, 5–8%, 8–12%, 12–20%, 20–30%, or ≥30%",
+        "confidence": "Developing",
+        "openedAt": "2026-12-17",
+        "evaluationDate": "2026-12-31"
+      },
+      "outcome": null
+    },
+    {
+      "id": "2026-12-17-constructed-format-watch:11:ltc:335",
+      "dateKey": "2026-12-17",
+      "postId": "2026-12-17-constructed-format-watch",
+      "prompt": "Assess Sunken Hollow (LTC 335) for a 14-day market direction and precon/third-party demand risk.",
+      "name": "Sunken Hollow",
+      "setCode": "ltc",
+      "collectorNumber": "335",
+      "entryUsd": 0.55,
+      "action": "MONITOR",
+      "thesis": "Commander decklist; rose 34.1% since the prior saved observation across 2 available price sources.",
+      "prediction": {
+        "horizonDays": 14,
+        "expectedDirection": "UP",
+        "projectedPctRange": [
+          8,
+          24
+        ],
+        "model": "granular-v2 momentum bands; not a verified AI forecast",
+        "rangeFormula": "14-day range selected by direction and absolute observed momentum: <1%, 1–3%, 3–5%, 5–8%, 8–12%, 12–20%, 20–30%, or ≥30%",
+        "confidence": "Developing",
+        "openedAt": "2026-12-17",
+        "evaluationDate": "2026-12-31"
+      },
+      "outcome": null
+    },
+    {
+      "id": "2026-12-17-constructed-format-watch:12:c19:34",
+      "dateKey": "2026-12-17",
+      "postId": "2026-12-17-constructed-format-watch",
+      "prompt": "Assess Road of Return (C19 34) for a 14-day market direction and precon/third-party demand risk.",
+      "name": "Road of Return",
+      "setCode": "c19",
+      "collectorNumber": "34",
+      "entryUsd": 0.58,
+      "action": "WAIT_FOR_DIP",
+      "thesis": "Commander decklist; fell 33.3% since the prior saved observation across 2 available price sources.",
+      "prediction": {
+        "horizonDays": 14,
+        "expectedDirection": "DOWN",
+        "projectedPctRange": [
+          -24,
+          -8
+        ],
+        "model": "granular-v2 momentum bands; not a verified AI forecast",
+        "rangeFormula": "14-day range selected by direction and absolute observed momentum: <1%, 1–3%, 3–5%, 5–8%, 8–12%, 12–20%, 20–30%, or ≥30%",
+        "confidence": "Developing",
+        "openedAt": "2026-12-17",
+        "evaluationDate": "2026-12-31"
+      },
+      "outcome": null
+    },
+    {
+      "id": "2026-12-17-constructed-format-watch:13:who:168",
+      "dateKey": "2026-12-17",
+      "postId": "2026-12-17-constructed-format-watch",
+      "prompt": "Assess Weeping Angel (WHO 168) for a 14-day market direction and precon/third-party demand risk.",
+      "name": "Weeping Angel",
+      "setCode": "who",
+      "collectorNumber": "168",
+      "entryUsd": 0.48,
+      "action": "MONITOR",
+      "thesis": "Commander decklist; rose 33.3% since the prior saved observation across 2 available price sources.",
+      "prediction": {
+        "horizonDays": 14,
+        "expectedDirection": "UP",
+        "projectedPctRange": [
+          8,
+          24
+        ],
+        "model": "granular-v2 momentum bands; not a verified AI forecast",
+        "rangeFormula": "14-day range selected by direction and absolute observed momentum: <1%, 1–3%, 3–5%, 5–8%, 8–12%, 12–20%, 20–30%, or ≥30%",
+        "confidence": "Developing",
+        "openedAt": "2026-12-17",
+        "evaluationDate": "2026-12-31"
+      },
+      "outcome": null
+    },
+    {
+      "id": "2026-12-17-constructed-format-watch:14:drc:184",
+      "dateKey": "2026-12-17",
+      "postId": "2026-12-17-constructed-format-watch",
+      "prompt": "Assess Yavimaya Coast (DRC 184) for a 14-day market direction and precon/third-party demand risk.",
+      "name": "Yavimaya Coast",
+      "setCode": "drc",
+      "collectorNumber": "184",
+      "entryUsd": 0.69,
+      "action": "MONITOR",
+      "thesis": "Commander decklist; rose 32.7% since the prior saved observation across 2 available price sources.",
+      "prediction": {
+        "horizonDays": 14,
+        "expectedDirection": "UP",
+        "projectedPctRange": [
+          8,
+          24
+        ],
+        "model": "granular-v2 momentum bands; not a verified AI forecast",
+        "rangeFormula": "14-day range selected by direction and absolute observed momentum: <1%, 1–3%, 3–5%, 5–8%, 8–12%, 12–20%, 20–30%, or ≥30%",
+        "confidence": "Developing",
+        "openedAt": "2026-12-17",
+        "evaluationDate": "2026-12-31"
+      },
+      "outcome": null
+    },
+    {
+      "id": "2026-12-17-constructed-format-watch:15:fic:406",
+      "dateKey": "2026-12-17",
+      "postId": "2026-12-17-constructed-format-watch",
+      "prompt": "Assess Jungle Shrine (FIC 406) for a 14-day market direction and precon/third-party demand risk.",
+      "name": "Jungle Shrine",
+      "setCode": "fic",
+      "collectorNumber": "406",
+      "entryUsd": 0.27,
+      "action": "WAIT_FOR_DIP",
+      "thesis": "Commander decklist; fell 32.5% since the prior saved observation across 2 available price sources.",
+      "prediction": {
+        "horizonDays": 14,
+        "expectedDirection": "DOWN",
+        "projectedPctRange": [
+          -24,
+          -8
+        ],
+        "model": "granular-v2 momentum bands; not a verified AI forecast",
+        "rangeFormula": "14-day range selected by direction and absolute observed momentum: <1%, 1–3%, 3–5%, 5–8%, 8–12%, 12–20%, 20–30%, or ≥30%",
+        "confidence": "Developing",
+        "openedAt": "2026-12-17",
+        "evaluationDate": "2026-12-31"
+      },
+      "outcome": null
+    },
+    {
+      "id": "2026-12-17-constructed-format-watch:16:pip:116",
+      "dateKey": "2026-12-17",
+      "postId": "2026-12-17-constructed-format-watch",
+      "prompt": "Assess Red Death, Shipwrecker (PIP 116) for a 14-day market direction and precon/third-party demand risk.",
+      "name": "Red Death, Shipwrecker",
+      "setCode": "pip",
+      "collectorNumber": "116",
+      "entryUsd": 0.41,
+      "action": "MONITOR",
+      "thesis": "Commander decklist; rose 32.3% since the prior saved observation across 2 available price sources.",
+      "prediction": {
+        "horizonDays": 14,
+        "expectedDirection": "UP",
+        "projectedPctRange": [
+          8,
+          24
+        ],
+        "model": "granular-v2 momentum bands; not a verified AI forecast",
+        "rangeFormula": "14-day range selected by direction and absolute observed momentum: <1%, 1–3%, 3–5%, 5–8%, 8–12%, 12–20%, 20–30%, or ≥30%",
+        "confidence": "Developing",
+        "openedAt": "2026-12-17",
+        "evaluationDate": "2026-12-31"
+      },
+      "outcome": null
+    },
+    {
+      "id": "2026-12-17-constructed-format-watch:17:cma:201",
+      "dateKey": "2026-12-17",
+      "postId": "2026-12-17-constructed-format-watch",
+      "prompt": "Assess Gwyllion Hedge-Mage (CMA 201) for a 14-day market direction and precon/third-party demand risk.",
+      "name": "Gwyllion Hedge-Mage",
+      "setCode": "cma",
+      "collectorNumber": "201",
+      "entryUsd": 0.33,
+      "action": "MONITOR",
+      "thesis": "Commander decklist; rose 32.0% since the prior saved observation across 2 available price sources.",
+      "prediction": {
+        "horizonDays": 14,
+        "expectedDirection": "UP",
+        "projectedPctRange": [
+          8,
+          24
+        ],
+        "model": "granular-v2 momentum bands; not a verified AI forecast",
+        "rangeFormula": "14-day range selected by direction and absolute observed momentum: <1%, 1–3%, 3–5%, 5–8%, 8–12%, 12–20%, 20–30%, or ≥30%",
+        "confidence": "Developing",
+        "openedAt": "2026-12-17",
+        "evaluationDate": "2026-12-31"
+      },
+      "outcome": null
+    },
+    {
+      "id": "2026-12-17-constructed-format-watch:18:moc:348",
+      "dateKey": "2026-12-17",
+      "postId": "2026-12-17-constructed-format-watch",
+      "prompt": "Assess Arcane Signet (MOC 348) for a 14-day market direction and precon/third-party demand risk.",
+      "name": "Arcane Signet",
+      "setCode": "moc",
+      "collectorNumber": "348",
+      "entryUsd": 0.66,
+      "action": "WAIT_FOR_DIP",
+      "thesis": "Commander decklist; fell 31.3% since the prior saved observation across 2 available price sources.",
+      "prediction": {
+        "horizonDays": 14,
+        "expectedDirection": "DOWN",
+        "projectedPctRange": [
+          -24,
+          -8
+        ],
+        "model": "granular-v2 momentum bands; not a verified AI forecast",
+        "rangeFormula": "14-day range selected by direction and absolute observed momentum: <1%, 1–3%, 3–5%, 5–8%, 8–12%, 12–20%, 20–30%, or ≥30%",
+        "confidence": "Developing",
+        "openedAt": "2026-12-17",
+        "evaluationDate": "2026-12-31"
+      },
+      "outcome": null
+    },
+    {
+      "id": "2026-12-17-constructed-format-watch:19:znr:236",
+      "dateKey": "2026-12-17",
+      "postId": "2026-12-17-constructed-format-watch",
+      "prompt": "Assess Soaring Thought-Thief (ZNR 236) for a 14-day market direction and precon/third-party demand risk.",
+      "name": "Soaring Thought-Thief",
+      "setCode": "znr",
+      "collectorNumber": "236",
+      "entryUsd": 0.13,
+      "action": "MONITOR",
+      "thesis": "Commander decklist; rose 30.0% since the prior saved observation across 2 available price sources.",
+      "prediction": {
+        "horizonDays": 14,
+        "expectedDirection": "UP",
+        "projectedPctRange": [
+          8,
+          24
+        ],
+        "model": "granular-v2 momentum bands; not a verified AI forecast",
+        "rangeFormula": "14-day range selected by direction and absolute observed momentum: <1%, 1–3%, 3–5%, 5–8%, 8–12%, 12–20%, 20–30%, or ≥30%",
+        "confidence": "Developing",
+        "openedAt": "2026-12-17",
+        "evaluationDate": "2026-12-31"
+      },
+      "outcome": null
+    },
+    {
+      "id": "2026-12-17-constructed-format-watch:20:eoc:114",
+      "dateKey": "2026-12-17",
+      "postId": "2026-12-17-constructed-format-watch",
+      "prompt": "Assess Enthusiastic Mechanaut (EOC 114) for a 14-day market direction and precon/third-party demand risk.",
+      "name": "Enthusiastic Mechanaut",
+      "setCode": "eoc",
+      "collectorNumber": "114",
+      "entryUsd": 0.45,
+      "action": "MONITOR",
+      "thesis": "Commander decklist; rose 28.6% since the prior saved observation across 2 available price sources.",
+      "prediction": {
+        "horizonDays": 14,
+        "expectedDirection": "UP",
+        "projectedPctRange": [
+          6,
+          18
+        ],
+        "model": "granular-v2 momentum bands; not a verified AI forecast",
+        "rangeFormula": "14-day range selected by direction and absolute observed momentum: <1%, 1–3%, 3–5%, 5–8%, 8–12%, 12–20%, 20–30%, or ≥30%",
+        "confidence": "Developing",
+        "openedAt": "2026-12-17",
+        "evaluationDate": "2026-12-31"
+      },
+      "outcome": null
+    },
+    {
+      "id": "2026-12-17-constructed-format-watch:21:c20:179",
+      "dateKey": "2026-12-17",
+      "postId": "2026-12-17-constructed-format-watch",
+      "prompt": "Assess Hunting Pack (C20 179) for a 14-day market direction and precon/third-party demand risk.",
+      "name": "Hunting Pack",
+      "setCode": "c20",
+      "collectorNumber": "179",
+      "entryUsd": 0.08,
+      "action": "WAIT_FOR_DIP",
+      "thesis": "Commander decklist; fell 27.3% since the prior saved observation across 2 available price sources.",
+      "prediction": {
+        "horizonDays": 14,
+        "expectedDirection": "DOWN",
+        "projectedPctRange": [
+          -18,
+          -6
+        ],
+        "model": "granular-v2 momentum bands; not a verified AI forecast",
+        "rangeFormula": "14-day range selected by direction and absolute observed momentum: <1%, 1–3%, 3–5%, 5–8%, 8–12%, 12–20%, 20–30%, or ≥30%",
+        "confidence": "Developing",
+        "openedAt": "2026-12-17",
+        "evaluationDate": "2026-12-31"
+      },
+      "outcome": null
+    },
+    {
+      "id": "2026-12-17-constructed-format-watch:22:cm2:141",
+      "dateKey": "2026-12-17",
+      "postId": "2026-12-17-constructed-format-watch",
+      "prompt": "Assess Lhurgoyf (CM2 141) for a 14-day market direction and precon/third-party demand risk.",
+      "name": "Lhurgoyf",
+      "setCode": "cm2",
+      "collectorNumber": "141",
+      "entryUsd": 0.48,
+      "action": "MONITOR",
+      "thesis": "Commander decklist; rose 26.3% since the prior saved observation across 2 available price sources.",
+      "prediction": {
+        "horizonDays": 14,
+        "expectedDirection": "UP",
+        "projectedPctRange": [
+          6,
+          18
+        ],
+        "model": "granular-v2 momentum bands; not a verified AI forecast",
+        "rangeFormula": "14-day range selected by direction and absolute observed momentum: <1%, 1–3%, 3–5%, 5–8%, 8–12%, 12–20%, 20–30%, or ≥30%",
+        "confidence": "Developing",
+        "openedAt": "2026-12-17",
+        "evaluationDate": "2026-12-31"
+      },
+      "outcome": null
+    },
+    {
+      "id": "2026-12-17-constructed-format-watch:23:fic:373",
+      "dateKey": "2026-12-17",
+      "postId": "2026-12-17-constructed-format-watch",
+      "prompt": "Assess Arcane Sanctum (FIC 373) for a 14-day market direction and precon/third-party demand risk.",
+      "name": "Arcane Sanctum",
+      "setCode": "fic",
+      "collectorNumber": "373",
+      "entryUsd": 0.53,
+      "action": "MONITOR",
+      "thesis": "Commander decklist; rose 26.2% since the prior saved observation across 2 available price sources.",
+      "prediction": {
+        "horizonDays": 14,
+        "expectedDirection": "UP",
+        "projectedPctRange": [
+          6,
+          18
+        ],
+        "model": "granular-v2 momentum bands; not a verified AI forecast",
+        "rangeFormula": "14-day range selected by direction and absolute observed momentum: <1%, 1–3%, 3–5%, 5–8%, 8–12%, 12–20%, 20–30%, or ≥30%",
+        "confidence": "Developing",
+        "openedAt": "2026-12-17",
+        "evaluationDate": "2026-12-31"
+      },
+      "outcome": null
+    },
+    {
+      "id": "2026-12-17-constructed-format-watch:24:pip:178",
+      "dateKey": "2026-12-17",
+      "postId": "2026-12-17-constructed-format-watch",
+      "prompt": "Assess Mechanized Production (PIP 178) for a 14-day market direction and precon/third-party demand risk.",
+      "name": "Mechanized Production",
+      "setCode": "pip",
+      "collectorNumber": "178",
+      "entryUsd": 2.16,
+      "action": "WAIT_FOR_DIP",
+      "thesis": "Commander decklist; fell 26.0% since the prior saved observation across 2 available price sources.",
+      "prediction": {
+        "horizonDays": 14,
+        "expectedDirection": "DOWN",
+        "projectedPctRange": [
+          -18,
+          -6
+        ],
+        "model": "granular-v2 momentum bands; not a verified AI forecast",
+        "rangeFormula": "14-day range selected by direction and absolute observed momentum: <1%, 1–3%, 3–5%, 5–8%, 8–12%, 12–20%, 20–30%, or ≥30%",
+        "confidence": "Developing",
+        "openedAt": "2026-12-17",
+        "evaluationDate": "2026-12-31"
+      },
+      "outcome": null
+    },
+    {
+      "id": "2026-12-17-constructed-format-watch:25:ltc:213",
+      "dateKey": "2026-12-17",
+      "postId": "2026-12-17-constructed-format-watch",
+      "prompt": "Assess Court of Ire (LTC 213) for a 14-day market direction and precon/third-party demand risk.",
+      "name": "Court of Ire",
+      "setCode": "ltc",
+      "collectorNumber": "213",
+      "entryUsd": 0.63,
+      "action": "MONITOR",
+      "thesis": "Commander decklist; rose 26.0% since the prior saved observation across 2 available price sources.",
+      "prediction": {
+        "horizonDays": 14,
+        "expectedDirection": "UP",
+        "projectedPctRange": [
+          6,
+          18
+        ],
+        "model": "granular-v2 momentum bands; not a verified AI forecast",
+        "rangeFormula": "14-day range selected by direction and absolute observed momentum: <1%, 1–3%, 3–5%, 5–8%, 8–12%, 12–20%, 20–30%, or ≥30%",
+        "confidence": "Developing",
+        "openedAt": "2026-12-17",
+        "evaluationDate": "2026-12-31"
+      },
+      "outcome": null
+    },
     {
       "id": "2026-12-16-commander-demand:1:c15:165",
       "dateKey": "2026-12-16",
