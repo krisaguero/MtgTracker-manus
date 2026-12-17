@@ -2,10 +2,15 @@ import { describe, expect, it } from "vitest";
 import decks from "./retroBattleBox2026.json";
 import strategy from "./battleBoxStrategy.json";
 import reference from "./battleBoxCardReference.json";
+import { battleBoxStrategy } from "../lib/battleBoxStrategy";
+import { retroBattleBoxDecks } from "../lib/retroBattleBox";
+
+const hasCuratedStrategy = (deckId: string) =>
+  Object.prototype.hasOwnProperty.call(strategy, deckId);
 
 describe("retro battle-box strategy packages", () => {
-  it("covers each distinct source card exactly once per deck", () => {
-    for (const deck of decks) {
+  it("covers each distinct source card exactly once in every curated deck", () => {
+    for (const deck of decks.filter(deck => hasCuratedStrategy(deck.id))) {
       const sourceNames = deck.groups.flatMap(group =>
         group.cards.map(card => card.name)
       );
@@ -18,11 +23,44 @@ describe("retro battle-box strategy packages", () => {
     }
   });
 
-  it("has a collected reference and concise role for every packaged card", () => {
-    for (const deck of decks) {
-      const cards = strategy[deck.id as keyof typeof strategy].packages.flatMap(
-        pkg => pkg.cards
-      );
+  it("preserves source-group fallback for decks without curated packages", () => {
+    const fallbackDecks = retroBattleBoxDecks.filter(
+      deck => !hasCuratedStrategy(deck.id)
+    );
+    expect(fallbackDecks.map(deck => deck.id)).toEqual([
+      "mono-white-plainswalkers-muster",
+      "mono-blue-tides-of-time",
+      "mono-black-grave-pact",
+      "mono-red-ashes-and-bolts",
+      "mono-green-might-of-the-wild",
+    ]);
+
+    for (const deck of fallbackDecks) {
+      const resolved = battleBoxStrategy(deck);
+      expect(resolved.plan).toBe(deck.summary);
+      expect(resolved.packages).toHaveLength(deck.groups.length);
+      deck.groups.forEach((group, index) => {
+        const pkg = resolved.packages[index];
+        expect(pkg.id).toBe(`source-${index + 1}`);
+        expect(pkg.title).toBe(group.label);
+        expect(pkg.intro).toContain(`${group.expected} copies`);
+        expect(pkg.intro).toContain("not a rules or legality claim");
+        expect(pkg.cards.map(card => card.name)).toEqual(
+          group.cards.map(card => card.name)
+        );
+        expect(pkg.cards.map(card => card.role)).toEqual(
+          group.cards.map(
+            card =>
+              `${card.quantity} ${card.quantity === 1 ? "copy" : "copies"} in the supplied 60-card list.`
+          )
+        );
+      });
+    }
+  });
+
+  it("has a collected reference and concise role for every curated card", () => {
+    for (const curated of Object.values(strategy)) {
+      const cards = curated.packages.flatMap(pkg => pkg.cards);
       for (const card of cards) {
         expect(reference[card.name as keyof typeof reference]).toBeDefined();
         expect(card.role.trim().length).toBeGreaterThanOrEqual(20);
