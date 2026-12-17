@@ -142,7 +142,7 @@ describe('published journal', () => {
     const articleProse = prose(page('/blog/battle-box-october-17-recap'));
     const sourceDeckIds = new Set(Array.from(recap!.body.matchAll(/\]\(\/battle-box\/([^)\s#]+)/g), match => match[1]).filter(id => retroBattleBoxDecks.some(deck => deck.id === id)));
     expect(sourceDeckIds.size).toBeGreaterThan(0);
-    for (const id of sourceDeckIds) expect(articleProse).toContain(`href="/battle-box/${id}"`);
+    sourceDeckIds.forEach(id => expect(articleProse).toContain(`href="/battle-box/${id}"`));
   });
   it('offers a transparent search rather than a cart or ownership inference', () => {
     const html = renderToStaticMarkup(<BuyOnlinePanel cards={[{name:"Fire // Ice, Test's",quantity:2}]} proxyHelpHref="/battle-box-proxy-print" />);

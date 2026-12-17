@@ -106,8 +106,9 @@ describe("Deckbox 60-card Battle Box references", () => {
       "deck-moxfield-krang-secret-izzet",
       "deck-moxfield-saheeli-krang-optimized",
     ]);
-    for (const id of entriesWithoutRoleReadings)
-      expect(getDeckGalleryRoleReading(id), id).toBeUndefined();
+    entriesWithoutRoleReadings.forEach(id =>
+      expect(getDeckGalleryRoleReading(id), id).toBeUndefined()
+    );
     for (const source of payload.entries) {
       const reading = getDeckGalleryRoleReading(source.id);
       if (!reading) {

@@ -128,10 +128,10 @@ describe("individual public Deck Gallery pages", () => {
       "threats",
       "support",
     ]);
-    for (const id of entriesWithoutRoleReadings) {
+    entriesWithoutRoleReadings.forEach(id => {
       expect(payload.entries.some(deck => deck.id === id), id).toBe(true);
       expect(getDeckGalleryRoleReading(id), id).toBeUndefined();
-    }
+    });
     for (const deck of payload.entries) {
       const reading = getDeckGalleryRoleReading(deck.id);
       if (!reading) {
