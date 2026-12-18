@@ -79,6 +79,38 @@ describe('application route map', () => {
     expect(brewery).toContain('Your private Brewery shelf is empty');
   });
 
+  it('registers the owner-gated Alesha matrix and five private variants before the generic deck route', () => {
+    const source = readFileSync(resolve(process.cwd(), 'client/src/App.tsx'), 'utf8');
+    const matrixRoute = source.indexOf('path="/private-deck-brewery/1566332"');
+    const childRoute = source.indexOf('path="/private-deck-brewery/1566332/variant/:variantSlug"');
+    const genericRoute = source.indexOf('path="/private-deck-brewery/:deckboxId"');
+    expect(source).toContain("const PrivateAleshaConnectorPage = lazyWithRetry(() => import('@/pages/PrivateAleshaConnectorPage'))");
+    expect(matrixRoute).toBeGreaterThan(-1);
+    expect(childRoute).toBeGreaterThan(-1);
+    expect(childRoute).toBeLessThan(matrixRoute);
+    expect(matrixRoute).toBeLessThan(genericRoute);
+    expect(childRoute).toBeLessThan(genericRoute);
+    const connector = readFileSync(resolve(process.cwd(), 'client/src/pages/PrivateAleshaConnectorPage.tsx'), 'utf8');
+    expect(connector).toContain('loadPrivateAleshaConnector(config)');
+    expect(connector).toContain('if (phase === \'error\') return');
+    expect(connector).toContain('role="alert"');
+    expect(connector).not.toContain("phase === 'error' ? 'signed-out'");
+    const variants = readFileSync(resolve(process.cwd(), 'client/src/lib/privateAlesha.ts'), 'utf8');
+    for (const slug of ['recursive-etb-toolbox', 'tokens-sacrifice', 'counter-chaos', 'goblin-parade-combat', 'discard-graveyard']) {
+      expect(variants).toContain(`slug: '${slug}'`);
+    }
+    const sitemap = readFileSync(resolve(process.cwd(), 'client/public/sitemap.xml'), 'utf8');
+    expect(sitemap).not.toContain('/private-deck-brewery/1566332');
+    expect(sitemap).not.toContain('/variant/');
+    const articles = JSON.parse(readFileSync(resolve(process.cwd(), 'client/src/data/journalArticles.json'), 'utf8')) as Array<{ slug: string; body: string; decklist?: unknown }>;
+    const aleshaArticle = articles.find((article) => article.slug === 'alesha-as-a-switchboard-five-whacky-routes-through-one-friends-brew');
+    expect(aleshaArticle).toBeDefined();
+    expect(aleshaArticle).not.toHaveProperty('decklist');
+    for (const privateCard of ['Recruiter of the Guard', 'Ravenous Chupacabra', 'Goblin Bombardment', 'Hex Parasite', 'Mardu Ascendancy', 'Waste Not']) {
+      expect(aleshaArticle?.body).not.toContain(privateCard);
+    }
+  });
+
   it('registers the public Deck Matrix as a lazy route before the dynamic set route', () => {
     const source = readFileSync(resolve(process.cwd(), 'client/src/App.tsx'), 'utf8');
     const dynamicSetIndex = source.indexOf("path={'/:setCode'}");
