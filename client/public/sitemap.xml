@@ -113,6 +113,26 @@
     <priority>0.7</priority>
   </url>
   <url>
+    <loc>https://mtg-tracker-manus-current.vercel.app/blog/alesha-as-a-switchboard-five-whacky-routes-through-one-friends-brew</loc>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://mtg-tracker-manus-current.vercel.app/blog/your-first-mtg-deck-start-with-the-table</loc>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://mtg-tracker-manus-current.vercel.app/blog/simple-mtg-collection-management-for-beginners</loc>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://mtg-tracker-manus-current.vercel.app/blog/mtg-boosters-vs-singles-for-new-players</loc>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://mtg-tracker-manus-current.vercel.app/blog/find-your-mtg-playstyle-and-build-a-friendly-pod</loc>
+    <priority>0.6</priority>
+  </url>
+  <url>
     <loc>https://mtg-tracker-manus-current.vercel.app/dupe-decks</loc>
     <priority>0.7</priority>
   </url>

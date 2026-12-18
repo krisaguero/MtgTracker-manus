@@ -71,6 +71,51 @@ describe('published journal', () => {
     expect(article.body.length).toBeGreaterThan(2000);
     expect(html).not.toMatch(/Phantasy Codex|aura0\.com|aura\.gg|room=mtg-/);
   });
+  it('publishes the four approved beginner series posts in date order with their covers and exact related links', () => {
+    const series = [
+      { slug: 'your-first-mtg-deck-start-with-the-table', title: 'Your First MTG Deck: Start With the Table, Not the Shopping Cart', category: 'First Steps', relatedSlugs: ['welcome-to-magic-the-gathering', 'mtg-boosters-vs-singles-for-new-players', 'simple-mtg-collection-management-for-beginners'] },
+      { slug: 'simple-mtg-collection-management-for-beginners', title: 'A Simple MTG Collection System You’ll Still Like Six Months From Now', category: 'Collection Management', relatedSlugs: ['your-first-mtg-deck-start-with-the-table', 'mtg-boosters-vs-singles-for-new-players', 'find-your-mtg-playstyle-and-build-a-friendly-pod'] },
+      { slug: 'mtg-boosters-vs-singles-for-new-players', title: 'Boosters or Singles? Choose What You’re Paying For', category: 'Budget & Buying', relatedSlugs: ['your-first-mtg-deck-start-with-the-table', 'simple-mtg-collection-management-for-beginners', 'find-your-mtg-playstyle-and-build-a-friendly-pod'] },
+      { slug: 'find-your-mtg-playstyle-and-build-a-friendly-pod', title: 'Find Your Playstyle, Build a Friendly Pod, and Trade Without Pressure', category: 'Playstyles & Pods', relatedSlugs: ['your-first-mtg-deck-start-with-the-table', 'simple-mtg-collection-management-for-beginners', 'mtg-boosters-vs-singles-for-new-players'] },
+    ];
+    const hub = page('/blog');
+    const partFour = hub.indexOf('Commander Precon Swerve Part 4: Brawlternative Frontier');
+    const partThree = hub.indexOf('Commander Precon Swerve Part 3: Scrapyard Relics &amp; Redshift');
+    const firstNewPost = hub.indexOf(series[0].title);
+    expect(firstNewPost).toBeGreaterThanOrEqual(0);
+    expect(partFour).toBeGreaterThanOrEqual(0);
+    expect(partThree).toBeGreaterThanOrEqual(0);
+    expect(firstNewPost).toBeLessThan(partFour);
+    expect(partThree).toBeLessThan(partFour);
+    const seriesPositions = series.map(item => hub.indexOf(item.title));
+    expect(seriesPositions.every(position => position >= 0)).toBe(true);
+    expect([...seriesPositions].sort((a, b) => a - b)).toEqual(seriesPositions);
+    for (const item of series) {
+      const article = articles.find(entry => entry.slug === item.slug);
+      expect(article).toBeDefined();
+      expect(article!.title).toBe(item.title);
+      expect(article!.category).toBe(item.category);
+      expect(article!.dateLabel).toBe('December 17, 2026 · Published');
+      expect(article!.relatedSlugs).toEqual(item.relatedSlugs);
+      const html = page(`/blog/${item.slug}`);
+      expect(html).toContain('journal-cover--art');
+      expect(html).toContain('version=art_crop');
+      const navStart = html.indexOf('<nav class="journal-related"');
+      const navEnd = html.indexOf('</nav>', navStart);
+      const navHtml = html.slice(navStart, navEnd);
+      const relatedSlugs = Array.from(navHtml.matchAll(new RegExp('href="/blog/([^"]+)"', 'g')), match => match[1]);
+      expect(relatedSlugs).toEqual(item.relatedSlugs);
+    }
+    const firstDeck = articles.find(article => article.slug === series[0].slug)!;
+    expect(firstDeck.body).toContain('https://magic.wizards.com/en/formats');
+    expect(firstDeck.body).toContain('(/battle-box/goblin-cavalcade)');
+    const collection = articles.find(article => article.slug === series[1].slug)!;
+    for (const url of ['https://www.bcwsupplies.com/trading-card/trading-card-boxes', 'https://www.bcwsupplies.com/trading-card/sleeves-toploaders', 'https://www.bcwsupplies.com/trading-card/albums-pages/albums-folios-binders', 'https://manabox.app/']) expect(collection.body).toContain(url);
+    for (const url of ['https://www.amazon.com/s?k=BCW+trading+card+storage+box', 'https://www.amazon.com/s?k=BCW+standard+penny+sleeves+trading+cards', 'https://www.amazon.com/s?k=trading+card+binder+9+pocket']) expect(collection.body).toContain(url);
+    expect(collection.body).not.toMatch(/https:\/\/www\.amazon\.com\/[^)\s]*[?&](?:tag|ascsubtag)=/i);
+    const boosters = articles.find(article => article.slug === series[2].slug)!;
+    expect(boosters.body).toContain('https://magic.wizards.com/en/news/making-magic/what-are-play-boosters');
+  });
   it.each(marketReports)('keeps $date as a dated narrative rather than a chart feed', report => {
     const html = page(`/blog/market-watch-${report.date}`);
     expect(html.match(/<h1\b/g)).toHaveLength(1);
@@ -125,7 +170,7 @@ describe('published journal', () => {
       expect(navEnd).toBeGreaterThan(navStart);
       const navHtml = html.slice(navStart, navEnd);
       const relatedSlugs = Array.from(navHtml.matchAll(new RegExp('href="/blog/([^"]+)"', 'g')), match => match[1]);
-      expect(relatedSlugs).toHaveLength(Math.min(3, articles.length - 1));
+      expect(relatedSlugs).toHaveLength(article.relatedSlugs?.length ?? Math.min(3, articles.length - 1));
       expect(new Set(relatedSlugs).size).toBe(relatedSlugs.length);
       expect(relatedSlugs).not.toContain(article.slug);
       if (article.relatedSlugs) expect(relatedSlugs).toEqual(article.relatedSlugs);

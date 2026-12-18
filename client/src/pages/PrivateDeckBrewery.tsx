@@ -19,7 +19,7 @@ import {
 } from '@/lib/privateDeckBrewery';
 import { getSupabasePublicConfig, type SupabasePublicConfig } from '@/lib/supabaseWorkspaceSync';
 
-type PagePhase = 'loading' | 'unconfigured' | 'signed-out' | 'wrong-account' | 'ready' | 'error';
+export type PagePhase = 'loading' | 'unconfigured' | 'signed-out' | 'wrong-account' | 'ready' | 'error';
 const config = getSupabasePublicConfig();
 
 function totalCopies(cards: DeckboxSourceCard[]): number {
@@ -63,7 +63,7 @@ function importCaveats(record: PrivateBreweryImportRecord | null): string[] {
   return Array.isArray(caveats) ? caveats.filter((item): item is string => typeof item === 'string') : [];
 }
 
-function AccessGate({
+export function AccessGate({
   phase,
   configValue,
   status,

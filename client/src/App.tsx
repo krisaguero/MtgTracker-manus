@@ -119,6 +119,7 @@ const DeckBreweryReviewDetail = lazyWithRetry(() => import('@/pages/DeckBreweryR
 const DeckBreweryShowdowns = lazyWithRetry(() => import('@/pages/DeckBreweryShowdowns'));
 const DeckBreweryShowdownDetail = lazyWithRetry(() => import('@/pages/DeckBreweryShowdowns').then((module) => ({ default: module.DeckBreweryShowdownDetail })));
 const PrivateDeckBrewery = lazyWithRetry(() => import('@/pages/PrivateDeckBrewery'));
+const PrivateAleshaConnectorPage = lazyWithRetry(() => import('@/pages/PrivateAleshaConnectorPage'));
 const DeckMatrix = lazyWithRetry(() => import('@/pages/DeckMatrix'));
 const DeckGallery = lazyWithRetry(() => import('@/pages/DeckGallery'));
 const DeckGalleryWip = lazyWithRetry(() => import('@/pages/DeckGallery').then((module) => ({ default: module.DeckGalleryWip })));
@@ -169,6 +170,8 @@ function Router() {
         <Route path={'/deck-gallery/concepts'} component={DeckGalleryConcepts} />
         <Route path="/deck-gallery/child/:childSlug" component={DeckGalleryTunedChildDetail} />
         <Route path="/deck-gallery/:deckId" component={DeckGalleryDetail} />
+        <Route path="/private-deck-brewery/1566332/variant/:variantSlug" component={PrivateAleshaConnectorPage} />
+        <Route path="/private-deck-brewery/1566332" component={PrivateAleshaConnectorPage} />
         <Route path="/private-deck-brewery/:deckboxId" component={PrivateDeckBrewery} />
         <Route path="/private-deck-brewery" component={PrivateDeckBrewery} />
         <Route path={'/limited'} component={Limited} />

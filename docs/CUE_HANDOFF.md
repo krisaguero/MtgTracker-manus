@@ -3,7 +3,7 @@
 This file replaces the external Google Doc as the version-controlled source of truth for handoffs between **Kris**, **Cue**, and **Gemini**.
 
 - **Repository:** `krisaguero/MtgTracker-manus` (`main`)
-- **Last Audited Base:** `5ecc806` (`feat(shelf): integrate collection tools and RPG profiles`; preserved current main before Phase 1 work)
+- **Last Audited Base:** `4a3c115fe0e8a43918757524499fcc128787aa90` (`main`; current production source for the approved article release)
 - **Live Site:** https://mtg-tracker-manus-current.vercel.app/
 - **Legacy Google Doc Archive:** [Working Handoff Doc](https://docs.google.com/document/d/1HD5zXSDByVvdNYMWs1amdJFt9RfnRE62e-ccvA0bAcg/edit) (read-only archive once this file is merged)
 
@@ -22,7 +22,7 @@ This file replaces the external Google Doc as the version-controlled source of t
 - [ ] Non-TCGplayer retailers remain secondary/collapsed (`<details>More retailers</details>`) to keep affiliate UX clean.
 - [ ] Never claim `isTracked: true` unless `VITE_TCGPLAYER_AFFILIATE_BASE` is configured with a valid Impact URL template (`u={url}`).
 - [ ] Primary tools stay above the fold; verbose disclosures/methodology sit in `<details>`.
-- [ ] Run `pnpm test` and `pnpm build` green before merging to `main`.
+- [ ] Run `pnpm test`, `pnpm check`, and `pnpm build` green before merging to `main`.
 
 ## Active Phase Queue
 
@@ -38,8 +38,14 @@ Supplied trade-balance and TCGplayer changes reviewed and implemented on `5ecc80
 ### Validation Notes (2026-12-16)
 - Latest main validation: `pnpm check` passed with pinned pnpm 10.4.1, `pnpm build` succeeded with existing chunk/dynamic-import warnings, 26 focused affiliate/disclosure tests and 8 importer tests passed, and workflow YAML assertions passed.
 - Full suite: 64 failed / 16 files, 699 passed / 138 files. The pre-patch base also had 64 failures / 16 files (690 passed / 137 files). Failures include stale roadmap copy, imported market snapshots dated November while tests expect October, and Deck Gallery expectations for custom `Borg Cube` image data. Preserve imported data until its source is reviewed; the broader suite was not rerun for the owner-directed main push.
-- Living Ledger Section 5 remains at `2026-12-16T08:41:00-07:00`, matching the source document; no refresh was needed.
+- Living Ledger Section 5 remains at `2026-12-16T08:41:00-07:00`, matching the source document in the Dec 17 comparison. A fresh Drive search for the approved article release found no accessible copy of the linked source doc, so the source could not be rechecked and no ledger edit was made.
 - Production has no valid `VITE_TCGPLAYER_AFFILIATE_BASE` Impact template configured. TCGplayer links remain direct and untracked; sponsored metadata is only applied when the link builder confirms tracking.
+
+### Approved Articles & Private Alesha Connector (validated; GitHub release pending)
+- Scope is limited to the five owner-approved article drafts, the two existing live-date label corrections, and the private Alesha connector with its five reviewed variants. Article bodies and approved route targets match the publication review exactly.
+- Migration `20261218000000_private_alesha_variants` is applied. All five complete reviewed payloads are stored in the separate table; payload hashes match the approved local bundle, and the original Deckbox source row remains unchanged. Forced owner/email-scoped RLS is enabled; authenticated users have SELECT only, with no anon SELECT or authenticated INSERT. Private card-by-card data stays outside public assets and GitHub.
+- The checked-in Section 5 JSON remains at `2026-12-16T08:41:00-07:00`; the last successful source comparison on Dec 17 found it current. The linked Google Doc is not currently discoverable through the connected Drive search, and no Section 5 data was changed in this release.
+- Focused connector tests pass (21 tests across 2 files), and the five private bundle records pass the hardened validator. Final gates pass with pinned pnpm 10.4.1: `pnpm test` (788 tests across 157 files), `pnpm check`, and `pnpm build` (with the existing large-chunk advisory). GitHub push, merge, and deployment remain pending.
 
 ### Phase 2 — Monetization & Remaining Wiring
 - [x] Wire `affiliateLinks.ts` into `DailyMovers.tsx`, `DeckGalleryDetail.tsx`, and `ArenaDuelPage.tsx` (`CardDetail.tsx` already uses `MarketBuyActions`).
