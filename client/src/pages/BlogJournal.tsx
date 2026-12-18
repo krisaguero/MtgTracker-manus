@@ -16,7 +16,7 @@ const reports = [
   ...chronologicalMarketEntries.filter(entry => entry.kind === 'catalyst brief'),
   ...marketReports.map(report => ({ id: `journal-${report.date}`, dateKey: report.date, title: report.title, href: `/blog/market-watch-${report.date}`, kind: 'source-dated Market Watch article', dataWindow: report.dataWindow, caveat: report.caveat })),
 ];
-type JournalArticle = { slug: string; category: string; title: string; dateLabel: string; summary: string; body: string; sourceUrl?: string; dataWindow?: string; caveat?: string; series?: string; part?: number; commander?: string; tags?: string[]; decklists?: Array<{ label: string; downloadUrl: string; text: string; makesItHumCards?: string[] }> };
+type JournalArticle = { slug: string; category: string; title: string; dateLabel: string; summary: string; body: string; sourceUrl?: string; dataWindow?: string; caveat?: string; series?: string; part?: number; commander?: string; tags?: string[]; relatedSlugs?: string[]; decklists?: Array<{ label: string; downloadUrl: string; text: string; makesItHumCards?: string[] }> };
 type WeeklyDesk = { week: string; label: string; posts: number; cards: Array<{ name: string; setCode: string; percentChange: number; currentUsd: number | null; category: string; thesis: string; risk: string; action: string; appearances?: number }> };
 function publishedTime(dateLabel: string) {
   const match = dateLabel.match(/([A-Z][a-z]+ \d{1,2}, \d{4})/);
