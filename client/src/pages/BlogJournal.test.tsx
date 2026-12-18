@@ -47,6 +47,8 @@ describe('published journal', () => {
     expect(html).toContain('https://magic.wizards.com/en/how-to-play');
     expect(html).toContain('https://www.sba.gov/business-guide/plan-your-business/market-research-competitive-analysis');
     expect(html).toContain('https://www.shopify.com/blog/product-strategy');
+    expect(html).toContain('https://magic.wizards.com/en/mtgarena/getting-started');
+    expect(html).toContain('Message Kris to arrange a match');
     expect(html).toContain('Explore Sol Ring');
     expect(html).toContain('journal-cover--art');
     expect(html).toContain('version=art_crop');
