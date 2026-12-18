@@ -3,7 +3,7 @@
 This file replaces the external Google Doc as the version-controlled source of truth for handoffs between **Kris**, **Cue**, and **Gemini**.
 
 - **Repository:** `krisaguero/MtgTracker-manus` (`main`)
-- **Last Audited Base:** `4a3c115fe0e8a43918757524499fcc128787aa90` (`main`; current production source for the approved article release)
+- **Last Audited Base:** `7d0c55002e9296fb0cd09a2822174cf8bac00c1f` (`main`; approved article release commit)
 - **Live Site:** https://mtg-tracker-manus-current.vercel.app/
 - **Legacy Google Doc Archive:** [Working Handoff Doc](https://docs.google.com/document/d/1HD5zXSDByVvdNYMWs1amdJFt9RfnRE62e-ccvA0bAcg/edit) (read-only archive once this file is merged)
 
@@ -41,11 +41,11 @@ Supplied trade-balance and TCGplayer changes reviewed and implemented on `5ecc80
 - Living Ledger Section 5 remains at `2026-12-16T08:41:00-07:00`, matching the source document in the Dec 17 comparison. A fresh Drive search for the approved article release found no accessible copy of the linked source doc, so the source could not be rechecked and no ledger edit was made.
 - Production has no valid `VITE_TCGPLAYER_AFFILIATE_BASE` Impact template configured. TCGplayer links remain direct and untracked; sponsored metadata is only applied when the link builder confirms tracking.
 
-### Approved Articles & Private Alesha Connector (validated; GitHub release pending)
+### Approved Articles & Private Alesha Connector (published; production deployment ready)
 - Scope is limited to the five owner-approved article drafts, the two existing live-date label corrections, and the private Alesha connector with its five reviewed variants. Article bodies and approved route targets match the publication review exactly.
 - Migration `20261218000000_private_alesha_variants` is applied. All five complete reviewed payloads are stored in the separate table; payload hashes match the approved local bundle, and the original Deckbox source row remains unchanged. Forced owner/email-scoped RLS is enabled; authenticated users have SELECT only, with no anon SELECT or authenticated INSERT. Private card-by-card data stays outside public assets and GitHub.
 - The checked-in Section 5 JSON remains at `2026-12-16T08:41:00-07:00`; the last successful source comparison on Dec 17 found it current. The linked Google Doc is not currently discoverable through the connected Drive search, and no Section 5 data was changed in this release.
-- Focused connector tests pass (21 tests across 2 files), and the five private bundle records pass the hardened validator. Final gates pass with pinned pnpm 10.4.1: `pnpm test` (788 tests across 157 files), `pnpm check`, and `pnpm build` (with the existing large-chunk advisory). GitHub push, merge, and deployment remain pending.
+- Focused connector tests pass (21 tests across 2 files), and the five private bundle records pass the hardened validator. Final gates pass with pinned pnpm 10.4.1: `pnpm test` (788 tests across 157 files), `pnpm check`, and `pnpm build` (with the existing large-chunk advisory). PR #14 is merged; the canonical Vercel production deployment for `7d0c550` is READY.
 
 ### Phase 2 — Monetization & Remaining Wiring
 - [x] Wire `affiliateLinks.ts` into `DailyMovers.tsx`, `DeckGalleryDetail.tsx`, and `ArenaDuelPage.tsx` (`CardDetail.tsx` already uses `MarketBuyActions`).
@@ -95,3 +95,4 @@ Goal: Make mailing cards across friends (PWE / bubble mailer) worth the postage 
 | 2026-12-17 | `03a5d7158a028f59fe641b59a73083e7342e5fd2` / [PR #10 (merged)](https://github.com/krisaguero/MtgTracker-manus/pull/10) | Cue | Published nine sourced journal expansions, verified Gallery focus-card artwork, and the required source-backed prerequisites and test repairs. Two unresolved focus-art entries remain unassigned. Exact release head passed 773 tests, type-check, and production build using installed script-equivalent binaries; pinned pnpm 10.4.1 was unavailable. The Section 5 source and main timestamps matched. |
 | 2026-12-17 | [PR #12](https://github.com/krisaguero/MtgTracker-manus/pull/12) | Cue | Added owner-approved beginner guide at `/blog/welcome-to-magic-the-gathering`, Sol Ring cover, curated three-card related reads, targeted editorial references, and regression tests; separate editorial-review candidate unchanged. Using pnpm 10.4.1, all 775 tests, the TypeScript check, and production build passed; build showed only the existing large-chunk advisory. |
 | 2026-12-17 | [PR #13](https://github.com/krisaguero/MtgTracker-manus/pull/13) | Cue | Added Wizards’ official MTG Arena download page and a friendly invitation to message Kris for a duel; no Arena ID or code is published. Only the approved article changed; the separate editorial-review candidate remains unpublished and untouched. Exact release head passed `pnpm test` (775 tests), `pnpm check`, and `pnpm build`; build shows the existing large-chunk advisory. |
+| 2026-12-17 | `7d0c55002e9296fb0cd09a2822174cf8bac00c1f` / [PR #14 (merged)](https://github.com/krisaguero/MtgTracker-manus/pull/14) | Cue | Published five owner-approved MTG articles, corrected two existing live-date labels, and added the private owner-only Alesha connector with five reviewed variants. PR gates passed: 788 tests, type check, production build; private variant payloads verified and source row unchanged. |
