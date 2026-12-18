@@ -3,6 +3,7 @@ import { renderToStaticMarkup } from 'react-dom/server';
 import { Router, Route } from 'wouter';
 import { describe, expect, it } from 'vitest';
 import BlogJournal from './BlogJournal';
+import { headingId } from '@/components/JournalReading';
 import articles from '@/data/journalArticles.json';
 import automatedArticles from '@/data/automatedSpoilerArticles.json';
 import marketReports from '@/data/marketJournalReports.json';
@@ -12,7 +13,6 @@ import { retroBattleBoxDecks } from '@/lib/retroBattleBox';
 import { BuyOnlinePanel } from '@/components/BuyOnlinePanel';
 
 function page(path: string) { return renderToStaticMarkup(<Router ssrPath={path}><Route path="/blog/:slug?" component={BlogJournal} /></Router>); }
-function headingId(text: string) { return text.toLowerCase().replace(/[^a-z0-9\s-]/g, '').trim().replace(/\s+/g, '-'); }
 function prose(html: string) { return html.match(/<article\b[^>]*class="[^"]*\bjournal-prose\b[^"]*"[^>]*>[\s\S]*?<\/article>/)?.[0] ?? ''; }
 describe('published journal', () => {
   it('promotes weekly desks and collapses the daily evidence archive', () => {
@@ -45,9 +45,13 @@ describe('published journal', () => {
     const html = page('/blog/welcome-to-magic-the-gathering');
     expect(html).toContain('So, What Is Magic: The Gathering? A New Friend’s Guide');
     expect(html).toContain('https://magic.wizards.com/en/how-to-play');
-    expect(html).toContain('https://www.sba.gov/business-guide/plan-your-business/market-research-competitive-analysis');
-    expect(html).toContain('https://www.shopify.com/blog/product-strategy');
+    expect(html).not.toContain('https://www.sba.gov/business-guide/plan-your-business/market-research-competitive-analysis');
+    expect(html).not.toContain('https://www.shopify.com/blog/product-strategy');
     expect(html).toContain('https://magic.wizards.com/en/mtgarena/getting-started');
+    expect(html).toContain('Every deck has a game plan');
+    expect(html).toContain('What does this deck want to do?');
+    expect(html).toContain('Start with one idea, see how it plays, then make a small change and try again.');
+    expect(articles.find(article => article.slug === 'welcome-to-magic-the-gathering')?.summary).toContain('with a Daft Punk analogy');
     expect(html).toContain('Message Kris to arrange a match');
     expect(html).toContain('Explore Sol Ring');
     expect(html).toContain('journal-cover--art');
@@ -73,9 +77,9 @@ describe('published journal', () => {
   });
   it('publishes the four approved beginner series posts in date order with their covers and exact related links', () => {
     const series = [
-      { slug: 'your-first-mtg-deck-start-with-the-table', title: 'Your First MTG Deck: Start With the Table, Not the Shopping Cart', category: 'First Steps', relatedSlugs: ['welcome-to-magic-the-gathering', 'mtg-boosters-vs-singles-for-new-players', 'simple-mtg-collection-management-for-beginners'] },
-      { slug: 'simple-mtg-collection-management-for-beginners', title: 'A Simple MTG Collection System You’ll Still Like Six Months From Now', category: 'Collection Management', relatedSlugs: ['your-first-mtg-deck-start-with-the-table', 'mtg-boosters-vs-singles-for-new-players', 'find-your-mtg-playstyle-and-build-a-friendly-pod'] },
-      { slug: 'mtg-boosters-vs-singles-for-new-players', title: 'Boosters or Singles? Choose What You’re Paying For', category: 'Budget & Buying', relatedSlugs: ['your-first-mtg-deck-start-with-the-table', 'simple-mtg-collection-management-for-beginners', 'find-your-mtg-playstyle-and-build-a-friendly-pod'] },
+      { slug: 'your-first-mtg-deck-start-with-the-table', title: 'Your First MTG Deck: Start With the Table, Not the Shopping Cart', category: 'First Steps', relatedSlugs: ['simple-mtg-collection-management-for-beginners', 'mtg-boosters-vs-singles-for-new-players', 'find-your-mtg-playstyle-and-build-a-friendly-pod'] },
+      { slug: 'simple-mtg-collection-management-for-beginners', title: 'A Simple MTG Collection System You’ll Still Like Six Months From Now', category: 'Collection Management', relatedSlugs: ['mtg-boosters-vs-singles-for-new-players', 'your-first-mtg-deck-start-with-the-table', 'find-your-mtg-playstyle-and-build-a-friendly-pod'] },
+      { slug: 'mtg-boosters-vs-singles-for-new-players', title: 'Boosters or Singles? Choose What You’re Paying For', category: 'Budget & Buying', relatedSlugs: ['find-your-mtg-playstyle-and-build-a-friendly-pod', 'your-first-mtg-deck-start-with-the-table', 'simple-mtg-collection-management-for-beginners'] },
       { slug: 'find-your-mtg-playstyle-and-build-a-friendly-pod', title: 'Find Your Playstyle, Build a Friendly Pod, and Trade Without Pressure', category: 'Playstyles & Pods', relatedSlugs: ['your-first-mtg-deck-start-with-the-table', 'simple-mtg-collection-management-for-beginners', 'mtg-boosters-vs-singles-for-new-players'] },
     ];
     const hub = page('/blog');
@@ -116,6 +120,20 @@ describe('published journal', () => {
     const boosters = articles.find(article => article.slug === series[2].slug)!;
     expect(boosters.body).toContain('https://magic.wizards.com/en/news/making-magic/what-are-play-boosters');
   });
+  it.each([
+    'welcome-to-magic-the-gathering',
+    'your-first-mtg-deck-start-with-the-table',
+    'simple-mtg-collection-management-for-beginners',
+    'mtg-boosters-vs-singles-for-new-players',
+    'find-your-mtg-playstyle-and-build-a-friendly-pod',
+  ])('keeps editorial bold phrases from becoming synthetic card links on %s', slug => {
+    const article = articles.find(entry => entry.slug === slug)!;
+    const html = prose(page(`/blog/${slug}`));
+    const decodeTarget = (value: string) => { try { return decodeURIComponent(value); } catch { return value; } };
+    const renderedCardTargets = Array.from(html.matchAll(/href="\/card\/([^"]+)"/g), match => decodeTarget(match[1])).sort();
+    const authoredCardTargets = Array.from(article.body.matchAll(/\]\(\/card\/([^)]+)\)/g), match => decodeTarget(match[1])).sort();
+    expect(renderedCardTargets).toEqual(authoredCardTargets);
+  });
   it.each(marketReports)('keeps $date as a dated narrative rather than a chart feed', report => {
     const html = page(`/blog/market-watch-${report.date}`);
     expect(html.match(/<h1\b/g)).toHaveLength(1);
@@ -149,6 +167,9 @@ describe('published journal', () => {
         expect(html).toContain(`id="${id}"`);
       }
     }
+    const linkedHeading = page('/blog/star-trek-four-missions-deck-idea-2026-11-10');
+    expect(linkedHeading).toContain('href="#play-the-four-missions-in-order"');
+    expect(linkedHeading).toContain('id="play-the-four-missions-in-order"');
   });
   it('renders remote and Battle article prose as semantic lists', () => {
     const remote = prose(page('/blog/remote-play-shuffle-tests'));

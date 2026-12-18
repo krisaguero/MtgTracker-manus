@@ -166,7 +166,15 @@ const features = {
 };
 export function readingFeature(slug: string) { return features[slug as keyof typeof features]; }
 export function readingMinutes(body: string) { return Math.max(1, Math.ceil(body.split(/\s+/).length / 220)); }
-export function headingId(text: string) { return text.toLowerCase().replace(/[^a-z0-9\s-]/g, '').trim().replace(/\s+/g, '-'); }
+export function headingId(text: string) {
+  const visibleText = text
+    .replace(/\[([^\]]+)\]\([^)]*\)/g, '$1')
+    .replace(/`([^`]+)`/g, '$1')
+    .replace(/\*\*([^*]+)\*\*/g, '$1')
+    .replace(/\*([^*]+)\*/g, '$1')
+    .replace(/~~([^~]+)~~/g, '$1');
+  return visibleText.toLowerCase().replace(/[^a-z0-9\s-]/g, '').trim().replace(/\s+/g, '-');
+}
 export function articleSections(body: string) {
   return Array.from(body.matchAll(/^## (.+)$/gm)).map(match => ({ title: match[1], id: headingId(match[1]) }));
 }
@@ -469,10 +477,10 @@ function CardHoverLink({ href, children }: { href: string; children: React.React
     return <section className={title ? 'journal-section' : 'journal-intro'} key={index} aria-label={title}>
       {section.split(/(?=^### )/m).map((subsection, subIndex) => <React.Fragment key={subIndex}>
       <ReactMarkdown remarkPlugins={[remarkGfm]} components={{
-        h2: ({ children }) => <h2 id={headingId(String(children))}><span className="journal-section-number" aria-hidden="true">{String(index).padStart(2, '0')}</span>{children}</h2>,
+        h2: ({ children }) => <h2 id={headingId(title ?? String(children))}><span className="journal-section-number" aria-hidden="true">{String(index).padStart(2, '0')}</span>{children}</h2>,
         h3: ({ children }) => <h3>{children}</h3>,
         a: ({ href, children }) => href?.startsWith('/card/') ? <CardHoverLink href={href}>{children}</CardHoverLink> : href?.startsWith('/') ? <Link href={href}>{children}</Link> : <a href={href} {...(href?.startsWith('https://') ? { target: '_blank', rel: 'noopener noreferrer' } : {})}>{children}</a>,
-      }}>{autoLinkLegacyCardMentions(subsection)}</ReactMarkdown>
+      }}>{EDITORIAL_BOLD_ARTICLE_SLUGS.has(article.slug) ? subsection : autoLinkLegacyCardMentions(subsection)}</ReactMarkdown>
       {article.slug === 'brawlternative-shelf-roundup' && subsection.startsWith('### ') && spotlights.filter(item => subsection.split('\n')[0].includes(item.href)).map(item => <InlineDeck key={item.href} {...item} />)}
       </React.Fragment>)}
     </section>;
@@ -482,6 +490,14 @@ function CardHoverLink({ href, children }: { href: string; children: React.React
 export function ReadingMeta({ body }: { body: string }) {
   return <span className="journal-reading-time"><Clock3 size={15} aria-hidden="true" /> {readingMinutes(body)} min read</span>;
 }
+
+const EDITORIAL_BOLD_ARTICLE_SLUGS = new Set([
+  'welcome-to-magic-the-gathering',
+  'your-first-mtg-deck-start-with-the-table',
+  'simple-mtg-collection-management-for-beginners',
+  'mtg-boosters-vs-singles-for-new-players',
+  'find-your-mtg-playstyle-and-build-a-friendly-pod',
+]);
 
 const relatedReadingCards: Record<string, string> = {
   'borg-cube-22489-cards-zero-dollar-commander': 'Portal to Phyrexia',
