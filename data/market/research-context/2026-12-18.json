@@ -1,0 +1,153 @@
+{
+  "schemaVersion": 1,
+  "generatedAt": "2026-12-18T04:55:16.091Z",
+  "pricingDate": "2026-12-18",
+  "dataWindow": "2026-11-10 through 2026-12-18",
+  "marketStatus": [
+    "Commander-driven"
+  ],
+  "signalCount": 12511,
+  "positiveSignals": 0,
+  "negativeSignals": 0,
+  "sourceCoverage": {
+    "declaredSources": [
+      "MTGJSON set data",
+      "MTGJSON paper price data",
+      "Scryfall image endpoint"
+    ],
+    "singleSourceSignals": 158,
+    "multiSourceSignals": 12353,
+    "limitation": "Price snapshots are not completed-sale or broad-market volume evidence; single-source and thin-listing moves remain unverified."
+  },
+  "categoryStats": [
+    {
+      "category": "commander-picks",
+      "cards": 12511,
+      "positiveSignals": 0,
+      "negativeSignals": 0,
+      "averagePctChange": 0
+    }
+  ],
+  "executiveSummary": [
+    "12511 exact-printing price observations were screened for 2026-12-18; 0 rose and 0 fell in the latest snapshot.",
+    "commander-picks has the strongest latest average movement at +0% across 12511 cards.",
+    "158 signals have fewer than two price sources; treat large percentage changes as a research queue, not confirmed demand.",
+    "No reprint-floor observations were present in the latest snapshot.",
+    "Live catalyst, policy, tournament, EDHREC, completed-sale, and retailer evidence must be reviewed separately before a signal is promoted to Confirmed."
+  ],
+  "whatChangedSinceYesterday": {
+    "newSignals": [],
+    "topGainers": [],
+    "topDecliners": [],
+    "snapshotWarnings": []
+  },
+  "historicalSignalCheck": {
+    "windowDays": 21,
+    "snapshotsReviewed": 21,
+    "repeatedMovers": [
+      {
+        "name": "Stoneshock Giant",
+        "setCode": "c15",
+        "collectorNumber": "165",
+        "observations": 21,
+        "firstDate": "2026-11-10",
+        "lastDate": "2026-12-18",
+        "totalPctChange": 2400,
+        "positiveDays": 2,
+        "negativeDays": 0
+      },
+      {
+        "name": "Dune Chanter",
+        "setCode": "otc",
+        "collectorNumber": "31",
+        "observations": 21,
+        "firstDate": "2026-11-10",
+        "lastDate": "2026-12-18",
+        "totalPctChange": 683.33,
+        "positiveDays": 8,
+        "negativeDays": 3
+      },
+      {
+        "name": "Reckless Fireweaver",
+        "setCode": "drc",
+        "collectorNumber": "106",
+        "observations": 21,
+        "firstDate": "2026-11-10",
+        "lastDate": "2026-12-18",
+        "totalPctChange": 540.38,
+        "positiveDays": 9,
+        "negativeDays": 8
+      },
+      {
+        "name": "Organic Extinction",
+        "setCode": "nec",
+        "collectorNumber": "8",
+        "observations": 21,
+        "firstDate": "2026-11-10",
+        "lastDate": "2026-12-18",
+        "totalPctChange": 400,
+        "positiveDays": 9,
+        "negativeDays": 4
+      },
+      {
+        "name": "Viscera Seer",
+        "setCode": "lcc",
+        "collectorNumber": "213",
+        "observations": 21,
+        "firstDate": "2026-11-10",
+        "lastDate": "2026-12-18",
+        "totalPctChange": 386.26,
+        "positiveDays": 6,
+        "negativeDays": 8
+      }
+    ],
+    "predictionsDue": [],
+    "predictionsResolved": [],
+    "recurringCatalystsToReview": [
+      "spoilers",
+      "precons",
+      "reprints",
+      "tournament results",
+      "rules and policy",
+      "collector demand"
+    ],
+    "patternWarnings": [
+      "thin listings",
+      "spoiler reversal",
+      "post-release supply",
+      "reprint compression",
+      "low-liquidity premium"
+    ]
+  },
+  "externalResearchQueue": {
+    "status": "pending-live-web-review",
+    "requiredBeforeConfirmed": [
+      "Official Wizards, Magic.gg, Arena, and Commander Rules Committee policy/product checks",
+      "Completed sales, market-price tools, buylist, and multiple-marketplace comparison",
+      "Tournament and deck-data review for Constructed adoption",
+      "EDHREC, Moxfield, Archidekt, and upgrade-list review for Commander demand",
+      "Release, spoiler, reprint, restock, preorder, and rotation review"
+    ],
+    "sourceDiversityTarget": "At least 10 distinct domains when reasonably available; no single source family above 25% of material claims.",
+    "unavailableClaims": "No live-web catalyst or completed-sale claim is invented by this deterministic job."
+  },
+  "confidenceRules": {
+    "Confirmed": "Printing-specific price movement corroborated by reliable market or liquidity evidence.",
+    "Developing": "Real catalyst or deck demand with incomplete broad price/liquidity confirmation.",
+    "Speculative": "Spoiler, social, thin-listing, or anticipated-synergy thesis; not confirmed demand.",
+    "Unverified": "Useful context exists, but live price, volume, or adoption evidence is not confirmed."
+  },
+  "actionGuardrails": {
+    "buyDiscipline": "Prefer targeted singles, portable utility, and verified sealed value over random $50–$60 gift-box purchases.",
+    "dipRule": "Use WAIT_FOR_DIP only when a dip, supply wave, sale volume, or market cooldown is independently visible; otherwise WATCH.",
+    "doNotChase": "Do not promote a thin-listing spike, premium treatment, spoiler premium, or single-source percentage move to a buy call.",
+    "preconDecisions": [
+      "BUY_SEALED",
+      "BUY_SINGLES",
+      "WAIT_FOR_DIP",
+      "SKIP_OR_MONITOR"
+    ]
+  },
+  "methodology": "Signals compare the current normalized MTGJSON paper price with the prior local daily snapshot. A flat first observation establishes a baseline rather than fabricating movement.",
+  "disclaimer": "This is market research and hobby commentary, not financial advice. Prices may be volatile, treatment-specific, region-specific, and distorted by low-liquidity inventory. Verify condition, printing, fees, shipping, and completed sales before transacting."
+}

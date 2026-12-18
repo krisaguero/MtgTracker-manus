@@ -1,9 +1,9 @@
 {
   "schemaVersion": 1,
-  "asOf": "2026-12-17",
+  "asOf": "2026-12-18",
   "generatedFrom": {
-    "priceSnapshotDate": "2026-12-17",
-    "priceBaselineDate": "2026-11-22",
+    "priceSnapshotDate": "2026-12-18",
+    "priceBaselineDate": "2026-11-23",
     "edhrecSource": "client/src/data/edhrecTopCommanders.ts",
     "brawlStrategyDirectory": "client/src/data/brawlStrategy*.json"
   },
@@ -17,10 +17,10 @@
     "topBrawlCardSignals": 25
   },
   "priceSpikes": {
-    "asOf": "2026-12-17",
-    "latestDate": "2026-12-17",
-    "previousDate": "2026-12-16",
-    "baselineDate": "2026-11-22",
+    "asOf": "2026-12-18",
+    "latestDate": "2026-12-18",
+    "previousDate": "2026-12-17",
+    "baselineDate": "2026-11-23",
     "signals": [
       {
         "key": "2452736a-06cf-5caf-9a0d-d1b5a60b4756",
@@ -40,9 +40,9 @@
         "imageUrl": "https://api.scryfall.com/cards/named?exact=Stoneshock%20Giant&format=image&version=normal",
         "qualifies": true,
         "evidenceDates": {
-          "latest": "2026-12-17",
-          "previous": "2026-12-16",
-          "baseline": "2026-11-22"
+          "latest": "2026-12-18",
+          "previous": "2026-12-17",
+          "baseline": "2026-11-23"
         }
       },
       {
@@ -52,20 +52,20 @@
         "setName": "OTC",
         "collectorNumber": "31",
         "currentUsd": 9.4,
-        "previousUsd": 8.65,
-        "baselineUsd": 1.24,
-        "latestDayPct": 8.67,
-        "sevenDayPct": 658.06,
-        "absoluteMove": 0.75,
+        "previousUsd": 9.4,
+        "baselineUsd": 1.25,
+        "latestDayPct": 0,
+        "sevenDayPct": 652,
+        "absoluteMove": 0,
         "direction": "up",
         "category": "commander-picks",
         "sourceCount": 2,
         "imageUrl": "https://api.scryfall.com/cards/named?exact=Dune%20Chanter&format=image&version=normal",
         "qualifies": true,
         "evidenceDates": {
-          "latest": "2026-12-17",
-          "previous": "2026-12-16",
-          "baseline": "2026-11-22"
+          "latest": "2026-12-18",
+          "previous": "2026-12-17",
+          "baseline": "2026-11-23"
         }
       },
       {
@@ -75,20 +75,43 @@
         "setName": "DRC",
         "collectorNumber": "106",
         "currentUsd": 3.33,
-        "previousUsd": 2.76,
-        "baselineUsd": 0.47,
-        "latestDayPct": 20.65,
-        "sevenDayPct": 608.51,
-        "absoluteMove": 0.57,
+        "previousUsd": 3.33,
+        "baselineUsd": 0.49,
+        "latestDayPct": 0,
+        "sevenDayPct": 579.59,
+        "absoluteMove": 0,
         "direction": "up",
         "category": "commander-picks",
         "sourceCount": 2,
         "imageUrl": "https://api.scryfall.com/cards/named?exact=Reckless%20Fireweaver&format=image&version=normal",
         "qualifies": true,
         "evidenceDates": {
-          "latest": "2026-12-17",
-          "previous": "2026-12-16",
-          "baseline": "2026-11-22"
+          "latest": "2026-12-18",
+          "previous": "2026-12-17",
+          "baseline": "2026-11-23"
+        }
+      },
+      {
+        "key": "7726f25c-4e23-5dfc-bcaa-9daaed5f1ce3",
+        "name": "Viscera Seer",
+        "setCode": "lcc",
+        "setName": "LCC",
+        "collectorNumber": "213",
+        "currentUsd": 6.37,
+        "previousUsd": 6.37,
+        "baselineUsd": 1.38,
+        "latestDayPct": 0,
+        "sevenDayPct": 361.59,
+        "absoluteMove": 0,
+        "direction": "up",
+        "category": "commander-picks",
+        "sourceCount": 2,
+        "imageUrl": "https://api.scryfall.com/cards/named?exact=Viscera%20Seer&format=image&version=normal",
+        "qualifies": true,
+        "evidenceDates": {
+          "latest": "2026-12-18",
+          "previous": "2026-12-17",
+          "baseline": "2026-11-23"
         }
       },
       {
@@ -109,32 +132,9 @@
         "imageUrl": "https://api.scryfall.com/cards/named?exact=Elder%20Arthur%20Maxson&format=image&version=normal",
         "qualifies": true,
         "evidenceDates": {
-          "latest": "2026-12-17",
-          "previous": "2026-12-16",
-          "baseline": "2026-11-22"
-        }
-      },
-      {
-        "key": "7726f25c-4e23-5dfc-bcaa-9daaed5f1ce3",
-        "name": "Viscera Seer",
-        "setCode": "lcc",
-        "setName": "LCC",
-        "collectorNumber": "213",
-        "currentUsd": 6.37,
-        "previousUsd": 6.35,
-        "baselineUsd": 1.43,
-        "latestDayPct": 0.31,
-        "sevenDayPct": 345.45,
-        "absoluteMove": 0.02,
-        "direction": "up",
-        "category": "commander-picks",
-        "sourceCount": 2,
-        "imageUrl": "https://api.scryfall.com/cards/named?exact=Viscera%20Seer&format=image&version=normal",
-        "qualifies": true,
-        "evidenceDates": {
-          "latest": "2026-12-17",
-          "previous": "2026-12-16",
-          "baseline": "2026-11-22"
+          "latest": "2026-12-18",
+          "previous": "2026-12-17",
+          "baseline": "2026-11-23"
         }
       },
       {
@@ -155,9 +155,9 @@
         "imageUrl": "https://api.scryfall.com/cards/named?exact=Boros%20Guildmage&format=image&version=normal",
         "qualifies": true,
         "evidenceDates": {
-          "latest": "2026-12-17",
-          "previous": "2026-12-16",
-          "baseline": "2026-11-22"
+          "latest": "2026-12-18",
+          "previous": "2026-12-17",
+          "baseline": "2026-11-23"
         }
       },
       {
@@ -168,9 +168,9 @@
         "collectorNumber": "78",
         "currentUsd": 1.24,
         "previousUsd": 1.24,
-        "baselineUsd": 0.3,
+        "baselineUsd": 0.31,
         "latestDayPct": 0,
-        "sevenDayPct": 313.33,
+        "sevenDayPct": 300,
         "absoluteMove": 0,
         "direction": "up",
         "category": "commander-picks",
@@ -178,9 +178,9 @@
         "imageUrl": "https://api.scryfall.com/cards/named?exact=Harold%20and%20Bob%2C%20First%20Numens&format=image&version=normal",
         "qualifies": true,
         "evidenceDates": {
-          "latest": "2026-12-17",
-          "previous": "2026-12-16",
-          "baseline": "2026-11-22"
+          "latest": "2026-12-18",
+          "previous": "2026-12-17",
+          "baseline": "2026-11-23"
         }
       },
       {
@@ -201,32 +201,9 @@
         "imageUrl": "https://api.scryfall.com/cards/named?exact=Explosion%20of%20Riches&format=image&version=normal",
         "qualifies": true,
         "evidenceDates": {
-          "latest": "2026-12-17",
-          "previous": "2026-12-16",
-          "baseline": "2026-11-22"
-        }
-      },
-      {
-        "key": "0c463917-4abd-51e5-a27a-2439f68161ba",
-        "name": "Organic Extinction",
-        "setCode": "nec",
-        "setName": "NEC",
-        "collectorNumber": "8",
-        "currentUsd": 3.65,
-        "previousUsd": 3.65,
-        "baselineUsd": 1.11,
-        "latestDayPct": 0,
-        "sevenDayPct": 228.83,
-        "absoluteMove": 0,
-        "direction": "up",
-        "category": "commander-picks",
-        "sourceCount": 2,
-        "imageUrl": "https://api.scryfall.com/cards/named?exact=Organic%20Extinction&format=image&version=normal",
-        "qualifies": true,
-        "evidenceDates": {
-          "latest": "2026-12-17",
-          "previous": "2026-12-16",
-          "baseline": "2026-11-22"
+          "latest": "2026-12-18",
+          "previous": "2026-12-17",
+          "baseline": "2026-11-23"
         }
       },
       {
@@ -236,20 +213,20 @@
         "setName": "C19",
         "collectorNumber": "81",
         "currentUsd": 0.79,
-        "previousUsd": 0.76,
+        "previousUsd": 0.79,
         "baselineUsd": 0.25,
-        "latestDayPct": 3.95,
+        "latestDayPct": 0,
         "sevenDayPct": 216,
-        "absoluteMove": 0.03,
+        "absoluteMove": 0,
         "direction": "up",
         "category": "commander-picks",
         "sourceCount": 2,
         "imageUrl": "https://api.scryfall.com/cards/named?exact=Chromeshell%20Crab&format=image&version=normal",
         "qualifies": true,
         "evidenceDates": {
-          "latest": "2026-12-17",
-          "previous": "2026-12-16",
-          "baseline": "2026-11-22"
+          "latest": "2026-12-18",
+          "previous": "2026-12-17",
+          "baseline": "2026-11-23"
         }
       },
       {
@@ -270,9 +247,9 @@
         "imageUrl": "https://api.scryfall.com/cards/named?exact=ED-E%2C%20Lonesome%20Eyebot&format=image&version=normal",
         "qualifies": true,
         "evidenceDates": {
-          "latest": "2026-12-17",
-          "previous": "2026-12-16",
-          "baseline": "2026-11-22"
+          "latest": "2026-12-18",
+          "previous": "2026-12-17",
+          "baseline": "2026-11-23"
         }
       },
       {
@@ -282,43 +259,20 @@
         "setName": "LTC",
         "collectorNumber": "294",
         "currentUsd": 1.59,
-        "previousUsd": 1.46,
+        "previousUsd": 1.59,
         "baselineUsd": 0.57,
-        "latestDayPct": 8.9,
+        "latestDayPct": 0,
         "sevenDayPct": 178.95,
-        "absoluteMove": 0.13,
+        "absoluteMove": 0,
         "direction": "up",
         "category": "commander-picks",
         "sourceCount": 2,
         "imageUrl": "https://api.scryfall.com/cards/named?exact=Access%20Tunnel&format=image&version=normal",
         "qualifies": true,
         "evidenceDates": {
-          "latest": "2026-12-17",
-          "previous": "2026-12-16",
-          "baseline": "2026-11-22"
-        }
-      },
-      {
-        "key": "9f0b0694-44f4-5380-b7d6-9cc411f13b7b",
-        "name": "Aftermath Analyst",
-        "setCode": "eoc",
-        "setName": "EOC",
-        "collectorNumber": "91",
-        "currentUsd": 3.98,
-        "previousUsd": 3.95,
-        "baselineUsd": 1.43,
-        "latestDayPct": 0.76,
-        "sevenDayPct": 178.32,
-        "absoluteMove": 0.03,
-        "direction": "up",
-        "category": "commander-picks",
-        "sourceCount": 2,
-        "imageUrl": "https://api.scryfall.com/cards/named?exact=Aftermath%20Analyst&format=image&version=normal",
-        "qualifies": true,
-        "evidenceDates": {
-          "latest": "2026-12-17",
-          "previous": "2026-12-16",
-          "baseline": "2026-11-22"
+          "latest": "2026-12-18",
+          "previous": "2026-12-17",
+          "baseline": "2026-11-23"
         }
       },
       {
@@ -339,55 +293,9 @@
         "imageUrl": "https://api.scryfall.com/cards/named?exact=Stoneshock%20Giant&format=image&version=normal",
         "qualifies": true,
         "evidenceDates": {
-          "latest": "2026-12-17",
-          "previous": "2026-12-16",
-          "baseline": "2026-11-22"
-        }
-      },
-      {
-        "key": "e4cd1b22-12d2-512a-a3bf-b8f9606fffc0",
-        "name": "Aetheric Amplifier",
-        "setCode": "drc",
-        "setName": "DRC",
-        "collectorNumber": "18",
-        "currentUsd": 2.24,
-        "previousUsd": 2.45,
-        "baselineUsd": 0.86,
-        "latestDayPct": -8.57,
-        "sevenDayPct": 160.47,
-        "absoluteMove": -0.21,
-        "direction": "up",
-        "category": "commander-picks",
-        "sourceCount": 2,
-        "imageUrl": "https://api.scryfall.com/cards/named?exact=Aetheric%20Amplifier&format=image&version=normal",
-        "qualifies": true,
-        "evidenceDates": {
-          "latest": "2026-12-17",
-          "previous": "2026-12-16",
-          "baseline": "2026-11-22"
-        }
-      },
-      {
-        "key": "8ecea059-b59d-57a8-a4d1-78a535a9e42c",
-        "name": "Foul Orchard",
-        "setCode": "c19",
-        "setName": "C19",
-        "collectorNumber": "244",
-        "currentUsd": 0.44,
-        "previousUsd": 0.43,
-        "baselineUsd": 0.17,
-        "latestDayPct": 2.33,
-        "sevenDayPct": 158.82,
-        "absoluteMove": 0.01,
-        "direction": "up",
-        "category": "commander-picks",
-        "sourceCount": 2,
-        "imageUrl": "https://api.scryfall.com/cards/named?exact=Foul%20Orchard&format=image&version=normal",
-        "qualifies": true,
-        "evidenceDates": {
-          "latest": "2026-12-17",
-          "previous": "2026-12-16",
-          "baseline": "2026-11-22"
+          "latest": "2026-12-18",
+          "previous": "2026-12-17",
+          "baseline": "2026-11-23"
         }
       },
       {
@@ -397,20 +305,89 @@
         "setName": "LCC",
         "collectorNumber": "187",
         "currentUsd": 0.82,
-        "previousUsd": 0.84,
-        "baselineUsd": 0.32,
-        "latestDayPct": -2.38,
-        "sevenDayPct": 156.25,
-        "absoluteMove": -0.02,
+        "previousUsd": 0.82,
+        "baselineUsd": 0.31,
+        "latestDayPct": 0,
+        "sevenDayPct": 164.52,
+        "absoluteMove": 0,
         "direction": "up",
         "category": "commander-picks",
         "sourceCount": 2,
         "imageUrl": "https://api.scryfall.com/cards/named?exact=Butcher%20of%20Malakir&format=image&version=normal",
         "qualifies": true,
         "evidenceDates": {
-          "latest": "2026-12-17",
-          "previous": "2026-12-16",
-          "baseline": "2026-11-22"
+          "latest": "2026-12-18",
+          "previous": "2026-12-17",
+          "baseline": "2026-11-23"
+        }
+      },
+      {
+        "key": "43cb032c-f577-525e-b40b-a20116f7e779",
+        "name": "Mavren Fein, Dusk Apostle",
+        "setCode": "lcc",
+        "setName": "LCC",
+        "collectorNumber": "133",
+        "currentUsd": 0.77,
+        "previousUsd": 0.77,
+        "baselineUsd": 0.3,
+        "latestDayPct": 0,
+        "sevenDayPct": 156.67,
+        "absoluteMove": 0,
+        "direction": "up",
+        "category": "commander-picks",
+        "sourceCount": 2,
+        "imageUrl": "https://api.scryfall.com/cards/named?exact=Mavren%20Fein%2C%20Dusk%20Apostle&format=image&version=normal",
+        "qualifies": true,
+        "evidenceDates": {
+          "latest": "2026-12-18",
+          "previous": "2026-12-17",
+          "baseline": "2026-11-23"
+        }
+      },
+      {
+        "key": "9f0b0694-44f4-5380-b7d6-9cc411f13b7b",
+        "name": "Aftermath Analyst",
+        "setCode": "eoc",
+        "setName": "EOC",
+        "collectorNumber": "91",
+        "currentUsd": 3.98,
+        "previousUsd": 3.98,
+        "baselineUsd": 1.56,
+        "latestDayPct": 0,
+        "sevenDayPct": 155.13,
+        "absoluteMove": 0,
+        "direction": "up",
+        "category": "commander-picks",
+        "sourceCount": 2,
+        "imageUrl": "https://api.scryfall.com/cards/named?exact=Aftermath%20Analyst&format=image&version=normal",
+        "qualifies": true,
+        "evidenceDates": {
+          "latest": "2026-12-18",
+          "previous": "2026-12-17",
+          "baseline": "2026-11-23"
+        }
+      },
+      {
+        "key": "e8138374-358b-5e22-a651-ecf0dd7317c5",
+        "name": "Path of Ancestry",
+        "setCode": "otc",
+        "setName": "OTC",
+        "collectorNumber": "310",
+        "currentUsd": 0.56,
+        "previousUsd": 0.56,
+        "baselineUsd": 0.22,
+        "latestDayPct": 0,
+        "sevenDayPct": 154.55,
+        "absoluteMove": 0,
+        "direction": "up",
+        "category": "commander-picks",
+        "sourceCount": 2,
+        "imageUrl": "https://api.scryfall.com/cards/named?exact=Path%20of%20Ancestry&format=image&version=normal",
+        "qualifies": true,
+        "evidenceDates": {
+          "latest": "2026-12-18",
+          "previous": "2026-12-17",
+          "baseline": "2026-11-23"
         }
       },
       {
@@ -420,20 +397,20 @@
         "setName": "M3C",
         "collectorNumber": "162",
         "currentUsd": 3.21,
-        "previousUsd": 3.19,
+        "previousUsd": 3.21,
         "baselineUsd": 1.27,
-        "latestDayPct": 0.63,
+        "latestDayPct": 0,
         "sevenDayPct": 152.76,
-        "absoluteMove": 0.02,
+        "absoluteMove": 0,
         "direction": "up",
         "category": "commander-picks",
         "sourceCount": 2,
         "imageUrl": "https://api.scryfall.com/cards/named?exact=Warping%20Wail&format=image&version=normal",
         "qualifies": true,
         "evidenceDates": {
-          "latest": "2026-12-17",
-          "previous": "2026-12-16",
-          "baseline": "2026-11-22"
+          "latest": "2026-12-18",
+          "previous": "2026-12-17",
+          "baseline": "2026-11-23"
         }
       },
       {
@@ -454,9 +431,9 @@
         "imageUrl": "https://api.scryfall.com/cards/named?exact=Gruul%20Signet&format=image&version=normal",
         "qualifies": true,
         "evidenceDates": {
-          "latest": "2026-12-17",
-          "previous": "2026-12-16",
-          "baseline": "2026-11-22"
+          "latest": "2026-12-18",
+          "previous": "2026-12-17",
+          "baseline": "2026-11-23"
         }
       },
       {
@@ -466,43 +443,20 @@
         "setName": "SCD",
         "collectorNumber": "290",
         "currentUsd": 0.3,
-        "previousUsd": 0.31,
+        "previousUsd": 0.3,
         "baselineUsd": 0.12,
-        "latestDayPct": -3.23,
+        "latestDayPct": 0,
         "sevenDayPct": 150,
-        "absoluteMove": -0.01,
+        "absoluteMove": 0,
         "direction": "up",
         "category": "commander-picks",
         "sourceCount": 2,
         "imageUrl": "https://api.scryfall.com/cards/named?exact=Bloodfell%20Caves&format=image&version=normal",
         "qualifies": true,
         "evidenceDates": {
-          "latest": "2026-12-17",
-          "previous": "2026-12-16",
-          "baseline": "2026-11-22"
-        }
-      },
-      {
-        "key": "43cb032c-f577-525e-b40b-a20116f7e779",
-        "name": "Mavren Fein, Dusk Apostle",
-        "setCode": "lcc",
-        "setName": "LCC",
-        "collectorNumber": "133",
-        "currentUsd": 0.77,
-        "previousUsd": 0.7,
-        "baselineUsd": 0.31,
-        "latestDayPct": 10,
-        "sevenDayPct": 148.39,
-        "absoluteMove": 0.07,
-        "direction": "up",
-        "category": "commander-picks",
-        "sourceCount": 2,
-        "imageUrl": "https://api.scryfall.com/cards/named?exact=Mavren%20Fein%2C%20Dusk%20Apostle&format=image&version=normal",
-        "qualifies": true,
-        "evidenceDates": {
-          "latest": "2026-12-17",
-          "previous": "2026-12-16",
-          "baseline": "2026-11-22"
+          "latest": "2026-12-18",
+          "previous": "2026-12-17",
+          "baseline": "2026-11-23"
         }
       },
       {
@@ -512,20 +466,89 @@
         "setName": "DRC",
         "collectorNumber": "184",
         "currentUsd": 0.69,
-        "previousUsd": 0.52,
+        "previousUsd": 0.69,
         "baselineUsd": 0.28,
-        "latestDayPct": 32.69,
+        "latestDayPct": 0,
         "sevenDayPct": 146.43,
-        "absoluteMove": 0.17,
+        "absoluteMove": 0,
         "direction": "up",
-        "category": "penny-risers",
+        "category": "commander-picks",
         "sourceCount": 2,
         "imageUrl": "https://api.scryfall.com/cards/named?exact=Yavimaya%20Coast&format=image&version=normal",
         "qualifies": true,
         "evidenceDates": {
-          "latest": "2026-12-17",
-          "previous": "2026-12-16",
-          "baseline": "2026-11-22"
+          "latest": "2026-12-18",
+          "previous": "2026-12-17",
+          "baseline": "2026-11-23"
+        }
+      },
+      {
+        "key": "8ecea059-b59d-57a8-a4d1-78a535a9e42c",
+        "name": "Foul Orchard",
+        "setCode": "c19",
+        "setName": "C19",
+        "collectorNumber": "244",
+        "currentUsd": 0.44,
+        "previousUsd": 0.44,
+        "baselineUsd": 0.18,
+        "latestDayPct": 0,
+        "sevenDayPct": 144.44,
+        "absoluteMove": 0,
+        "direction": "up",
+        "category": "commander-picks",
+        "sourceCount": 2,
+        "imageUrl": "https://api.scryfall.com/cards/named?exact=Foul%20Orchard&format=image&version=normal",
+        "qualifies": true,
+        "evidenceDates": {
+          "latest": "2026-12-18",
+          "previous": "2026-12-17",
+          "baseline": "2026-11-23"
+        }
+      },
+      {
+        "key": "0e98b722-5b51-5f86-888e-40838f6758ac",
+        "name": "Temple of Malady",
+        "setCode": "m3c",
+        "setName": "M3C",
+        "collectorNumber": "388",
+        "currentUsd": 0.56,
+        "previousUsd": 0.56,
+        "baselineUsd": 0.23,
+        "latestDayPct": 0,
+        "sevenDayPct": 143.48,
+        "absoluteMove": 0,
+        "direction": "up",
+        "category": "commander-picks",
+        "sourceCount": 2,
+        "imageUrl": "https://api.scryfall.com/cards/named?exact=Temple%20of%20Malady&format=image&version=normal",
+        "qualifies": true,
+        "evidenceDates": {
+          "latest": "2026-12-18",
+          "previous": "2026-12-17",
+          "baseline": "2026-11-23"
+        }
+      },
+      {
+        "key": "4a3ce0d4-c3ee-54f2-965d-a1a39c759e9b",
+        "name": "Jubilant Skybonder",
+        "setCode": "scd",
+        "setName": "SCD",
+        "collectorNumber": "232",
+        "currentUsd": 0.48,
+        "previousUsd": 0.48,
+        "baselineUsd": 0.2,
+        "latestDayPct": 0,
+        "sevenDayPct": 140,
+        "absoluteMove": 0,
+        "direction": "up",
+        "category": "commander-picks",
+        "sourceCount": 2,
+        "imageUrl": "https://api.scryfall.com/cards/named?exact=Jubilant%20Skybonder&format=image&version=normal",
+        "qualifies": true,
+        "evidenceDates": {
+          "latest": "2026-12-18",
+          "previous": "2026-12-17",
+          "baseline": "2026-11-23"
         }
       },
       {
@@ -536,9 +559,9 @@
         "collectorNumber": "275",
         "currentUsd": 0.66,
         "previousUsd": 0.66,
-        "baselineUsd": 0.27,
+        "baselineUsd": 0.28,
         "latestDayPct": 0,
-        "sevenDayPct": 144.44,
+        "sevenDayPct": 135.71,
         "absoluteMove": 0,
         "direction": "up",
         "category": "commander-picks",
@@ -546,55 +569,32 @@
         "imageUrl": "https://api.scryfall.com/cards/named?exact=Exotic%20Orchard&format=image&version=normal",
         "qualifies": true,
         "evidenceDates": {
-          "latest": "2026-12-17",
-          "previous": "2026-12-16",
-          "baseline": "2026-11-22"
+          "latest": "2026-12-18",
+          "previous": "2026-12-17",
+          "baseline": "2026-11-23"
         }
       },
       {
-        "key": "0e98b722-5b51-5f86-888e-40838f6758ac",
-        "name": "Temple of Malady",
-        "setCode": "m3c",
-        "setName": "M3C",
-        "collectorNumber": "388",
-        "currentUsd": 0.56,
-        "previousUsd": 0.57,
-        "baselineUsd": 0.23,
-        "latestDayPct": -1.75,
-        "sevenDayPct": 143.48,
-        "absoluteMove": -0.01,
-        "direction": "up",
-        "category": "commander-picks",
-        "sourceCount": 2,
-        "imageUrl": "https://api.scryfall.com/cards/named?exact=Temple%20of%20Malady&format=image&version=normal",
-        "qualifies": true,
-        "evidenceDates": {
-          "latest": "2026-12-17",
-          "previous": "2026-12-16",
-          "baseline": "2026-11-22"
-        }
-      },
-      {
-        "key": "e8138374-358b-5e22-a651-ecf0dd7317c5",
-        "name": "Path of Ancestry",
-        "setCode": "otc",
-        "setName": "OTC",
-        "collectorNumber": "310",
-        "currentUsd": 0.56,
-        "previousUsd": 0.56,
-        "baselineUsd": 0.23,
+        "key": "0c463917-4abd-51e5-a27a-2439f68161ba",
+        "name": "Organic Extinction",
+        "setCode": "nec",
+        "setName": "NEC",
+        "collectorNumber": "8",
+        "currentUsd": 3.65,
+        "previousUsd": 3.65,
+        "baselineUsd": 1.55,
         "latestDayPct": 0,
-        "sevenDayPct": 143.48,
+        "sevenDayPct": 135.48,
         "absoluteMove": 0,
         "direction": "up",
         "category": "commander-picks",
         "sourceCount": 2,
-        "imageUrl": "https://api.scryfall.com/cards/named?exact=Path%20of%20Ancestry&format=image&version=normal",
+        "imageUrl": "https://api.scryfall.com/cards/named?exact=Organic%20Extinction&format=image&version=normal",
         "qualifies": true,
         "evidenceDates": {
-          "latest": "2026-12-17",
-          "previous": "2026-12-16",
-          "baseline": "2026-11-22"
+          "latest": "2026-12-18",
+          "previous": "2026-12-17",
+          "baseline": "2026-11-23"
         }
       }
     ]

@@ -1,15 +1,14 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-12-17T23:29:48.654Z",
-  "pricingDate": "2026-12-17",
-  "dataWindow": "2026-11-09 through 2026-12-17",
+  "generatedAt": "2026-12-18T04:55:16.091Z",
+  "pricingDate": "2026-12-18",
+  "dataWindow": "2026-11-10 through 2026-12-18",
   "marketStatus": [
-    "Reprint-heavy",
     "Commander-driven"
   ],
   "signalCount": 12511,
-  "positiveSignals": 2083,
-  "negativeSignals": 2325,
+  "positiveSignals": 0,
+  "negativeSignals": 0,
   "sourceCoverage": {
     "declaredSources": [
       "MTGJSON set data",
@@ -22,130 +21,24 @@
   },
   "categoryStats": [
     {
-      "category": "penny-risers",
-      "cards": 45,
-      "positiveSignals": 45,
-      "negativeSignals": 0,
-      "averagePctChange": 25.26
-    },
-    {
       "category": "commander-picks",
-      "cards": 12426,
-      "positiveSignals": 2038,
-      "negativeSignals": 2285,
-      "averagePctChange": -0.05
-    },
-    {
-      "category": "reprint-squashes",
-      "cards": 40,
+      "cards": 12511,
       "positiveSignals": 0,
-      "negativeSignals": 40,
-      "averagePctChange": -23.46
+      "negativeSignals": 0,
+      "averagePctChange": 0
     }
   ],
   "executiveSummary": [
-    "12511 exact-printing price observations were screened for 2026-12-17; 2083 rose and 2325 fell in the latest snapshot.",
-    "penny-risers has the strongest latest average movement at +25.26% across 45 cards.",
+    "12511 exact-printing price observations were screened for 2026-12-18; 0 rose and 0 fell in the latest snapshot.",
+    "commander-picks has the strongest latest average movement at +0% across 12511 cards.",
     "158 signals have fewer than two price sources; treat large percentage changes as a research queue, not confirmed demand.",
-    "40 reprint-floor observations require supply and reprint-risk review before buying.",
+    "No reprint-floor observations were present in the latest snapshot.",
     "Live catalyst, policy, tournament, EDHREC, completed-sale, and retailer evidence must be reviewed separately before a signal is promoted to Confirmed."
   ],
   "whatChangedSinceYesterday": {
     "newSignals": [],
-    "topGainers": [
-      {
-        "name": "Akoum Refuge",
-        "setCode": "cma",
-        "collectorNumber": "238",
-        "currentUsd": 0.37,
-        "percentChange": 85,
-        "sourceCount": 2,
-        "category": "penny-risers"
-      },
-      {
-        "name": "Brushland",
-        "setCode": "fic",
-        "collectorNumber": "377",
-        "currentUsd": 0.54,
-        "percentChange": 45.95,
-        "sourceCount": 2,
-        "category": "penny-risers"
-      },
-      {
-        "name": "Exotic Orchard",
-        "setCode": "fic",
-        "collectorNumber": "390",
-        "currentUsd": 0.32,
-        "percentChange": 45.45,
-        "sourceCount": 2,
-        "category": "penny-risers"
-      },
-      {
-        "name": "Battlefield Forge",
-        "setCode": "fic",
-        "collectorNumber": "375",
-        "currentUsd": 0.26,
-        "percentChange": 36.84,
-        "sourceCount": 2,
-        "category": "penny-risers"
-      },
-      {
-        "name": "Adarkar Wastes",
-        "setCode": "eoc",
-        "collectorNumber": "147",
-        "currentUsd": 0.61,
-        "percentChange": 35.56,
-        "sourceCount": 2,
-        "category": "penny-risers"
-      }
-    ],
-    "topDecliners": [
-      {
-        "name": "Command Tower",
-        "setCode": "ltc",
-        "collectorNumber": "301",
-        "currentUsd": 0.37,
-        "percentChange": -55.42,
-        "sourceCount": 2,
-        "category": "reprint-squashes"
-      },
-      {
-        "name": "Path of Ancestry",
-        "setCode": "ltc",
-        "collectorNumber": "322",
-        "currentUsd": 0.37,
-        "percentChange": -46.38,
-        "sourceCount": 2,
-        "category": "reprint-squashes"
-      },
-      {
-        "name": "Hornet Queen",
-        "setCode": "dsc",
-        "collectorNumber": "184",
-        "currentUsd": 0.38,
-        "percentChange": -43.28,
-        "sourceCount": 2,
-        "category": "reprint-squashes"
-      },
-      {
-        "name": "Sulfur Falls",
-        "setCode": "msc",
-        "collectorNumber": "269",
-        "currentUsd": 0.39,
-        "percentChange": -42.65,
-        "sourceCount": 2,
-        "category": "reprint-squashes"
-      },
-      {
-        "name": "Arcane Signet",
-        "setCode": "msc",
-        "collectorNumber": "191",
-        "currentUsd": 0.59,
-        "percentChange": -38.54,
-        "sourceCount": 2,
-        "category": "reprint-squashes"
-      }
-    ],
+    "topGainers": [],
+    "topDecliners": [],
     "snapshotWarnings": []
   },
   "historicalSignalCheck": {
@@ -157,8 +50,8 @@
         "setCode": "c15",
         "collectorNumber": "165",
         "observations": 21,
-        "firstDate": "2026-11-09",
-        "lastDate": "2026-12-17",
+        "firstDate": "2026-11-10",
+        "lastDate": "2026-12-18",
         "totalPctChange": 2400,
         "positiveDays": 2,
         "negativeDays": 0
@@ -168,8 +61,8 @@
         "setCode": "otc",
         "collectorNumber": "31",
         "observations": 21,
-        "firstDate": "2026-11-09",
-        "lastDate": "2026-12-17",
+        "firstDate": "2026-11-10",
+        "lastDate": "2026-12-18",
         "totalPctChange": 683.33,
         "positiveDays": 8,
         "negativeDays": 3
@@ -179,10 +72,10 @@
         "setCode": "drc",
         "collectorNumber": "106",
         "observations": 21,
-        "firstDate": "2026-11-09",
-        "lastDate": "2026-12-17",
-        "totalPctChange": 566,
-        "positiveDays": 10,
+        "firstDate": "2026-11-10",
+        "lastDate": "2026-12-18",
+        "totalPctChange": 540.38,
+        "positiveDays": 9,
         "negativeDays": 8
       },
       {
@@ -190,10 +83,10 @@
         "setCode": "nec",
         "collectorNumber": "8",
         "observations": 21,
-        "firstDate": "2026-11-09",
-        "lastDate": "2026-12-17",
+        "firstDate": "2026-11-10",
+        "lastDate": "2026-12-18",
         "totalPctChange": 400,
-        "positiveDays": 10,
+        "positiveDays": 9,
         "negativeDays": 4
       },
       {
@@ -201,10 +94,10 @@
         "setCode": "lcc",
         "collectorNumber": "213",
         "observations": 21,
-        "firstDate": "2026-11-09",
-        "lastDate": "2026-12-17",
-        "totalPctChange": 375.37,
-        "positiveDays": 7,
+        "firstDate": "2026-11-10",
+        "lastDate": "2026-12-18",
+        "totalPctChange": 386.26,
+        "positiveDays": 6,
         "negativeDays": 8
       }
     ],
