@@ -41,6 +41,18 @@ describe('published journal', () => {
     }
   });
 
+  it('publishes the beginner guide with its source links and Sol Ring cover art', () => {
+    const html = page('/blog/welcome-to-magic-the-gathering');
+    expect(html).toContain('So, What Is Magic: The Gathering? A New Friend’s Guide');
+    expect(html).toContain('https://magic.wizards.com/en/how-to-play');
+    expect(html).toContain('https://www.sba.gov/business-guide/plan-your-business/market-research-competitive-analysis');
+    expect(html).toContain('https://www.shopify.com/blog/product-strategy');
+    expect(html).toContain('Explore Sol Ring');
+    expect(html).toContain('journal-cover--art');
+    expect(html).toContain('version=art_crop');
+    expect(html).not.toContain('owner_review');
+  });
+
   it.each(marketBacklog.weekly)('renders weekly desk $week as a journal route', desk => {
     const html = page(`/blog/market-week-${desk.week}`);
     expect(html.match(/<h1\b/g)).toHaveLength(1);
@@ -72,7 +84,7 @@ describe('published journal', () => {
     const battle = page('/blog/battle-box-october-17-recap');
     for (const d of retroBattleBoxDecks) expect(battle).toContain(`href="/battle-box/${d.id}#buy-online"`);
     expect(battle).toContain(`aria-label="All ${retroBattleBoxDecks.length} Battle Box decks"`);
-    expect(battle.match(/class="journal-related-image"/g)!.length).toBeGreaterThan(articles.length - 1);
+    expect(battle.match(/class="journal-related-image"/g)!).toHaveLength(3);
     expect(battle.match(/<img\b/g)!.length).toBeGreaterThan(10);
     expect(battle.match(/>Buy Online /g)).toHaveLength(retroBattleBoxDecks.length);
     expect(brawlProposedDecks).toHaveLength(3);
@@ -99,17 +111,25 @@ describe('published journal', () => {
     expect(battle).toContain('<ul>');
     expect(battle).not.toContain('<ol>');
   });
-  it('keeps the hub illustrated and article pages connected by related links', () => {
+  it('keeps the hub illustrated and each article connected to three curated related links', () => {
     const hub = page('/blog');
     expect(hub.match(/<img\b/g)).toHaveLength(articles.length);
     for (const article of articles) {
-      const html = page(`/blog/${article.slug}`);
+      const html = page('/blog/' + article.slug);
       expect(html).toContain('aria-label="Keep reading"');
-      for (const related of articles.filter(item => item.slug !== article.slug)) {
-        expect(html).toContain(`href="/blog/${related.slug}"`);
-      }
+      const navStart = html.indexOf('<nav class="journal-related"');
+      const navEnd = html.indexOf('</nav>', navStart);
+      expect(navStart).toBeGreaterThanOrEqual(0);
+      expect(navEnd).toBeGreaterThan(navStart);
+      const navHtml = html.slice(navStart, navEnd);
+      const relatedSlugs = Array.from(navHtml.matchAll(new RegExp('href="/blog/([^"]+)"', 'g')), match => match[1]);
+      expect(relatedSlugs).toHaveLength(Math.min(3, articles.length - 1));
+      expect(new Set(relatedSlugs).size).toBe(relatedSlugs.length);
+      expect(relatedSlugs).not.toContain(article.slug);
+      if (article.relatedSlugs) expect(relatedSlugs).toEqual(article.relatedSlugs);
     }
   });
+
   it('publishes the Commander’s Quarters feature with its source video and seven chaptered commanders', () => {
     const html = page('/blog/commanders-100-percent-worth-building-around');
     expect(html).toContain('https://www.youtube.com/watch?v=9Zg1zAsXsQ8');
