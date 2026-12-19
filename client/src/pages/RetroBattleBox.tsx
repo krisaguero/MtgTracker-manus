@@ -548,6 +548,14 @@ if (ids.length > 0) { setDealtPodIds(ids); setSelectedDeckId(ids[0]); }
                 >
                   Method <ArrowRight className="h-4 w-4" />
                 </Link>
+                <a
+                  href="/gemini/MTG_Tracker_Battle_Box_Gemini_Reference.md"
+                  target="_blank"
+                  rel="noreferrer"
+                  className="inline-flex min-h-11 items-center gap-2 border-2 border-border bg-background px-4 py-2 font-mono text-xs font-black uppercase hover:border-primary"
+                >
+                  <ExternalLink className="h-4 w-4" /> Gemini deck reference
+                </a>
                 <Link
                   href="/classic-duel-boxes"
                   className="inline-flex min-h-11 items-center gap-2 border-2 border-border bg-background px-4 py-2 font-mono text-xs font-black uppercase hover:border-primary"
