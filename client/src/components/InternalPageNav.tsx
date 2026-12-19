@@ -54,6 +54,7 @@ const tucked_navigation: SiteItem[] = [
         links: [
           { href: '/battle-box', label: 'Battle Box Hub' },
           { href: '/duel-battle-box', label: 'Duel Battle Box' },
+          { href: '/classic-duel-boxes', label: 'Classic Duel Boxes' },
           { href: '/scenarios', label: 'Campaign Scenarios & Lorebook' },
           { href: '/arena-duel', label: 'AI Arena Auto-Battler' },
           { href: '/sitemap', label: 'Site Map' },
