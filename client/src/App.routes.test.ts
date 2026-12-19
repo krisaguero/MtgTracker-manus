@@ -147,11 +147,13 @@ describe('application route map', () => {
   it('registers the retro Battle Box output and its separate method article', () => {
     const source = readFileSync(resolve(process.cwd(), 'client/src/App.tsx'), 'utf8');
     const dynamicSetIndex = source.indexOf("path={'/:setCode'}");
-    for (const route of ['/battle-box', '/brawl-box', '/battle-box-method', '/battle-box-proxy-print']) {
+    for (const route of ['/battle-box', '/classic-duel-boxes', '/brawl-box', '/battle-box-method', '/battle-box-proxy-print']) {
       const routeIndex = source.indexOf(`path="${route}"`);
       expect(routeIndex).toBeGreaterThan(-1);
       expect(routeIndex).toBeLessThan(dynamicSetIndex);
     }
+    const navigation = readFileSync(resolve(process.cwd(), 'client/src/components/InternalPageNav.tsx'), 'utf8');
+    expect(navigation).toContain("href: '/classic-duel-boxes', label: 'Classic Duel Boxes'");
     expect(source).toContain('<SiteFooter />');
   });
 

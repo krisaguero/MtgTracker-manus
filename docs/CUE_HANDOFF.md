@@ -3,7 +3,7 @@
 This file replaces the external Google Doc as the version-controlled source of truth for handoffs between **Kris**, **Cue**, and **Gemini**.
 
 - **Repository:** `krisaguero/MtgTracker-manus` (`main`)
-- **Last Audited Base:** `7d0c55002e9296fb0cd09a2822174cf8bac00c1f` (`main`; approved article release commit)
+- **Last Audited Base:** `0fe3dfc` (`main`; fetched and verified 2026-12-19)
 - **Live Site:** https://mtg-tracker-manus-current.vercel.app/
 - **Legacy Google Doc Archive:** [Working Handoff Doc](https://docs.google.com/document/d/1HD5zXSDByVvdNYMWs1amdJFt9RfnRE62e-ccvA0bAcg/edit) (read-only archive once this file is merged)
 
@@ -76,6 +76,20 @@ Goal: Make mailing cards across friends (PWE / bubble mailer) worth the postage 
 - [ ] Scryfall `tcgplayer_id` enrichment for exact-printing affiliate links.
 - [ ] Per-collection privacy tiers (`Private`, `Pod Only`, `Unlisted Link`, `Public`) and rolling Supabase JSON/CSV backup snapshots.
 
+### Classic Duel Deck Browser — candidate (based on `0fe3dfc`; gates passed)
+- [x] Add the 18 supplied Scryfall-verified lists to `client/src/data/classicDuelDecks.ts` and expose them at `/classic-duel-boxes` as a read-only companion browser.
+- [x] Keep the Classic Duel browser disconnected from collection scans, trade matching, and Battle Box pull queues. The existing C17 source describes only opened Feline Ferocity / Arcane Wizardry builds; Draconic Domination and Vampiric Bloodlust remain sealed and outside the lists.
+- [x] Add tests for each deck's exact `formatSize` total and the four-copy non-basic limit.
+- [x] Regression coverage verifies exact format totals, four-copy limits, unique shareable deck IDs, route, and navigation.
+- [x] Pinned pnpm 10.4.1: `pnpm check` and `pnpm build` passed; the build emitted dynamic-import and large-chunk advisory warnings.
+- [x] Full release gates passed on the candidate: `pnpm test` (796 tests across 158 files), `pnpm check`, and `pnpm build`; build retains the existing large-chunk advisory. Incomplete drafts remain excluded, and sealed C17 Dragons/Vampires remain outside trade matching and bulk pulls.
+
+Draft backlog from `CLASSIC_DUEL_DECK_DRAFTS` (not promoted or padded):
+- `duel-decks-from-chaff` — incomplete WU Spirits/Auras and RB Aggro/Burn outlines; source lacks full lists, so complete from physical inventory before promotion.
+- `perplexity-rg-dragon-ramp` — incomplete Red/Green Dragon Ramp draft with 40 nonlands, no lands, off-color cards, and overlap with Big Game Hunters; needs a reviewed rebuild before promotion.
+- `so-far-jabari-deep-think` — superseded by `client/src/data/preconSwerveDecks.ts`; keep as historical draft only.
+- `olympic-commander-house-rules` — multiplayer rules variant; model as a scenario/rules card, not a decklist.
+
 ## Active MTG Google Automations
 
 | Automation | Cadence | Target Output | Repo / Doc Sync |
@@ -97,3 +111,4 @@ Goal: Make mailing cards across friends (PWE / bubble mailer) worth the postage 
 | 2026-12-17 | [PR #13](https://github.com/krisaguero/MtgTracker-manus/pull/13) | Cue | Added Wizards’ official MTG Arena download page and a friendly invitation to message Kris for a duel; no Arena ID or code is published. Only the approved article changed; the separate editorial-review candidate remains unpublished and untouched. Exact release head passed `pnpm test` (775 tests), `pnpm check`, and `pnpm build`; build shows the existing large-chunk advisory. |
 | 2026-12-17 | `7d0c55002e9296fb0cd09a2822174cf8bac00c1f` / [PR #14 (merged)](https://github.com/krisaguero/MtgTracker-manus/pull/14) | Cue | Published five owner-approved MTG articles, corrected two existing live-date labels, and added the private owner-only Alesha connector with five reviewed variants. PR gates passed: 788 tests, type check, production build; private variant payloads verified and source row unchanged. |
 | 2026-12-18 | `faa5e3d1f7bb717a57c3d19b15ed941fd1e708ee` / [PR #16 (merged)](https://github.com/krisaguero/MtgTracker-manus/pull/16) | Cue | Published the approved contextual-link refresh and JournalReading rendering fix for 47 posts, adding inline links and 2–3 related reads; removed the welcome post’s business-strategy passage while retaining the Daft Punk reference. Exact release head `6a08b59ad9997e6a9d43dedea7e0d15d4abf0198` passed `pnpm test` (793/793), `pnpm check`, and `pnpm build`; remote checks passed, Vercel preview was READY, and production deploy was triggered by the squash merge. The supplied Living Ledger Doc ID returned not found in connected Drive; Section 5 JSON remains at `2026-12-16T08:41:00-07:00` and was left unchanged. No Alesha routes/data were included. |
+| 2026-12-19 | Local candidate (not merged; base `0fe3dfc`) | Cue | Added the supplied Classic Duel deck data and read-only `/classic-duel-boxes` companion browser, with exact-total/copy-limit tests. Focused tests passed (17/17), `pnpm check` and `pnpm build` passed with existing dynamic-import/large-chunk advisories; the full test suite remains a pre-merge gate. Drafts remain backlog-only; no incomplete list was padded. C17 sealed Dragons/Vampires remain outside this browser and its trade/pull workflows. |
