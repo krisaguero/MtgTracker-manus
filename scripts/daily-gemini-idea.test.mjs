@@ -182,6 +182,30 @@ const scryfallCards = Object.fromEntries([
   ["Island", { name: "Island", type_line: "Basic Land — Island", color_identity: ["U"], released_at: "2020-01-01", scryfall_uri: "https://scryfall.com/card/test/island" }],
   ["Plains", { name: "Plains", type_line: "Basic Land — Plains", color_identity: ["W"], released_at: "2020-01-01", scryfall_uri: "https://scryfall.com/card/test/plains" }],
   ["Mountain", { name: "Mountain", type_line: "Basic Land — Mountain", color_identity: ["R"], released_at: "2020-01-01", scryfall_uri: "https://scryfall.com/card/test/mountain" }],
+  ["Delver of Secrets", {
+    name: "Delver of Secrets // Insectile Aberration",
+    card_faces: [{ name: "Delver of Secrets" }, { name: "Insectile Aberration" }],
+    type_line: "Creature — Human Wizard // Creature — Human Insect",
+    color_identity: ["U"],
+    released_at: "2020-01-01",
+    scryfall_uri: "https://scryfall.com/card/test/delver",
+  }],
+  ["Delver of Secrets // Insectile Aberration", {
+    name: "Delver of Secrets // Insectile Aberration",
+    card_faces: [{ name: "Delver of Secrets" }, { name: "Insectile Aberration" }],
+    type_line: "Creature — Human Wizard // Creature — Human Insect",
+    color_identity: ["U"],
+    released_at: "2020-01-01",
+    scryfall_uri: "https://scryfall.com/card/test/delver",
+  }],
+  ["Delver of Secrets // Unrelated Aberration", {
+    name: "Delver of Secrets // Insectile Aberration",
+    card_faces: [{ name: "Delver of Secrets" }, { name: "Insectile Aberration" }],
+    type_line: "Creature — Human Wizard // Creature — Human Insect",
+    color_identity: ["U"],
+    released_at: "2020-01-01",
+    scryfall_uri: "https://scryfall.com/card/test/delver",
+  }],
 ]);
 
 function mockScryfallFetch({ releasedAt, missingCard } = {}) {
@@ -440,6 +464,56 @@ describe("daily Gemini weekly pod publisher", () => {
     });
   });
 
+  it("accepts an exact DFC face name and preserves Scryfall's canonical name", async () => {
+    const raw = validRawDraft();
+    raw.cards[0] = { name: "Delver of Secrets", count: 4, role: "spell" };
+    raw.colorIdentity = ["U", "B", "G"];
+    const validated = await validateWithScryfall(normalizeDraft(raw), {
+      fetchImpl: mockScryfallFetch(),
+      sleepFn: async () => {},
+      minIntervalMs: 0,
+      publicationDate: "2026-12-19",
+    });
+    expect(validated.cards[0].name).toBe("Delver of Secrets // Insectile Aberration");
+  });
+
+  it("rejects a name that is not the canonical name or an actual Scryfall face", async () => {
+    const raw = validRawDraft();
+    raw.cards[0] = { name: "Delver of Secrets // Unrelated Aberration", count: 4, role: "spell" };
+    await expect(validateWithScryfall(normalizeDraft(raw), {
+      fetchImpl: mockScryfallFetch(),
+      sleepFn: async () => {},
+      minIntervalMs: 0,
+      publicationDate: "2026-12-19",
+    })).rejects.toThrow("resolved Delver of Secrets // Unrelated Aberration to a different card name");
+  });
+
+  it("rejects duplicate rows for one canonical card, including front and full DFC representations", async () => {
+    const raw = validRawDraft();
+    raw.cards[0] = { name: "Delver of Secrets", count: 2, role: "spell" };
+    raw.cards[1].count = 4;
+    raw.cards.push({ name: "Delver of Secrets // Insectile Aberration", count: 2, role: "spell" });
+    await expect(validateWithScryfall(normalizeDraft(raw), {
+      fetchImpl: mockScryfallFetch(),
+      sleepFn: async () => {},
+      minIntervalMs: 0,
+      publicationDate: "2026-12-19",
+    })).rejects.toThrow("appears in duplicate canonical rows");
+  });
+
+  it("applies the copy limit across duplicate canonical representations before rejecting them", async () => {
+    const raw = validRawDraft();
+    raw.cards[0] = { name: "Delver of Secrets", count: 3, role: "spell" };
+    raw.cards[1].count = 3;
+    raw.cards.push({ name: "Delver of Secrets // Insectile Aberration", count: 2, role: "spell" });
+    await expect(validateWithScryfall(normalizeDraft(raw), {
+      fetchImpl: mockScryfallFetch(),
+      sleepFn: async () => {},
+      minIntervalMs: 0,
+      publicationDate: "2026-12-19",
+    })).rejects.toThrow("exceeds four copies");
+  });
+
   it("paces every Scryfall request", async () => {
     vi.useFakeTimers();
     const sleeps = [];
@@ -493,6 +567,12 @@ describe("daily Gemini weekly pod publisher", () => {
     const duplicatePod = validPodRawDraft();
     duplicatePod.decks[1] = { ...duplicatePod.decks[0], title: "Different Name, Same Build" };
     expect(() => assertPodIsNovel(normalizePodDraft(duplicatePod), parseLiveBattleBoxDecks(longPublicReference()))).toThrow("repeats a color-identity/archetype build");
+  });
+
+  it("compares canonical double-faced names against curated front-face names for novelty", () => {
+    const candidate = { title: "Candidate", cards: [{ name: "Delver of Secrets // Insectile Aberration", count: 4 }] };
+    const published = { name: "Published Lookalike", cards: [{ name: "Delver of Secrets", count: 4 }] };
+    expect(() => assertCandidateIsNovel(candidate, [published])).toThrow("too similar to published deck");
   });
 
   it("starts each new week with two decks and only appends one optional deck Thu–Sun", () => {
