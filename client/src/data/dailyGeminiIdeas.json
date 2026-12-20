@@ -1,7 +1,263 @@
 {
   "schemaVersion": 3,
-  "updatedAt": null,
-  "entries": [],
-  "projects": [],
+  "updatedAt": "2026-12-20T00:49:47.528Z",
+  "entries": [
+    {
+      "id": "2026-12-14",
+      "weekKey": "2026-12-14",
+      "lastUpdatedDate": "2026-12-19",
+      "status": "Unreviewed Gemini candidate",
+      "boxTitle": "Temporal Incursion Battle Box",
+      "boxTheme": "Artifact & Chrono-Tempo Duel",
+      "decks": [
+        {
+          "title": "Aether-Clock Artificers",
+          "concept": "Blue-Red artifact tempo using cost reducers and instant-speed interaction to outpace opponents with flying thopters and construct beats.",
+          "colorIdentity": [
+            "U",
+            "R"
+          ],
+          "archetype": "Artifact Tempo",
+          "playPattern": "Deploy cheap artifact cost reducers and construct thopters early, disrupt opponent plays with flexible countermagic and burn, then finish the game with evasive flyers.",
+          "cards": [
+            {
+              "name": "Etherium Sculptor",
+              "count": 4,
+              "role": "spell",
+              "scryfallUrl": "https://scryfall.com/card/ala/42/etherium-sculptor?utm_source=api"
+            },
+            {
+              "name": "Foundry Inspector",
+              "count": 4,
+              "role": "spell",
+              "scryfallUrl": "https://scryfall.com/card/kld/215/foundry-inspector?utm_source=api"
+            },
+            {
+              "name": "Thopter Engineer",
+              "count": 4,
+              "role": "spell",
+              "scryfallUrl": "https://scryfall.com/card/ori/165/thopter-engineer?utm_source=api"
+            },
+            {
+              "name": "Whirler Rogue",
+              "count": 2,
+              "role": "spell",
+              "scryfallUrl": "https://scryfall.com/card/ori/83/whirler-rogue?utm_source=api"
+            },
+            {
+              "name": "Counterspell",
+              "count": 4,
+              "role": "spell",
+              "scryfallUrl": "https://scryfall.com/card/lea/54/counterspell?utm_source=api"
+            },
+            {
+              "name": "Lightning Bolt",
+              "count": 4,
+              "role": "spell",
+              "scryfallUrl": "https://scryfall.com/card/lea/161/lightning-bolt?utm_source=api"
+            },
+            {
+              "name": "Thirst for Knowledge",
+              "count": 4,
+              "role": "spell",
+              "scryfallUrl": "https://scryfall.com/card/mrd/53/thirst-for-knowledge?utm_source=api"
+            },
+            {
+              "name": "Shrapnel Blast",
+              "count": 2,
+              "role": "spell",
+              "scryfallUrl": "https://scryfall.com/card/mrd/106/shrapnel-blast?utm_source=api"
+            },
+            {
+              "name": "Opt",
+              "count": 4,
+              "role": "spell",
+              "scryfallUrl": "https://scryfall.com/card/inv/64/opt?utm_source=api"
+            },
+            {
+              "name": "Thoughtcast",
+              "count": 4,
+              "role": "spell",
+              "scryfallUrl": "https://scryfall.com/card/mrd/54/thoughtcast?utm_source=api"
+            },
+            {
+              "name": "Great Furnace",
+              "count": 4,
+              "role": "land",
+              "scryfallUrl": "https://scryfall.com/card/mrd/282/great-furnace?utm_source=api"
+            },
+            {
+              "name": "Seat of the Synod",
+              "count": 4,
+              "role": "land",
+              "scryfallUrl": "https://scryfall.com/card/mrd/283/seat-of-the-synod?utm_source=api"
+            },
+            {
+              "name": "Darksteel Citadel",
+              "count": 4,
+              "role": "land",
+              "scryfallUrl": "https://scryfall.com/card/dst/164/darksteel-citadel?utm_source=api"
+            },
+            {
+              "name": "Island",
+              "count": 6,
+              "role": "land",
+              "scryfallUrl": "https://scryfall.com/card/lea/288/island?utm_source=api"
+            },
+            {
+              "name": "Mountain",
+              "count": 6,
+              "role": "land",
+              "scryfallUrl": "https://scryfall.com/card/lea/292/mountain?utm_source=api"
+            }
+          ],
+          "status": "Unreviewed Gemini candidate",
+          "validation": {
+            "deckSize": 60,
+            "spells": 36,
+            "lands": 24,
+            "cardNames": "Scryfall exact-name lookup",
+            "colorIdentity": "matched to Scryfall",
+            "nonbasicCopyLimit": 4
+          }
+        },
+        {
+          "title": "Golgari Tomb Feeders",
+          "concept": "Black-Green graveyard recursion and sacrifice engine utilizing low-cost threats and self-mill to grind out value over long interactions.",
+          "colorIdentity": [
+            "B",
+            "G"
+          ],
+          "archetype": "Grave Attrition",
+          "playPattern": "Trade creatures early to stock the graveyard, recur key threats using unearth and spell effects, and drain the opponent with persistent sacrifice triggers.",
+          "cards": [
+            {
+              "name": "Gravecrawler",
+              "count": 4,
+              "role": "spell",
+              "scryfallUrl": "https://scryfall.com/card/pdka/64%E2%98%85/gravecrawler?utm_source=api"
+            },
+            {
+              "name": "Carrion Feeder",
+              "count": 4,
+              "role": "spell",
+              "scryfallUrl": "https://scryfall.com/card/scg/59/carrion-feeder?utm_source=api"
+            },
+            {
+              "name": "Zulaport Cutthroat",
+              "count": 4,
+              "role": "spell",
+              "scryfallUrl": "https://scryfall.com/card/bfz/126/zulaport-cutthroat?utm_source=api"
+            },
+            {
+              "name": "Fleshbag Marauder",
+              "count": 2,
+              "role": "spell",
+              "scryfallUrl": "https://scryfall.com/card/ala/76/fleshbag-marauder?utm_source=api"
+            },
+            {
+              "name": "Sakura-Tribe Elder",
+              "count": 4,
+              "role": "spell",
+              "scryfallUrl": "https://scryfall.com/card/chk/239/sakura-tribe-elder?utm_source=api"
+            },
+            {
+              "name": "Unearth",
+              "count": 4,
+              "role": "spell",
+              "scryfallUrl": "https://scryfall.com/card/ulg/72/unearth?utm_source=api"
+            },
+            {
+              "name": "Dead Weight",
+              "count": 4,
+              "role": "spell",
+              "scryfallUrl": "https://scryfall.com/card/isd/96/dead-weight?utm_source=api"
+            },
+            {
+              "name": "Go for the Throat",
+              "count": 4,
+              "role": "spell",
+              "scryfallUrl": "https://scryfall.com/card/f11/11/go-for-the-throat?utm_source=api"
+            },
+            {
+              "name": "Sign in Blood",
+              "count": 2,
+              "role": "spell",
+              "scryfallUrl": "https://scryfall.com/card/m10/112/sign-in-blood?utm_source=api"
+            },
+            {
+              "name": "Baloth Null",
+              "count": 4,
+              "role": "spell",
+              "scryfallUrl": "https://scryfall.com/card/ogw/152/baloth-null?utm_source=api"
+            },
+            {
+              "name": "Haunted Fengraf",
+              "count": 4,
+              "role": "land",
+              "scryfallUrl": "https://scryfall.com/card/dka/157/haunted-fengraf?utm_source=api"
+            },
+            {
+              "name": "Llanowar Wastes",
+              "count": 4,
+              "role": "land",
+              "scryfallUrl": "https://scryfall.com/card/apc/141/llanowar-wastes?utm_source=api"
+            },
+            {
+              "name": "Swamp",
+              "count": 8,
+              "role": "land",
+              "scryfallUrl": "https://scryfall.com/card/lea/290/swamp?utm_source=api"
+            },
+            {
+              "name": "Forest",
+              "count": 8,
+              "role": "land",
+              "scryfallUrl": "https://scryfall.com/card/lea/294/forest?utm_source=api"
+            }
+          ],
+          "status": "Unreviewed Gemini candidate",
+          "validation": {
+            "deckSize": 60,
+            "spells": 36,
+            "lands": 24,
+            "cardNames": "Scryfall exact-name lookup",
+            "colorIdentity": "matched to Scryfall",
+            "nonbasicCopyLimit": 4
+          }
+        }
+      ],
+      "model": "gemini-3.5-flash-lite",
+      "createdAt": "2026-12-20T00:49:07.147Z",
+      "updatedAt": "2026-12-20T00:49:07.147Z",
+      "validatedAt": "2026-12-20T00:49:47.528Z",
+      "referenceUrl": "https://mtg-tracker-manus-current.vercel.app/gemini/MTG_Tracker_Battle_Box_Gemini_Reference.md",
+      "validation": {
+        "deckCount": 2,
+        "distinctFromCuratedBattleBox": true,
+        "distinctWithinPod": true
+      }
+    }
+  ],
+  "projects": [
+    {
+      "id": "2026-12-14-similar_structure-expand-pod-with-white-blue-control",
+      "weekKey": "2026-12-14",
+      "projectType": "similar_structure",
+      "title": "Expand Pod with White-Blue Control",
+      "relatedDecks": [
+        {
+          "title": "Azorius Control",
+          "url": "https://mtg-tracker-manus-current.vercel.app/battle-box/azorius-control"
+        }
+      ],
+      "rationale": "Adding an Azorius control list would offer a contrasting defensive option against the proactive artifact tempo and golgari graveyard strategies currently in the core pod.",
+      "suggestedNextStep": "Draft a 60-card Azorius control list keeping 36 spells and 24 lands to serve as a potential third duel option.",
+      "reviewStatus": "needs_review",
+      "createdAt": "2026-12-20T00:49:07.147Z",
+      "updatedAt": "2026-12-20T00:49:07.147Z",
+      "source": "public_battle_box"
+    }
+  ],
   "editorialDrafts": []
 }
