@@ -1,11 +1,11 @@
 {
   "schemaVersion": 3,
-  "updatedAt": "2026-12-20T00:49:47.528Z",
+  "updatedAt": "2026-12-20T20:36:20.031Z",
   "entries": [
     {
       "id": "2026-12-14",
       "weekKey": "2026-12-14",
-      "lastUpdatedDate": "2026-12-19",
+      "lastUpdatedDate": "2026-12-20",
       "status": "Unreviewed Gemini candidate",
       "boxTitle": "Temporal Incursion Battle Box",
       "boxTheme": "Artifact & Chrono-Tempo Duel",
@@ -229,8 +229,8 @@
       ],
       "model": "gemini-3.5-flash-lite",
       "createdAt": "2026-12-20T00:49:07.147Z",
-      "updatedAt": "2026-12-20T00:49:07.147Z",
-      "validatedAt": "2026-12-20T00:49:47.528Z",
+      "updatedAt": "2026-12-20T20:35:30.009Z",
+      "validatedAt": "2026-12-20T20:36:20.031Z",
       "referenceUrl": "https://mtg-tracker-manus-current.vercel.app/gemini/MTG_Tracker_Battle_Box_Gemini_Reference.md",
       "validation": {
         "deckCount": 2,
