@@ -93,6 +93,7 @@ const CostcoDealArticle = lazyWithRetry(() => import('@/pages/CostcoDealArticle'
 const DupeDecks = lazyWithRetry(() => import('@/pages/DupeDecks').then((module) => ({ default: module.DupeDecks })));
 const DuelBattleBoxArticle = lazyWithRetry(() => import('@/pages/DuelBattleBoxArticle'));
 const RetroBattleBox = lazyWithRetry(() => import('@/pages/RetroBattleBox'));
+const DailyGeminiIdeas = lazyWithRetry(() => import('@/pages/DailyGeminiIdeas'));
 const StarTrekZeroCutBattleBox = lazyWithRetry(() => import('@/pages/StarTrekZeroCutBattleBox'));
 const BattleBoxDeckDetail = lazyWithRetry(() => import('@/pages/BattleBoxDeckDetail'));
 const DeckboxBattleBoxDetail = lazyWithRetry(() => import('@/pages/DeckboxBattleBoxDetail'));
@@ -189,6 +190,7 @@ function Router() {
         <Route path="/dupe-decks" component={DupeDecks} />
         <Route path="/duel-battle-box" component={DuelBattleBoxArticle} />
         <Route path="/battle-box" component={RetroBattleBox} />
+        <Route path="/daily-gemini-ideas" component={DailyGeminiIdeas} />
         <Route path="/classic-duel-boxes" component={ClassicDuelBoxes} />
         <Route path="/battle-box/deckbox/:deckId" component={DeckboxBattleBoxDetail} />
             <Route path="/battle-box/star-trek-zero-cut" component={StarTrekZeroCutBattleBox} />

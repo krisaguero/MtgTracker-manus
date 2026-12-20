@@ -100,6 +100,9 @@ Draft backlog from `CLASSIC_DUEL_DECK_DRAFTS` (not promoted or padded):
 | Mtg market | Daily by 6:45 AM | Top 250 Market Movers + Notion review | Living Ledger (`1jX8TNwe4An4ar5neXdHiw78DOhioGBAxeNlB_OP34c0`) |
 | Daily Precon Upgrade Radar | Daily, morning | EDHREC Hot-25 vs. 29 owned precons | `client/public/data/precon-radar-ledger.json` via `.github/scripts/update_precon_radar_ledger.py` |
 | Daily Commander Upgrades Blog Post | Daily by 8:00 PM | Precon Swerve content for 29 owned precons | Living Ledger |
+| Daily Gemini Battle Box Ideas | Daily at 9:15 AM Pacific | One themed weekly candidate pod, starting with a two-deck core and refined in place daily; an optional third/fourth deck may be added Thu–Sun only when it improves the pod | `.github/workflows/daily-gemini-ideas.yml` → one week-keyed entry at `/daily-gemini-ideas`, separate from the curated 71-deck Battle Box; reads only the public reference and uses Actions secret `GEMINI_API_KEY` |
+
+The Gemini archive is schema v3. Its public project queue links proposals only to exact deck titles in the public Battle Box reference; owner review states (`Needs review`, `Keep`, `Refine`, `Archive`) are preserved across daily merges. The weekly companion and Sunday roundup are editorial drafts only, sourced from verified public Scryfall flavor text when making lore claims; neither is auto-published as a blog post. Their support angle is explicitly hypothetical and cannot claim a live Gumroad product, link, or price. Daily generation and card validation fail closed before the public archive is changed.
 
 ## Sync Update Log
 
