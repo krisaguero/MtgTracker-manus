@@ -557,6 +557,12 @@ if (ids.length > 0) { setDealtPodIds(ids); setSelectedDeckId(ids[0]); }
                   <ExternalLink className="h-4 w-4" /> Gemini deck reference
                 </a>
                 <Link
+                  href="/daily-gemini-ideas"
+                  className="inline-flex min-h-11 items-center gap-2 border-2 border-primary/60 bg-primary/5 px-4 py-2 font-mono text-xs font-black uppercase text-primary hover:bg-primary/10"
+                >
+                  <Sparkles className="h-4 w-4" /> Daily Gemini Ideas <ArrowRight className="h-4 w-4" />
+                </Link>
+                <Link
                   href="/classic-duel-boxes"
                   className="inline-flex min-h-11 items-center gap-2 border-2 border-border bg-background px-4 py-2 font-mono text-xs font-black uppercase hover:border-primary"
                 >

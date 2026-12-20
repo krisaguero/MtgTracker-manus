@@ -53,6 +53,7 @@ const tucked_navigation: SiteItem[] = [
         title: 'Hubs & Formats',
         links: [
           { href: '/battle-box', label: 'Battle Box Hub' },
+          { href: '/daily-gemini-ideas', label: 'Daily Gemini Ideas' },
           { href: '/duel-battle-box', label: 'Duel Battle Box' },
           { href: '/classic-duel-boxes', label: 'Classic Duel Boxes' },
           { href: '/scenarios', label: 'Campaign Scenarios & Lorebook' },
