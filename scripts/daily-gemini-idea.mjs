@@ -390,7 +390,8 @@ export function projectBacklogForPrompt(projects, limit = 60) {
 function nonbasicCardCounts(cards) {
   const counts = new Map();
   for (const card of cards) {
-    const key = normalizeCardName(card.name);
+    // Scryfall canonical double-faced names and public front-face names identify the same card.
+    const key = normalizeCardName(String(card.name ?? "").split(/\s*\/\/\s*/)[0]);
     if (!key || BASIC_LAND_NAMES.has(key)) continue;
     counts.set(key, (counts.get(key) ?? 0) + Number(card.count));
   }
@@ -691,6 +692,14 @@ function colorSetFromCard(card, cardName) {
   return normalizeColorIdentity(card.color_identity);
 }
 
+function scryfallNameMatchesInput(card, inputName) {
+  const normalizedInput = normalizeCardName(inputName);
+  if (normalizeCardName(card.name) === normalizedInput) return true;
+  return Array.isArray(card.card_faces) && card.card_faces.some(
+    (face) => face && typeof face.name === "string" && normalizeCardName(face.name) === normalizedInput
+  );
+}
+
 async function fetchNamedCard(cardName, { fetchImpl, sleepFn, beforeRequest }) {
   const url = new URL("https://api.scryfall.com/cards/named");
   url.searchParams.set("exact", cardName);
@@ -756,6 +765,7 @@ export async function validateWithScryfall(
   const validatedCards = [];
   const loreEvidence = [];
   const identities = new Set();
+  const canonicalRows = new Map();
   let lastRequestAt = 0;
   const beforeRequest = async () => {
     const elapsed = Date.now() - lastRequestAt;
@@ -772,7 +782,8 @@ export async function validateWithScryfall(
       throw retryableValidationError(`Scryfall returned an invalid card record for ${line.name}.`);
     }
     const canonicalName = scryfallCard.name.trim();
-    if (normalizeCardName(canonicalName) !== normalizeCardName(line.name)) {
+    const canonicalKey = normalizeCardName(canonicalName);
+    if (!scryfallNameMatchesInput(scryfallCard, line.name)) {
       throw retryableValidationError(`Scryfall resolved ${line.name} to a different card name (${canonicalName}).`);
     }
 
@@ -787,9 +798,15 @@ export async function validateWithScryfall(
       throw retryableValidationError(`Card role mismatch for ${canonicalName}: Scryfall type line is "${typeLine}".`);
     }
     const isBasicLand = /\bBasic\b/i.test(typeLine) && isLand;
-    if (!isBasicLand && line.count > 4) {
+    const previousRow = canonicalRows.get(canonicalKey);
+    const totalCount = (previousRow?.count ?? 0) + line.count;
+    if (!isBasicLand && totalCount > 4) {
       throw retryableValidationError(`Nonbasic card ${canonicalName} exceeds four copies.`);
     }
+    if (previousRow) {
+      throw retryableValidationError(`Card ${canonicalName} appears in duplicate canonical rows.`);
+    }
+    canonicalRows.set(canonicalKey, { count: line.count });
 
     const colorIdentity = colorSetFromCard(scryfallCard, canonicalName);
     colorIdentity.forEach((color) => identities.add(color));
@@ -984,6 +1001,8 @@ export async function generateAndPublishDailyIdea({
           },
         });
       }
+      // Recheck after Scryfall resolves face aliases to canonical names.
+      assertPodIsNovel({ ...normalizedDraft, decks: nextValidatedDecks }, existingDecks);
       draft = normalizedDraft;
       validatedDecks = nextValidatedDecks;
       loreEvidence = nextLoreEvidence;
