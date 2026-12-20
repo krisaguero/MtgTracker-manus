@@ -640,4 +640,81 @@ describe("daily Gemini weekly pod publisher", () => {
       fs.rmSync(directory, { recursive: true, force: true });
     }
   });
+
+  it("corrects an initial 58-card pod on a bounded retry and publishes only the corrected candidate", async () => {
+    const directory = fs.mkdtempSync(path.join(os.tmpdir(), "daily-gemini-retry-success-"));
+    const outputPath = path.join(directory, "dailyGeminiIdeas.json");
+    const invalid58 = validPodRawDraft();
+    invalid58.decks[0] = { ...invalid58.decks[0], cards: invalid58.decks[0].cards.map((card, index) => index === 0 ? { ...card, count: 2 } : card) };
+    const prompts = [];
+    let candidateCalls = 0;
+    const baseFetch = mockPublisherFetch({ draft: validPodRawDraft() });
+    const fetchImpl = async (input, init = {}) => {
+      const url = new URL(String(input));
+      if (url.origin === new URL(GEMINI_ENDPOINT).origin && url.pathname === new URL(GEMINI_ENDPOINT).pathname) {
+        const prompt = JSON.parse(init.body).contents[0].parts[0].text;
+        if (!prompt.includes("Draft type:")) {
+          prompts.push(prompt);
+          candidateCalls += 1;
+          const responseDraft = candidateCalls === 1 ? invalid58 : validPodRawDraft();
+          return { ok: true, status: 200, json: async () => ({ candidates: [{ content: { parts: [{ text: JSON.stringify(responseDraft) }] } }] }) };
+        }
+      }
+      return baseFetch(input, init);
+    };
+    try {
+      const result = await generateAndPublishDailyIdea({
+        apiKey: "test-only-key",
+        now: new Date("2026-12-20T02:00:00.000Z"),
+        outputPath,
+        fetchImpl,
+        sleepFn: async () => {},
+      });
+      expect(result.status).toBe("published");
+      expect(candidateCalls).toBe(2);
+      expect(prompts[1]).toContain("PREVIOUS CANDIDATE VALIDATION FEEDBACK");
+      expect(prompts[1]).toContain("exactly 60 cards (36 spells + 24 lands)");
+      const publication = JSON.parse(fs.readFileSync(outputPath, "utf8"));
+      expect(publication.entries[0].decks[0].validation.deckSize).toBe(60);
+      expect(publication.entries[0].decks[0].cards.reduce((sum, card) => sum + card.count, 0)).toBe(60);
+    } finally {
+      fs.rmSync(directory, { recursive: true, force: true });
+    }
+  });
+
+  it("exhausts bounded retries for an invalid candidate without publishing", async () => {
+    const directory = fs.mkdtempSync(path.join(os.tmpdir(), "daily-gemini-retry-fail-"));
+    const outputPath = path.join(directory, "dailyGeminiIdeas.json");
+    const invalid58 = validPodRawDraft();
+    invalid58.decks[0] = { ...invalid58.decks[0], cards: invalid58.decks[0].cards.map((card, index) => index === 0 ? { ...card, count: 2 } : card) };
+    let candidateCalls = 0;
+    const prompts = [];
+    const baseFetch = mockPublisherFetch({ draft: validPodRawDraft() });
+    const fetchImpl = async (input, init = {}) => {
+      const url = new URL(String(input));
+      if (url.origin === new URL(GEMINI_ENDPOINT).origin && url.pathname === new URL(GEMINI_ENDPOINT).pathname) {
+        const prompt = JSON.parse(init.body).contents[0].parts[0].text;
+        if (!prompt.includes("Draft type:")) {
+          prompts.push(prompt);
+          candidateCalls += 1;
+          return { ok: true, status: 200, json: async () => ({ candidates: [{ content: { parts: [{ text: JSON.stringify(invalid58) }] } }] }) };
+        }
+      }
+      return baseFetch(input, init);
+    };
+    try {
+      await expect(generateAndPublishDailyIdea({
+        apiKey: "test-only-key",
+        now: new Date("2026-12-20T02:00:00.000Z"),
+        outputPath,
+        fetchImpl,
+        sleepFn: async () => {},
+      })).rejects.toThrow("exactly 60 cards");
+      expect(candidateCalls).toBe(3);
+      expect(prompts[2]).toContain("PREVIOUS CANDIDATE VALIDATION FEEDBACK");
+      expect(fs.existsSync(outputPath)).toBe(false);
+    } finally {
+      fs.rmSync(directory, { recursive: true, force: true });
+    }
+  });
 });
