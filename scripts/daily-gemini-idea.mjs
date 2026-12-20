@@ -703,6 +703,10 @@ function scryfallNameMatchesInput(card, inputName) {
 async function fetchNamedCard(cardName, { fetchImpl, sleepFn, beforeRequest }) {
   const url = new URL("https://api.scryfall.com/cards/named");
   url.searchParams.set("exact", cardName);
+  return fetchScryfallJson(url, cardName, { fetchImpl, sleepFn, beforeRequest });
+}
+
+async function fetchScryfallJson(url, cardName, { fetchImpl, sleepFn, beforeRequest }) {
   let attempt = 0;
   while (attempt < 3) {
     let response;
@@ -750,6 +754,31 @@ async function fetchNamedCard(cardName, { fetchImpl, sleepFn, beforeRequest }) {
   throw failure;
 }
 
+async function fetchEarliestReleasedPrinting(cardName, namedCard, { fetchImpl, sleepFn, beforeRequest, publicationDate }) {
+  const oracleId = typeof namedCard?.oracle_id === "string" ? namedCard.oracle_id.trim() : "";
+  if (!oracleId) throw retryableValidationError(`Scryfall omitted oracle identity for ${cardName}.`);
+  const url = new URL("https://api.scryfall.com/cards/search");
+  url.searchParams.set("q", `oracleid:${oracleId}`);
+  url.searchParams.set("order", "released");
+  url.searchParams.set("dir", "asc");
+  url.searchParams.set("unique", "prints");
+  const payload = await fetchScryfallJson(url, cardName, { fetchImpl, sleepFn, beforeRequest });
+  if (!payload || !Array.isArray(payload.data)) {
+    throw retryableValidationError(`Scryfall returned invalid printing search data for ${cardName}.`);
+  }
+  const printing = payload.data.find((candidate) => {
+    if (!candidate || candidate.oracle_id !== oracleId || typeof candidate.name !== "string") return false;
+    const releasedAt = String(candidate.released_at ?? "");
+    return /^\d{4}-\d{2}-\d{2}$/.test(releasedAt)
+      && releasedAt <= publicationDate
+      && scryfallNameMatchesInput(candidate, cardName);
+  });
+  if (!printing) {
+    throw retryableValidationError(`Scryfall found no verified printing of ${cardName} released on or before ${publicationDate}.`);
+  }
+  return printing;
+}
+
 export async function validateWithScryfall(
   draft,
   {
@@ -776,11 +805,20 @@ export async function validateWithScryfall(
   };
 
   for (const line of draft.cards) {
-    const scryfallCard = await fetchNamedCard(line.name, { fetchImpl, sleepFn, beforeRequest });
+    const namedCard = await fetchNamedCard(line.name, { fetchImpl, sleepFn, beforeRequest });
 
-    if (!scryfallCard || typeof scryfallCard.name !== "string") {
+    if (!namedCard || typeof namedCard.name !== "string") {
       throw retryableValidationError(`Scryfall returned an invalid card record for ${line.name}.`);
     }
+    if (!scryfallNameMatchesInput(namedCard, line.name)) {
+      throw retryableValidationError(`Scryfall resolved ${line.name} to a different card name (${namedCard.name.trim()}).`);
+    }
+    const scryfallCard = await fetchEarliestReleasedPrinting(line.name, namedCard, {
+      fetchImpl,
+      sleepFn,
+      beforeRequest,
+      publicationDate,
+    });
     const canonicalName = scryfallCard.name.trim();
     const canonicalKey = normalizeCardName(canonicalName);
     if (!scryfallNameMatchesInput(scryfallCard, line.name)) {
