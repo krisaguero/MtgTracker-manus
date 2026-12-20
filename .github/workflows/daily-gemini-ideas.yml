@@ -1,0 +1,66 @@
+name: Daily Gemini Ideas
+
+on:
+  schedule:
+    - cron: "15 9 * * *"
+      timezone: America/Los_Angeles
+  workflow_dispatch:
+
+concurrency:
+  group: daily-gemini-ideas
+  cancel-in-progress: false
+
+jobs:
+  generate-and-publish:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - name: Check out the default branch
+        uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      - name: Generate, validate, and update the public archive
+        env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+        run: node scripts/daily-gemini-idea.mjs
+
+      - name: Ensure only the public archive changed
+        shell: bash
+        run: |
+          set -euo pipefail
+          unexpected_tracked="$(git diff --name-only -- . ':!client/src/data/dailyGeminiIdeas.json')"
+          unexpected_untracked="$(git ls-files --others --exclude-standard | grep -v '^client/src/data/dailyGeminiIdeas.json$' || true)"
+          if [[ -n "$unexpected_tracked" || -n "$unexpected_untracked" ]]; then
+            echo "Refusing to publish: files outside the public archive changed."
+            printf '%s\n%s\n' "$unexpected_tracked" "$unexpected_untracked"
+            exit 1
+          fi
+
+      - name: Commit the validated weekly pod update
+        shell: bash
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          if git diff --quiet -- client/src/data/dailyGeminiIdeas.json; then
+            echo "No new candidate to commit."
+            exit 0
+          fi
+          candidate_week="$(node -e 'const data = JSON.parse(require("node:fs").readFileSync("client/src/data/dailyGeminiIdeas.json", "utf8")); process.stdout.write(data.entries[0].weekKey)')"
+          candidate_date="$(node -e 'const data = JSON.parse(require("node:fs").readFileSync("client/src/data/dailyGeminiIdeas.json", "utf8")); process.stdout.write(data.entries[0].lastUpdatedDate)')"
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -- client/src/data/dailyGeminiIdeas.json
+          git commit -m "chore: update weekly Gemini pod ${candidate_week} (${candidate_date})"
+          auth_header="$(printf 'x-access-token:%s' "$GITHUB_TOKEN" | base64 -w0)"
+          GIT_CONFIG_COUNT=1 \
+          GIT_CONFIG_KEY_0=http.extraheader \
+          GIT_CONFIG_VALUE_0="AUTHORIZATION: basic ${auth_header}" \
+            git push origin HEAD:main
