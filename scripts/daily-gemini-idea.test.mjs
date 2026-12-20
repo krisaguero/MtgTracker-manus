@@ -208,18 +208,42 @@ const scryfallCards = Object.fromEntries([
   }],
 ]);
 
-function mockScryfallFetch({ releasedAt, missingCard } = {}) {
+function mockScryfallFetch({ releasedAt, missingCard, printings = {}, futureNamedCards = new Set(), malformedCards = new Set(), mismatchedCards = new Set() } = {}) {
+  const oracleIds = new Map(Object.keys(scryfallCards).map((name) => [name, `oracle-${name}`]));
   return async (input) => {
-    const cardName = new URL(input).searchParams.get("exact");
-    const card = scryfallCards[cardName];
-    if (!card || cardName === missingCard) {
-      return { ok: false, status: 404, json: async () => ({ details: "No exact match found." }) };
+    const url = new URL(input);
+    if (url.pathname.endsWith("/cards/named")) {
+      const cardName = url.searchParams.get("exact");
+      const card = scryfallCards[cardName];
+      if (!card || cardName === missingCard) {
+        return { ok: false, status: 404, json: async () => ({ details: "No exact match found." }) };
+      }
+      return {
+        ok: true,
+        status: 200,
+        json: async () => ({
+          ...card,
+          ...(malformedCards.has(cardName) ? { oracle_id: undefined } : { oracle_id: oracleIds.get(cardName) }),
+          ...(futureNamedCards.has(cardName) ? { released_at: "2027-04-09" } : releasedAt ? { released_at: releasedAt } : {}),
+        }),
+      };
     }
-    return {
-      ok: true,
-      status: 200,
-      json: async () => ({ ...card, ...(releasedAt ? { released_at: releasedAt } : {}) }),
-    };
+    if (url.pathname.endsWith("/cards/search")) {
+      const oracleId = url.searchParams.get("q")?.replace(/^oracleid:/, "");
+      const cardName = [...oracleIds.entries()].find(([, id]) => id === oracleId)?.[0];
+      const card = cardName && scryfallCards[cardName];
+      if (!card || cardName === missingCard) return { ok: false, status: 404, json: async () => ({ details: "No search result." }) };
+      const candidates = printings[cardName] ?? [{ ...card, released_at: releasedAt ?? card.released_at }];
+      return {
+        ok: true,
+        status: 200,
+        json: async () => ({ data: candidates.map((candidate) => ({
+          ...candidate,
+          oracle_id: mismatchedCards.has(cardName) ? "spoofed-oracle-id" : oracleId,
+        })) }),
+      };
+    }
+    throw new Error(`Unexpected Scryfall URL: ${url.href}`);
   };
 }
 
@@ -523,7 +547,7 @@ describe("daily Gemini weekly pod publisher", () => {
       minIntervalMs: 600,
       publicationDate: "2026-12-19",
     });
-    expect(sleeps).toHaveLength(10);
+    expect(sleeps).toHaveLength(21);
     expect(sleeps.every((ms) => ms === 600)).toBe(true);
   });
 
@@ -533,7 +557,46 @@ describe("daily Gemini weekly pod publisher", () => {
       sleepFn: async () => {},
       minIntervalMs: 0,
       publicationDate: "2026-12-19",
-    })).rejects.toThrow("was not released on or before 2026-12-19");
+    })).rejects.toThrow("no verified printing of Test Spell 1 released on or before 2026-12-19");
+  });
+  it("uses the earliest released same-oracle printing when named resolves to a future Island reprint", async () => {
+    const raw = secondRawDraft();
+    const validated = await validateWithScryfall(normalizeDraft(raw), {
+      fetchImpl: mockScryfallFetch({
+        futureNamedCards: new Set(["Island"]),
+        printings: {
+          Island: [
+            { ...scryfallCards.Island, released_at: "1993-01-01", flavor_text: "The first shore remembers." },
+            { ...scryfallCards.Island, released_at: "2027-04-09", flavor_text: "A future shore." },
+          ],
+        },
+      }),
+      sleepFn: async () => {},
+      minIntervalMs: 0,
+      publicationDate: "2026-12-19",
+    });
+    const island = validated.cards.find((card) => card.name === "Island");
+    expect(island?.scryfallUrl).toBe("https://scryfall.com/card/test/island");
+    expect(validated.loreEvidence).toContainEqual({
+      cardName: "Island",
+      flavorText: "The first shore remembers.",
+      url: "https://scryfall.com/card/test/island",
+    });
+  });
+  it("fails closed for future-only, malformed, and mismatched-oracle printing data", async () => {
+    const futureOnly = { ...scryfallCards.Island, released_at: "2027-04-09" };
+    await expect(validateWithScryfall(normalizeDraft(secondRawDraft()), {
+      fetchImpl: mockScryfallFetch({ printings: { Island: [futureOnly] } }),
+      sleepFn: async () => {}, minIntervalMs: 0, publicationDate: "2026-12-19",
+    })).rejects.toThrow("no verified printing of Island");
+    await expect(validateWithScryfall(normalizeDraft(secondRawDraft()), {
+      fetchImpl: mockScryfallFetch({ malformedCards: new Set(["Island"]) }),
+      sleepFn: async () => {}, minIntervalMs: 0, publicationDate: "2026-12-19",
+    })).rejects.toThrow("omitted oracle identity for Island");
+    await expect(validateWithScryfall(normalizeDraft(secondRawDraft()), {
+      fetchImpl: mockScryfallFetch({ mismatchedCards: new Set(["Island"]) }),
+      sleepFn: async () => {}, minIntervalMs: 0, publicationDate: "2026-12-19",
+    })).rejects.toThrow("no verified printing of Island");
   });
 
   it("rejects more than four copies of a nonbasic card", async () => {
