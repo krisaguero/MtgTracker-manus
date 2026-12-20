@@ -1054,29 +1054,30 @@ export async function generateAndPublishDailyIdea({
   const generatedAt = now.toISOString();
   const validatedAt = new Date().toISOString();
   const newEditorialDrafts = [];
-  if (needsCompanion) {
-    const rawEditorial = await requestGeminiEditorialDraft({
-      apiKey,
-      draftType: "weekly_companion",
-      date,
-      weekKey,
-      pod: { ...draft, decks: validatedDecks },
-      loreEvidence,
-      fetchImpl,
-    });
-    newEditorialDrafts.push({ ...rawEditorial, draftType: "weekly_companion" });
-  }
-  if (needsRoundup) {
-    const rawEditorial = await requestGeminiEditorialDraft({
-      apiKey,
-      draftType: "weekly_roundup",
-      date,
-      weekKey,
-      pod: { ...draft, decks: validatedDecks },
-      loreEvidence,
-      fetchImpl,
-    });
-    newEditorialDrafts.push({ ...rawEditorial, draftType: "weekly_roundup" });
+  const editorialTypes = [
+    ...(needsCompanion ? ["weekly_companion"] : []),
+    ...(needsRoundup ? ["weekly_roundup"] : []),
+  ];
+  for (const draftType of editorialTypes) {
+    try {
+      const rawEditorial = await requestGeminiEditorialDraft({
+        apiKey,
+        draftType,
+        date,
+        weekKey,
+        pod: { ...draft, decks: validatedDecks },
+        loreEvidence,
+        fetchImpl,
+      });
+      // Validate before adding this review-only artifact to the atomic write.
+      normalizeEditorialDraft({ ...rawEditorial, draftType }, { draftType, weekKey, loreEvidence });
+      newEditorialDrafts.push({ ...rawEditorial, draftType });
+    } catch (error) {
+      const message = String(error?.message ?? "unknown editorial error")
+        .replace(/\s+/g, " ")
+        .slice(0, 240);
+      console.warn(`[daily-gemini-idea] Editorial ${draftType} skipped: ${message}`);
+    }
   }
 
   const entry = {

@@ -860,4 +860,89 @@ describe("daily Gemini weekly pod publisher", () => {
       fs.rmSync(directory, { recursive: true, force: true });
     }
   });
+  it("publishes the validated pod when editorial normalization fails and retries the missing draft the same day", async () => {
+    const directory = fs.mkdtempSync(path.join(os.tmpdir(), "daily-gemini-editorial-isolation-"));
+    const outputPath = path.join(directory, "dailyGeminiIdeas.json");
+    const baseFetch = mockPublisherFetch();
+    let editorialCalls = 0;
+    const warnings = vi.spyOn(console, "warn").mockImplementation(() => {});
+    const fetchImpl = async (input, init = {}) => {
+      const url = new URL(String(input));
+      if (url.origin === new URL(GEMINI_ENDPOINT).origin && url.pathname === new URL(GEMINI_ENDPOINT).pathname) {
+        const prompt = JSON.parse(init.body).contents[0].parts[0].text;
+        if (prompt.includes("Draft type:")) {
+          editorialCalls += 1;
+          const editorial = editorialCalls === 1
+            ? { ...validEditorialRaw(), supportAngle: "A future idea without the required support detail." }
+            : validEditorialRaw();
+          return { ok: true, status: 200, json: async () => ({ candidates: [{ content: { parts: [{ text: JSON.stringify(editorial) }] } }] }) };
+        }
+      }
+      return baseFetch(input, init);
+    };
+    try {
+      const first = await generateAndPublishDailyIdea({
+        apiKey: "test-only-key",
+        now: new Date("2026-12-20T02:00:00.000Z"),
+        outputPath,
+        fetchImpl,
+        sleepFn: async () => {},
+      });
+      expect(first.status).toBe("published");
+      expect(JSON.parse(fs.readFileSync(outputPath, "utf8")).editorialDrafts).toEqual([]);
+      expect(warnings).toHaveBeenCalledWith(expect.stringContaining("Editorial weekly_companion skipped"));
+      expect(warnings.mock.calls.join(" ")).not.toContain("test-only-key");
+
+      const second = await generateAndPublishDailyIdea({
+        apiKey: "test-only-key",
+        now: new Date("2026-12-20T02:00:00.000Z"),
+        outputPath,
+        fetchImpl,
+        sleepFn: async () => {},
+      });
+      expect(second.status).toBe("updated");
+      const publication = JSON.parse(fs.readFileSync(outputPath, "utf8"));
+      expect(publication.entries).toHaveLength(1);
+      expect(publication.entries[0].decks).toHaveLength(2);
+      expect(publication.editorialDrafts).toHaveLength(1);
+      expect(publication.editorialDrafts[0].draftType).toBe("weekly_companion");
+    } finally {
+      warnings.mockRestore();
+      fs.rmSync(directory, { recursive: true, force: true });
+    }
+  });
+  it("processes Sunday editorial drafts independently when the companion request fails", async () => {
+    const directory = fs.mkdtempSync(path.join(os.tmpdir(), "daily-gemini-editorial-sunday-"));
+    const outputPath = path.join(directory, "dailyGeminiIdeas.json");
+    const baseFetch = mockPublisherFetch();
+    const warnings = vi.spyOn(console, "warn").mockImplementation(() => {});
+    const fetchImpl = async (input, init = {}) => {
+      const url = new URL(String(input));
+      if (url.origin === new URL(GEMINI_ENDPOINT).origin && url.pathname === new URL(GEMINI_ENDPOINT).pathname) {
+        const prompt = JSON.parse(init.body).contents[0].parts[0].text;
+        if (prompt.includes("Draft type: weekly_companion")) return { ok: false, status: 503 };
+        if (prompt.includes("Draft type: weekly_roundup")) {
+          return { ok: true, status: 200, json: async () => ({ candidates: [{ content: { parts: [{ text: JSON.stringify(validEditorialRaw()) }] } }] }) };
+        }
+      }
+      return baseFetch(input, init);
+    };
+    try {
+      const result = await generateAndPublishDailyIdea({
+        apiKey: "test-only-key",
+        now: new Date("2026-12-21T02:00:00.000Z"),
+        outputPath,
+        fetchImpl,
+        sleepFn: async () => {},
+      });
+      expect(result.status).toBe("published");
+      const publication = JSON.parse(fs.readFileSync(outputPath, "utf8"));
+      expect(publication.entries[0].decks).toHaveLength(2);
+      expect(publication.editorialDrafts.map((draft) => draft.draftType)).toEqual(["weekly_roundup"]);
+      expect(warnings).toHaveBeenCalledWith(expect.stringContaining("Editorial weekly_companion skipped"));
+    } finally {
+      warnings.mockRestore();
+      fs.rmSync(directory, { recursive: true, force: true });
+    }
+  });
 });
