@@ -55,6 +55,7 @@ import BattleBoxDeckCard from "@/components/BattleBoxDeckCard";
 import { DeckPlaytestWidgets } from "@/components/DeckPlaytestWidgets";
 import { BattleBoxPrintKit } from "@/components/BattleBoxPrintKit";
 import { TabletopScoreboard, loadClanceyLog, saveClanceyLog, type ClanceyLogState } from "@/components/TabletopScoreboard";
+import BattleBoxPublicRelease from "@/components/BattleBoxPublicRelease";
 
 const cardSearch = (name: string) =>
   `https://scryfall.com/search?q=${encodeURIComponent(`!"${name}"`)}`;
@@ -600,9 +601,11 @@ if (ids.length > 0) { setDealtPodIds(ids); setSelectedDeckId(ids[0]); }
             </div>
           </div>
         </div>
-      </header>
+        </header>
 
       <main className="mx-auto max-w-7xl space-y-10 px-4 py-7 sm:px-8 sm:py-10">
+        <BattleBoxPublicRelease />
+
         {/* ZONE 1: UNIFIED DECK LIBRARY */}
         <section id="deck-library" className="scroll-mt-20">
           <div className="flex flex-wrap items-end justify-between gap-4 border-b-2 border-border pb-4">
