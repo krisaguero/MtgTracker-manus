@@ -1,4 +1,4 @@
-import React, { useState, useMemo } from 'react';
+import React, { useState, useMemo, useEffect } from 'react';
 import { useRoute, useLocation } from 'wouter';
 import { ArrowLeft, Search, Filter, Sparkles, ExternalLink, ShieldCheck, ShoppingBag, Layers, Crown, EyeOff, Flame, TrendingUp } from 'lucide-react';
 import { useSetDetail, isNewCard, ScryfallCard } from '@/hooks/useSetDetail';
@@ -18,6 +18,17 @@ import { mtgjsonPreconCatalog } from '@/data/mtgjsonPreconCatalog';
 import { commanderPreconUpgradeGuides } from '@/data/commanderPreconUpgradeGuides';
 import { PreconUpgradePaths } from '@/components/PreconUpgradePaths';
 import { slugify } from '@/hooks/useCommanderDeck';
+import { buildPreconMakesItHumProfile, normalizePreconCardName } from '@/lib/preconMakesItHum';
+
+type PreconOracleCard = Pick<ScryfallCard, 'oracle_text' | 'type_line' | 'card_faces'>;
+type SetPreconSpotlight = {
+  kind: 'engine' | 'functionality';
+  cardName: string;
+  deckName: string;
+  deckHref: string;
+  role: string;
+  reason: string;
+};
 
 export default function SetDetail() {
   // App.tsx registers set pages at /:setCode, so keep this matcher aligned with every SetCard link.
@@ -35,6 +46,7 @@ export default function SetDetail() {
   const [sortMode, setSortMode] = useState<'spoilers' | 'collector' | 'name' | 'price'>('spoilers');
   const [viewMode, setViewMode] = useState<'priority' | 'main' | 'precons' | 'all'>('priority');
   const [hideOwned, setHideOwned] = useState(false);
+  const [preconOracleCards, setPreconOracleCards] = useState<Record<string, PreconOracleCard>>({});
 
   const changeViewMode = (nextViewMode: 'priority' | 'main' | 'precons' | 'all') => {
     setViewMode(nextViewMode);
@@ -71,18 +83,39 @@ export default function SetDetail() {
   // successful Scryfall response changes the hook count and crashes the route.
   const resolvedSetCode = data?.setCode || setCode;
   const resolvedReleasedAt = data?.releasedAt || '2024-01-01';
+  useEffect(() => {
+    const controller = new AbortController();
+    setPreconOracleCards({});
+    fetch(`/data/precon-oracle/${encodeURIComponent(resolvedSetCode.toLowerCase())}.json`, { signal: controller.signal })
+      .then(response => response.ok ? response.json() : null)
+      .then(payload => {
+        if (!payload || controller.signal.aborted) return;
+        const cards = (payload as { cards?: Record<string, PreconOracleCard> }).cards ?? {};
+        setPreconOracleCards(Object.fromEntries(Object.entries(cards).map(([name, card]) => [name.toLocaleLowerCase(), card])));
+      })
+      .catch(() => {
+        if (!controller.signal.aborted) setPreconOracleCards({});
+      });
+    return () => controller.abort();
+  }, [resolvedSetCode]);
+  const matchedPreconDecks = useMemo(
+    () => (commanderDecklists ?? []).filter(deck => deck.set_code.toLowerCase() === resolvedSetCode.toLowerCase()),
+    [commanderDecklists, resolvedSetCode]
+  );
   const preconCardsList = useMemo(() => {
-    const matchedDecks = (commanderDecklists ?? []).filter((d) => d.set_code.toLowerCase() === resolvedSetCode.toLowerCase());
     const list: ScryfallCard[] = [];
     const seen = new Set<string>();
-    for (const deck of matchedDecks) {
+    for (const deck of matchedPreconDecks) {
       for (const entry of [...deck.commander, ...deck.cards]) {
         if (!seen.has(entry.name.toLowerCase())) {
           seen.add(entry.name.toLowerCase());
+          const oracle = preconOracleCards[entry.name.toLocaleLowerCase()];
           list.push({
             id: entry.scryfall_id || `precon-${deck.name}-${entry.name}`,
             name: entry.name,
-            type_line: entry.type_line || 'Card',
+            type_line: entry.type_line || oracle?.type_line || 'Card',
+            oracle_text: oracle?.oracle_text,
+            card_faces: oracle?.card_faces,
             rarity: 'rare',
             set: entry.set_code || resolvedSetCode,
             collector_number: entry.number || 'P',
@@ -96,7 +129,53 @@ export default function SetDetail() {
       }
     }
     return list;
-  }, [commanderDecklists, resolvedReleasedAt, resolvedSetCode]);
+  }, [matchedPreconDecks, preconOracleCards, resolvedReleasedAt, resolvedSetCode]);
+  const preconProfiles = useMemo(() => matchedPreconDecks.map(deck => {
+    const entries = (refs: typeof deck.cards) => refs.map(ref => {
+      const oracle = preconOracleCards[ref.name.toLocaleLowerCase()];
+      const card: ScryfallCard = {
+        id: ref.scryfall_id || `precon-${deck.name}-${ref.name}`,
+        name: ref.name,
+        type_line: ref.type_line || oracle?.type_line || 'Card',
+        oracle_text: oracle?.oracle_text,
+        card_faces: oracle?.card_faces,
+        rarity: 'rare',
+        set: ref.set_code || resolvedSetCode,
+        collector_number: ref.number || 'P',
+        released_at: resolvedReleasedAt,
+        layout: 'normal',
+        colors: [],
+        color_identity: [],
+        prices: { usd: null },
+      };
+      return { card, quantity: ref.count ?? 1 };
+    });
+    return {
+      deck,
+      profile: buildPreconMakesItHumProfile(entries(deck.commander), entries(deck.cards)),
+    };
+  }), [matchedPreconDecks, preconOracleCards, resolvedReleasedAt, resolvedSetCode]);
+  const preconSpotlightsByCard = useMemo(() => {
+    const byCard = new Map<string, SetPreconSpotlight[]>();
+    const add = (cardName: string, spotlight: SetPreconSpotlight) => {
+      const key = normalizePreconCardName(cardName);
+      const current = byCard.get(key) ?? [];
+      const withCardName = { ...spotlight, cardName };
+      if (!current.some(item => item.deckHref === spotlight.deckHref && item.kind === spotlight.kind && item.role === spotlight.role)) current.push(withCardName);
+      byCard.set(key, current);
+    };
+    for (const { deck, profile } of preconProfiles) {
+      const deckHref = `/deck/${deck.set_code.toLowerCase()}/${slugify(deck.name)}`;
+      for (const pick of profile.enginePicks) add(pick.card, { kind: 'engine', cardName: pick.card, deckName: deck.name, deckHref, role: pick.role, reason: pick.reason });
+      for (const group of profile.functionalityGroups) {
+        for (const pick of group.cards) add(pick.card, { kind: 'functionality', cardName: pick.card, deckName: deck.name, deckHref, role: pick.role, reason: pick.reason });
+      }
+    }
+    return byCard;
+  }, [preconProfiles]);
+  const setEngineSpotlights = useMemo(() => Array.from(preconSpotlightsByCard.entries())
+    .flatMap(([cardKey, spotlights]) => spotlights.filter(item => item.kind === 'engine').map(item => ({ cardKey, ...item })))
+    .sort((left, right) => left.deckName.localeCompare(right.deckName) || left.role.localeCompare(right.role)), [preconSpotlightsByCard]);
   const setPricingSummary = useMemo(
     () => summarizeSetPricing(data?.cards || []),
     [data?.cards],
@@ -357,6 +436,28 @@ export default function SetDetail() {
           </section>
         )}
 
+        {setEngineSpotlights.length > 0 && (
+          <section className="border-2 border-primary/40 bg-primary/5 p-4 sm:p-6" aria-labelledby="set-makes-it-hum-heading">
+            <div className="border-b border-primary/20 pb-3">
+              <p className="font-mono text-[10px] font-black uppercase tracking-widest text-primary">Public Commander deck connections</p>
+              <h2 id="set-makes-it-hum-heading" className="mt-1 text-xl font-black">Makes It Hum · {setEngineSpotlights.length} precon card link{setEngineSpotlights.length === 1 ? '' : 's'}</h2>
+              <p className="mt-2 max-w-3xl text-sm leading-6 text-muted-foreground">These engine links use the public Commander archive and its public Oracle-text snapshots. Matching cards are marked in the catalog below; shared text is a strategy clue, not a guaranteed combo or power ranking.</p>
+            </div>
+            <ul className="mt-3 grid gap-2 sm:grid-cols-2">
+              {setEngineSpotlights.slice(0, 10).map((spotlight, index) => (
+                <li key={`${spotlight.deckHref}|${spotlight.cardName}|${spotlight.role}|${index}`} className="border border-primary/20 bg-background/80 p-3 text-xs leading-5">
+                  <Link href={`/card/${encodeURIComponent(spotlight.cardName)}`} className="font-bold text-primary hover:underline">{spotlight.cardName}</Link>
+                  <span className="text-muted-foreground"> · </span>
+                  <Link href={spotlight.deckHref} className="font-semibold hover:text-primary hover:underline">{spotlight.deckName}</Link>
+                  <span className="ml-2 border border-primary/30 px-1.5 py-0.5 font-mono text-[9px] font-black uppercase text-primary">{spotlight.role}</span>
+                  <p className="mt-1 text-muted-foreground">{spotlight.reason}</p>
+                </li>
+              ))}
+            </ul>
+            {setEngineSpotlights.length > 10 && <p className="mt-3 text-xs text-muted-foreground">Showing 10 of {setEngineSpotlights.length} public deck card links; use the card badges below to explore each pairing.</p>}
+          </section>
+        )}
+
         {/* Card Catalog Section */}
         <div className="space-y-6">
           <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 border-b-2 border-border pb-4">
@@ -442,6 +543,9 @@ export default function SetDetail() {
                 const hotMover = cardMovers.find((mover) => mover.percentChange > 0);
                 const isVerifiedSpoiler = verifiedSpoilerIds.has(card.id);
                 const printingPrice = resolveSetPrintingPrice(card);
+                const cardSpotlights = preconSpotlightsByCard.get(normalizePreconCardName(card.name)) ?? [];
+                const engineSpotlight = cardSpotlights.find(spotlight => spotlight.kind === 'engine');
+                const functionalitySpotlights = cardSpotlights.filter(spotlight => spotlight.kind === 'functionality');
                 return (
                   <div
                     key={card.id || card.name}
@@ -451,6 +555,8 @@ export default function SetDetail() {
                       <div className="flex flex-wrap gap-1">
                         {isVerifiedSpoiler && <span className="border border-amber-500 bg-amber-500 px-1.5 py-0.5 font-mono text-[9px] font-black uppercase text-black">Spoiler</span>}
                         {hotMover && <span className="inline-flex items-center gap-1 border border-amber-500 bg-amber-500/10 px-1.5 py-0.5 font-mono text-[9px] font-black uppercase text-amber-500"><Flame className="h-3 w-3" /> Dated watch · +{hotMover.percentChange.toFixed(1)}% · {hotMover.lastUpdated.slice(0, 10)}</span>}
+                        {engineSpotlight && <Link href={engineSpotlight.deckHref} title={engineSpotlight.reason} className="border border-primary bg-primary px-1.5 py-0.5 font-mono text-[9px] font-black uppercase text-primary-foreground">Makes It Hum</Link>}
+                        {functionalitySpotlights.length > 0 && <span title={functionalitySpotlights.map(item => item.reason).join(' ')} className="border border-primary/50 bg-primary/10 px-1.5 py-0.5 font-mono text-[9px] font-black uppercase text-primary">Functionality · {Array.from(new Set(functionalitySpotlights.map(item => item.role))).join(', ')}</span>}
                       </div>
                       {ownedQty > 0 && (
                         <span className="bg-emerald-500 px-1.5 py-0.5 font-mono text-[9px] font-bold text-black">

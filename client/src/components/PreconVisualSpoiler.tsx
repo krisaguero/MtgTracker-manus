@@ -1,5 +1,6 @@
 import React, { useEffect, useMemo, useState } from "react";
-import { Check, Info, LayoutGrid, List, Plus } from "lucide-react";
+import { Check, Info, LayoutGrid, List, Plus, Sparkles } from "lucide-react";
+import { Link } from "wouter";
 import { CardImageZoom } from "@/components/CardImageZoom";
 import { CardIndexLink, CardMediaFrame } from "@/components/CardIndexLink";
 import type { ScryfallCard } from "@/hooks/useSetDetail";
@@ -13,6 +14,11 @@ import {
   strategyDisclaimer,
   strategyPackages,
 } from "@/lib/preconStrategyEvidence";
+import {
+  buildPreconMakesItHumProfile,
+  normalizePreconCardName,
+  type PreconCardHighlight,
+} from "@/lib/preconMakesItHum";
 
 const packageId = (label: string) =>
   `precon-package-${label.toLowerCase().replace(/[^a-z0-9]+/g, "-")}`;
@@ -47,6 +53,10 @@ export function PreconVisualSpoiler({
     setCollection(addOwnedCard({ name: card.name, setCode: card.set, collectorNumber: card.collector_number, scryfallId: card.id, finish: "normal", language: "en" }));
   };
   const packages = useMemo(() => strategyPackages(deck), [deck]);
+  const makesItHumProfile = useMemo(
+    () => buildPreconMakesItHumProfile(commander, deck),
+    [commander, deck]
+  );
   const total = deck.reduce((sum, entry) => sum + entry.quantity, 0);
   const commandCount = commander.reduce(
     (sum, entry) => sum + entry.quantity,
@@ -107,6 +117,62 @@ export function PreconVisualSpoiler({
           </p>
         </div>
       </div>
+      <section
+        aria-label="Makes It Hum and functionality highlights"
+        className="border-2 border-primary/40 bg-primary/5 p-4 sm:p-5"
+      >
+        <div className="flex items-start gap-2">
+          <Sparkles className="mt-0.5 h-4 w-4 shrink-0 text-primary" />
+          <div>
+            <p className="font-mono text-[10px] font-black uppercase tracking-widest text-primary">
+              Makes It Hum · public precon card signals
+            </p>
+            <p className="mt-1 text-xs leading-6 text-muted-foreground">
+              {makesItHumProfile.engineBasis} Functionality labels flag explicit mana, draw, interaction, and protection text; they are not a power ranking.
+            </p>
+          </div>
+        </div>
+        {makesItHumProfile.enginePicks.length > 0 ? (
+          <ul className="mt-4 grid gap-2 sm:grid-cols-2">
+            {makesItHumProfile.enginePicks.map(pick => (
+              <li key={pick.card} className="border border-primary/20 bg-background/80 p-3 text-xs leading-5">
+                <Link href={`/card/${encodeURIComponent(pick.card)}`} className="font-bold text-primary hover:underline">
+                  {pick.card}
+                </Link>
+                <span className="ml-2 border border-primary/30 px-1.5 py-0.5 font-mono text-[9px] font-black uppercase text-primary">
+                  {pick.role}
+                </span>
+                <p className="mt-1 text-muted-foreground">{pick.reason}</p>
+              </li>
+            ))}
+          </ul>
+        ) : (
+          <p className="mt-3 border border-border bg-background/70 p-3 text-xs leading-5 text-muted-foreground">
+            No supported shared engine signal was found in the available public Oracle text. The full source list remains visible below.
+          </p>
+        )}
+        {makesItHumProfile.functionalityGroups.length > 0 && (
+          <div className="mt-4 grid gap-3 sm:grid-cols-2">
+            {makesItHumProfile.functionalityGroups.map(group => (
+              <div key={group.kind} className="border border-border bg-background/80 p-3">
+                <h3 className="font-mono text-[10px] font-black uppercase tracking-wider text-primary">
+                  {group.label} · {group.cards.length} card{group.cards.length === 1 ? "" : "s"}
+                </h3>
+                <ul className="mt-2 space-y-2">
+                  {group.cards.slice(0, 2).map(pick => (
+                    <li key={pick.card} className="text-xs leading-5">
+                      <Link href={`/card/${encodeURIComponent(pick.card)}`} className="font-bold text-foreground hover:text-primary hover:underline">
+                        {pick.card}
+                      </Link>
+                      <span className="text-muted-foreground"> — {pick.reason}</span>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            ))}
+          </div>
+        )}
+      </section>
       {mode === "visual" && (
         <nav
           aria-label="Precon strategy bundles"
@@ -137,12 +203,13 @@ export function PreconVisualSpoiler({
                       entry={entry}
                       collection={collection}
                       onAdd={addCard}
+                      highlights={makesItHumProfile.cardHighlights.get(normalizePreconCardName(entry.card.name))}
                   />
                 ))}
               </div>
             ) : (
               <div className="mt-3">
-                <ReadableList entries={commander} collection={collection} onAdd={addCard} />
+                <ReadableList entries={commander} collection={collection} onAdd={addCard} highlights={makesItHumProfile.cardHighlights} />
               </div>
             )}
           </section>
@@ -180,6 +247,7 @@ export function PreconVisualSpoiler({
                         entry={entry}
                         collection={collection}
                         onAdd={addCard}
+                        highlights={makesItHumProfile.cardHighlights.get(normalizePreconCardName(entry.card.name))}
                     />
                   ))}
                 </div>
@@ -196,7 +264,7 @@ export function PreconVisualSpoiler({
               regrouping.
             </p>
             <div className="mt-3">
-              <ReadableList entries={deck} collection={collection} onAdd={addCard} />
+              <ReadableList entries={deck} collection={collection} onAdd={addCard} highlights={makesItHumProfile.cardHighlights} />
             </div>
           </section>
         )}
@@ -227,12 +295,12 @@ function InventoryAction({ card, collection, onAdd }: { card: ScryfallCard; coll
   return <button type="button" onClick={() => onAdd(card)} className={`mt-2 inline-flex min-h-9 items-center gap-1 border px-2 py-1 text-[10px] font-bold uppercase transition-colors ${quantity > 0 ? "border-emerald-500 bg-emerald-500/10 text-emerald-700 dark:text-emerald-300 hover:bg-emerald-500/20" : "border-primary bg-primary text-primary-foreground hover:bg-primary/90"}`} title="Add one exact printing to inventory"><span>{quantity > 0 ? <Check className="h-3 w-3" /> : <Plus className="h-3 w-3" />}</span>{quantity > 0 ? `In inventory · ${quantity}` : "Add to inventory"}</button>;
 }
 
-function VisualCard({ entry, collection, onAdd }: { entry: DeckEntryLike; collection: OwnedCard[]; onAdd: (card: ScryfallCard) => void }) {
+function VisualCard({ entry, collection, onAdd, highlights }: { entry: DeckEntryLike; collection: OwnedCard[]; onAdd: (card: ScryfallCard) => void; highlights?: PreconCardHighlight }) {
   const card = entry.card;
   return (
     <article
       data-source-row={`${card.set}:${card.collector_number}:${card.name}`}
-      className="min-w-0 border border-border bg-card"
+      className={`min-w-0 border bg-card ${highlights ? "border-primary ring-2 ring-primary/40" : "border-border"}`}
     >
       <CardMediaFrame>
         <CardImageZoom src={imageFor(card)} alt={card.name} />
@@ -245,6 +313,8 @@ function VisualCard({ entry, collection, onAdd }: { entry: DeckEntryLike; collec
           <span className="border border-border px-1.5 py-0.5">
             {card.type_line.split(" — ")[0] || "Card"}
           </span>
+          {highlights?.engine && <span title={highlights.engine.reason} className="bg-primary px-1.5 py-0.5 font-mono text-[9px] font-black uppercase text-primary-foreground">Makes It Hum</span>}
+          {highlights?.functionality.map(pick => <span key={pick.kind} title={pick.reason} className="border border-primary/50 bg-primary/10 px-1.5 py-0.5 font-mono text-[9px] font-black uppercase text-primary">{pick.role}</span>)}
         </div>
         <h4 className="mt-2 break-words text-sm font-black leading-5">
           {card.name}
@@ -267,7 +337,7 @@ function VisualCard({ entry, collection, onAdd }: { entry: DeckEntryLike; collec
     </article>
   );
 }
-function ReadableList({ entries, collection, onAdd }: { entries: DecklistEntry[]; collection: OwnedCard[]; onAdd: (card: ScryfallCard) => void }) {
+function ReadableList({ entries, collection, onAdd, highlights }: { entries: DecklistEntry[]; collection: OwnedCard[]; onAdd: (card: ScryfallCard) => void; highlights: Map<string, PreconCardHighlight> }) {
   return (
     <div className="divide-y divide-border border border-border bg-card">
       {entries.map((entry, index) => {
@@ -276,13 +346,17 @@ function ReadableList({ entries, collection, onAdd }: { entries: DecklistEntry[]
           <div
             key={`${card.id}-${index}`}
             data-source-row={`${card.set}:${card.collector_number}:${card.name}`}
-            className="grid min-w-0 gap-2 p-3 sm:grid-cols-[3rem_minmax(0,1fr)_auto] sm:items-start"
+            className={`grid min-w-0 gap-2 border-l-2 p-3 sm:grid-cols-[3rem_minmax(0,1fr)_auto] sm:items-start ${highlights.has(normalizePreconCardName(card.name)) ? "border-primary bg-primary/5" : "border-transparent"}`}
           >
             <span className="font-mono text-sm font-bold text-primary">
               {entry.quantity}×
             </span>
             <div className="min-w-0">
               <div className="break-words font-semibold">{card.name}</div>
+              <div className="mt-1 flex flex-wrap gap-1.5 text-[9px] font-black uppercase">
+                {highlights.get(normalizePreconCardName(card.name))?.engine && <span className="bg-primary px-1.5 py-0.5 text-primary-foreground">Makes It Hum</span>}
+                {highlights.get(normalizePreconCardName(card.name))?.functionality.map(pick => <span key={pick.kind} className="border border-primary/50 bg-primary/10 px-1.5 py-0.5 text-primary">{pick.role}</span>)}
+              </div>
               <div className="text-xs text-muted-foreground">
                 {card.type_line}
               </div>
