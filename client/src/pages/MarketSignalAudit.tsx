@@ -8,6 +8,17 @@ function pct(value: number | null | undefined) {
   return `${value >= 0 ? '+' : ''}${value.toFixed(2)}%`;
 }
 
+type SignalTableRow = {
+  id: string;
+  key?: string;
+  name: string;
+  category: string;
+  setCode: string;
+  firstObservedDate?: string | null;
+  sevenDayPctChange?: number | null;
+  pctDelta?: number | null;
+};
+
 export default function MarketSignalAudit() {
   return (
     <div className="min-h-screen bg-background text-foreground">
@@ -42,6 +53,6 @@ export default function MarketSignalAudit() {
   );
 }
 
-function SignalTable({ title, rows, positive = false }: { title: string; rows: typeof audit.topGainers; positive?: boolean }) {
+function SignalTable({ title, rows, positive = false }: { title: string; rows: readonly SignalTableRow[]; positive?: boolean }) {
   return <div className="border-2 border-border bg-card p-6"><div className="flex items-center gap-2"><h2 className="text-xl font-bold">{title}</h2>{positive ? <ArrowUpRight className="h-5 w-5 text-emerald-500" /> : <ArrowDownRight className="h-5 w-5 text-destructive" />}</div><div className="mt-5 space-y-3">{rows.map((row) => <div key={row.key ?? row.id} className="flex items-center justify-between gap-4 border-t border-border pt-3"><div><Link href={importedCardHref(row.name)} className="font-bold hover:text-primary">{row.name}</Link><p className="font-mono text-[10px] uppercase text-muted-foreground">{row.category} · {row.setCode} · {row.firstObservedDate ? `from ${row.firstObservedDate}` : 'latest'}</p></div><div className="text-right"><span className={`font-mono text-sm font-bold ${positive ? 'text-emerald-500' : 'text-destructive'}`}>{pct(row.sevenDayPctChange ?? row.pctDelta)}</span><a className="ml-3 inline-flex text-muted-foreground hover:text-primary" href={`https://scryfall.com/search?q=${encodeURIComponent(`!"${row.name}"`)}`} target="_blank" rel="noopener noreferrer" aria-label={`Open ${row.name} on Scryfall`}><ExternalLink className="h-3 w-3" /></a></div></div>)}</div></div>;
 }

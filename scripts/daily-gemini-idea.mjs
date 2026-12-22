@@ -582,11 +582,42 @@ export async function fetchReferenceMarkdown({ fetchImpl = fetch } = {}) {
   throw new Error(`Could not fetch the public Gemini deck reference from either source: ${lastError?.message ?? "unknown error"}`);
 }
 
-export async function requestGeminiCandidate({ apiKey, date, weekKey, currentPod = null, projectBacklog = [], referenceMarkdown, validationFeedback = null, fetchImpl = fetch }) {
+const GEMINI_HTTP_MAX_ATTEMPTS = 3;
+const RETRYABLE_GEMINI_STATUSES = new Set([408, 429, 500, 502, 503, 504]);
+async function fetchGeminiWithRetry(fetchImpl, requestInit, sleepFn = sleep) {
+  for (let attempt = 1; attempt <= GEMINI_HTTP_MAX_ATTEMPTS; attempt += 1) {
+    let response;
+    try {
+      response = await fetchImpl(GEMINI_ENDPOINT, requestInit);
+    } catch (error) {
+      if (attempt === GEMINI_HTTP_MAX_ATTEMPTS) throw error;
+      await sleepFn(Math.min(1_000 * 2 ** (attempt - 1), 8_000));
+      continue;
+    }
+    if (!RETRYABLE_GEMINI_STATUSES.has(response.status) || attempt === GEMINI_HTTP_MAX_ATTEMPTS) {
+      return response;
+    }
+    const retryAfter = response.headers?.get?.("retry-after");
+    const retryAfterSeconds = retryAfter ? Number(retryAfter) : Number.NaN;
+    const retryAfterDate = retryAfter && Number.isNaN(retryAfterSeconds) ? Date.parse(retryAfter) : Number.NaN;
+    const delayFromHeader = Number.isFinite(retryAfterSeconds)
+      ? retryAfterSeconds * 1_000
+      : Number.isFinite(retryAfterDate)
+        ? retryAfterDate - Date.now()
+        : Number.NaN;
+    const backoffMs = Number.isFinite(delayFromHeader)
+      ? Math.max(0, Math.min(delayFromHeader, 30_000))
+      : Math.min(1_000 * 2 ** (attempt - 1), 8_000);
+    await sleepFn(backoffMs);
+  }
+  throw new Error("Gemini request exhausted its retry attempts.");
+}
+
+export async function requestGeminiCandidate({ apiKey, date, weekKey, currentPod = null, projectBacklog = [], referenceMarkdown, validationFeedback = null, fetchImpl = fetch, sleepFn = sleep }) {
   if (typeof apiKey !== "string" || !apiKey.trim()) {
     throw new Error("GEMINI_API_KEY is not configured.");
   }
-  const response = await fetchImpl(GEMINI_ENDPOINT, {
+  const response = await fetchGeminiWithRetry(fetchImpl, {
     method: "POST",
     headers: {
       "Content-Type": "application/json",
@@ -601,7 +632,7 @@ export async function requestGeminiCandidate({ apiKey, date, weekKey, currentPod
         responseJsonSchema: GEMINI_RESPONSE_JSON_SCHEMA,
       },
     }),
-  });
+  }, sleepFn);
   if (!response.ok) {
     throw new Error(`Gemini GenerateContent returned HTTP ${response.status}.`);
   }
@@ -643,9 +674,9 @@ export function buildEditorialPrompt({ draftType, date, weekKey, pod, loreEviden
   return `You are drafting an editorial companion for the public MTG Tracker Battle Box project. This is a draft for owner review, not a published blog post.\n\nDraft type: ${draftType}. Date (Pacific): ${date}. Monday-keyed week: ${weekKey}.\n\n${assignment}\n\nWrite lively, approachable, concise Markdown with a strong title, a one-sentence dek, short sections, and a clear ending. Make it fun and readable without hype, fake quotes, invented product claims, or claims about actual game results.\n\nLore accuracy: connect to older Magic lore only when directly supported by the Scryfall flavor-text evidence below. Do not invent character histories, chronology, story events, quotations, or facts from memory. Cite any lore callback by naming the exact evidence card in the body; the publisher will attach the matching verified Scryfall source card and exact evidence snippet. If no suitable evidence exists, set loreMode to theme_commentary_only and keep the article lore-inspired only as opinion/metaphor, with no canon facts. Otherwise set loreMode to card_flavor_grounded and return 1–4 exact sourceCardNames from the evidence list.\n\nInclude an optional supportAngle proposing a future Gumroad-supported printable play-kit concept. Label it clearly as a hypothetical idea, not a live product; do not invent a product, link, price, sales result, or owner-only kit/inventory detail. The publisher will add a fixed disclosure that this draft does not announce a product, price, or purchase link.\n\nReturn only JSON with title, dek, bodyMarkdown, loreMode (card_flavor_grounded or theme_commentary_only), sourceCardNames (array of exact evidence card names), and supportAngle (short hypothetical idea, no URL or price).\n\nVALIDATED PUBLIC WEEKLY POD:\n${decksBlock}\n\nVERIFIED PUBLIC LORE EVIDENCE (exact Scryfall card flavor text; use only this for factual lore callbacks):\n${evidenceBlock}`;
 }
 
-export async function requestGeminiEditorialDraft({ apiKey, draftType, date, weekKey, pod, loreEvidence, fetchImpl = fetch }) {
+export async function requestGeminiEditorialDraft({ apiKey, draftType, date, weekKey, pod, loreEvidence, fetchImpl = fetch, sleepFn = sleep }) {
   if (typeof apiKey !== "string" || !apiKey.trim()) throw new Error("GEMINI_API_KEY is not configured.");
-  const response = await fetchImpl(GEMINI_ENDPOINT, {
+  const response = await fetchGeminiWithRetry(fetchImpl, {
     method: "POST",
     headers: {
       "Content-Type": "application/json",
@@ -660,7 +691,7 @@ export async function requestGeminiEditorialDraft({ apiKey, draftType, date, wee
         responseJsonSchema: GEMINI_EDITORIAL_RESPONSE_JSON_SCHEMA,
       },
     }),
-  });
+  }, sleepFn);
   if (!response.ok) throw new Error(`Gemini editorial drafting returned HTTP ${response.status}.`);
   const payload = await response.json();
   const text = payload?.candidates?.[0]?.content?.parts
@@ -1012,6 +1043,7 @@ export async function generateAndPublishDailyIdea({
             referenceMarkdown: reference.markdown,
             validationFeedback,
             fetchImpl,
+            sleepFn,
           });
       stage = "validation";
       const normalizedDraft = normalizePodDraft(rawDraft);
@@ -1068,6 +1100,7 @@ export async function generateAndPublishDailyIdea({
         pod: { ...draft, decks: validatedDecks },
         loreEvidence,
         fetchImpl,
+        sleepFn,
       });
       // Validate before adding this review-only artifact to the atomic write.
       normalizeEditorialDraft({ ...rawEditorial, draftType }, { draftType, weekKey, loreEvidence });
