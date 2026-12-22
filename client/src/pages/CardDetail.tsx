@@ -8,8 +8,10 @@ import { resolveCardPrice, resolveDeckMarketValue } from '@/lib/marketPriceIndex
 import { useMarketPriceIndex } from '@/lib/marketPriceIndex';
 import { useCommanderArchive } from '@/lib/commanderArchive';
 import { MarketBuyActions } from '@/components/MarketPostCard';
+import { MakesItHumCardSection } from '@/components/MakesItHumSection';
 import journalArticles from '@/data/journalArticles.json';
 import { loadDeckGallery, type DeckGalleryEntry } from '@/lib/deckGallery';
+import { buildMakesItHumRecords, makesItHumForCard } from '@/lib/makesItHumGallery';
 
 type JournalCardArticle = { slug: string; title: string; category: string; dateLabel: string; summary: string; body: string };
 const journalCardArticles = journalArticles as JournalCardArticle[];
@@ -382,6 +384,8 @@ export default function CardDetail() {
   const decodedCardName = cardNameParam;
   const [deckGalleryEntries, setDeckGalleryEntries] = useState<DeckGalleryEntry[]>([]);
   useEffect(() => { let cancelled = false; loadDeckGallery().then((res) => { if (!cancelled) setDeckGalleryEntries(Array.isArray(res) ? res : (res?.entries ?? [])); }).catch(() => { if (!cancelled) setDeckGalleryEntries([]); }); return () => { cancelled = true; }; }, []);
+  const makesItHumRecords = useMemo(() => buildMakesItHumRecords(deckGalleryEntries), [deckGalleryEntries]);
+  const makesItHumAppearances = useMemo(() => makesItHumForCard(makesItHumRecords, decodedCardName), [makesItHumRecords, decodedCardName]);
   const appearsInDecks = useMemo(() => { const needle = decodedCardName.trim().toLowerCase(); if (!needle) return []; return (Array.isArray(deckGalleryEntries) ? deckGalleryEntries : []).filter((entry) => [...(entry.main ?? []), ...(entry.sideboard ?? [])].some((card) => card.name.trim().toLowerCase() === needle)).slice(0, 12); }, [deckGalleryEntries, decodedCardName]);
   const synergyNeighbors = useMemo(() => {
     const needle = decodedCardName.trim().toLowerCase();
@@ -673,6 +677,7 @@ export default function CardDetail() {
               ) : <p className="text-sm text-muted-foreground">No Journal post currently names this card through a linked card block or card-profile link.</p>}
               <p className="border-t border-border pt-3 text-[11px] leading-5 text-muted-foreground">Deck inclusion is calculated from the public Commander archive and is separate from private inventory ownership.</p>
             </div>
+            <MakesItHumCardSection cardName={decodedCardName} records={makesItHumAppearances} />
 <section aria-label="Appears In Cross-Site Radar" className="bg-card border-2 border-border p-4 sm:p-5 space-y-4"><div className="flex items-center justify-between gap-2 border-b border-border pb-2"><h2 className="text-lg font-bold tracking-tight">Appears In</h2><span className="font-mono text-[10px] uppercase tracking-wider text-muted-foreground">Cross-Site Radar</span></div>{appearsInDecks.length === 0 && appearsInArticles.length === 0 ? (<p className="text-sm text-muted-foreground">No Deck Gallery lists or Journal articles currently feature {decodedCardName}.</p>) : (<div className="space-y-4">{appearsInDecks.length > 0 && (<div className="space-y-2"><p className="font-mono text-[11px] font-bold uppercase tracking-wider text-muted-foreground">Deck Gallery ({appearsInDecks.length})</p><div className="flex flex-wrap gap-2">{appearsInDecks.map((d) => (<Link key={d.id} href={`/deck-gallery/${d.id}`} className="inline-flex items-center gap-1.5 border-2 border-border bg-background px-2.5 py-1 text-xs font-bold hover:border-primary hover:text-primary transition-colors">{d.title}</Link>))}</div></div>)}{appearsInArticles.length > 0 && (<div className="space-y-2"><p className="font-mono text-[11px] font-bold uppercase tracking-wider text-muted-foreground">Blog &amp; Journal ({appearsInArticles.length})</p><div className="flex flex-wrap gap-2">{appearsInArticles.map((a) => (<Link key={a.slug} href={`/blog/${a.slug}`} className="inline-flex items-center gap-1.5 border-2 border-border bg-background px-2.5 py-1 text-xs font-bold hover:border-primary hover:text-primary transition-colors">{a.title}</Link>))}</div></div>)}</div>)}</section>
 
             <section aria-label="Card Synergy Neighbors" className="bg-card border-2 border-border p-4 sm:p-5 space-y-3">

@@ -103,6 +103,7 @@ const BrawlMazirek = lazyWithRetry(() => import('@/pages/BrawlMazirek'));
 const BattleBoxMethodArticle = lazyWithRetry(() => import('@/pages/BattleBoxMethodArticle'));
 const BattleBoxProxyPrintArticle = lazyWithRetry(() => import('@/pages/BattleBoxProxyPrintArticle'));
 const ClassicDuelBoxes = lazyWithRetry(() => import('@/pages/ClassicDuelBoxes'));
+const MakesItHumGallery = lazyWithRetry(() => import('@/pages/MakesItHumGallery'));
 const CardDetail = lazyWithRetry(() => import('@/pages/CardDetail'));
 const EditorialMarketArticles = lazyWithRetry(() => import('@/pages/EditorialMarketArticles'));
 const EditorialMarketArticle = lazyWithRetry(() => import('@/pages/EditorialMarketArticle'));
@@ -190,6 +191,7 @@ function Router() {
         <Route path="/dupe-decks" component={DupeDecks} />
         <Route path="/duel-battle-box" component={DuelBattleBoxArticle} />
         <Route path="/battle-box" component={RetroBattleBox} />
+        <Route path="/makes-it-hum" component={MakesItHumGallery} />
         <Route path="/daily-gemini-ideas" component={DailyGeminiIdeas} />
         <Route path="/classic-duel-boxes" component={ClassicDuelBoxes} />
         <Route path="/battle-box/deckbox/:deckId" component={DeckboxBattleBoxDetail} />

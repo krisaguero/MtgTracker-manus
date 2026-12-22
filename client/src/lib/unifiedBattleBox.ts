@@ -11,6 +11,7 @@ import {
   type MtgColor,
   type RivalDeckLink,
 } from "@/data/periodBattleBoxes";
+import { cardsNamedInEngineNote } from "@/lib/makesItHum";
 import { getDeckboxBattleBoxEntries } from "@/lib/deckboxBattleBox";
 import deckboxMetadata from "@/data/deckboxBattleBoxMetadata.json";
 import { type DeckGalleryEntry, type DeckGalleryPayload } from "@/lib/deckGallery";
@@ -367,9 +368,10 @@ export function normalizePeriodBoxDecks(): UnifiedBattleBoxDeck[] {
         .reduce((sum, c) => sum + c.quantity, 0);
       const totalCards = nonlandCount + landCount;
       const leadCardName = spells[0]?.name ?? cards[0]?.name ?? deck.name;
-      const engines = spells.slice(0, 3).map((c) => ({
+      const namedEngineCards = cardsNamedInEngineNote(deck.rpgSupercharge, spells);
+      const engines = namedEngineCards.map((c) => ({
         card: c.name,
-        reason: `${c.quantity}x core spell`,
+        reason: deck.rpgSupercharge,
       }));
 
       return {

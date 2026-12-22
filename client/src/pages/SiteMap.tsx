@@ -53,6 +53,7 @@ const SITEMAP_GROUPS: SitemapGroup[] = [
     description: 'Constructed 60-card Battle Boxes, Brawlternatives, and print guides.',
     items: [
       { href: '/battle-box', label: 'Battle Box Hub', note: 'Period-piece and themed 60-card Battle Boxes.' },
+      { href: '/makes-it-hum', label: 'Makes It Hum', note: 'Browse the public engine cards that power deck plans, with card-to-deck explanations.' },
       { href: '/duel-battle-box', label: 'Duel Battle Box', note: 'Head-to-head 60-card duel format overview.' },
       { href: '/battle-box/star-trek-zero-cut', label: 'Star Trek Zero-Cut Layout', note: 'Zero-cut Battle Box layout.' },
       { href: '/star-trek-campaign-box', label: 'Star Trek Campaign Box', note: 'Star Trek campaign box hub.' },
