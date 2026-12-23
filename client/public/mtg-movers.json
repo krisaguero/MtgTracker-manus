@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "status": "ready",
-  "generatedAt": "2026-12-23T02:04:06.562Z",
+  "generatedAt": "2026-12-23T11:20:22.227Z",
   "marketScope": "Curated market-signal matrix and tracked Commander deck printings; not the complete MTG singles universe.",
   "sources": [
     "MTGJSON set data",
@@ -46,7 +46,7 @@
           "imageUrl": "https://api.scryfall.com/cards/named?exact=Reality%20Scramble&format=image&version=normal",
           "scryfallSearchUrl": "https://scryfall.com/search?q=!%22Reality%20Scramble%22%20set:c18%20cn:25",
           "reason": "Commander decklist; rose 89.8% since the prior saved observation across 2 available price sources.",
-          "lastUpdated": "2026-12-23T02:04:06.562Z"
+          "lastUpdated": "2026-12-23T11:20:22.227Z"
         },
         {
           "rank": 2,
@@ -68,7 +68,7 @@
           "imageUrl": "https://api.scryfall.com/cards/named?exact=Zulaport%20Cutthroat&format=image&version=normal",
           "scryfallSearchUrl": "https://scryfall.com/search?q=!%22Zulaport%20Cutthroat%22%20set:c20%20cn:142",
           "reason": "Commander decklist; rose 86.7% since the prior saved observation across 2 available price sources.",
-          "lastUpdated": "2026-12-23T02:04:06.562Z"
+          "lastUpdated": "2026-12-23T11:20:22.227Z"
         },
         {
           "rank": 3,
@@ -90,7 +90,7 @@
           "imageUrl": "https://api.scryfall.com/cards/named?exact=Gogo%2C%20Mysterious%20Mime&format=image&version=normal",
           "scryfallSearchUrl": "https://scryfall.com/search?q=!%22Gogo%2C%20Mysterious%20Mime%22%20set:fic%20cn:56",
           "reason": "Commander decklist; rose 75.5% since the prior saved observation across 2 available price sources.",
-          "lastUpdated": "2026-12-23T02:04:06.562Z"
+          "lastUpdated": "2026-12-23T11:20:22.227Z"
         },
         {
           "rank": 4,
@@ -112,7 +112,7 @@
           "imageUrl": "https://api.scryfall.com/cards/named?exact=Doctor%20Doom%2C%20King%20of%20Latveria&format=image&version=normal",
           "scryfallSearchUrl": "https://scryfall.com/search?q=!%22Doctor%20Doom%2C%20King%20of%20Latveria%22%20set:msc%20cn:6",
           "reason": "Commander decklist; rose 64.6% since the prior saved observation across 2 available price sources.",
-          "lastUpdated": "2026-12-23T02:04:06.562Z"
+          "lastUpdated": "2026-12-23T11:20:22.227Z"
         },
         {
           "rank": 5,
@@ -134,7 +134,7 @@
           "imageUrl": "https://api.scryfall.com/cards/named?exact=Sulfurous%20Springs&format=image&version=normal",
           "scryfallSearchUrl": "https://scryfall.com/search?q=!%22Sulfurous%20Springs%22%20set:eoc%20cn:185",
           "reason": "Commander decklist; rose 60.4% since the prior saved observation across 2 available price sources.",
-          "lastUpdated": "2026-12-23T02:04:06.562Z"
+          "lastUpdated": "2026-12-23T11:20:22.227Z"
         },
         {
           "rank": 6,
@@ -156,7 +156,7 @@
           "imageUrl": "https://api.scryfall.com/cards/named?exact=Seize%20the%20Day&format=image&version=normal",
           "scryfallSearchUrl": "https://scryfall.com/search?q=!%22Seize%20the%20Day%22%20set:msc%20cn:166",
           "reason": "Commander decklist; rose 57.4% since the prior saved observation across 2 available price sources.",
-          "lastUpdated": "2026-12-23T02:04:06.562Z"
+          "lastUpdated": "2026-12-23T11:20:22.227Z"
         },
         {
           "rank": 7,
@@ -178,7 +178,7 @@
           "imageUrl": "https://api.scryfall.com/cards/named?exact=Sol%20Ring&format=image&version=normal",
           "scryfallSearchUrl": "https://scryfall.com/search?q=!%22Sol%20Ring%22%20set:cmm%20cn:410",
           "reason": "Commander decklist; rose 50.0% since the prior saved observation across 2 available price sources.",
-          "lastUpdated": "2026-12-23T02:04:06.562Z"
+          "lastUpdated": "2026-12-23T11:20:22.227Z"
         },
         {
           "rank": 8,
@@ -200,7 +200,7 @@
           "imageUrl": "https://api.scryfall.com/cards/named?exact=Ornithopter%20of%20Paradise&format=image&version=normal",
           "scryfallSearchUrl": "https://scryfall.com/search?q=!%22Ornithopter%20of%20Paradise%22%20set:cmm%20cn:966",
           "reason": "Commander decklist; rose 46.4% since the prior saved observation across 2 available price sources.",
-          "lastUpdated": "2026-12-23T02:04:06.562Z"
+          "lastUpdated": "2026-12-23T11:20:22.227Z"
         },
         {
           "rank": 9,
@@ -222,7 +222,7 @@
           "imageUrl": "https://api.scryfall.com/cards/named?exact=Uthros%20Research%20Craft&format=image&version=normal",
           "scryfallSearchUrl": "https://scryfall.com/search?q=!%22Uthros%20Research%20Craft%22%20set:eoc%20cn:7",
           "reason": "Commander decklist; rose 40.5% since the prior saved observation across 2 available price sources.",
-          "lastUpdated": "2026-12-23T02:04:06.562Z"
+          "lastUpdated": "2026-12-23T11:20:22.227Z"
         },
         {
           "rank": 10,
@@ -244,7 +244,7 @@
           "imageUrl": "https://api.scryfall.com/cards/named?exact=Snake%20Umbra&format=image&version=normal",
           "scryfallSearchUrl": "https://scryfall.com/search?q=!%22Snake%20Umbra%22%20set:nec%20cn:130",
           "reason": "Commander decklist; rose 40.2% since the prior saved observation across 2 available price sources.",
-          "lastUpdated": "2026-12-23T02:04:06.562Z"
+          "lastUpdated": "2026-12-23T11:20:22.227Z"
         }
       ]
     },
@@ -273,7 +273,7 @@
           "imageUrl": "https://api.scryfall.com/cards/named?exact=Aftermath%20Analyst&format=image&version=normal",
           "scryfallSearchUrl": "https://scryfall.com/search?q=!%22Aftermath%20Analyst%22%20set:eoc%20cn:91",
           "reason": "Commander decklist; fell 46.9% since the prior saved observation across 2 available price sources.",
-          "lastUpdated": "2026-12-23T02:04:06.562Z"
+          "lastUpdated": "2026-12-23T11:20:22.227Z"
         },
         {
           "rank": 2,
@@ -295,7 +295,7 @@
           "imageUrl": "https://api.scryfall.com/cards/named?exact=Yidris%2C%20Maelstrom%20Wielder&format=image&version=normal",
           "scryfallSearchUrl": "https://scryfall.com/search?q=!%22Yidris%2C%20Maelstrom%20Wielder%22%20set:c16%20cn:50",
           "reason": "Commander decklist; fell 46.1% since the prior saved observation across 2 available price sources.",
-          "lastUpdated": "2026-12-23T02:04:06.562Z"
+          "lastUpdated": "2026-12-23T11:20:22.227Z"
         },
         {
           "rank": 3,
@@ -317,7 +317,7 @@
           "imageUrl": "https://api.scryfall.com/cards/named?exact=Orochi%20Hatchery&format=image&version=normal",
           "scryfallSearchUrl": "https://scryfall.com/search?q=!%22Orochi%20Hatchery%22%20set:c15%20cn:260",
           "reason": "Commander decklist; fell 35.7% since the prior saved observation across 2 available price sources.",
-          "lastUpdated": "2026-12-23T02:04:06.562Z"
+          "lastUpdated": "2026-12-23T11:20:22.227Z"
         },
         {
           "rank": 4,
@@ -339,7 +339,7 @@
           "imageUrl": "https://api.scryfall.com/cards/named?exact=Seat%20of%20the%20Synod&format=image&version=normal",
           "scryfallSearchUrl": "https://scryfall.com/search?q=!%22Seat%20of%20the%20Synod%22%20set:eoc%20cn:176",
           "reason": "Commander decklist; fell 33.5% since the prior saved observation across 2 available price sources.",
-          "lastUpdated": "2026-12-23T02:04:06.562Z"
+          "lastUpdated": "2026-12-23T11:20:22.227Z"
         },
         {
           "rank": 5,
@@ -361,7 +361,7 @@
           "imageUrl": "https://api.scryfall.com/cards/named?exact=Access%20Tunnel&format=image&version=normal",
           "scryfallSearchUrl": "https://scryfall.com/search?q=!%22Access%20Tunnel%22%20set:ltc%20cn:294",
           "reason": "Commander decklist; fell 31.3% since the prior saved observation across 2 available price sources.",
-          "lastUpdated": "2026-12-23T02:04:06.562Z"
+          "lastUpdated": "2026-12-23T11:20:22.227Z"
         },
         {
           "rank": 6,
@@ -383,7 +383,7 @@
           "imageUrl": "https://api.scryfall.com/cards/named?exact=Elvish%20Mystic&format=image&version=normal",
           "scryfallSearchUrl": "https://scryfall.com/search?q=!%22Elvish%20Mystic%22%20set:ltc%20cn:238",
           "reason": "Commander decklist; fell 30.5% since the prior saved observation across 2 available price sources.",
-          "lastUpdated": "2026-12-23T02:04:06.562Z"
+          "lastUpdated": "2026-12-23T11:20:22.227Z"
         },
         {
           "rank": 7,
@@ -405,7 +405,7 @@
           "imageUrl": "https://api.scryfall.com/cards/named?exact=Relentless%20Assault&format=image&version=normal",
           "scryfallSearchUrl": "https://scryfall.com/search?q=!%22Relentless%20Assault%22%20set:cmr%20cn:416",
           "reason": "Commander decklist; fell 28.7% since the prior saved observation across 2 available price sources.",
-          "lastUpdated": "2026-12-23T02:04:06.562Z"
+          "lastUpdated": "2026-12-23T11:20:22.227Z"
         },
         {
           "rank": 8,
@@ -427,7 +427,7 @@
           "imageUrl": "https://api.scryfall.com/cards/named?exact=Organic%20Extinction&format=image&version=normal",
           "scryfallSearchUrl": "https://scryfall.com/search?q=!%22Organic%20Extinction%22%20set:nec%20cn:8",
           "reason": "Commander decklist; fell 22.4% since the prior saved observation across 2 available price sources.",
-          "lastUpdated": "2026-12-23T02:04:06.562Z"
+          "lastUpdated": "2026-12-23T11:20:22.227Z"
         },
         {
           "rank": 9,
@@ -449,7 +449,7 @@
           "imageUrl": "https://api.scryfall.com/cards/named?exact=Stormtide%20Leviathan&format=image&version=normal",
           "scryfallSearchUrl": "https://scryfall.com/search?q=!%22Stormtide%20Leviathan%22%20set:cmr%20cn:407",
           "reason": "Commander decklist; fell 22.3% since the prior saved observation across 2 available price sources.",
-          "lastUpdated": "2026-12-23T02:04:06.562Z"
+          "lastUpdated": "2026-12-23T11:20:22.227Z"
         },
         {
           "rank": 10,
@@ -471,7 +471,7 @@
           "imageUrl": "https://api.scryfall.com/cards/named?exact=Nettlecyst&format=image&version=normal",
           "scryfallSearchUrl": "https://scryfall.com/search?q=!%22Nettlecyst%22%20set:moc%20cn:367",
           "reason": "Commander decklist; fell 22.1% since the prior saved observation across 2 available price sources.",
-          "lastUpdated": "2026-12-23T02:04:06.562Z"
+          "lastUpdated": "2026-12-23T11:20:22.227Z"
         }
       ]
     },
@@ -500,7 +500,7 @@
           "imageUrl": "https://api.scryfall.com/cards/named?exact=Gisela%2C%20the%20Broken%20Blade%20%2F%2F%20Brisela%2C%20Voice%20of%20Nightmares&format=image&version=normal",
           "scryfallSearchUrl": "https://scryfall.com/search?q=!%22Gisela%2C%20the%20Broken%20Blade%20%2F%2F%20Brisela%2C%20Voice%20of%20Nightmares%22%20set:sld%20cn:1335",
           "reason": "Commander decklist; rose 5.4% since the prior saved observation across 2 available price sources.",
-          "lastUpdated": "2026-12-23T02:04:06.562Z"
+          "lastUpdated": "2026-12-23T11:20:22.227Z"
         },
         {
           "rank": 2,
@@ -522,7 +522,7 @@
           "imageUrl": "https://api.scryfall.com/cards/named?exact=Deflecting%20Swat&format=image&version=normal",
           "scryfallSearchUrl": "https://scryfall.com/search?q=!%22Deflecting%20Swat%22%20set:c20%20cn:50",
           "reason": "Commander decklist; rose 5.8% since the prior saved observation across 2 available price sources.",
-          "lastUpdated": "2026-12-23T02:04:06.562Z"
+          "lastUpdated": "2026-12-23T11:20:22.227Z"
         },
         {
           "rank": 3,
@@ -544,7 +544,7 @@
           "imageUrl": "https://api.scryfall.com/cards/named?exact=Bruna%2C%20the%20Fading%20Light%20%2F%2F%20Brisela%2C%20Voice%20of%20Nightmares&format=image&version=normal",
           "scryfallSearchUrl": "https://scryfall.com/search?q=!%22Bruna%2C%20the%20Fading%20Light%20%2F%2F%20Brisela%2C%20Voice%20of%20Nightmares%22%20set:sld%20cn:1336",
           "reason": "Commander decklist; rose 3.8% since the prior saved observation across 2 available price sources.",
-          "lastUpdated": "2026-12-23T02:04:06.562Z"
+          "lastUpdated": "2026-12-23T11:20:22.227Z"
         },
         {
           "rank": 4,
@@ -566,7 +566,7 @@
           "imageUrl": "https://api.scryfall.com/cards/named?exact=Dune%20Chanter&format=image&version=normal",
           "scryfallSearchUrl": "https://scryfall.com/search?q=!%22Dune%20Chanter%22%20set:otc%20cn:31",
           "reason": "Commander decklist; rose 31.6% since the prior saved observation across 2 available price sources.",
-          "lastUpdated": "2026-12-23T02:04:06.562Z"
+          "lastUpdated": "2026-12-23T11:20:22.227Z"
         },
         {
           "rank": 5,
@@ -588,7 +588,7 @@
           "imageUrl": "https://api.scryfall.com/cards/named?exact=Uthros%20Research%20Craft&format=image&version=normal",
           "scryfallSearchUrl": "https://scryfall.com/search?q=!%22Uthros%20Research%20Craft%22%20set:eoc%20cn:7",
           "reason": "Commander decklist; rose 40.5% since the prior saved observation across 2 available price sources.",
-          "lastUpdated": "2026-12-23T02:04:06.562Z"
+          "lastUpdated": "2026-12-23T11:20:22.227Z"
         },
         {
           "rank": 6,
@@ -610,7 +610,7 @@
           "imageUrl": "https://api.scryfall.com/cards/named?exact=Cybermen%20Squadron&format=image&version=normal",
           "scryfallSearchUrl": "https://scryfall.com/search?q=!%22Cybermen%20Squadron%22%20set:who%20cn:176",
           "reason": "Commander decklist; rose 8.0% since the prior saved observation across 2 available price sources.",
-          "lastUpdated": "2026-12-23T02:04:06.562Z"
+          "lastUpdated": "2026-12-23T11:20:22.227Z"
         },
         {
           "rank": 7,
@@ -632,7 +632,7 @@
           "imageUrl": "https://api.scryfall.com/cards/named?exact=Heroic%20Intervention&format=image&version=normal",
           "scryfallSearchUrl": "https://scryfall.com/search?q=!%22Heroic%20Intervention%22%20set:pip%20cn:202",
           "reason": "Commander decklist; rose 19.1% since the prior saved observation across 2 available price sources.",
-          "lastUpdated": "2026-12-23T02:04:06.562Z"
+          "lastUpdated": "2026-12-23T11:20:22.227Z"
         },
         {
           "rank": 8,
@@ -654,7 +654,7 @@
           "imageUrl": "https://api.scryfall.com/cards/named?exact=Doctor%20Doom%2C%20King%20of%20Latveria&format=image&version=normal",
           "scryfallSearchUrl": "https://scryfall.com/search?q=!%22Doctor%20Doom%2C%20King%20of%20Latveria%22%20set:msc%20cn:6",
           "reason": "Commander decklist; rose 64.6% since the prior saved observation across 2 available price sources.",
-          "lastUpdated": "2026-12-23T02:04:06.562Z"
+          "lastUpdated": "2026-12-23T11:20:22.227Z"
         },
         {
           "rank": 9,
@@ -676,7 +676,7 @@
           "imageUrl": "https://api.scryfall.com/cards/named?exact=Flawless%20Maneuver&format=image&version=normal",
           "scryfallSearchUrl": "https://scryfall.com/search?q=!%22Flawless%20Maneuver%22%20set:onc%20cn:68",
           "reason": "Commander decklist; rose 17.5% since the prior saved observation across 2 available price sources.",
-          "lastUpdated": "2026-12-23T02:04:06.562Z"
+          "lastUpdated": "2026-12-23T11:20:22.227Z"
         },
         {
           "rank": 10,
@@ -698,7 +698,7 @@
           "imageUrl": "https://api.scryfall.com/cards/named?exact=Zhulodok%2C%20Void%20Gorger&format=image&version=normal",
           "scryfallSearchUrl": "https://scryfall.com/search?q=!%22Zhulodok%2C%20Void%20Gorger%22%20set:cmm%20cn:704",
           "reason": "Commander decklist; rose 3.9% since the prior saved observation across 2 available price sources.",
-          "lastUpdated": "2026-12-23T02:04:06.562Z"
+          "lastUpdated": "2026-12-23T11:20:22.227Z"
         }
       ]
     },
@@ -727,7 +727,7 @@
           "imageUrl": "https://api.scryfall.com/cards/named?exact=Yidris%2C%20Maelstrom%20Wielder&format=image&version=normal",
           "scryfallSearchUrl": "https://scryfall.com/search?q=!%22Yidris%2C%20Maelstrom%20Wielder%22%20set:c16%20cn:50",
           "reason": "Commander decklist; fell 46.1% since the prior saved observation across 2 available price sources.",
-          "lastUpdated": "2026-12-23T02:04:06.562Z"
+          "lastUpdated": "2026-12-23T11:20:22.227Z"
         },
         {
           "rank": 2,
@@ -749,7 +749,7 @@
           "imageUrl": "https://api.scryfall.com/cards/named?exact=Aftermath%20Analyst&format=image&version=normal",
           "scryfallSearchUrl": "https://scryfall.com/search?q=!%22Aftermath%20Analyst%22%20set:eoc%20cn:91",
           "reason": "Commander decklist; fell 46.9% since the prior saved observation across 2 available price sources.",
-          "lastUpdated": "2026-12-23T02:04:06.562Z"
+          "lastUpdated": "2026-12-23T11:20:22.227Z"
         },
         {
           "rank": 3,
@@ -771,7 +771,7 @@
           "imageUrl": "https://api.scryfall.com/cards/named?exact=Training%20Center&format=image&version=normal",
           "scryfallSearchUrl": "https://scryfall.com/search?q=!%22Training%20Center%22%20set:plst%20cn:CMR-358",
           "reason": "Commander decklist; fell 6.9% since the prior saved observation across 2 available price sources.",
-          "lastUpdated": "2026-12-23T02:04:06.562Z"
+          "lastUpdated": "2026-12-23T11:20:22.227Z"
         },
         {
           "rank": 4,
@@ -793,7 +793,7 @@
           "imageUrl": "https://api.scryfall.com/cards/named?exact=Trouble%20in%20Pairs&format=image&version=normal",
           "scryfallSearchUrl": "https://scryfall.com/search?q=!%22Trouble%20in%20Pairs%22%20set:mkc%20cn:15",
           "reason": "Commander decklist; fell 3.4% since the prior saved observation across 2 available price sources.",
-          "lastUpdated": "2026-12-23T02:04:06.562Z"
+          "lastUpdated": "2026-12-23T11:20:22.227Z"
         },
         {
           "rank": 5,
@@ -815,7 +815,7 @@
           "imageUrl": "https://api.scryfall.com/cards/named?exact=Relentless%20Assault&format=image&version=normal",
           "scryfallSearchUrl": "https://scryfall.com/search?q=!%22Relentless%20Assault%22%20set:cmr%20cn:416",
           "reason": "Commander decklist; fell 28.7% since the prior saved observation across 2 available price sources.",
-          "lastUpdated": "2026-12-23T02:04:06.562Z"
+          "lastUpdated": "2026-12-23T11:20:22.227Z"
         },
         {
           "rank": 6,
@@ -837,7 +837,7 @@
           "imageUrl": "https://api.scryfall.com/cards/named?exact=Scute%20Swarm&format=image&version=normal",
           "scryfallSearchUrl": "https://scryfall.com/search?q=!%22Scute%20Swarm%22%20set:m3c%20cn:245",
           "reason": "Commander decklist; fell 15.0% since the prior saved observation across 2 available price sources.",
-          "lastUpdated": "2026-12-23T02:04:06.562Z"
+          "lastUpdated": "2026-12-23T11:20:22.227Z"
         },
         {
           "rank": 7,
@@ -859,7 +859,7 @@
           "imageUrl": "https://api.scryfall.com/cards/named?exact=Exquisite%20Blood&format=image&version=normal",
           "scryfallSearchUrl": "https://scryfall.com/search?q=!%22Exquisite%20Blood%22%20set:lcc%20cn:195",
           "reason": "Commander decklist; fell 2.4% since the prior saved observation across 2 available price sources.",
-          "lastUpdated": "2026-12-23T02:04:06.562Z"
+          "lastUpdated": "2026-12-23T11:20:22.227Z"
         },
         {
           "rank": 8,
@@ -881,7 +881,7 @@
           "imageUrl": "https://api.scryfall.com/cards/named?exact=Heroic%20Intervention&format=image&version=normal",
           "scryfallSearchUrl": "https://scryfall.com/search?q=!%22Heroic%20Intervention%22%20set:ltc%20cn:249",
           "reason": "Commander decklist; fell 6.3% since the prior saved observation across 2 available price sources.",
-          "lastUpdated": "2026-12-23T02:04:06.562Z"
+          "lastUpdated": "2026-12-23T11:20:22.227Z"
         }
       ]
     },
@@ -910,7 +910,7 @@
           "imageUrl": "https://api.scryfall.com/cards/named?exact=Deadly%20Dispute&format=image&version=normal",
           "scryfallSearchUrl": "https://scryfall.com/search?q=!%22Deadly%20Dispute%22%20set:otc%20cn:131",
           "reason": "Commander decklist; rose 97.2% since the prior saved observation across 2 available price sources.",
-          "lastUpdated": "2026-12-23T02:04:06.562Z"
+          "lastUpdated": "2026-12-23T11:20:22.227Z"
         },
         {
           "rank": 2,
@@ -932,7 +932,7 @@
           "imageUrl": "https://api.scryfall.com/cards/named?exact=Reality%20Scramble&format=image&version=normal",
           "scryfallSearchUrl": "https://scryfall.com/search?q=!%22Reality%20Scramble%22%20set:c18%20cn:25",
           "reason": "Commander decklist; rose 89.8% since the prior saved observation across 2 available price sources.",
-          "lastUpdated": "2026-12-23T02:04:06.562Z"
+          "lastUpdated": "2026-12-23T11:20:22.227Z"
         },
         {
           "rank": 3,
@@ -954,7 +954,7 @@
           "imageUrl": "https://api.scryfall.com/cards/named?exact=Zulaport%20Cutthroat&format=image&version=normal",
           "scryfallSearchUrl": "https://scryfall.com/search?q=!%22Zulaport%20Cutthroat%22%20set:c20%20cn:142",
           "reason": "Commander decklist; rose 86.7% since the prior saved observation across 2 available price sources.",
-          "lastUpdated": "2026-12-23T02:04:06.562Z"
+          "lastUpdated": "2026-12-23T11:20:22.227Z"
         },
         {
           "rank": 4,
@@ -976,7 +976,7 @@
           "imageUrl": "https://api.scryfall.com/cards/named?exact=Gogo%2C%20Mysterious%20Mime&format=image&version=normal",
           "scryfallSearchUrl": "https://scryfall.com/search?q=!%22Gogo%2C%20Mysterious%20Mime%22%20set:fic%20cn:56",
           "reason": "Commander decklist; rose 75.5% since the prior saved observation across 2 available price sources.",
-          "lastUpdated": "2026-12-23T02:04:06.562Z"
+          "lastUpdated": "2026-12-23T11:20:22.227Z"
         },
         {
           "rank": 5,
@@ -998,7 +998,7 @@
           "imageUrl": "https://api.scryfall.com/cards/named?exact=Giant%20Adephage&format=image&version=normal",
           "scryfallSearchUrl": "https://scryfall.com/search?q=!%22Giant%20Adephage%22%20set:c19%20cn:169",
           "reason": "Commander decklist; rose 66.3% since the prior saved observation across 2 available price sources.",
-          "lastUpdated": "2026-12-23T02:04:06.562Z"
+          "lastUpdated": "2026-12-23T11:20:22.227Z"
         },
         {
           "rank": 6,
@@ -1020,7 +1020,7 @@
           "imageUrl": "https://api.scryfall.com/cards/named?exact=Doctor%20Doom%2C%20King%20of%20Latveria&format=image&version=normal",
           "scryfallSearchUrl": "https://scryfall.com/search?q=!%22Doctor%20Doom%2C%20King%20of%20Latveria%22%20set:msc%20cn:6",
           "reason": "Commander decklist; rose 64.6% since the prior saved observation across 2 available price sources.",
-          "lastUpdated": "2026-12-23T02:04:06.562Z"
+          "lastUpdated": "2026-12-23T11:20:22.227Z"
         },
         {
           "rank": 7,
@@ -1042,7 +1042,7 @@
           "imageUrl": "https://api.scryfall.com/cards/named?exact=Sulfurous%20Springs&format=image&version=normal",
           "scryfallSearchUrl": "https://scryfall.com/search?q=!%22Sulfurous%20Springs%22%20set:eoc%20cn:185",
           "reason": "Commander decklist; rose 60.4% since the prior saved observation across 2 available price sources.",
-          "lastUpdated": "2026-12-23T02:04:06.562Z"
+          "lastUpdated": "2026-12-23T11:20:22.227Z"
         },
         {
           "rank": 8,
@@ -1064,7 +1064,7 @@
           "imageUrl": "https://api.scryfall.com/cards/named?exact=Explosive%20Vegetation&format=image&version=normal",
           "scryfallSearchUrl": "https://scryfall.com/search?q=!%22Explosive%20Vegetation%22%20set:drc%20cn:112",
           "reason": "Commander decklist; rose 59.7% since the prior saved observation across 2 available price sources.",
-          "lastUpdated": "2026-12-23T02:04:06.562Z"
+          "lastUpdated": "2026-12-23T11:20:22.227Z"
         },
         {
           "rank": 9,
@@ -1086,7 +1086,7 @@
           "imageUrl": "https://api.scryfall.com/cards/named?exact=Orzhov%20Signet&format=image&version=normal",
           "scryfallSearchUrl": "https://scryfall.com/search?q=!%22Orzhov%20Signet%22%20set:lcc%20cn:310",
           "reason": "Commander decklist; rose 59.1% since the prior saved observation across 2 available price sources.",
-          "lastUpdated": "2026-12-23T02:04:06.562Z"
+          "lastUpdated": "2026-12-23T11:20:22.227Z"
         },
         {
           "rank": 10,
@@ -1108,7 +1108,7 @@
           "imageUrl": "https://api.scryfall.com/cards/named?exact=Seize%20the%20Day&format=image&version=normal",
           "scryfallSearchUrl": "https://scryfall.com/search?q=!%22Seize%20the%20Day%22%20set:msc%20cn:166",
           "reason": "Commander decklist; rose 57.4% since the prior saved observation across 2 available price sources.",
-          "lastUpdated": "2026-12-23T02:04:06.562Z"
+          "lastUpdated": "2026-12-23T11:20:22.227Z"
         }
       ]
     }
