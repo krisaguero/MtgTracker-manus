@@ -1,7 +1,201 @@
 {
   "schemaVersion": 3,
-  "updatedAt": "2026-12-20T20:36:20.031Z",
+  "updatedAt": "2026-12-23T21:58:03.976Z",
   "entries": [
+    {
+      "id": "2026-12-21",
+      "weekKey": "2026-12-21",
+      "lastUpdatedDate": "2026-12-23",
+      "status": "Unreviewed Gemini candidate",
+      "boxTitle": "Temporal Invaders Battle Box",
+      "boxTheme": "Time and Dimensional Invasions",
+      "decks": [
+        {
+          "title": "Temporal Storm Vanguard",
+          "concept": "Blue-Red Prowess and Time Magic",
+          "colorIdentity": [
+            "U",
+            "R"
+          ],
+          "archetype": "Izzet Spellslinger",
+          "playPattern": "Cast cheap cantrips and burn spells to trigger prowess creatures and out-tempo the opponent.",
+          "cards": [
+            {
+              "name": "Monastery Swiftspear",
+              "count": 4,
+              "role": "spell",
+              "scryfallUrl": "https://scryfall.com/card/ktk/118/monastery-swiftspear?utm_source=api"
+            },
+            {
+              "name": "Goblin Electromancer",
+              "count": 4,
+              "role": "spell",
+              "scryfallUrl": "https://scryfall.com/card/ddj/3/goblin-electromancer?utm_source=api"
+            },
+            {
+              "name": "Delver of Secrets // Insectile Aberration",
+              "count": 4,
+              "role": "spell",
+              "scryfallUrl": "https://scryfall.com/card/isd/51/delver-of-secrets-insectile-aberration?utm_source=api"
+            },
+            {
+              "name": "Lightning Bolt",
+              "count": 4,
+              "role": "spell",
+              "scryfallUrl": "https://scryfall.com/card/lea/161/lightning-bolt?utm_source=api"
+            },
+            {
+              "name": "Counterspell",
+              "count": 4,
+              "role": "spell",
+              "scryfallUrl": "https://scryfall.com/card/lea/54/counterspell?utm_source=api"
+            },
+            {
+              "name": "Brainstorm",
+              "count": 4,
+              "role": "spell",
+              "scryfallUrl": "https://scryfall.com/card/ice/61/brainstorm?utm_source=api"
+            },
+            {
+              "name": "Opt",
+              "count": 4,
+              "role": "spell",
+              "scryfallUrl": "https://scryfall.com/card/inv/64/opt?utm_source=api"
+            },
+            {
+              "name": "Preordain",
+              "count": 4,
+              "role": "spell",
+              "scryfallUrl": "https://scryfall.com/card/m11/70/preordain?utm_source=api"
+            },
+            {
+              "name": "Ponder",
+              "count": 4,
+              "role": "spell",
+              "scryfallUrl": "https://scryfall.com/card/lrw/79/ponder?utm_source=api"
+            },
+            {
+              "name": "Island",
+              "count": 12,
+              "role": "land",
+              "scryfallUrl": "https://scryfall.com/card/lea/288/island?utm_source=api"
+            },
+            {
+              "name": "Mountain",
+              "count": 12,
+              "role": "land",
+              "scryfallUrl": "https://scryfall.com/card/lea/292/mountain?utm_source=api"
+            }
+          ],
+          "status": "Unreviewed Gemini candidate",
+          "validation": {
+            "deckSize": 60,
+            "spells": 36,
+            "lands": 24,
+            "cardNames": "Scryfall exact-name lookup",
+            "colorIdentity": "matched to Scryfall",
+            "nonbasicCopyLimit": 4
+          }
+        },
+        {
+          "title": "Invasion Resistance Force",
+          "concept": "Green-White Tokens and Life Support",
+          "colorIdentity": [
+            "W",
+            "G"
+          ],
+          "archetype": "Selesnya Go-Wide",
+          "playPattern": "Build a resilient wall of creatures and tokens, then pump them to overwhelm enemy defenses.",
+          "cards": [
+            {
+              "name": "Llanowar Elves",
+              "count": 4,
+              "role": "spell",
+              "scryfallUrl": "https://scryfall.com/card/lea/210/llanowar-elves?utm_source=api"
+            },
+            {
+              "name": "Elvish Mystic",
+              "count": 4,
+              "role": "spell",
+              "scryfallUrl": "https://scryfall.com/card/m14/169/elvish-mystic?utm_source=api"
+            },
+            {
+              "name": "Doomed Traveler",
+              "count": 4,
+              "role": "spell",
+              "scryfallUrl": "https://scryfall.com/card/isd/11/doomed-traveler?utm_source=api"
+            },
+            {
+              "name": "Raise the Alarm",
+              "count": 4,
+              "role": "spell",
+              "scryfallUrl": "https://scryfall.com/card/mrd/16/raise-the-alarm?utm_source=api"
+            },
+            {
+              "name": "Selesnya Guildmage",
+              "count": 4,
+              "role": "spell",
+              "scryfallUrl": "https://scryfall.com/card/psal/B51/es/mago-del-gremio-selesnya-(selesnya-guildmage)?utm_source=api"
+            },
+            {
+              "name": "Call of the Conclave",
+              "count": 4,
+              "role": "spell",
+              "scryfallUrl": "https://scryfall.com/card/rtr/146/call-of-the-conclave?utm_source=api"
+            },
+            {
+              "name": "Giant Growth",
+              "count": 4,
+              "role": "spell",
+              "scryfallUrl": "https://scryfall.com/card/lea/197/giant-growth?utm_source=api"
+            },
+            {
+              "name": "Swords to Plowshares",
+              "count": 4,
+              "role": "spell",
+              "scryfallUrl": "https://scryfall.com/card/lea/40/swords-to-plowshares?utm_source=api"
+            },
+            {
+              "name": "Glorious Anthem",
+              "count": 4,
+              "role": "spell",
+              "scryfallUrl": "https://scryfall.com/card/usg/15/glorious-anthem?utm_source=api"
+            },
+            {
+              "name": "Plains",
+              "count": 12,
+              "role": "land",
+              "scryfallUrl": "https://scryfall.com/card/lea/286/plains?utm_source=api"
+            },
+            {
+              "name": "Forest",
+              "count": 12,
+              "role": "land",
+              "scryfallUrl": "https://scryfall.com/card/lea/294/forest?utm_source=api"
+            }
+          ],
+          "status": "Unreviewed Gemini candidate",
+          "validation": {
+            "deckSize": 60,
+            "spells": 36,
+            "lands": 24,
+            "cardNames": "Scryfall exact-name lookup",
+            "colorIdentity": "matched to Scryfall",
+            "nonbasicCopyLimit": 4
+          }
+        }
+      ],
+      "model": "gemini-3.5-flash-lite",
+      "createdAt": "2026-12-23T21:57:22.960Z",
+      "updatedAt": "2026-12-23T21:57:22.960Z",
+      "validatedAt": "2026-12-23T21:58:03.976Z",
+      "referenceUrl": "https://mtg-tracker-manus-current.vercel.app/gemini/MTG_Tracker_Battle_Box_Gemini_Reference.md",
+      "validation": {
+        "deckCount": 2,
+        "distinctFromCuratedBattleBox": true,
+        "distinctWithinPod": true
+      }
+    },
     {
       "id": "2026-12-14",
       "weekKey": "2026-12-14",
@@ -257,7 +451,52 @@
       "createdAt": "2026-12-20T00:49:07.147Z",
       "updatedAt": "2026-12-20T00:49:07.147Z",
       "source": "public_battle_box"
+    },
+    {
+      "id": "2026-12-21-expand_existing-expand-pod-with-white-blue-control",
+      "weekKey": "2026-12-21",
+      "projectType": "expand_existing",
+      "title": "Expand Pod with White-Blue Control",
+      "relatedDecks": [
+        {
+          "title": "Azorius Control",
+          "url": "https://mtg-tracker-manus-current.vercel.app/battle-box/azorius-control"
+        }
+      ],
+      "rationale": "Adding an Azorius control list would offer a contrasting defensive option against the proactive artifact tempo and golgari graveyard strategies currently in the core pod.",
+      "suggestedNextStep": "Draft a 60-card Azorius control list keeping 36 spells and 24 lands to serve as a potential third duel option.",
+      "reviewStatus": "needs_review",
+      "createdAt": "2026-12-23T21:57:22.960Z",
+      "updatedAt": "2026-12-23T21:57:22.960Z",
+      "source": "public_battle_box"
     }
   ],
-  "editorialDrafts": []
+  "editorialDrafts": [
+    {
+      "id": "2026-12-21-weekly_companion",
+      "weekKey": "2026-12-21",
+      "draftType": "weekly_companion",
+      "title": "Storms and Sprouts: Welcome to the New Battle Box Pod",
+      "dek": "Dive into our latest weekly pod featuring high-velocity Izzet spells and resilient Selesnya tokens.",
+      "bodyMarkdown": "### Welcome to the Table\n\nWelcome back to our weekly Battle Box tracking! Whether you are a seasoned veteran or just joining us for your very first match, this project is built for quick-fire, accessible magic. This week, we are putting two distinct approaches to the test: rapid spellcasting and wide creature formations.\n\n### The Two-Deck Core\n\nAt the heart of this week's pod are two contrasting strategies. On one side, the **Temporal Storm Vanguard** leans into Izzet spellslinging. As noted on **Goblin Electromancer**, when asked how much power is required, Izzet mages always answer \"more.\" You will be casting cheap cantrips, fueling prowess, and keeping your opponent on their back foot.\n\nOn the other side, we have the **Invasion Resistance Force**, taking a Selesnya go-wide approach. Grounded in the deep roots of the forest, **Llanowar Elves** remind us of the care these communities take, leaving nature's portion untouched while they gather resources. You will build a resilient wall of tokens and pump them up to overwhelm enemy defenses.\n\n### What Lies Ahead\n\nFollow along as this week's pod develops! We will keep tracking how these two lists interact and invite you to test them out in your own playgroups.",
+      "loreMode": "card_flavor_grounded",
+      "sourceCards": [
+        {
+          "cardName": "Goblin Electromancer",
+          "url": "https://scryfall.com/card/ddj/3/goblin-electromancer?utm_source=api",
+          "evidenceExcerpt": "When asked how much power is required, Izzet mages always answer \"more.\""
+        },
+        {
+          "cardName": "Llanowar Elves",
+          "url": "https://scryfall.com/card/lea/210/llanowar-elves?utm_source=api",
+          "evidenceExcerpt": "Whenever the Llanowar Elves gather the fruits of their forest, they leave one plant of each type untouched, considering that nature's portion."
+        }
+      ],
+      "supportAngle": "As a hypothetical future concept, a printable play-kit could offer downloadable token sheets and deck-box insert templates via Gumroad to help players easily organize and run this specific two-deck pod at home.",
+      "supportDisclosure": "Hypothetical future concept only; this draft does not announce a product, price, or purchase link.",
+      "reviewStatus": "needs_review",
+      "createdAt": "2026-12-23T21:57:22.960Z",
+      "updatedAt": "2026-12-23T21:57:22.960Z"
+    }
+  ]
 }
