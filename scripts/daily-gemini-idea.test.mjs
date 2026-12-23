@@ -453,6 +453,26 @@ describe("daily Gemini weekly pod publisher", () => {
     expect(result.title).toBe(validEditorialRaw().title);
   });
 
+  it("retries transient Gemini 503 responses with bounded backoff", async () => {
+    let attempts = 0;
+    const delays = [];
+    const candidate = await requestGeminiCandidate({
+      apiKey: "test-key",
+      date: "2026-12-17",
+      weekKey: "2026-12-14",
+      referenceMarkdown: "reference",
+      fetchImpl: async () => {
+        attempts += 1;
+        if (attempts === 1) return { ok: false, status: 503 };
+        return { ok: true, status: 200, json: async () => ({ candidates: [{ content: { parts: [{ text: JSON.stringify(validPodRawDraft()) }] } }] }) };
+      },
+      sleepFn: async (delay) => delays.push(delay),
+    });
+    expect(attempts).toBe(2);
+    expect(delays).toEqual([1_000]);
+    expect(candidate.boxTitle).toBe("Mire & Sky");
+  });
+
   it("rejects non-JSON Gemini output and unsuccessful GenerateContent responses", async () => {
     await expect(requestGeminiCandidate({
       apiKey: "test-key",
@@ -468,6 +488,7 @@ describe("daily Gemini weekly pod publisher", () => {
       weekKey: "2026-12-14",
       referenceMarkdown: "reference",
       fetchImpl: async () => ({ ok: false, status: 429 }),
+      sleepFn: async () => {},
     })).rejects.toThrow("HTTP 429");
   });
 
