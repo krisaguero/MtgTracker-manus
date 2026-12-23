@@ -1,147 +1,147 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-12-18T23:30:00.379Z",
-  "pricingDate": "2026-12-18",
-  "dataWindow": "2026-11-10 through 2026-12-18",
+  "generatedAt": "2026-12-23T02:04:23.806Z",
+  "pricingDate": "2026-12-23",
+  "dataWindow": "2026-11-11 through 2026-12-23",
   "marketStatus": [
     "Reprint-heavy",
     "Commander-driven"
   ],
   "signalCount": 12511,
-  "positiveSignals": 2043,
-  "negativeSignals": 2241,
+  "positiveSignals": 3584,
+  "negativeSignals": 3921,
   "sourceCoverage": {
     "declaredSources": [
       "MTGJSON set data",
       "MTGJSON paper price data",
       "Scryfall image endpoint"
     ],
-    "singleSourceSignals": 155,
-    "multiSourceSignals": 12356,
+    "singleSourceSignals": 156,
+    "multiSourceSignals": 12355,
     "limitation": "Price snapshots are not completed-sale or broad-market volume evidence; single-source and thin-listing moves remain unverified."
   },
   "categoryStats": [
     {
       "category": "penny-risers",
-      "cards": 38,
-      "positiveSignals": 38,
+      "cards": 258,
+      "positiveSignals": 258,
       "negativeSignals": 0,
-      "averagePctChange": 21.72
+      "averagePctChange": 26.18
     },
     {
       "category": "commander-picks",
-      "cards": 12438,
-      "positiveSignals": 2005,
-      "negativeSignals": 2206,
+      "cards": 12051,
+      "positiveSignals": 3326,
+      "negativeSignals": 3719,
       "averagePctChange": -0.02
     },
     {
       "category": "reprint-squashes",
-      "cards": 35,
+      "cards": 202,
       "positiveSignals": 0,
-      "negativeSignals": 35,
-      "averagePctChange": -23.92
+      "negativeSignals": 202,
+      "averagePctChange": -23.75
     }
   ],
   "executiveSummary": [
-    "12511 exact-printing price observations were screened for 2026-12-18; 2043 rose and 2241 fell in the latest snapshot.",
-    "penny-risers has the strongest latest average movement at +21.72% across 38 cards.",
-    "155 signals have fewer than two price sources; treat large percentage changes as a research queue, not confirmed demand.",
-    "35 reprint-floor observations require supply and reprint-risk review before buying.",
+    "12511 exact-printing price observations were screened for 2026-12-23; 3584 rose and 3921 fell in the latest snapshot.",
+    "penny-risers has the strongest latest average movement at +26.18% across 258 cards.",
+    "156 signals have fewer than two price sources; treat large percentage changes as a research queue, not confirmed demand.",
+    "202 reprint-floor observations require supply and reprint-risk review before buying.",
     "Live catalyst, policy, tournament, EDHREC, completed-sale, and retailer evidence must be reviewed separately before a signal is promoted to Confirmed."
   ],
   "whatChangedSinceYesterday": {
     "newSignals": [],
     "topGainers": [
       {
-        "name": "Chief of the Foundry",
+        "name": "Deadly Dispute",
+        "setCode": "otc",
+        "collectorNumber": "131",
+        "currentUsd": 1.42,
+        "percentChange": 97.22,
+        "sourceCount": 2,
+        "category": "penny-risers"
+      },
+      {
+        "name": "Reality Scramble",
         "setCode": "c18",
-        "collectorNumber": "199",
-        "currentUsd": 0.29,
-        "percentChange": 45,
-        "sourceCount": 2,
-        "category": "penny-risers"
-      },
-      {
-        "name": "Explosive Vegetation",
-        "setCode": "drc",
-        "collectorNumber": "112",
-        "currentUsd": 0.72,
-        "percentChange": 44,
-        "sourceCount": 2,
-        "category": "penny-risers"
-      },
-      {
-        "name": "Hashep Oasis",
-        "setCode": "m3c",
-        "collectorNumber": "347",
-        "currentUsd": 0.52,
-        "percentChange": 33.33,
-        "sourceCount": 2,
-        "category": "penny-risers"
-      },
-      {
-        "name": "Glaring Fleshraker",
-        "setCode": "mh3",
-        "collectorNumber": "7",
-        "currentUsd": 2.27,
-        "percentChange": 32.75,
+        "collectorNumber": "25",
+        "currentUsd": 2.79,
+        "percentChange": 89.8,
         "sourceCount": 2,
         "category": "commander-picks"
       },
       {
-        "name": "Thought Monitor",
+        "name": "Zulaport Cutthroat",
+        "setCode": "c20",
+        "collectorNumber": "142",
+        "currentUsd": 4.07,
+        "percentChange": 86.7,
+        "sourceCount": 2,
+        "category": "commander-picks"
+      },
+      {
+        "name": "Thrummingbird",
         "setCode": "eoc",
-        "collectorNumber": "79",
-        "currentUsd": 0.93,
-        "percentChange": 30.99,
+        "collectorNumber": "80",
+        "currentUsd": 0.69,
+        "percentChange": 76.92,
+        "sourceCount": 2,
+        "category": "penny-risers"
+      },
+      {
+        "name": "Enthusiastic Mechanaut",
+        "setCode": "eoc",
+        "collectorNumber": "114",
+        "currentUsd": 0.79,
+        "percentChange": 75.56,
         "sourceCount": 2,
         "category": "penny-risers"
       }
     ],
     "topDecliners": [
       {
-        "name": "Revive the Shire",
-        "setCode": "ltr",
-        "collectorNumber": "185",
-        "currentUsd": 0.25,
-        "percentChange": -54.55,
+        "name": "Hashep Oasis",
+        "setCode": "m3c",
+        "collectorNumber": "347",
+        "currentUsd": 0.18,
+        "percentChange": -65.38,
         "sourceCount": 2,
         "category": "reprint-squashes"
       },
       {
-        "name": "Ob Nixilis Reignited",
-        "setCode": "dsc",
-        "collectorNumber": "152",
-        "currentUsd": 0.49,
-        "percentChange": -39.51,
-        "sourceCount": 2,
-        "category": "reprint-squashes"
-      },
-      {
-        "name": "Exotic Orchard",
-        "setCode": "dsc",
-        "collectorNumber": "275",
-        "currentUsd": 0.4,
-        "percentChange": -39.39,
-        "sourceCount": 2,
-        "category": "reprint-squashes"
-      },
-      {
-        "name": "Loki, the Deceiver",
-        "setCode": "msc",
-        "collectorNumber": "86",
+        "name": "Harold and Bob, First Numens",
+        "setCode": "pip",
+        "collectorNumber": "78",
         "currentUsd": 0.43,
-        "percentChange": -37.68,
+        "percentChange": -65.32,
         "sourceCount": 2,
         "category": "reprint-squashes"
       },
       {
-        "name": "Mire in Misery",
+        "name": "ED-E, Lonesome Eyebot",
+        "setCode": "pip",
+        "collectorNumber": "131",
+        "currentUsd": 0.44,
+        "percentChange": -63.93,
+        "sourceCount": 2,
+        "category": "reprint-squashes"
+      },
+      {
+        "name": "Rise from the Grave",
+        "setCode": "cm2",
+        "collectorNumber": "73",
+        "currentUsd": 0.1,
+        "percentChange": -56.52,
+        "sourceCount": 2,
+        "category": "reprint-squashes"
+      },
+      {
+        "name": "Mystic Monastery",
         "setCode": "c19",
-        "collectorNumber": "19",
-        "currentUsd": 0.56,
-        "percentChange": -33.33,
+        "collectorNumber": "262",
+        "currentUsd": 0.29,
+        "percentChange": -51.67,
         "sourceCount": 2,
         "category": "reprint-squashes"
       }
@@ -157,8 +157,8 @@
         "setCode": "c15",
         "collectorNumber": "165",
         "observations": 21,
-        "firstDate": "2026-11-10",
-        "lastDate": "2026-12-18",
+        "firstDate": "2026-11-11",
+        "lastDate": "2026-12-23",
         "totalPctChange": 2400,
         "positiveDays": 2,
         "negativeDays": 0
@@ -168,10 +168,10 @@
         "setCode": "otc",
         "collectorNumber": "31",
         "observations": 21,
-        "firstDate": "2026-11-10",
-        "lastDate": "2026-12-18",
-        "totalPctChange": 825.83,
-        "positiveDays": 9,
+        "firstDate": "2026-11-11",
+        "lastDate": "2026-12-23",
+        "totalPctChange": 1128.57,
+        "positiveDays": 10,
         "negativeDays": 3
       },
       {
@@ -179,33 +179,33 @@
         "setCode": "drc",
         "collectorNumber": "106",
         "observations": 21,
-        "firstDate": "2026-11-10",
-        "lastDate": "2026-12-18",
-        "totalPctChange": 505.77,
+        "firstDate": "2026-11-11",
+        "lastDate": "2026-12-23",
+        "totalPctChange": 603.92,
         "positiveDays": 9,
         "negativeDays": 9
-      },
-      {
-        "name": "Organic Extinction",
-        "setCode": "nec",
-        "collectorNumber": "8",
-        "observations": 21,
-        "firstDate": "2026-11-10",
-        "lastDate": "2026-12-18",
-        "totalPctChange": 419.18,
-        "positiveDays": 10,
-        "negativeDays": 4
       },
       {
         "name": "Elder Arthur Maxson",
         "setCode": "pip",
         "collectorNumber": "102",
         "observations": 21,
-        "firstDate": "2026-11-10",
-        "lastDate": "2026-12-18",
-        "totalPctChange": 381.48,
+        "firstDate": "2026-11-11",
+        "lastDate": "2026-12-23",
+        "totalPctChange": 370.37,
         "positiveDays": 5,
         "negativeDays": 3
+      },
+      {
+        "name": "Explosive Vegetation",
+        "setCode": "drc",
+        "collectorNumber": "112",
+        "observations": 21,
+        "firstDate": "2026-11-11",
+        "lastDate": "2026-12-23",
+        "totalPctChange": 310.71,
+        "positiveDays": 9,
+        "negativeDays": 5
       }
     ],
     "predictionsDue": [],

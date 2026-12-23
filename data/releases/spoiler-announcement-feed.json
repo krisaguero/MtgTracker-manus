@@ -1,14 +1,14 @@
 {
   "schemaVersion": 1,
   "kind": "official-spoiler-announcement-feed",
-  "asOf": "2026-12-18",
+  "asOf": "2026-12-23",
   "sourceUrl": "https://magic.wizards.com/en/news",
   "records": [
     {
-      "id": "en-news-announcements-secret-lair-announces-doomsdrop",
-      "title": "Secret Lair Announces: Doomsdrop",
-      "url": "https://magic.wizards.com/en/news/announcements/secret-lair-announces-doomsdrop",
-      "kind": "product-release",
+      "id": "en-news-announcements-star-trek-commander-decklists",
+      "title": "Magic: The Gathering® | Star Trek™ Commander Decklists",
+      "url": "https://magic.wizards.com/en/news/announcements/star-trek-commander-decklists",
+      "kind": "commander-announcement",
       "source": "DailyMTG"
     },
     {
@@ -43,6 +43,13 @@
       "id": "en-news-feature-star-trek-release-notes",
       "title": "Magic: The Gathering® | Star Trek™ Release Notes",
       "url": "https://magic.wizards.com/en/news/feature/star-trek-release-notes",
+      "kind": "product-release",
+      "source": "DailyMTG"
+    },
+    {
+      "id": "en-news-announcements-secret-lair-announces-doomsdrop",
+      "title": "Secret Lair Announces: Doomsdrop",
+      "url": "https://magic.wizards.com/en/news/announcements/secret-lair-announces-doomsdrop",
       "kind": "product-release",
       "source": "DailyMTG"
     }
