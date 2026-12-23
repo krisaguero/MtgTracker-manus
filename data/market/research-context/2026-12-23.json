@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-12-23T11:20:36.834Z",
+  "generatedAt": "2026-12-23T18:54:17.262Z",
   "pricingDate": "2026-12-23",
   "dataWindow": "2026-11-11 through 2026-12-23",
   "marketStatus": [
@@ -8,8 +8,8 @@
     "Commander-driven"
   ],
   "signalCount": 12511,
-  "positiveSignals": 3584,
-  "negativeSignals": 3921,
+  "positiveSignals": 3665,
+  "negativeSignals": 4386,
   "sourceCoverage": {
     "declaredSources": [
       "MTGJSON set data",
@@ -23,98 +23,89 @@
   "categoryStats": [
     {
       "category": "penny-risers",
-      "cards": 258,
-      "positiveSignals": 258,
+      "cards": 317,
+      "positiveSignals": 317,
       "negativeSignals": 0,
-      "averagePctChange": 26.18
+      "averagePctChange": 31.71
     },
     {
       "category": "commander-picks",
-      "cards": 12051,
-      "positiveSignals": 3326,
-      "negativeSignals": 3719,
-      "averagePctChange": -0.02
+      "cards": 11927,
+      "positiveSignals": 3348,
+      "negativeSignals": 4119,
+      "averagePctChange": -0.17
     },
     {
       "category": "reprint-squashes",
-      "cards": 202,
+      "cards": 267,
       "positiveSignals": 0,
-      "negativeSignals": 202,
-      "averagePctChange": -23.75
+      "negativeSignals": 267,
+      "averagePctChange": -23.82
     }
   ],
   "executiveSummary": [
-    "12511 exact-printing price observations were screened for 2026-12-23; 3584 rose and 3921 fell in the latest snapshot.",
-    "penny-risers has the strongest latest average movement at +26.18% across 258 cards.",
+    "12511 exact-printing price observations were screened for 2026-12-23; 3665 rose and 4386 fell in the latest snapshot.",
+    "penny-risers has the strongest latest average movement at +31.71% across 317 cards.",
     "156 signals have fewer than two price sources; treat large percentage changes as a research queue, not confirmed demand.",
-    "202 reprint-floor observations require supply and reprint-risk review before buying.",
+    "267 reprint-floor observations require supply and reprint-risk review before buying.",
     "Live catalyst, policy, tournament, EDHREC, completed-sale, and retailer evidence must be reviewed separately before a signal is promoted to Confirmed."
   ],
   "whatChangedSinceYesterday": {
     "newSignals": [],
     "topGainers": [
       {
-        "name": "Deadly Dispute",
-        "setCode": "otc",
-        "collectorNumber": "131",
-        "currentUsd": 1.42,
-        "percentChange": 97.22,
+        "name": "Kang, Temporal Tyrant",
+        "setCode": "msh",
+        "collectorNumber": "217",
+        "currentUsd": 1.02,
+        "percentChange": 385.71,
         "sourceCount": 2,
         "category": "penny-risers"
       },
       {
-        "name": "Reality Scramble",
-        "setCode": "c18",
-        "collectorNumber": "25",
-        "currentUsd": 2.79,
-        "percentChange": 89.8,
-        "sourceCount": 2,
-        "category": "commander-picks"
-      },
-      {
-        "name": "Zulaport Cutthroat",
-        "setCode": "c20",
-        "collectorNumber": "142",
-        "currentUsd": 4.07,
-        "percentChange": 86.7,
-        "sourceCount": 2,
-        "category": "commander-picks"
-      },
-      {
-        "name": "Thrummingbird",
-        "setCode": "eoc",
-        "collectorNumber": "80",
-        "currentUsd": 0.69,
-        "percentChange": 76.92,
+        "name": "Madame Hydra",
+        "setCode": "msh",
+        "collectorNumber": "221",
+        "currentUsd": 1.03,
+        "percentChange": 368.18,
         "sourceCount": 2,
         "category": "penny-risers"
       },
       {
-        "name": "Enthusiastic Mechanaut",
-        "setCode": "eoc",
-        "collectorNumber": "114",
-        "currentUsd": 0.79,
-        "percentChange": 75.56,
+        "name": "Villainous Hideout",
+        "setCode": "msh",
+        "collectorNumber": "276",
+        "currentUsd": 0.96,
+        "percentChange": 336.36,
+        "sourceCount": 2,
+        "category": "penny-risers"
+      },
+      {
+        "name": "Choked Estuary",
+        "setCode": "mic",
+        "collectorNumber": "169",
+        "currentUsd": 1.17,
+        "percentChange": 207.89,
+        "sourceCount": 2,
+        "category": "penny-risers"
+      },
+      {
+        "name": "Mairsil, the Pretender",
+        "setCode": "c17",
+        "collectorNumber": "41",
+        "currentUsd": 1.13,
+        "percentChange": 140.43,
         "sourceCount": 2,
         "category": "penny-risers"
       }
     ],
     "topDecliners": [
       {
-        "name": "Hashep Oasis",
-        "setCode": "m3c",
-        "collectorNumber": "347",
-        "currentUsd": 0.18,
-        "percentChange": -65.38,
-        "sourceCount": 2,
-        "category": "reprint-squashes"
-      },
-      {
         "name": "Harold and Bob, First Numens",
         "setCode": "pip",
         "collectorNumber": "78",
-        "currentUsd": 0.43,
-        "percentChange": -65.32,
+        "currentUsd": 0.4,
+        "percentChange": -67.74,
         "sourceCount": 2,
         "category": "reprint-squashes"
       },
@@ -122,8 +113,17 @@
         "name": "ED-E, Lonesome Eyebot",
         "setCode": "pip",
         "collectorNumber": "131",
-        "currentUsd": 0.44,
-        "percentChange": -63.93,
+        "currentUsd": 0.43,
+        "percentChange": -64.75,
+        "sourceCount": 2,
+        "category": "reprint-squashes"
+      },
+      {
+        "name": "Hashep Oasis",
+        "setCode": "m3c",
+        "collectorNumber": "347",
+        "currentUsd": 0.21,
+        "percentChange": -59.62,
         "sourceCount": 2,
         "category": "reprint-squashes"
       },
@@ -159,9 +159,9 @@
         "observations": 21,
         "firstDate": "2026-11-11",
         "lastDate": "2026-12-23",
-        "totalPctChange": 2400,
+        "totalPctChange": 1700,
         "positiveDays": 2,
-        "negativeDays": 0
+        "negativeDays": 1
       },
       {
         "name": "Dune Chanter",
@@ -170,7 +170,7 @@
         "observations": 21,
         "firstDate": "2026-11-11",
         "lastDate": "2026-12-23",
-        "totalPctChange": 1128.57,
+        "totalPctChange": 1226.89,
         "positiveDays": 10,
         "negativeDays": 3
       },
@@ -181,31 +181,31 @@
         "observations": 21,
         "firstDate": "2026-11-11",
         "lastDate": "2026-12-23",
-        "totalPctChange": 603.92,
-        "positiveDays": 9,
-        "negativeDays": 9
+        "totalPctChange": 462.75,
+        "positiveDays": 8,
+        "negativeDays": 10
       },
       {
-        "name": "Elder Arthur Maxson",
-        "setCode": "pip",
-        "collectorNumber": "102",
+        "name": "Kang, Temporal Tyrant",
+        "setCode": "msh",
+        "collectorNumber": "217",
         "observations": 21,
         "firstDate": "2026-11-11",
         "lastDate": "2026-12-23",
-        "totalPctChange": 370.37,
-        "positiveDays": 5,
-        "negativeDays": 3
-      },
-      {
-        "name": "Explosive Vegetation",
-        "setCode": "drc",
-        "collectorNumber": "112",
-        "observations": 21,
-        "firstDate": "2026-11-11",
-        "lastDate": "2026-12-23",
-        "totalPctChange": 310.71,
-        "positiveDays": 9,
+        "totalPctChange": 436.84,
+        "positiveDays": 6,
         "negativeDays": 5
+      },
+      {
+        "name": "Madame Hydra",
+        "setCode": "msh",
+        "collectorNumber": "221",
+        "observations": 21,
+        "firstDate": "2026-11-11",
+        "lastDate": "2026-12-23",
+        "totalPctChange": 415,
+        "positiveDays": 7,
+        "negativeDays": 4
       }
     ],
     "predictionsDue": [],
