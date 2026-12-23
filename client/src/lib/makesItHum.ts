@@ -231,3 +231,27 @@ export function getMakesItHumMap(
   }
   return map;
 }
+
+function descriptionKey(value: string): string {
+  return value
+    .normalize("NFKC")
+    .replace(/[’‘]/g, "'")
+    .replace(/[–—]/g, "-")
+    .trim()
+    .toLocaleLowerCase()
+    .replace(/[^a-z0-9]+/g, " ")
+    .trim();
+}
+
+/** Find card names explicitly named in a public deck's engine description. */
+export function cardsNamedInEngineNote<T extends { name: string }>(
+  description: string,
+  cards: T[]
+): T[] {
+  const note = descriptionKey(description);
+  if (!note) return [];
+  return cards.filter((card) => {
+    const name = descriptionKey(card.name);
+    return name.length > 2 && note.includes(name);
+  });
+}

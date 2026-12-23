@@ -79,4 +79,13 @@ describe('SetDetail loading resilience', () => {
     expect(source).toContain("sortMode === 'spoilers'");
     expect(source).not.toContain('VerifiedSpoilerGallery');
   });
+
+  it('uses public Commander archive and Oracle data for Makes It Hum coverage in set lists', () => {
+    const source = readFileSync(resolve(process.cwd(), 'client/src/pages/SetDetail.tsx'), 'utf8');
+    expect(source).toContain("fetch(`/data/precon-oracle/");
+    expect(source).toContain('buildPreconMakesItHumProfile(entries(deck.commander), entries(deck.cards))');
+    expect(source).toContain('Makes It Hum ·');
+    expect(source).toContain('preconSpotlightsByCard.get(normalizePreconCardName(card.name))');
+    expect(source).toContain('These engine links use the public Commander archive and its public Oracle-text snapshots.');
+  });
 });

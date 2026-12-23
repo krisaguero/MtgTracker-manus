@@ -1,9 +1,11 @@
-import React, { useEffect, useState } from 'react'; import { getMarketCardImageUrls } from '@/lib/marketCardArtLookup';
-import { ArrowRight, ExternalLink } from 'lucide-react';
+import React, { useEffect, useMemo, useState } from 'react'; import { getMarketCardImageUrls } from '@/lib/marketCardArtLookup';
+import { ArrowRight, ExternalLink, Sparkles } from 'lucide-react';
 import { Link } from 'wouter';
 import { CardImageZoom } from '@/components/CardImageZoom';
 import { CardIndexLink, CardMediaFrame } from '@/components/CardIndexLink';
 import { brawlDeckPath, cardImage, cardImageFallback, cardRecord, cardReference, cardPrintingLabel, type BrawlBoxDeck, type BrawlBoxGroup } from '@/lib/brawlDecks';
+import type { ScryfallCard } from '@/hooks/useSetDetail';
+import { buildPublicDeckMakesItHumProfile, normalizePreconCardName, type PreconCardHighlight } from '@/lib/preconMakesItHum';
 
 export type BrawlDeckView = 'list' | 'visual';
 
@@ -11,8 +13,35 @@ function colorName(color: string) {
   return ({ W: 'White', U: 'Blue', B: 'Black', R: 'Red', G: 'Green' } as Record<string, string>)[color] || color;
 }
 
+function publicBrawlEntry(name: string, quantity = 1) {
+  const reference = cardReference(name);
+  if (!reference) return undefined;
+  const card = {
+    id: reference.id,
+    name: reference.name,
+    oracle_text: reference.oracleText,
+    type_line: reference.typeLine,
+    set: reference.set,
+    collector_number: reference.collectorNumber,
+    colors: [],
+    color_identity: reference.colorIdentity,
+  } as unknown as ScryfallCard;
+  return { card, quantity };
+}
+
 export function BrawlDeckCard({ deck, detail = false, initialView }: { deck: BrawlBoxDeck; detail?: boolean; initialView?: BrawlDeckView }) {
   const [view, setView] = useState<BrawlDeckView>(initialView ?? (detail ? 'visual' : 'list')); const [liveImages, setLiveImages] = useState<Record<string, string>>({}); useEffect(() => { const names = new Set<string>(); if (!cardImage(deck.commander)) { names.add(deck.commander); } for (const group of deck.groups) { for (const card of group.cards) { if (card.verificationStatus !== 'unresolved' && !cardImage(card.name)) { names.add(card.name); } } } for (const group of deck.sideboardGroups ?? []) { for (const card of group.cards) { if (card.verificationStatus !== 'unresolved' && !cardImage(card.name)) { names.add(card.name); } } } const missing = Array.from(names); if (!missing.length) return; let cancelled = false; for (const name of missing) { getMarketCardImageUrls(name).then((urls) => { if (cancelled || !urls) return; const resolved = urls.normal ?? urls.small; if (resolved) { setLiveImages((prev) => (prev[name] === resolved ? prev : { ...prev, [name]: resolved })); } }); } return () => { cancelled = true; }; }, [deck]);
+  const makesItHumProfile = useMemo(() => {
+    const commander = publicBrawlEntry(deck.commander);
+    const commanderKey = normalizePreconCardName(deck.commander);
+    const mainCards = deck.groups.flatMap(group => group.cards)
+      .filter(card => card.verificationStatus !== 'unresolved' && normalizePreconCardName(card.name) !== commanderKey)
+      .flatMap(card => {
+        const entry = publicBrawlEntry(card.name, card.quantity);
+        return entry ? [entry] : [];
+      });
+    return buildPublicDeckMakesItHumProfile(commander ? [commander] : [], mainCards);
+  }, [deck]);
   const commanderReference = cardReference(deck.commander);
   const Heading = detail ? 'h1' : 'h2';
   const listedCount = deck.groups.reduce((total, group) => total + group.cards.reduce((groupTotal, card) => groupTotal + card.quantity, 0), 0);
@@ -57,6 +86,11 @@ export function BrawlDeckCard({ deck, detail = false, initialView }: { deck: Bra
         {deck.sourceIssues.map((issue) => <p key={issue} className="mt-2">{issue}</p>)}
       </div>
     </header>
+    {detail && <section className="border-2 border-primary/40 bg-primary/5 p-4 sm:p-5" aria-label="Makes It Hum and functionality highlights">
+      <div className="flex items-start gap-2"><Sparkles className="mt-0.5 h-4 w-4 shrink-0 text-primary" /><div><p className="font-mono text-[10px] font-black uppercase tracking-widest text-primary">Makes It Hum · public card-reference signals</p><p className="mt-1 text-xs leading-6 text-muted-foreground">{makesItHumProfile.engineBasis} Functionality labels flag explicit mana, draw, interaction, and protection text; they are not a power ranking.</p></div></div>
+      {makesItHumProfile.enginePicks.length > 0 ? <ul className="mt-4 grid gap-2 sm:grid-cols-2">{makesItHumProfile.enginePicks.map(pick => <li key={pick.card} className="border border-primary/20 bg-background/80 p-3 text-xs leading-5"><Link href={`/card/${encodeURIComponent(pick.card)}`} className="font-bold text-primary hover:underline">{pick.card}</Link><span className="ml-2 border border-primary/30 px-1.5 py-0.5 font-mono text-[9px] font-black uppercase text-primary">{pick.role}</span><p className="mt-1 text-muted-foreground">{pick.reason}</p></li>)}</ul> : <p className="mt-3 border border-border bg-background/70 p-3 text-xs leading-5 text-muted-foreground">No supported shared engine signal was found in the available public Oracle text. The full source list remains visible below.</p>}
+      {makesItHumProfile.functionalityGroups.length > 0 && <div className="mt-4 grid gap-3 sm:grid-cols-2">{makesItHumProfile.functionalityGroups.map(group => <div key={group.kind} className="border border-border bg-background/80 p-3"><h3 className="font-mono text-[10px] font-black uppercase tracking-wider text-primary">{group.label} · {group.cards.length} card{group.cards.length === 1 ? '' : 's'}</h3><ul className="mt-2 space-y-2">{group.cards.slice(0, 2).map(pick => <li key={pick.card} className="text-xs leading-5"><Link href={`/card/${encodeURIComponent(pick.card)}`} className="font-bold text-foreground hover:text-primary hover:underline">{pick.card}</Link><span className="text-muted-foreground"> — {pick.reason}</span></li>)}</ul></div>)}</div>}
+    </section>}
     <div className="border-b border-border p-4 sm:px-6">
       <div role="group" aria-label={`${deck.commander} deck view`} className="flex flex-wrap gap-2">
         {(['list', 'visual'] as const).map((mode) => <button key={mode} type="button" aria-pressed={view === mode} aria-controls={`${deck.id}-cards`} onClick={() => setView(mode)} className={`min-h-11 border-2 px-4 py-2 font-mono text-xs font-black uppercase focus-visible:outline focus-visible:outline-2 focus-visible:outline-primary ${view === mode ? 'border-primary bg-primary text-primary-foreground' : 'border-border hover:border-primary'}`}>{mode === 'list' ? 'Readable decklist' : 'Visual spoiler'}</button>)}
@@ -66,7 +100,7 @@ export function BrawlDeckCard({ deck, detail = false, initialView }: { deck: Bra
       <nav aria-label={`${deck.commander} strategy packages`} className="mt-4 flex flex-wrap gap-2">{deck.groups.map((group, index) => <a key={index} href={`#${deck.id}-main-group-${index}`} className="inline-flex min-h-11 items-center gap-2 border border-border px-3 py-2 text-xs font-semibold hover:border-primary"><span className="font-mono text-primary">{String(index + 1).padStart(2, '0')}</span>{group.label}</a>)}</nav>
     </div>
     <div id={`${deck.id}-cards`}>
-      <BrawlDeckGroups groups={deck.groups} deck={deck} view={view} liveImages={liveImages} />
+      <BrawlDeckGroups groups={deck.groups} deck={deck} view={view} liveImages={liveImages} highlights={makesItHumProfile.cardHighlights} />
     </div>
     {deck.setupNotes && deck.setupNotes.length > 0 && <section className="border-t border-border p-4 sm:p-6" aria-label={`${deck.commander} setup and storage`}>
       <h3 className="font-mono text-xs font-black uppercase tracking-widest">Setup & storage · house rules</h3>
@@ -101,7 +135,7 @@ export function BrawlDeckCard({ deck, detail = false, initialView }: { deck: Bra
   </article>;
 }
 
-function BrawlDeckGroups({ groups, deck, view, sideboard = false, liveImages = {} }: { groups: BrawlBoxGroup[]; deck: BrawlBoxDeck; view: BrawlDeckView; sideboard?: boolean; liveImages?: Record<string, string> }) {
+function BrawlDeckGroups({ groups, deck, view, sideboard = false, liveImages = {}, highlights }: { groups: BrawlBoxGroup[]; deck: BrawlBoxDeck; view: BrawlDeckView; sideboard?: boolean; liveImages?: Record<string, string>; highlights?: Map<string, PreconCardHighlight> }) {
   const visual = view === 'visual';
   const offColor = new Set(deck.offColorCards);
   return <div className={`grid gap-4 p-3 sm:p-6 ${visual ? '' : 'lg:grid-cols-2'}`}>
@@ -114,6 +148,8 @@ function BrawlDeckGroups({ groups, deck, view, sideboard = false, liveImages = {
         <div className="text-xs font-semibold leading-5"><span className="mr-2 font-mono font-bold text-muted-foreground">{card.quantity}×</span><Link href={`/card/${encodeURIComponent(card.name)}`} className="break-words hover:text-primary hover:underline">{card.name}</Link>
           {offColor.has(card.name) && <span className="ml-2 inline-block border border-amber-700/40 bg-amber-500/10 px-1 py-0.5 font-mono text-[8px] font-black uppercase text-amber-800 dark:text-amber-300" title={`Card identity: ${(card.colorIdentity ?? []).map(colorName).join(', ')}`}>Off identity</span>}
           {card.verificationStatus === 'unresolved' && <span className="ml-2 inline-block border border-amber-600 bg-amber-500/10 px-1 py-0.5 font-mono text-[9px] font-black uppercase">Unresolved name · identity & legality unknown</span>}
+          {highlights?.get(normalizePreconCardName(card.name))?.engine && <span title={highlights.get(normalizePreconCardName(card.name))?.engine?.reason} className="ml-2 inline-block bg-primary px-1.5 py-0.5 font-mono text-[9px] font-black uppercase text-primary-foreground">Makes It Hum</span>}
+          {highlights?.get(normalizePreconCardName(card.name))?.functionality.map(pick => <span key={pick.kind} title={pick.reason} className="ml-2 inline-block border border-primary/50 bg-primary/10 px-1.5 py-0.5 font-mono text-[9px] font-black uppercase text-primary">{pick.role}</span>)}
         </div>
         {card.role && <p className="mt-2 text-xs leading-5"><strong className="text-primary">Role:</strong> {card.role}</p>}
         {card.note && <details className="mt-2 text-xs leading-5 text-muted-foreground"><summary className="min-h-8 cursor-pointer content-center font-semibold">Rules & list note</summary><p className="mt-1">{card.note}</p></details>}

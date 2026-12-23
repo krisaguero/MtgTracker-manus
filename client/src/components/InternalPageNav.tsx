@@ -13,6 +13,7 @@ type SiteItem =
 const  navigation: SiteItem[] = [
   { type: 'link', href: '/', label: 'Home' },
   { type: 'link', href: '/deck-gallery', label: 'Deck Archive' },
+  { type: 'link', href: '/makes-it-hum', label: 'Makes It Hum' },
   { type: 'link', href: '/battle-box', label: 'Battle Box' },
   { type: 'link', href: '/blog', label: 'Blog' },
   { type: 'link', href: '/shelf', label: 'My Shelf' },

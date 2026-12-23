@@ -72,6 +72,7 @@ describe("published Brawlternative detail pages", () => {
       expect(html.match(/<h1\b/g)).toHaveLength(1);
       expect(html.match(/<article\b/g)).toHaveLength(1);
       expect(html).toContain("Sources and format caveats");
+      expect(html).toContain("Makes It Hum · public card-reference signals");
       expect(html).toContain(
         deck.archiveSource ? "Deck source:" : "User-supplied decklist"
       );
@@ -83,6 +84,17 @@ describe("published Brawlternative detail pages", () => {
       }
     }
   );
+
+  it("marks a printed Brawl mana card with its functionality role", () => {
+    const deckWithSolRing = brawlDecks.find(deck => {
+      const displayed = brawlProposedDecks.find(proposal => proposal.sourceDeckId === deck.id) ?? deck;
+      return displayed.groups.some(group => group.cards.some(card => card.name === "Sol Ring"));
+    });
+    expect(deckWithSolRing).toBeDefined();
+    const html = routeMarkup(brawlDeckPath(deckWithSolRing!.id));
+    expect(html).toContain("Sol Ring");
+    expect(html).toContain(">Mana development</span>");
+  });
 
   it.each([...brawlDecks, ...brawlProposedDecks])(
     "resolves every entry at its canonical detail path: $id",

@@ -186,7 +186,7 @@ const RULES: Rule[] = [
     intro:
       "These cards draw cards or look through the top of the library, as stated; that is not a claim about long-term advantage.",
     pattern:
-      /draw (?:a|one|two|three|four|x) card|draw cards|look at the top .* card/i,
+      /draw (?:a|one|two|three|four|x|\d+) cards?|draw cards|look at the top .* card/i,
     role: c => `Finds or draws cards: ${firstSentence(text(c))}`,
   },
   {
