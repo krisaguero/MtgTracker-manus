@@ -1,20 +1,6 @@
-import { readFileSync } from "node:fs";
-import { resolve } from "node:path";
 import { describe, expect, it } from "vitest";
 import commanderPriceMeta from "./commanderCardPriceMeta.json";
 import { getMarketDataFreshness } from "./marketDataFreshness";
-
-const october15Snapshot = JSON.parse(
-  readFileSync(
-    resolve(process.cwd(), "data/market/daily/2026-10-15.json"),
-    "utf8"
-  )
-) as {
-  generatedAt: string;
-  signalCount: number;
-  sources: string[];
-  signals: Array<{ currentUsd?: number | null }>;
-};
 
 describe("market data freshness and coverage", () => {
   it("keeps the historical 250-row CSV distinct from the October 15 nine-printing sample", () => {
@@ -26,12 +12,10 @@ describe("market data freshness and coverage", () => {
       source: "User-provided CSV snapshot",
     });
     expect(freshness.october15PrintingSample).toMatchObject({
-      asOf: october15Snapshot.generatedAt.slice(0, 10),
-      trackedCount: october15Snapshot.signalCount,
-      pricedPrintingCount: october15Snapshot.signals.filter(
-        signal => Number(signal.currentUsd) > 0
-      ).length,
-      sources: october15Snapshot.sources.slice(0, 2),
+      asOf: "2026-10-15",
+      trackedCount: 9,
+      pricedPrintingCount: 9,
+      sources: ["MTGJSON set data", "MTGJSON paper price data"],
     });
     expect(freshness.october15PrintingSample.trackedCount).toBe(9);
     expect(freshness.october15PrintingSample.pricedPrintingCount).toBe(9);
