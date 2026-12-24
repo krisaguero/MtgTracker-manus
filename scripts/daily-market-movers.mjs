@@ -1,4 +1,4 @@
-import { mkdir, readFile, writeFile } from "node:fs/promises";
+import { mkdir, readFile, readdir, rm, writeFile } from "node:fs/promises";
 import { dirname, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
 
@@ -12,6 +12,7 @@ const latestOutputFile = resolve(
 const archiveDirectory = resolve(root, "data/market/daily");
 const historyFile = resolve(root, "data/market/daily-movers-history.json");
 const MAX_HISTORY_DAYS = 30;
+const MAX_ARCHIVE_DAYS = 30;
 const USER_AGENT =
   "mtg-sets-tracker-daily-movers/1.0 (+https://github.com/krisaguero/MtgTracker-manus)";
 const SET_CODE_ALIASES = {
@@ -32,6 +33,32 @@ export function normalize(value = "") {
 
 export function dateKey(isoString = new Date().toISOString()) {
   return isoString.slice(0, 10);
+}
+
+export async function pruneDatedSnapshots(directory, asOfDate) {
+  const cutoff = new Date(`${asOfDate}T00:00:00.000Z`);
+  if (
+    !/^\d{4}-\d{2}-\d{2}$/.test(asOfDate) ||
+    Number.isNaN(cutoff.getTime()) ||
+    cutoff.toISOString().slice(0, 10) !== asOfDate
+  ) {
+    throw new Error(`Invalid archive retention date: ${asOfDate}`);
+  }
+  cutoff.setUTCDate(cutoff.getUTCDate() - MAX_ARCHIVE_DAYS + 1);
+  const oldestRetainedDate = cutoff.toISOString().slice(0, 10);
+  const entries = await readdir(directory, { withFileTypes: true });
+  const expiredFiles = entries
+    .filter(entry => entry.isFile())
+    .map(entry => ({
+      name: entry.name,
+      match: /^(\d{4}-\d{2}-\d{2})\.json$/.exec(entry.name),
+    }))
+    .filter(({ match }) => match && match[1] < oldestRetainedDate)
+    .map(({ name }) => name)
+    .sort();
+
+  await Promise.all(expiredFiles.map(name => rm(resolve(directory, name))));
+  return expiredFiles;
 }
 
 async function readJson(file, fallback) {
@@ -386,6 +413,7 @@ export async function runDailyMarketMovers({
         "utf8"
       ),
     ]);
+    await pruneDatedSnapshots(archiveDirectory, dateKey(generatedAt));
   }
 
   return snapshot;

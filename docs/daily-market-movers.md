@@ -7,7 +7,7 @@ The repository includes a headless daily market job at `scripts/daily-market-mov
 | Output | Purpose |
 | --- | --- |
 | `client/src/data/dailyMarketSnapshot.json` | Latest normalized signals consumable by the front end. |
-| `data/market/daily/YYYY-MM-DD.json` | Immutable daily market report archive. |
+| `data/market/daily/YYYY-MM-DD.json` | Rolling archive of dated market snapshots; only the latest 30 calendar days remain in the working tree. Expired files are removed from the current tree, while Git history is preserved. |
 | `data/market/daily-movers-history.json` | Rolling 30-day price-baseline history used to calculate daily changes. |
 
 ## Signal Rules

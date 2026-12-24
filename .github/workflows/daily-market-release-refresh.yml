@@ -134,7 +134,6 @@ jobs:
             client/src/data/spoilerAnnouncementFeed.json \
             data/market/category-signal-audit.json \
             data/market/daily-movers-history.json \
-            data/market/daily \
             data/market/meta-watch.json \
             data/market/prediction-ledger.json \
             data/market/research \
@@ -142,6 +141,7 @@ jobs:
             data/releases/precon-release-calendar.json \
             data/releases/spoiler-announcement-feed.json \
             data/releases/upcoming-sets.json
+          git add -A -- data/market/daily
           if git diff --cached --quiet; then
             echo "No staged changes to commit."
             exit 0

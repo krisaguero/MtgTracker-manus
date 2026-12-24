@@ -1,6 +1,7 @@
 import React from 'react';
 import { renderToStaticMarkup } from 'react-dom/server';
 import { readFileSync } from 'node:fs';
+import { execFileSync } from 'node:child_process';
 import { createHash } from 'node:crypto';
 import { describe, expect, it } from 'vitest';
 import evidence from '@/data/verifiedHistoricalEvidence.json';
@@ -16,7 +17,7 @@ describe('verified historical evidence', () => {
       expect(dip.percentChange).toBe(Number(((last.usd / first.usd - 1) * 100).toFixed(2)));
       expect(dip.percentChange).toBeLessThan(0);
       for (const point of [...dip.points, dip.latest]) {
-        const raw = readFileSync(point.artifact, 'utf8');
+        const raw = execFileSync('git', ['show', `${evidence.sourceCommit}:${point.artifact}`], { encoding: 'utf8' });
         expect(createHash('sha256').update(raw).digest('hex')).toBe(point.artifactSha256);
         const row = JSON.parse(raw).signals.find((signal: { id: string }) => signal.id === dip.uuid);
         expect(row.name).toBe(dip.name);

@@ -173,8 +173,8 @@ Under that standard, repeat-positive cards such as Swamp ZNR #382, Panther Robot
 
 ## Sources
 
-- [Daily market snapshots](https://github.com/krisaguero/MtgTracker-manus/tree/main/data/market/daily)
-- [October 22 full-universe snapshot](https://github.com/krisaguero/MtgTracker-manus/blob/main/data/market/daily/2026-10-22.json)
+- [Daily market snapshots through October 22](https://github.com/krisaguero/MtgTracker-manus/tree/c4e487a18c41ff9bf89777bc2a4b4feedd565bb0/data/market/daily)
+- [October 22 full-universe snapshot](https://github.com/krisaguero/MtgTracker-manus/blob/c4e487a18c41ff9bf89777bc2a4b4feedd565bb0/data/market/daily/2026-10-22.json)
 - [Market Watch research archive](https://github.com/krisaguero/MtgTracker-manus/tree/main/data/market/research)
 - [Top-performing cards report](https://github.com/krisaguero/MtgTracker-manus/blob/main/docs/market-top-performers-2026-10-22.md)
 - [Live Movers dashboard](https://mtg-tracker-manus-current.vercel.app/movers)

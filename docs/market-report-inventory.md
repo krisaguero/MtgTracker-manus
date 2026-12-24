@@ -43,7 +43,7 @@ Therefore **do not fill the gaps** (October 6–10, October 12–14, or any othe
 - It is not a live feed and does not prove reports for dates absent from the database query.
 - It intentionally excludes workspace IDs, relation URLs, collections, scans, order/proxy queues, and BYOK keys.
 
-The local `data/market/daily/2026-10-15.json` nine-printing MTGJSON sample and `client/src/data/dailyMarketSnapshot.json` source-dated signals are separate market-data artifacts. They must not be counted as Notion Daily Reports or merged into the dated article chronology.
+The historical [`data/market/daily/2026-10-15.json` Git artifact](https://github.com/krisaguero/MtgTracker-manus/blob/c4e487a18c41ff9bf89777bc2a4b4feedd565bb0/data/market/daily/2026-10-15.json) nine-printing MTGJSON sample and `client/src/data/dailyMarketSnapshot.json` source-dated signals are separate market-data artifacts. They must not be counted as Notion Daily Reports or merged into the dated article chronology.
 
 ## Related historical Notion page outside Daily Reports
 

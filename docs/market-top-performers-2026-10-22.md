@@ -130,9 +130,9 @@ The same recent window therefore contains both strong penny risers and broad rep
 
 ## Source files
 
-- [October daily snapshots](https://github.com/krisaguero/MtgTracker-manus/tree/main/data/market/daily)
+- [October daily snapshots](https://github.com/krisaguero/MtgTracker-manus/tree/c4e487a18c41ff9bf89777bc2a4b4feedd565bb0/data/market/daily)
 - [October research posts](https://github.com/krisaguero/MtgTracker-manus/tree/main/data/market/research)
-- [October 22 daily snapshot](https://github.com/krisaguero/MtgTracker-manus/blob/main/data/market/daily/2026-10-22.json)
+- [October 22 daily snapshot](https://github.com/krisaguero/MtgTracker-manus/blob/c4e487a18c41ff9bf89777bc2a4b4feedd565bb0/data/market/daily/2026-10-22.json)
 - [October 22 research post](https://github.com/krisaguero/MtgTracker-manus/blob/main/data/market/research/2026-10-22.json)
 - [Live Movers dashboard](https://mtg-tracker-manus-current.vercel.app/movers)
 - [Live Market Watch dashboard](https://mtg-tracker-manus-current.vercel.app/market-watch)

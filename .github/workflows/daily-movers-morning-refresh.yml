@@ -100,11 +100,11 @@ jobs:
             client/src/data/marketWatchBacklog.json \
             client/src/data/dailyResearchContext.json \
             client/src/data/marketSignalAudit.json \
-            data/market/daily \
             data/market/daily-movers-history.json \
             data/market/category-signal-audit.json \
             data/market/prediction-ledger.json \
             data/market/research
+          git add -A -- data/market/daily
 
           staged_paths="$(git diff --cached --name-only)"
           unexpected_paths=''
