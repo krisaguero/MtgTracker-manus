@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "kind": "upcoming-mtg-sets",
-  "sourceBuildDate": "2026-12-23",
+  "sourceBuildDate": "2026-12-24",
   "asOf": "2026-12-24",
   "lookaheadDays": 730,
   "records": [
@@ -28,7 +28,7 @@
         }
       ],
       "notes": null,
-      "sourceBuildDate": "2026-12-23"
+      "sourceBuildDate": "2026-12-24"
     },
     {
       "id": "NAC",
@@ -53,7 +53,7 @@
         }
       ],
       "notes": null,
-      "sourceBuildDate": "2026-12-23"
+      "sourceBuildDate": "2026-12-24"
     },
     {
       "id": "MDC",
@@ -78,7 +78,7 @@
         }
       ],
       "notes": null,
-      "sourceBuildDate": "2026-12-23"
+      "sourceBuildDate": "2026-12-24"
     },
     {
       "id": "MDD",
@@ -103,7 +103,7 @@
         }
       ],
       "notes": null,
-      "sourceBuildDate": "2026-12-23"
+      "sourceBuildDate": "2026-12-24"
     }
   ]
 }
