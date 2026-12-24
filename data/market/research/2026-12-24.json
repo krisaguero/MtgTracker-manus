@@ -31,7 +31,7 @@
       "action": "MONITOR",
       "thesis": "Commander decklist; rose 90.9% since the prior saved observation across 2 available price sources.",
       "risk": "Thin-listing or reversal risk; do not treat velocity alone as durable demand.",
-      "verifiedAt": "2026-12-24T17:09:11.575Z",
+      "verifiedAt": "2026-12-24T22:41:29.739Z",
       "prediction": {
         "horizonDays": 14,
         "expectedDirection": "UP",
@@ -61,7 +61,7 @@
       "action": "MONITOR",
       "thesis": "Commander decklist; rose 66.7% since the prior saved observation across 2 available price sources.",
       "risk": "Thin-listing or reversal risk; do not treat velocity alone as durable demand.",
-      "verifiedAt": "2026-12-24T17:09:11.575Z",
+      "verifiedAt": "2026-12-24T22:41:29.739Z",
       "prediction": {
         "horizonDays": 14,
         "expectedDirection": "UP",
@@ -91,7 +91,7 @@
       "action": "MONITOR",
       "thesis": "Commander decklist; rose 52.6% since the prior saved observation across 2 available price sources.",
       "risk": "Thin-listing or reversal risk; do not treat velocity alone as durable demand.",
-      "verifiedAt": "2026-12-24T17:09:11.575Z",
+      "verifiedAt": "2026-12-24T22:41:29.739Z",
       "prediction": {
         "horizonDays": 14,
         "expectedDirection": "UP",
@@ -121,7 +121,7 @@
       "action": "MONITOR",
       "thesis": "Commander decklist; rose 50.9% since the prior saved observation across 2 available price sources.",
       "risk": "Thin-listing or reversal risk; do not treat velocity alone as durable demand.",
-      "verifiedAt": "2026-12-24T17:09:11.575Z",
+      "verifiedAt": "2026-12-24T22:41:29.739Z",
       "prediction": {
         "horizonDays": 14,
         "expectedDirection": "UP",
@@ -151,7 +151,7 @@
       "action": "WAIT_FOR_DIP",
       "thesis": "Commander decklist; fell 50.8% since the prior saved observation across 2 available price sources.",
       "risk": "Reprint, supply release, or metagame pressure may be creating a temporary floor.",
-      "verifiedAt": "2026-12-24T17:09:11.575Z",
+      "verifiedAt": "2026-12-24T22:41:29.739Z",
       "prediction": {
         "horizonDays": 14,
         "expectedDirection": "DOWN",
@@ -181,7 +181,7 @@
       "action": "WAIT_FOR_DIP",
       "thesis": "Commander decklist; fell 44.8% since the prior saved observation across 2 available price sources.",
       "risk": "Reprint, supply release, or metagame pressure may be creating a temporary floor.",
-      "verifiedAt": "2026-12-24T17:09:11.575Z",
+      "verifiedAt": "2026-12-24T22:41:29.739Z",
       "prediction": {
         "horizonDays": 14,
         "expectedDirection": "DOWN",
@@ -211,7 +211,7 @@
       "action": "WAIT_FOR_DIP",
       "thesis": "Commander decklist; fell 41.9% since the prior saved observation across 2 available price sources.",
       "risk": "Reprint, supply release, or metagame pressure may be creating a temporary floor.",
-      "verifiedAt": "2026-12-24T17:09:11.575Z",
+      "verifiedAt": "2026-12-24T22:41:29.739Z",
       "prediction": {
         "horizonDays": 14,
         "expectedDirection": "DOWN",
@@ -241,7 +241,7 @@
       "action": "WAIT_FOR_DIP",
       "thesis": "Commander decklist; fell 39.3% since the prior saved observation across 2 available price sources.",
       "risk": "Reprint, supply release, or metagame pressure may be creating a temporary floor.",
-      "verifiedAt": "2026-12-24T17:09:11.575Z",
+      "verifiedAt": "2026-12-24T22:41:29.739Z",
       "prediction": {
         "horizonDays": 14,
         "expectedDirection": "DOWN",
@@ -271,7 +271,7 @@
       "action": "WAIT_FOR_DIP",
       "thesis": "Commander decklist; fell 39.1% since the prior saved observation across 2 available price sources.",
       "risk": "Reprint, supply release, or metagame pressure may be creating a temporary floor.",
-      "verifiedAt": "2026-12-24T17:09:11.575Z",
+      "verifiedAt": "2026-12-24T22:41:29.739Z",
       "prediction": {
         "horizonDays": 14,
         "expectedDirection": "DOWN",
@@ -301,7 +301,7 @@
       "action": "WAIT_FOR_DIP",
       "thesis": "Commander decklist; fell 38.8% since the prior saved observation across 2 available price sources.",
       "risk": "Reprint, supply release, or metagame pressure may be creating a temporary floor.",
-      "verifiedAt": "2026-12-24T17:09:11.575Z",
+      "verifiedAt": "2026-12-24T22:41:29.739Z",
       "prediction": {
         "horizonDays": 14,
         "expectedDirection": "DOWN",
@@ -331,7 +331,7 @@
       "action": "MONITOR",
       "thesis": "Commander decklist; rose 34.5% since the prior saved observation across 2 available price sources.",
       "risk": "Thin-listing or reversal risk; do not treat velocity alone as durable demand.",
-      "verifiedAt": "2026-12-24T17:09:11.575Z",
+      "verifiedAt": "2026-12-24T22:41:29.739Z",
       "prediction": {
         "horizonDays": 14,
         "expectedDirection": "UP",
@@ -361,7 +361,7 @@
       "action": "MONITOR",
       "thesis": "Commander decklist; rose 34.4% since the prior saved observation across 2 available price sources.",
       "risk": "Thin-listing or reversal risk; do not treat velocity alone as durable demand.",
-      "verifiedAt": "2026-12-24T17:09:11.575Z",
+      "verifiedAt": "2026-12-24T22:41:29.739Z",
       "prediction": {
         "horizonDays": 14,
         "expectedDirection": "UP",
@@ -391,7 +391,7 @@
       "action": "WAIT_FOR_DIP",
       "thesis": "Commander decklist; fell 33.3% since the prior saved observation across 2 available price sources.",
       "risk": "Reprint, supply release, or metagame pressure may be creating a temporary floor.",
-      "verifiedAt": "2026-12-24T17:09:11.575Z",
+      "verifiedAt": "2026-12-24T22:41:29.739Z",
       "prediction": {
         "horizonDays": 14,
         "expectedDirection": "DOWN",
@@ -421,7 +421,7 @@
       "action": "MONITOR",
       "thesis": "Commander decklist; rose 33.3% since the prior saved observation across 2 available price sources.",
       "risk": "Thin-listing or reversal risk; do not treat velocity alone as durable demand.",
-      "verifiedAt": "2026-12-24T17:09:11.575Z",
+      "verifiedAt": "2026-12-24T22:41:29.739Z",
       "prediction": {
         "horizonDays": 14,
         "expectedDirection": "UP",
@@ -451,7 +451,7 @@
       "action": "MONITOR",
       "thesis": "Commander decklist; rose 30.0% since the prior saved observation across 2 available price sources.",
       "risk": "Thin-listing or reversal risk; do not treat velocity alone as durable demand.",
-      "verifiedAt": "2026-12-24T17:09:11.575Z",
+      "verifiedAt": "2026-12-24T22:41:29.739Z",
       "prediction": {
         "horizonDays": 14,
         "expectedDirection": "UP",
@@ -481,7 +481,7 @@
       "action": "MONITOR",
       "thesis": "Commander decklist; rose 28.6% since the prior saved observation across 2 available price sources.",
       "risk": "Thin-listing or reversal risk; do not treat velocity alone as durable demand.",
-      "verifiedAt": "2026-12-24T17:09:11.575Z",
+      "verifiedAt": "2026-12-24T22:41:29.739Z",
       "prediction": {
         "horizonDays": 14,
         "expectedDirection": "UP",
@@ -511,7 +511,7 @@
       "action": "MONITOR",
       "thesis": "Commander decklist; rose 28.0% since the prior saved observation across 2 available price sources.",
       "risk": "Thin-listing or reversal risk; do not treat velocity alone as durable demand.",
-      "verifiedAt": "2026-12-24T17:09:11.575Z",
+      "verifiedAt": "2026-12-24T22:41:29.739Z",
       "prediction": {
         "horizonDays": 14,
         "expectedDirection": "UP",
@@ -541,7 +541,7 @@
       "action": "MONITOR",
       "thesis": "Commander decklist; rose 27.8% since the prior saved observation across 2 available price sources.",
       "risk": "Thin-listing or reversal risk; do not treat velocity alone as durable demand.",
-      "verifiedAt": "2026-12-24T17:09:11.575Z",
+      "verifiedAt": "2026-12-24T22:41:29.739Z",
       "prediction": {
         "horizonDays": 14,
         "expectedDirection": "UP",
@@ -571,7 +571,7 @@
       "action": "WAIT_FOR_DIP",
       "thesis": "Commander decklist; fell 27.4% since the prior saved observation across 2 available price sources.",
       "risk": "Reprint, supply release, or metagame pressure may be creating a temporary floor.",
-      "verifiedAt": "2026-12-24T17:09:11.575Z",
+      "verifiedAt": "2026-12-24T22:41:29.739Z",
       "prediction": {
         "horizonDays": 14,
         "expectedDirection": "DOWN",
@@ -601,7 +601,7 @@
       "action": "MONITOR",
       "thesis": "Commander decklist; rose 27.3% since the prior saved observation across 2 available price sources.",
       "risk": "Thin-listing or reversal risk; do not treat velocity alone as durable demand.",
-      "verifiedAt": "2026-12-24T17:09:11.575Z",
+      "verifiedAt": "2026-12-24T22:41:29.739Z",
       "prediction": {
         "horizonDays": 14,
         "expectedDirection": "UP",
@@ -631,7 +631,7 @@
       "action": "MONITOR",
       "thesis": "Commander decklist; rose 26.1% since the prior saved observation across 2 available price sources.",
       "risk": "Thin-listing or reversal risk; do not treat velocity alone as durable demand.",
-      "verifiedAt": "2026-12-24T17:09:11.575Z",
+      "verifiedAt": "2026-12-24T22:41:29.739Z",
       "prediction": {
         "horizonDays": 14,
         "expectedDirection": "UP",
@@ -661,7 +661,7 @@
       "action": "MONITOR",
       "thesis": "Commander decklist; rose 24.3% since the prior saved observation across 2 available price sources.",
       "risk": "Thin-listing or reversal risk; do not treat velocity alone as durable demand.",
-      "verifiedAt": "2026-12-24T17:09:11.575Z",
+      "verifiedAt": "2026-12-24T22:41:29.739Z",
       "prediction": {
         "horizonDays": 14,
         "expectedDirection": "UP",
@@ -691,7 +691,7 @@
       "action": "MONITOR",
       "thesis": "Commander decklist; rose 23.8% since the prior saved observation across 2 available price sources.",
       "risk": "Thin-listing or reversal risk; do not treat velocity alone as durable demand.",
-      "verifiedAt": "2026-12-24T17:09:11.575Z",
+      "verifiedAt": "2026-12-24T22:41:29.739Z",
       "prediction": {
         "horizonDays": 14,
         "expectedDirection": "UP",
@@ -721,7 +721,7 @@
       "action": "WAIT_FOR_DIP",
       "thesis": "Commander decklist; fell 23.4% since the prior saved observation across 2 available price sources.",
       "risk": "Reprint, supply release, or metagame pressure may be creating a temporary floor.",
-      "verifiedAt": "2026-12-24T17:09:11.575Z",
+      "verifiedAt": "2026-12-24T22:41:29.739Z",
       "prediction": {
         "horizonDays": 14,
         "expectedDirection": "DOWN",
@@ -751,7 +751,7 @@
       "action": "WAIT_FOR_DIP",
       "thesis": "Commander decklist; fell 23.2% since the prior saved observation across 2 available price sources.",
       "risk": "Reprint, supply release, or metagame pressure may be creating a temporary floor.",
-      "verifiedAt": "2026-12-24T17:09:11.575Z",
+      "verifiedAt": "2026-12-24T22:41:29.739Z",
       "prediction": {
         "horizonDays": 14,
         "expectedDirection": "DOWN",
