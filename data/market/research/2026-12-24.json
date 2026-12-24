@@ -7,11 +7,11 @@
   "kind": "topic-expansion",
   "dataWindow": "Most recent verified daily snapshot; compare against the prior saved observation.",
   "selectionMode": "historical-fallback",
-  "selectionNote": "No non-zero movers qualified in the 2026-12-24 snapshot. Showing the most recent non-zero comparison board from 2026-12-23; these cards are not new moves for today.",
+  "selectionNote": "No non-zero movers qualified in the 2026-12-24 snapshot. Showing the most recent non-zero comparison board from 2026-12-24; these cards are not new moves for today.",
   "generatedAt": "2026-12-24T08:00:00.000Z",
-  "summary": "Constructed Format Watch · 2026-12-24. No non-zero movers qualified in today’s snapshot, so this page preserves 25 cards from the latest non-zero comparison board (2026-12-23) without labeling them as new movement.",
+  "summary": "Constructed Format Watch · 2026-12-24. No non-zero movers qualified in today’s snapshot, so this page preserves 25 cards from the latest non-zero comparison board (2026-12-24) without labeling them as new movement.",
   "body": [
-    "Constructed Format Watch · 2026-12-24. No non-zero movers qualified in today’s snapshot, so this page preserves 25 cards from the latest non-zero comparison board (2026-12-23) without labeling them as new movement.",
+    "Constructed Format Watch · 2026-12-24. No non-zero movers qualified in today’s snapshot, so this page preserves 25 cards from the latest non-zero comparison board (2026-12-24) without labeling them as new movement.",
     "Flat-day handling: the comparison board is retained for continuity only. Check the weekly desk for cross-day context and wait for a new exact-printing change before acting.",
     "Purchase discipline: compare targeted singles or a verified sealed precon opportunity against random booster or gift-box spending. If a dip, sale volume, or catalyst cannot be verified, the correct action is to watch rather than chase."
   ],
@@ -451,7 +451,7 @@
   "marketStatus": "Commander-driven",
   "researchContext": {
     "pricingDate": "2026-12-24",
-    "dataWindow": "2026-11-12 through 2026-12-24",
+    "dataWindow": "2026-11-25 through 2026-12-24",
     "executiveSummary": [
       "12511 exact-printing price observations were screened for 2026-12-24; 0 rose and 0 fell in the latest snapshot.",
       "commander-picks has the strongest latest average movement at +0% across 12511 cards.",
@@ -467,62 +467,62 @@
     },
     "historicalSignalCheck": {
       "windowDays": 21,
-      "snapshotsReviewed": 21,
+      "snapshotsReviewed": 8,
       "repeatedMovers": [
-        {
-          "name": "Stoneshock Giant",
-          "setCode": "c15",
-          "collectorNumber": "165",
-          "observations": 21,
-          "firstDate": "2026-11-12",
-          "lastDate": "2026-12-24",
-          "totalPctChange": 1700,
-          "positiveDays": 2,
-          "negativeDays": 1
-        },
         {
           "name": "Dune Chanter",
           "setCode": "otc",
           "collectorNumber": "31",
-          "observations": 21,
-          "firstDate": "2026-11-12",
+          "observations": 8,
+          "firstDate": "2026-11-25",
           "lastDate": "2026-12-24",
-          "totalPctChange": 1238.14,
-          "positiveDays": 10,
+          "totalPctChange": 1194.26,
+          "positiveDays": 5,
+          "negativeDays": 1
+        },
+        {
+          "name": "Stoneshock Giant",
+          "setCode": "c15",
+          "collectorNumber": "165",
+          "observations": 8,
+          "firstDate": "2026-11-25",
+          "lastDate": "2026-12-24",
+          "totalPctChange": 800,
+          "positiveDays": 1,
+          "negativeDays": 1
+        },
+        {
+          "name": "Kang, Temporal Tyrant",
+          "setCode": "msh",
+          "collectorNumber": "217",
+          "observations": 8,
+          "firstDate": "2026-11-25",
+          "lastDate": "2026-12-24",
+          "totalPctChange": 500,
+          "positiveDays": 3,
           "negativeDays": 2
         },
         {
           "name": "Reckless Fireweaver",
           "setCode": "drc",
           "collectorNumber": "106",
-          "observations": 21,
-          "firstDate": "2026-11-12",
+          "observations": 8,
+          "firstDate": "2026-11-25",
           "lastDate": "2026-12-24",
           "totalPctChange": 485.71,
-          "positiveDays": 8,
-          "negativeDays": 9
-        },
-        {
-          "name": "Kang, Temporal Tyrant",
-          "setCode": "msh",
-          "collectorNumber": "217",
-          "observations": 21,
-          "firstDate": "2026-11-12",
-          "lastDate": "2026-12-24",
-          "totalPctChange": 436.84,
-          "positiveDays": 6,
-          "negativeDays": 5
+          "positiveDays": 3,
+          "negativeDays": 3
         },
         {
           "name": "Madame Hydra",
           "setCode": "msh",
           "collectorNumber": "221",
-          "observations": 21,
-          "firstDate": "2026-11-12",
+          "observations": 8,
+          "firstDate": "2026-11-25",
           "lastDate": "2026-12-24",
           "totalPctChange": 415,
-          "positiveDays": 6,
-          "negativeDays": 4
+          "positiveDays": 3,
+          "negativeDays": 1
         }
       ],
       "predictionsDue": [],

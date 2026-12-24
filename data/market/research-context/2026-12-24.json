@@ -1,8 +1,8 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-12-24T00:07:57.747Z",
+  "generatedAt": "2026-12-24T08:37:25.885Z",
   "pricingDate": "2026-12-24",
-  "dataWindow": "2026-11-12 through 2026-12-24",
+  "dataWindow": "2026-11-25 through 2026-12-24",
   "marketStatus": [
     "Commander-driven"
   ],
@@ -43,62 +43,62 @@
   },
   "historicalSignalCheck": {
     "windowDays": 21,
-    "snapshotsReviewed": 21,
+    "snapshotsReviewed": 8,
     "repeatedMovers": [
-      {
-        "name": "Stoneshock Giant",
-        "setCode": "c15",
-        "collectorNumber": "165",
-        "observations": 21,
-        "firstDate": "2026-11-12",
-        "lastDate": "2026-12-24",
-        "totalPctChange": 1700,
-        "positiveDays": 2,
-        "negativeDays": 1
-      },
       {
         "name": "Dune Chanter",
         "setCode": "otc",
         "collectorNumber": "31",
-        "observations": 21,
-        "firstDate": "2026-11-12",
+        "observations": 8,
+        "firstDate": "2026-11-25",
         "lastDate": "2026-12-24",
-        "totalPctChange": 1238.14,
-        "positiveDays": 10,
+        "totalPctChange": 1194.26,
+        "positiveDays": 5,
+        "negativeDays": 1
+      },
+      {
+        "name": "Stoneshock Giant",
+        "setCode": "c15",
+        "collectorNumber": "165",
+        "observations": 8,
+        "firstDate": "2026-11-25",
+        "lastDate": "2026-12-24",
+        "totalPctChange": 800,
+        "positiveDays": 1,
+        "negativeDays": 1
+      },
+      {
+        "name": "Kang, Temporal Tyrant",
+        "setCode": "msh",
+        "collectorNumber": "217",
+        "observations": 8,
+        "firstDate": "2026-11-25",
+        "lastDate": "2026-12-24",
+        "totalPctChange": 500,
+        "positiveDays": 3,
         "negativeDays": 2
       },
       {
         "name": "Reckless Fireweaver",
         "setCode": "drc",
         "collectorNumber": "106",
-        "observations": 21,
-        "firstDate": "2026-11-12",
+        "observations": 8,
+        "firstDate": "2026-11-25",
         "lastDate": "2026-12-24",
         "totalPctChange": 485.71,
-        "positiveDays": 8,
-        "negativeDays": 9
-      },
-      {
-        "name": "Kang, Temporal Tyrant",
-        "setCode": "msh",
-        "collectorNumber": "217",
-        "observations": 21,
-        "firstDate": "2026-11-12",
-        "lastDate": "2026-12-24",
-        "totalPctChange": 436.84,
-        "positiveDays": 6,
-        "negativeDays": 5
+        "positiveDays": 3,
+        "negativeDays": 3
       },
       {
         "name": "Madame Hydra",
         "setCode": "msh",
         "collectorNumber": "221",
-        "observations": 21,
-        "firstDate": "2026-11-12",
+        "observations": 8,
+        "firstDate": "2026-11-25",
         "lastDate": "2026-12-24",
         "totalPctChange": 415,
-        "positiveDays": 6,
-        "negativeDays": 4
+        "positiveDays": 3,
+        "negativeDays": 1
       }
     ],
     "predictionsDue": [],
