@@ -1,15 +1,14 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-12-23T18:54:17.262Z",
-  "pricingDate": "2026-12-23",
-  "dataWindow": "2026-11-11 through 2026-12-23",
+  "generatedAt": "2026-12-24T00:07:57.747Z",
+  "pricingDate": "2026-12-24",
+  "dataWindow": "2026-11-12 through 2026-12-24",
   "marketStatus": [
-    "Reprint-heavy",
     "Commander-driven"
   ],
   "signalCount": 12511,
-  "positiveSignals": 3665,
-  "negativeSignals": 4386,
+  "positiveSignals": 0,
+  "negativeSignals": 0,
   "sourceCoverage": {
     "declaredSources": [
       "MTGJSON set data",
@@ -22,130 +21,24 @@
   },
   "categoryStats": [
     {
-      "category": "penny-risers",
-      "cards": 317,
-      "positiveSignals": 317,
-      "negativeSignals": 0,
-      "averagePctChange": 31.71
-    },
-    {
       "category": "commander-picks",
-      "cards": 11927,
-      "positiveSignals": 3348,
-      "negativeSignals": 4119,
-      "averagePctChange": -0.17
-    },
-    {
-      "category": "reprint-squashes",
-      "cards": 267,
+      "cards": 12511,
       "positiveSignals": 0,
-      "negativeSignals": 267,
-      "averagePctChange": -23.82
+      "negativeSignals": 0,
+      "averagePctChange": 0
     }
   ],
   "executiveSummary": [
-    "12511 exact-printing price observations were screened for 2026-12-23; 3665 rose and 4386 fell in the latest snapshot.",
-    "penny-risers has the strongest latest average movement at +31.71% across 317 cards.",
+    "12511 exact-printing price observations were screened for 2026-12-24; 0 rose and 0 fell in the latest snapshot.",
+    "commander-picks has the strongest latest average movement at +0% across 12511 cards.",
     "156 signals have fewer than two price sources; treat large percentage changes as a research queue, not confirmed demand.",
-    "267 reprint-floor observations require supply and reprint-risk review before buying.",
+    "No reprint-floor observations were present in the latest snapshot.",
     "Live catalyst, policy, tournament, EDHREC, completed-sale, and retailer evidence must be reviewed separately before a signal is promoted to Confirmed."
   ],
   "whatChangedSinceYesterday": {
     "newSignals": [],
-    "topGainers": [
-      {
-        "name": "Kang, Temporal Tyrant",
-        "setCode": "msh",
-        "collectorNumber": "217",
-        "currentUsd": 1.02,
-        "percentChange": 385.71,
-        "sourceCount": 2,
-        "category": "penny-risers"
-      },
-      {
-        "name": "Madame Hydra",
-        "setCode": "msh",
-        "collectorNumber": "221",
-        "currentUsd": 1.03,
-        "percentChange": 368.18,
-        "sourceCount": 2,
-        "category": "penny-risers"
-      },
-      {
-        "name": "Villainous Hideout",
-        "setCode": "msh",
-        "collectorNumber": "276",
-        "currentUsd": 0.96,
-        "percentChange": 336.36,
-        "sourceCount": 2,
-        "category": "penny-risers"
-      },
-      {
-        "name": "Choked Estuary",
-        "setCode": "mic",
-        "collectorNumber": "169",
-        "currentUsd": 1.17,
-        "percentChange": 207.89,
-        "sourceCount": 2,
-        "category": "penny-risers"
-      },
-      {
-        "name": "Mairsil, the Pretender",
-        "setCode": "c17",
-        "collectorNumber": "41",
-        "currentUsd": 1.13,
-        "percentChange": 140.43,
-        "sourceCount": 2,
-        "category": "penny-risers"
-      }
-    ],
-    "topDecliners": [
-      {
-        "name": "Harold and Bob, First Numens",
-        "setCode": "pip",
-        "collectorNumber": "78",
-        "currentUsd": 0.4,
-        "percentChange": -67.74,
-        "sourceCount": 2,
-        "category": "reprint-squashes"
-      },
-      {
-        "name": "ED-E, Lonesome Eyebot",
-        "setCode": "pip",
-        "collectorNumber": "131",
-        "currentUsd": 0.43,
-        "percentChange": -64.75,
-        "sourceCount": 2,
-        "category": "reprint-squashes"
-      },
-      {
-        "name": "Hashep Oasis",
-        "setCode": "m3c",
-        "collectorNumber": "347",
-        "currentUsd": 0.21,
-        "percentChange": -59.62,
-        "sourceCount": 2,
-        "category": "reprint-squashes"
-      },
-      {
-        "name": "Rise from the Grave",
-        "setCode": "cm2",
-        "collectorNumber": "73",
-        "currentUsd": 0.1,
-        "percentChange": -56.52,
-        "sourceCount": 2,
-        "category": "reprint-squashes"
-      },
-      {
-        "name": "Mystic Monastery",
-        "setCode": "c19",
-        "collectorNumber": "262",
-        "currentUsd": 0.29,
-        "percentChange": -51.67,
-        "sourceCount": 2,
-        "category": "reprint-squashes"
-      }
-    ],
+    "topGainers": [],
+    "topDecliners": [],
     "snapshotWarnings": []
   },
   "historicalSignalCheck": {
@@ -157,8 +50,8 @@
         "setCode": "c15",
         "collectorNumber": "165",
         "observations": 21,
-        "firstDate": "2026-11-11",
-        "lastDate": "2026-12-23",
+        "firstDate": "2026-11-12",
+        "lastDate": "2026-12-24",
         "totalPctChange": 1700,
         "positiveDays": 2,
         "negativeDays": 1
@@ -168,30 +61,30 @@
         "setCode": "otc",
         "collectorNumber": "31",
         "observations": 21,
-        "firstDate": "2026-11-11",
-        "lastDate": "2026-12-23",
-        "totalPctChange": 1226.89,
+        "firstDate": "2026-11-12",
+        "lastDate": "2026-12-24",
+        "totalPctChange": 1238.14,
         "positiveDays": 10,
-        "negativeDays": 3
+        "negativeDays": 2
       },
       {
         "name": "Reckless Fireweaver",
         "setCode": "drc",
         "collectorNumber": "106",
         "observations": 21,
-        "firstDate": "2026-11-11",
-        "lastDate": "2026-12-23",
-        "totalPctChange": 462.75,
+        "firstDate": "2026-11-12",
+        "lastDate": "2026-12-24",
+        "totalPctChange": 485.71,
         "positiveDays": 8,
-        "negativeDays": 10
+        "negativeDays": 9
       },
       {
         "name": "Kang, Temporal Tyrant",
         "setCode": "msh",
         "collectorNumber": "217",
         "observations": 21,
-        "firstDate": "2026-11-11",
-        "lastDate": "2026-12-23",
+        "firstDate": "2026-11-12",
+        "lastDate": "2026-12-24",
         "totalPctChange": 436.84,
         "positiveDays": 6,
         "negativeDays": 5
@@ -201,10 +94,10 @@
         "setCode": "msh",
         "collectorNumber": "221",
         "observations": 21,
-        "firstDate": "2026-11-11",
-        "lastDate": "2026-12-23",
+        "firstDate": "2026-11-12",
+        "lastDate": "2026-12-24",
         "totalPctChange": 415,
-        "positiveDays": 7,
+        "positiveDays": 6,
         "negativeDays": 4
       }
     ],

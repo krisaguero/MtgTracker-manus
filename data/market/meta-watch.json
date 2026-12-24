@@ -1,9 +1,9 @@
 {
   "schemaVersion": 1,
-  "asOf": "2026-12-23",
+  "asOf": "2026-12-24",
   "generatedFrom": {
-    "priceSnapshotDate": "2026-12-23",
-    "priceBaselineDate": "2026-11-24",
+    "priceSnapshotDate": "2026-12-24",
+    "priceBaselineDate": "2026-11-25",
     "edhrecSource": "client/src/data/edhrecTopCommanders.ts",
     "brawlStrategyDirectory": "client/src/data/brawlStrategy*.json"
   },
@@ -17,10 +17,10 @@
     "topBrawlCardSignals": 25
   },
   "priceSpikes": {
-    "asOf": "2026-12-23",
-    "latestDate": "2026-12-23",
-    "previousDate": "2026-12-18",
-    "baselineDate": "2026-11-24",
+    "asOf": "2026-12-24",
+    "latestDate": "2026-12-24",
+    "previousDate": "2026-12-23",
+    "baselineDate": "2026-11-25",
     "signals": [
       {
         "key": "3a52154c-3a7c-5e92-a38e-11232eb963bc",
@@ -29,20 +29,20 @@
         "setName": "OTC",
         "collectorNumber": "31",
         "currentUsd": 15.79,
-        "previousUsd": 11.11,
-        "baselineUsd": 1.25,
-        "latestDayPct": 42.12,
-        "sevenDayPct": 1163.2,
-        "absoluteMove": 4.68,
+        "previousUsd": 15.79,
+        "baselineUsd": 1.22,
+        "latestDayPct": 0,
+        "sevenDayPct": 1194.26,
+        "absoluteMove": 0,
         "direction": "up",
         "category": "commander-picks",
         "sourceCount": 2,
         "imageUrl": "https://api.scryfall.com/cards/named?exact=Dune%20Chanter&format=image&version=normal",
         "qualifies": true,
         "evidenceDates": {
-          "latest": "2026-12-23",
-          "previous": "2026-12-18",
-          "baseline": "2026-11-24"
+          "latest": "2026-12-24",
+          "previous": "2026-12-23",
+          "baseline": "2026-11-25"
         }
       },
       {
@@ -52,66 +52,20 @@
         "setName": "C15",
         "collectorNumber": "165",
         "currentUsd": 0.18,
-        "previousUsd": 0.25,
+        "previousUsd": 0.18,
         "baselineUsd": 0.02,
-        "latestDayPct": -28,
+        "latestDayPct": 0,
         "sevenDayPct": 800,
-        "absoluteMove": -0.07,
+        "absoluteMove": 0,
         "direction": "up",
-        "category": "reprint-squashes",
+        "category": "commander-picks",
         "sourceCount": 2,
         "imageUrl": "https://api.scryfall.com/cards/named?exact=Stoneshock%20Giant&format=image&version=normal",
         "qualifies": true,
         "evidenceDates": {
-          "latest": "2026-12-23",
-          "previous": "2026-12-18",
-          "baseline": "2026-11-24"
-        }
-      },
-      {
-        "key": "2cee69b0-fa48-5d3e-be74-af3cfb4769cd",
-        "name": "Reckless Fireweaver",
-        "setCode": "drc",
-        "setName": "DRC",
-        "collectorNumber": "106",
-        "currentUsd": 2.87,
-        "previousUsd": 3.15,
-        "baselineUsd": 0.5,
-        "latestDayPct": -8.89,
-        "sevenDayPct": 474,
-        "absoluteMove": -0.28,
-        "direction": "up",
-        "category": "commander-picks",
-        "sourceCount": 2,
-        "imageUrl": "https://api.scryfall.com/cards/named?exact=Reckless%20Fireweaver&format=image&version=normal",
-        "qualifies": true,
-        "evidenceDates": {
-          "latest": "2026-12-23",
-          "previous": "2026-12-18",
-          "baseline": "2026-11-24"
-        }
-      },
-      {
-        "key": "3f45ae42-dc18-5a23-8c0e-df62f6005d95",
-        "name": "Madame Hydra",
-        "setCode": "msh",
-        "setName": "MSH",
-        "collectorNumber": "221",
-        "currentUsd": 1.03,
-        "previousUsd": 0.22,
-        "baselineUsd": 0.2,
-        "latestDayPct": 368.18,
-        "sevenDayPct": 415,
-        "absoluteMove": 0.81,
-        "direction": "up",
-        "category": "penny-risers",
-        "sourceCount": 2,
-        "imageUrl": "https://api.scryfall.com/cards/named?exact=Madame%20Hydra&format=image&version=normal",
-        "qualifies": true,
-        "evidenceDates": {
-          "latest": "2026-12-23",
-          "previous": "2026-12-18",
-          "baseline": "2026-11-24"
+          "latest": "2026-12-24",
+          "previous": "2026-12-23",
+          "baseline": "2026-11-25"
         }
       },
       {
@@ -121,20 +75,66 @@
         "setName": "MSH",
         "collectorNumber": "217",
         "currentUsd": 1.02,
-        "previousUsd": 0.21,
-        "baselineUsd": 0.2,
-        "latestDayPct": 385.71,
-        "sevenDayPct": 410,
-        "absoluteMove": 0.81,
+        "previousUsd": 1.02,
+        "baselineUsd": 0.17,
+        "latestDayPct": 0,
+        "sevenDayPct": 500,
+        "absoluteMove": 0,
         "direction": "up",
-        "category": "penny-risers",
+        "category": "commander-picks",
         "sourceCount": 2,
         "imageUrl": "https://api.scryfall.com/cards/named?exact=Kang%2C%20Temporal%20Tyrant&format=image&version=normal",
         "qualifies": true,
         "evidenceDates": {
-          "latest": "2026-12-23",
-          "previous": "2026-12-18",
-          "baseline": "2026-11-24"
+          "latest": "2026-12-24",
+          "previous": "2026-12-23",
+          "baseline": "2026-11-25"
+        }
+      },
+      {
+        "key": "2cee69b0-fa48-5d3e-be74-af3cfb4769cd",
+        "name": "Reckless Fireweaver",
+        "setCode": "drc",
+        "setName": "DRC",
+        "collectorNumber": "106",
+        "currentUsd": 2.87,
+        "previousUsd": 2.87,
+        "baselineUsd": 0.49,
+        "latestDayPct": 0,
+        "sevenDayPct": 485.71,
+        "absoluteMove": 0,
+        "direction": "up",
+        "category": "commander-picks",
+        "sourceCount": 2,
+        "imageUrl": "https://api.scryfall.com/cards/named?exact=Reckless%20Fireweaver&format=image&version=normal",
+        "qualifies": true,
+        "evidenceDates": {
+          "latest": "2026-12-24",
+          "previous": "2026-12-23",
+          "baseline": "2026-11-25"
+        }
+      },
+      {
+        "key": "3f45ae42-dc18-5a23-8c0e-df62f6005d95",
+        "name": "Madame Hydra",
+        "setCode": "msh",
+        "setName": "MSH",
+        "collectorNumber": "221",
+        "currentUsd": 1.03,
+        "previousUsd": 1.03,
+        "baselineUsd": 0.2,
+        "latestDayPct": 0,
+        "sevenDayPct": 415,
+        "absoluteMove": 0,
+        "direction": "up",
+        "category": "commander-picks",
+        "sourceCount": 2,
+        "imageUrl": "https://api.scryfall.com/cards/named?exact=Madame%20Hydra&format=image&version=normal",
+        "qualifies": true,
+        "evidenceDates": {
+          "latest": "2026-12-24",
+          "previous": "2026-12-23",
+          "baseline": "2026-11-25"
         }
       },
       {
@@ -144,20 +144,20 @@
         "setName": "MSH",
         "collectorNumber": "276",
         "currentUsd": 0.96,
-        "previousUsd": 0.22,
-        "baselineUsd": 0.21,
-        "latestDayPct": 336.36,
-        "sevenDayPct": 357.14,
-        "absoluteMove": 0.74,
+        "previousUsd": 0.96,
+        "baselineUsd": 0.19,
+        "latestDayPct": 0,
+        "sevenDayPct": 405.26,
+        "absoluteMove": 0,
         "direction": "up",
-        "category": "penny-risers",
+        "category": "commander-picks",
         "sourceCount": 2,
         "imageUrl": "https://api.scryfall.com/cards/named?exact=Villainous%20Hideout&format=image&version=normal",
         "qualifies": true,
         "evidenceDates": {
-          "latest": "2026-12-23",
-          "previous": "2026-12-18",
-          "baseline": "2026-11-24"
+          "latest": "2026-12-24",
+          "previous": "2026-12-23",
+          "baseline": "2026-11-25"
         }
       },
       {
@@ -167,20 +167,20 @@
         "setName": "PIP",
         "collectorNumber": "102",
         "currentUsd": 1.26,
-        "previousUsd": 1.3,
+        "previousUsd": 1.26,
         "baselineUsd": 0.28,
-        "latestDayPct": -3.08,
+        "latestDayPct": 0,
         "sevenDayPct": 350,
-        "absoluteMove": -0.04,
+        "absoluteMove": 0,
         "direction": "up",
         "category": "commander-picks",
         "sourceCount": 2,
         "imageUrl": "https://api.scryfall.com/cards/named?exact=Elder%20Arthur%20Maxson&format=image&version=normal",
         "qualifies": true,
         "evidenceDates": {
-          "latest": "2026-12-23",
-          "previous": "2026-12-18",
-          "baseline": "2026-11-24"
+          "latest": "2026-12-24",
+          "previous": "2026-12-23",
+          "baseline": "2026-11-25"
         }
       },
       {
@@ -201,9 +201,9 @@
         "imageUrl": "https://api.scryfall.com/cards/named?exact=Boros%20Guildmage&format=image&version=normal",
         "qualifies": true,
         "evidenceDates": {
-          "latest": "2026-12-23",
-          "previous": "2026-12-18",
-          "baseline": "2026-11-24"
+          "latest": "2026-12-24",
+          "previous": "2026-12-23",
+          "baseline": "2026-11-25"
         }
       },
       {
@@ -213,20 +213,20 @@
         "setName": "SCD",
         "collectorNumber": "140",
         "currentUsd": 0.42,
-        "previousUsd": 0.36,
+        "previousUsd": 0.42,
         "baselineUsd": 0.1,
-        "latestDayPct": 16.67,
+        "latestDayPct": 0,
         "sevenDayPct": 320,
-        "absoluteMove": 0.06,
+        "absoluteMove": 0,
         "direction": "up",
-        "category": "penny-risers",
+        "category": "commander-picks",
         "sourceCount": 2,
         "imageUrl": "https://api.scryfall.com/cards/named?exact=Explosion%20of%20Riches&format=image&version=normal",
         "qualifies": true,
         "evidenceDates": {
-          "latest": "2026-12-23",
-          "previous": "2026-12-18",
-          "baseline": "2026-11-24"
+          "latest": "2026-12-24",
+          "previous": "2026-12-23",
+          "baseline": "2026-11-25"
         }
       },
       {
@@ -236,20 +236,20 @@
         "setName": "C19",
         "collectorNumber": "81",
         "currentUsd": 0.92,
-        "previousUsd": 0.79,
+        "previousUsd": 0.92,
         "baselineUsd": 0.25,
-        "latestDayPct": 16.46,
+        "latestDayPct": 0,
         "sevenDayPct": 268,
-        "absoluteMove": 0.13,
+        "absoluteMove": 0,
         "direction": "up",
-        "category": "penny-risers",
+        "category": "commander-picks",
         "sourceCount": 2,
         "imageUrl": "https://api.scryfall.com/cards/named?exact=Chromeshell%20Crab&format=image&version=normal",
         "qualifies": true,
         "evidenceDates": {
-          "latest": "2026-12-23",
-          "previous": "2026-12-18",
-          "baseline": "2026-11-24"
+          "latest": "2026-12-24",
+          "previous": "2026-12-23",
+          "baseline": "2026-11-25"
         }
       },
       {
@@ -259,20 +259,20 @@
         "setName": "LCC",
         "collectorNumber": "310",
         "currentUsd": 1.33,
-        "previousUsd": 0.88,
+        "previousUsd": 1.33,
         "baselineUsd": 0.37,
-        "latestDayPct": 51.14,
+        "latestDayPct": 0,
         "sevenDayPct": 259.46,
-        "absoluteMove": 0.45,
+        "absoluteMove": 0,
         "direction": "up",
-        "category": "penny-risers",
+        "category": "commander-picks",
         "sourceCount": 2,
         "imageUrl": "https://api.scryfall.com/cards/named?exact=Orzhov%20Signet&format=image&version=normal",
         "qualifies": true,
         "evidenceDates": {
-          "latest": "2026-12-23",
-          "previous": "2026-12-18",
-          "baseline": "2026-11-24"
+          "latest": "2026-12-24",
+          "previous": "2026-12-23",
+          "baseline": "2026-11-25"
         }
       },
       {
@@ -282,20 +282,20 @@
         "setName": "LCC",
         "collectorNumber": "213",
         "currentUsd": 4.54,
-        "previousUsd": 4.35,
+        "previousUsd": 4.54,
         "baselineUsd": 1.38,
-        "latestDayPct": 4.37,
+        "latestDayPct": 0,
         "sevenDayPct": 228.99,
-        "absoluteMove": 0.19,
+        "absoluteMove": 0,
         "direction": "up",
         "category": "commander-picks",
         "sourceCount": 2,
         "imageUrl": "https://api.scryfall.com/cards/named?exact=Viscera%20Seer&format=image&version=normal",
         "qualifies": true,
         "evidenceDates": {
-          "latest": "2026-12-23",
-          "previous": "2026-12-18",
-          "baseline": "2026-11-24"
+          "latest": "2026-12-24",
+          "previous": "2026-12-23",
+          "baseline": "2026-11-25"
         }
       },
       {
@@ -305,20 +305,20 @@
         "setName": "MIC",
         "collectorNumber": "169",
         "currentUsd": 1.17,
-        "previousUsd": 0.38,
+        "previousUsd": 1.17,
         "baselineUsd": 0.37,
-        "latestDayPct": 207.89,
+        "latestDayPct": 0,
         "sevenDayPct": 216.22,
-        "absoluteMove": 0.79,
+        "absoluteMove": 0,
         "direction": "up",
-        "category": "penny-risers",
+        "category": "commander-picks",
         "sourceCount": 2,
         "imageUrl": "https://api.scryfall.com/cards/named?exact=Choked%20Estuary&format=image&version=normal",
         "qualifies": true,
         "evidenceDates": {
-          "latest": "2026-12-23",
-          "previous": "2026-12-18",
-          "baseline": "2026-11-24"
+          "latest": "2026-12-24",
+          "previous": "2026-12-23",
+          "baseline": "2026-11-25"
         }
       },
       {
@@ -328,89 +328,20 @@
         "setName": "DRC",
         "collectorNumber": "112",
         "currentUsd": 1.07,
-        "previousUsd": 0.72,
+        "previousUsd": 1.07,
         "baselineUsd": 0.35,
-        "latestDayPct": 48.61,
+        "latestDayPct": 0,
         "sevenDayPct": 205.71,
-        "absoluteMove": 0.35,
+        "absoluteMove": 0,
         "direction": "up",
-        "category": "penny-risers",
+        "category": "commander-picks",
         "sourceCount": 2,
         "imageUrl": "https://api.scryfall.com/cards/named?exact=Explosive%20Vegetation&format=image&version=normal",
         "qualifies": true,
         "evidenceDates": {
-          "latest": "2026-12-23",
-          "previous": "2026-12-18",
-          "baseline": "2026-11-24"
-        }
-      },
-      {
-        "key": "98348538-ca67-5f85-9a81-98bee78d23da",
-        "name": "The Warring Triad",
-        "setCode": "fic",
-        "setName": "FIC",
-        "collectorNumber": "99",
-        "currentUsd": 1.05,
-        "previousUsd": 0.89,
-        "baselineUsd": 0.35,
-        "latestDayPct": 17.98,
-        "sevenDayPct": 200,
-        "absoluteMove": 0.16,
-        "direction": "up",
-        "category": "penny-risers",
-        "sourceCount": 2,
-        "imageUrl": "https://api.scryfall.com/cards/named?exact=The%20Warring%20Triad&format=image&version=normal",
-        "qualifies": true,
-        "evidenceDates": {
-          "latest": "2026-12-23",
-          "previous": "2026-12-18",
-          "baseline": "2026-11-24"
-        }
-      },
-      {
-        "key": "0e2d94d1-1093-5ba6-9f44-7ded83dd5a48",
-        "name": "Bloodfell Caves",
-        "setCode": "scd",
-        "setName": "SCD",
-        "collectorNumber": "290",
-        "currentUsd": 0.36,
-        "previousUsd": 0.34,
-        "baselineUsd": 0.12,
-        "latestDayPct": 5.88,
-        "sevenDayPct": 200,
-        "absoluteMove": 0.02,
-        "direction": "up",
-        "category": "commander-picks",
-        "sourceCount": 2,
-        "imageUrl": "https://api.scryfall.com/cards/named?exact=Bloodfell%20Caves&format=image&version=normal",
-        "qualifies": true,
-        "evidenceDates": {
-          "latest": "2026-12-23",
-          "previous": "2026-12-18",
-          "baseline": "2026-11-24"
-        }
-      },
-      {
-        "key": "1efcf5a9-1c5f-5cad-925a-16f2daadd625",
-        "name": "Deadly Dispute",
-        "setCode": "otc",
-        "setName": "OTC",
-        "collectorNumber": "131",
-        "currentUsd": 1.42,
-        "previousUsd": 0.72,
-        "baselineUsd": 0.48,
-        "latestDayPct": 97.22,
-        "sevenDayPct": 195.83,
-        "absoluteMove": 0.7,
-        "direction": "up",
-        "category": "penny-risers",
-        "sourceCount": 2,
-        "imageUrl": "https://api.scryfall.com/cards/named?exact=Deadly%20Dispute&format=image&version=normal",
-        "qualifies": true,
-        "evidenceDates": {
-          "latest": "2026-12-23",
-          "previous": "2026-12-18",
-          "baseline": "2026-11-24"
+          "latest": "2026-12-24",
+          "previous": "2026-12-23",
+          "baseline": "2026-11-25"
         }
       },
       {
@@ -420,20 +351,89 @@
         "setName": "C19",
         "collectorNumber": "169",
         "currentUsd": 1.62,
-        "previousUsd": 0.86,
-        "baselineUsd": 0.55,
-        "latestDayPct": 88.37,
-        "sevenDayPct": 194.55,
-        "absoluteMove": 0.76,
+        "previousUsd": 1.62,
+        "baselineUsd": 0.54,
+        "latestDayPct": 0,
+        "sevenDayPct": 200,
+        "absoluteMove": 0,
         "direction": "up",
-        "category": "penny-risers",
+        "category": "commander-picks",
         "sourceCount": 2,
         "imageUrl": "https://api.scryfall.com/cards/named?exact=Giant%20Adephage&format=image&version=normal",
         "qualifies": true,
         "evidenceDates": {
-          "latest": "2026-12-23",
-          "previous": "2026-12-18",
-          "baseline": "2026-11-24"
+          "latest": "2026-12-24",
+          "previous": "2026-12-23",
+          "baseline": "2026-11-25"
+        }
+      },
+      {
+        "key": "98348538-ca67-5f85-9a81-98bee78d23da",
+        "name": "The Warring Triad",
+        "setCode": "fic",
+        "setName": "FIC",
+        "collectorNumber": "99",
+        "currentUsd": 1.05,
+        "previousUsd": 1.05,
+        "baselineUsd": 0.35,
+        "latestDayPct": 0,
+        "sevenDayPct": 200,
+        "absoluteMove": 0,
+        "direction": "up",
+        "category": "commander-picks",
+        "sourceCount": 2,
+        "imageUrl": "https://api.scryfall.com/cards/named?exact=The%20Warring%20Triad&format=image&version=normal",
+        "qualifies": true,
+        "evidenceDates": {
+          "latest": "2026-12-24",
+          "previous": "2026-12-23",
+          "baseline": "2026-11-25"
+        }
+      },
+      {
+        "key": "0e2d94d1-1093-5ba6-9f44-7ded83dd5a48",
+        "name": "Bloodfell Caves",
+        "setCode": "scd",
+        "setName": "SCD",
+        "collectorNumber": "290",
+        "currentUsd": 0.36,
+        "previousUsd": 0.36,
+        "baselineUsd": 0.12,
+        "latestDayPct": 0,
+        "sevenDayPct": 200,
+        "absoluteMove": 0,
+        "direction": "up",
+        "category": "commander-picks",
+        "sourceCount": 2,
+        "imageUrl": "https://api.scryfall.com/cards/named?exact=Bloodfell%20Caves&format=image&version=normal",
+        "qualifies": true,
+        "evidenceDates": {
+          "latest": "2026-12-24",
+          "previous": "2026-12-23",
+          "baseline": "2026-11-25"
+        }
+      },
+      {
+        "key": "1efcf5a9-1c5f-5cad-925a-16f2daadd625",
+        "name": "Deadly Dispute",
+        "setCode": "otc",
+        "setName": "OTC",
+        "collectorNumber": "131",
+        "currentUsd": 1.42,
+        "previousUsd": 1.42,
+        "baselineUsd": 0.48,
+        "latestDayPct": 0,
+        "sevenDayPct": 195.83,
+        "absoluteMove": 0,
+        "direction": "up",
+        "category": "commander-picks",
+        "sourceCount": 2,
+        "imageUrl": "https://api.scryfall.com/cards/named?exact=Deadly%20Dispute&format=image&version=normal",
+        "qualifies": true,
+        "evidenceDates": {
+          "latest": "2026-12-24",
+          "previous": "2026-12-23",
+          "baseline": "2026-11-25"
         }
       },
       {
@@ -443,20 +443,20 @@
         "setName": "PIP",
         "collectorNumber": "184",
         "currentUsd": 1.23,
-        "previousUsd": 0.91,
+        "previousUsd": 1.23,
         "baselineUsd": 0.42,
-        "latestDayPct": 35.16,
+        "latestDayPct": 0,
         "sevenDayPct": 192.86,
-        "absoluteMove": 0.32,
+        "absoluteMove": 0,
         "direction": "up",
-        "category": "penny-risers",
+        "category": "commander-picks",
         "sourceCount": 2,
         "imageUrl": "https://api.scryfall.com/cards/named?exact=Deadly%20Dispute&format=image&version=normal",
         "qualifies": true,
         "evidenceDates": {
-          "latest": "2026-12-23",
-          "previous": "2026-12-18",
-          "baseline": "2026-11-24"
+          "latest": "2026-12-24",
+          "previous": "2026-12-23",
+          "baseline": "2026-11-25"
         }
       },
       {
@@ -466,20 +466,66 @@
         "setName": "M3C",
         "collectorNumber": "162",
         "currentUsd": 3.56,
-        "previousUsd": 3.41,
-        "baselineUsd": 1.23,
-        "latestDayPct": 4.4,
-        "sevenDayPct": 189.43,
-        "absoluteMove": 0.15,
+        "previousUsd": 3.56,
+        "baselineUsd": 1.22,
+        "latestDayPct": 0,
+        "sevenDayPct": 191.8,
+        "absoluteMove": 0,
         "direction": "up",
         "category": "commander-picks",
         "sourceCount": 2,
         "imageUrl": "https://api.scryfall.com/cards/named?exact=Warping%20Wail&format=image&version=normal",
         "qualifies": true,
         "evidenceDates": {
-          "latest": "2026-12-23",
-          "previous": "2026-12-18",
-          "baseline": "2026-11-24"
+          "latest": "2026-12-24",
+          "previous": "2026-12-23",
+          "baseline": "2026-11-25"
+        }
+      },
+      {
+        "key": "e292a943-faad-55a8-b9e8-90ef873a0054",
+        "name": "Secrets of the Dead",
+        "setCode": "c19",
+        "setName": "C19",
+        "collectorNumber": "95",
+        "currentUsd": 2.06,
+        "previousUsd": 2.06,
+        "baselineUsd": 0.71,
+        "latestDayPct": 0,
+        "sevenDayPct": 190.14,
+        "absoluteMove": 0,
+        "direction": "up",
+        "category": "commander-picks",
+        "sourceCount": 2,
+        "imageUrl": "https://api.scryfall.com/cards/named?exact=Secrets%20of%20the%20Dead&format=image&version=normal",
+        "qualifies": true,
+        "evidenceDates": {
+          "latest": "2026-12-24",
+          "previous": "2026-12-23",
+          "baseline": "2026-11-25"
+        }
+      },
+      {
+        "key": "0e98b722-5b51-5f86-888e-40838f6758ac",
+        "name": "Temple of Malady",
+        "setCode": "m3c",
+        "setName": "M3C",
+        "collectorNumber": "388",
+        "currentUsd": 0.61,
+        "previousUsd": 0.61,
+        "baselineUsd": 0.22,
+        "latestDayPct": 0,
+        "sevenDayPct": 177.27,
+        "absoluteMove": 0,
+        "direction": "up",
+        "category": "commander-picks",
+        "sourceCount": 2,
+        "imageUrl": "https://api.scryfall.com/cards/named?exact=Temple%20of%20Malady&format=image&version=normal",
+        "qualifies": true,
+        "evidenceDates": {
+          "latest": "2026-12-24",
+          "previous": "2026-12-23",
+          "baseline": "2026-11-25"
         }
       },
       {
@@ -489,20 +535,20 @@
         "setName": "IKO",
         "collectorNumber": "269",
         "currentUsd": 1.77,
-        "previousUsd": 1.24,
+        "previousUsd": 1.77,
         "baselineUsd": 0.64,
-        "latestDayPct": 42.74,
+        "latestDayPct": 0,
         "sevenDayPct": 176.56,
-        "absoluteMove": 0.53,
+        "absoluteMove": 0,
         "direction": "up",
-        "category": "penny-risers",
+        "category": "commander-picks",
         "sourceCount": 2,
         "imageUrl": "https://api.scryfall.com/cards/named?exact=Mountain&format=image&version=normal",
         "qualifies": true,
         "evidenceDates": {
-          "latest": "2026-12-23",
-          "previous": "2026-12-18",
-          "baseline": "2026-11-24"
+          "latest": "2026-12-24",
+          "previous": "2026-12-23",
+          "baseline": "2026-11-25"
         }
       },
       {
@@ -512,20 +558,20 @@
         "setName": "LCC",
         "collectorNumber": "294",
         "currentUsd": 0.94,
-        "previousUsd": 0.56,
+        "previousUsd": 0.94,
         "baselineUsd": 0.34,
-        "latestDayPct": 67.86,
+        "latestDayPct": 0,
         "sevenDayPct": 176.47,
-        "absoluteMove": 0.38,
+        "absoluteMove": 0,
         "direction": "up",
-        "category": "penny-risers",
+        "category": "commander-picks",
         "sourceCount": 2,
         "imageUrl": "https://api.scryfall.com/cards/named?exact=Vorel%20of%20the%20Hull%20Clade&format=image&version=normal",
         "qualifies": true,
         "evidenceDates": {
-          "latest": "2026-12-23",
-          "previous": "2026-12-18",
-          "baseline": "2026-11-24"
+          "latest": "2026-12-24",
+          "previous": "2026-12-23",
+          "baseline": "2026-11-25"
         }
       },
       {
@@ -535,66 +581,20 @@
         "setName": "C17",
         "collectorNumber": "41",
         "currentUsd": 1.13,
-        "previousUsd": 0.47,
+        "previousUsd": 1.13,
         "baselineUsd": 0.41,
-        "latestDayPct": 140.43,
+        "latestDayPct": 0,
         "sevenDayPct": 175.61,
-        "absoluteMove": 0.66,
+        "absoluteMove": 0,
         "direction": "up",
-        "category": "penny-risers",
+        "category": "commander-picks",
         "sourceCount": 2,
         "imageUrl": "https://api.scryfall.com/cards/named?exact=Mairsil%2C%20the%20Pretender&format=image&version=normal",
         "qualifies": true,
         "evidenceDates": {
-          "latest": "2026-12-23",
-          "previous": "2026-12-18",
-          "baseline": "2026-11-24"
-        }
-      },
-      {
-        "key": "913eba94-c7b1-551c-ae7a-0e1d86885f26",
-        "name": "Stoneshock Giant",
-        "setCode": "cm2",
-        "setName": "CM2",
-        "collectorNumber": "120",
-        "currentUsd": 0.35,
-        "previousUsd": 0.35,
-        "baselineUsd": 0.13,
-        "latestDayPct": 0,
-        "sevenDayPct": 169.23,
-        "absoluteMove": 0,
-        "direction": "up",
-        "category": "commander-picks",
-        "sourceCount": 1,
-        "imageUrl": "https://api.scryfall.com/cards/named?exact=Stoneshock%20Giant&format=image&version=normal",
-        "qualifies": true,
-        "evidenceDates": {
-          "latest": "2026-12-23",
-          "previous": "2026-12-18",
-          "baseline": "2026-11-24"
-        }
-      },
-      {
-        "key": "f3aa864d-2a75-5a6d-bad4-6e39ad584fd3",
-        "name": "Yavimaya Coast",
-        "setCode": "drc",
-        "setName": "DRC",
-        "collectorNumber": "184",
-        "currentUsd": 0.78,
-        "previousUsd": 0.73,
-        "baselineUsd": 0.29,
-        "latestDayPct": 6.85,
-        "sevenDayPct": 168.97,
-        "absoluteMove": 0.05,
-        "direction": "up",
-        "category": "commander-picks",
-        "sourceCount": 2,
-        "imageUrl": "https://api.scryfall.com/cards/named?exact=Yavimaya%20Coast&format=image&version=normal",
-        "qualifies": true,
-        "evidenceDates": {
-          "latest": "2026-12-23",
-          "previous": "2026-12-18",
-          "baseline": "2026-11-24"
+          "latest": "2026-12-24",
+          "previous": "2026-12-23",
+          "baseline": "2026-11-25"
         }
       }
     ]

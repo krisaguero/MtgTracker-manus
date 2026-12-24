@@ -1,8 +1,8 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-12-23T18:54:14.906Z",
-  "pricingDate": "2026-12-23",
-  "snapshotCount": 95,
+  "generatedAt": "2026-12-24T00:07:54.233Z",
+  "pricingDate": "2026-12-24",
+  "snapshotCount": 96,
   "configuredCategories": [
     {
       "id": "all",
@@ -33,16 +33,16 @@
       "label": "2. Penny Risers & Buyout Targets",
       "observedInDailyFeed": true,
       "observationCount": 3718,
-      "latestCount": 317,
+      "latestCount": 0,
       "lastObservedDate": "2026-12-23"
     },
     {
       "id": "commander-picks",
       "label": "3. Commander Format Staples",
       "observedInDailyFeed": true,
-      "observationCount": 531444,
-      "latestCount": 11927,
-      "lastObservedDate": "2026-12-23"
+      "observationCount": 543955,
+      "latestCount": 12511,
+      "lastObservedDate": "2026-12-24"
     },
     {
       "id": "rule-watchers",
@@ -97,7 +97,7 @@
       "label": "10. Reprint Floor Squashes",
       "observedInDailyFeed": true,
       "observationCount": 3135,
-      "latestCount": 267,
+      "latestCount": 0,
       "lastObservedDate": "2026-12-23"
     },
     {
@@ -118,32 +118,16 @@
     "reprint-squashes"
   ],
   "latestDailyCategories": [
-    "commander-picks",
-    "penny-risers",
-    "reprint-squashes"
+    "commander-picks"
   ],
   "unconfiguredObservedCategories": [],
   "categoryMomentum": [
     {
-      "category": "penny-risers",
-      "cards": 317,
-      "averagePctChange": 34.13,
-      "positiveSignals": 244,
-      "negativeSignals": 62
-    },
-    {
       "category": "commander-picks",
-      "cards": 11927,
-      "averagePctChange": -0.18,
-      "positiveSignals": 4453,
-      "negativeSignals": 5980
-    },
-    {
-      "category": "reprint-squashes",
-      "cards": 267,
-      "averagePctChange": -9.82,
-      "positiveSignals": 55,
-      "negativeSignals": 199
+      "cards": 12511,
+      "averagePctChange": 0.48,
+      "positiveSignals": 4752,
+      "negativeSignals": 6241
     }
   ],
   "reprintSquashesTrend": [
@@ -72426,22 +72410,22 @@
       "format": "Commander",
       "category": "commander-picks",
       "currentUsd": 15.79,
-      "previousUsd": 11.11,
-      "percentChange": 42.12,
-      "trend": "up",
+      "previousUsd": 15.79,
+      "percentChange": 0,
+      "trend": "flat",
       "tcgplayerMarketUsd": 15.79,
       "cardKingdomUsd": 5.5,
       "sourceCount": 2,
       "imageUrl": "https://api.scryfall.com/cards/named?exact=Dune%20Chanter&format=image&version=normal",
-      "reason": "Commander decklist; rose 42.1% since the prior saved observation across 2 available price sources.",
+      "reason": "Commander decklist; held flat 0.0% since the prior saved observation across 2 available price sources.",
       "source": "MTGJSON",
-      "isCatalyst": true,
-      "lastUpdated": "2026-12-23T18:54:03.426Z",
-      "priceDelta": 4.68,
-      "pctDelta": 42.12,
+      "isCatalyst": false,
+      "lastUpdated": "2026-12-24T00:07:43.043Z",
+      "priceDelta": 0,
+      "pctDelta": 0,
       "sevenDayPriceDelta": 14.57,
       "sevenDayPctChange": 1194.26,
-      "firstObservedDate": "2026-11-25"
+      "firstObservedDate": "2026-11-26"
     },
     {
       "id": "2452736a-06cf-5caf-9a0d-d1b5a60b4756",
@@ -72452,24 +72436,24 @@
       "collectorNumber": "165",
       "rarity": "uncommon",
       "format": "Commander",
-      "category": "reprint-squashes",
+      "category": "commander-picks",
       "currentUsd": 0.18,
-      "previousUsd": 0.25,
-      "percentChange": -28,
-      "trend": "down",
+      "previousUsd": 0.18,
+      "percentChange": 0,
+      "trend": "flat",
       "tcgplayerMarketUsd": 0.18,
       "cardKingdomUsd": 0.35,
       "sourceCount": 2,
       "imageUrl": "https://api.scryfall.com/cards/named?exact=Stoneshock%20Giant&format=image&version=normal",
-      "reason": "Commander decklist; fell 28.0% since the prior saved observation across 2 available price sources.",
+      "reason": "Commander decklist; held flat 0.0% since the prior saved observation across 2 available price sources.",
       "source": "MTGJSON",
-      "isCatalyst": true,
-      "lastUpdated": "2026-12-23T18:54:03.426Z",
-      "priceDelta": -0.07,
-      "pctDelta": -28,
+      "isCatalyst": false,
+      "lastUpdated": "2026-12-24T00:07:43.043Z",
+      "priceDelta": 0,
+      "pctDelta": 0,
       "sevenDayPriceDelta": 0.16,
       "sevenDayPctChange": 800,
-      "firstObservedDate": "2026-11-25"
+      "firstObservedDate": "2026-11-26"
     },
     {
       "id": "d7baaa23-df55-5a54-9362-fed32b2eb8cb",
@@ -72480,24 +72464,24 @@
       "collectorNumber": "217",
       "rarity": "uncommon",
       "format": "Commander",
-      "category": "penny-risers",
+      "category": "commander-picks",
       "currentUsd": 1.02,
-      "previousUsd": 0.21,
-      "percentChange": 385.71,
-      "trend": "up",
+      "previousUsd": 1.02,
+      "percentChange": 0,
+      "trend": "flat",
       "tcgplayerMarketUsd": 1.02,
       "cardKingdomUsd": 0.35,
       "sourceCount": 2,
       "imageUrl": "https://api.scryfall.com/cards/named?exact=Kang%2C%20Temporal%20Tyrant&format=image&version=normal",
-      "reason": "Commander decklist; rose 385.7% since the prior saved observation across 2 available price sources.",
+      "reason": "Commander decklist; held flat 0.0% since the prior saved observation across 2 available price sources.",
       "source": "MTGJSON",
-      "isCatalyst": true,
-      "lastUpdated": "2026-12-23T18:54:03.426Z",
-      "priceDelta": 0.81,
-      "pctDelta": 385.71,
+      "isCatalyst": false,
+      "lastUpdated": "2026-12-24T00:07:43.043Z",
+      "priceDelta": 0,
+      "pctDelta": 0,
       "sevenDayPriceDelta": 0.85,
       "sevenDayPctChange": 500,
-      "firstObservedDate": "2026-11-25"
+      "firstObservedDate": "2026-11-26"
     },
     {
       "id": "2cee69b0-fa48-5d3e-be74-af3cfb4769cd",
@@ -72510,22 +72494,22 @@
       "format": "Commander",
       "category": "commander-picks",
       "currentUsd": 2.87,
-      "previousUsd": 3.15,
-      "percentChange": -8.89,
-      "trend": "down",
+      "previousUsd": 2.87,
+      "percentChange": 0,
+      "trend": "flat",
       "tcgplayerMarketUsd": 2.87,
       "cardKingdomUsd": 1.29,
       "sourceCount": 2,
       "imageUrl": "https://api.scryfall.com/cards/named?exact=Reckless%20Fireweaver&format=image&version=normal",
-      "reason": "Commander decklist; fell 8.9% since the prior saved observation across 2 available price sources.",
+      "reason": "Commander decklist; held flat 0.0% since the prior saved observation across 2 available price sources.",
       "source": "MTGJSON",
       "isCatalyst": false,
-      "lastUpdated": "2026-12-23T18:54:03.426Z",
-      "priceDelta": -0.28,
-      "pctDelta": -8.89,
+      "lastUpdated": "2026-12-24T00:07:43.043Z",
+      "priceDelta": 0,
+      "pctDelta": 0,
       "sevenDayPriceDelta": 2.38,
       "sevenDayPctChange": 485.71,
-      "firstObservedDate": "2026-11-25"
+      "firstObservedDate": "2026-11-26"
     },
     {
       "id": "3f45ae42-dc18-5a23-8c0e-df62f6005d95",
@@ -72536,24 +72520,24 @@
       "collectorNumber": "221",
       "rarity": "uncommon",
       "format": "Commander",
-      "category": "penny-risers",
+      "category": "commander-picks",
       "currentUsd": 1.03,
-      "previousUsd": 0.22,
-      "percentChange": 368.18,
-      "trend": "up",
+      "previousUsd": 1.03,
+      "percentChange": 0,
+      "trend": "flat",
       "tcgplayerMarketUsd": 1.03,
       "cardKingdomUsd": 0.35,
       "sourceCount": 2,
       "imageUrl": "https://api.scryfall.com/cards/named?exact=Madame%20Hydra&format=image&version=normal",
-      "reason": "Commander decklist; rose 368.2% since the prior saved observation across 2 available price sources.",
+      "reason": "Commander decklist; held flat 0.0% since the prior saved observation across 2 available price sources.",
       "source": "MTGJSON",
-      "isCatalyst": true,
-      "lastUpdated": "2026-12-23T18:54:03.426Z",
-      "priceDelta": 0.81,
-      "pctDelta": 368.18,
+      "isCatalyst": false,
+      "lastUpdated": "2026-12-24T00:07:43.043Z",
+      "priceDelta": 0,
+      "pctDelta": 0,
       "sevenDayPriceDelta": 0.83,
       "sevenDayPctChange": 415,
-      "firstObservedDate": "2026-11-25"
+      "firstObservedDate": "2026-11-26"
     }
   ],
   "topDecliners": [
@@ -72578,12 +72562,12 @@
       "reason": "Commander decklist; held flat 0.0% since the prior saved observation across 2 available price sources.",
       "source": "MTGJSON",
       "isCatalyst": false,
-      "lastUpdated": "2026-12-23T18:54:03.426Z",
+      "lastUpdated": "2026-12-24T00:07:43.043Z",
       "priceDelta": 0,
       "pctDelta": 0,
       "sevenDayPriceDelta": -0.84,
       "sevenDayPctChange": -78.5,
-      "firstObservedDate": "2026-11-25"
+      "firstObservedDate": "2026-11-26"
     },
     {
       "id": "37de0705-1501-523c-b043-75d048616f3a",
@@ -72606,12 +72590,12 @@
       "reason": "Commander decklist; held flat 0.0% since the prior saved observation across 2 available price sources.",
       "source": "MTGJSON",
       "isCatalyst": false,
-      "lastUpdated": "2026-12-23T18:54:03.426Z",
+      "lastUpdated": "2026-12-24T00:07:43.043Z",
       "priceDelta": 0,
       "pctDelta": 0,
       "sevenDayPriceDelta": -0.18,
       "sevenDayPctChange": -78.26,
-      "firstObservedDate": "2026-11-25"
+      "firstObservedDate": "2026-11-26"
     },
     {
       "id": "dbc7901a-8bac-5e72-b2f9-0b1ca5e5c25e",
@@ -72634,12 +72618,12 @@
       "reason": "Commander decklist; held flat 0.0% since the prior saved observation across 2 available price sources.",
       "source": "MTGJSON",
       "isCatalyst": false,
-      "lastUpdated": "2026-12-23T18:54:03.426Z",
+      "lastUpdated": "2026-12-24T00:07:43.043Z",
       "priceDelta": 0,
       "pctDelta": 0,
       "sevenDayPriceDelta": -0.35,
       "sevenDayPctChange": -77.78,
-      "firstObservedDate": "2026-11-25"
+      "firstObservedDate": "2026-11-26"
     },
     {
       "id": "be88ed98-8da5-5210-8ac3-dd3cc263b936",
@@ -72652,22 +72636,22 @@
       "format": "Commander",
       "category": "commander-picks",
       "currentUsd": 0.35,
-      "previousUsd": 0.36,
-      "percentChange": -2.78,
-      "trend": "down",
+      "previousUsd": 0.35,
+      "percentChange": 0,
+      "trend": "flat",
       "tcgplayerMarketUsd": 0.35,
       "cardKingdomUsd": 0.79,
       "sourceCount": 2,
       "imageUrl": "https://api.scryfall.com/cards/named?exact=Single%20Combat&format=image&version=normal",
-      "reason": "Commander decklist; fell 2.8% since the prior saved observation across 2 available price sources.",
+      "reason": "Commander decklist; held flat 0.0% since the prior saved observation across 2 available price sources.",
       "source": "MTGJSON",
       "isCatalyst": false,
-      "lastUpdated": "2026-12-23T18:54:03.426Z",
-      "priceDelta": -0.01,
-      "pctDelta": -2.78,
+      "lastUpdated": "2026-12-24T00:07:43.043Z",
+      "priceDelta": 0,
+      "pctDelta": 0,
       "sevenDayPriceDelta": -1.03,
       "sevenDayPctChange": -74.64,
-      "firstObservedDate": "2026-11-25"
+      "firstObservedDate": "2026-11-26"
     },
     {
       "id": "c121c742-fbbf-5a66-bc7b-288b04e07fe0",
@@ -72690,22 +72674,22 @@
       "reason": "Commander decklist; held flat 0.0% since the prior saved observation across 1 available price source.",
       "source": "MTGJSON",
       "isCatalyst": false,
-      "lastUpdated": "2026-12-23T18:54:03.426Z",
+      "lastUpdated": "2026-12-24T00:07:43.043Z",
       "priceDelta": 0,
       "pctDelta": 0,
       "sevenDayPriceDelta": -0.86,
       "sevenDayPctChange": -74.14,
-      "firstObservedDate": "2026-11-25"
+      "firstObservedDate": "2026-11-26"
     }
   ],
   "findings": [
-    "The latest feed is dated 2026-12-23 and contains 12511 signals across 3 observed categories; seven-day momentum is used when the latest file is flat.",
-    "penny-risers is the strongest latest category by average observed change (34.13%).",
+    "The latest feed is dated 2026-12-24 and contains 12511 signals across 1 observed categories; seven-day momentum is used when the latest file is flat.",
+    "commander-picks is the strongest latest category by average observed change (0.48%).",
     "Counterspell is the only card currently driving Reprint Squashes: 52 observations, $3.04 to $3.55 (16.78%), with a maximum daily drop of -28.41%.",
     "Dune Chanter is the strongest seven-day gainer at 1194.26%. Verify liquidity before treating it as a trend.",
     "Irrigated Farmland is the sharpest seven-day decliner at -78.50%, making reprint or demand exhaustion a risk to investigate.",
     "All observed daily categories are represented in the configured site tabs."
   ],
-  "moverPrompt": "Act as an MTG market analyst. Using only the attached site snapshot, explain the strongest market signals without treating a single low-liquidity print as proof of durable demand. Prioritize: (1) category momentum, (2) cards with repeat observations, (3) price direction and absolute move, (4) reprint or variant risk, and (5) what evidence would invalidate the thesis. Cite the pricing date 2026-12-23 and distinguish observed data from speculation.",
+  "moverPrompt": "Act as an MTG market analyst. Using only the attached site snapshot, explain the strongest market signals without treating a single low-liquidity print as proof of durable demand. Prioritize: (1) category momentum, (2) cards with repeat observations, (3) price direction and absolute move, (4) reprint or variant risk, and (5) what evidence would invalidate the thesis. Cite the pricing date 2026-12-24 and distinguish observed data from speculation.",
   "methodology": "Computed from repository daily market snapshots. Latest changes compare the two most recent dated files; seven-day momentum compares the first and last observation for each signal in the most recent seven dated files."
 }
