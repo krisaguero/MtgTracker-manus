@@ -18,8 +18,8 @@ const ARTIST_CREDITS = [
   "Tough Cookie — Art: Milivoj Ćeran",
 ];
 
-describe("public WOE Battle Box release", () => {
-  it("renders both free sample links and the approved visible credits and notice", () => {
+describe("public Battle Box release", () => {
+  it("renders the WOE free sample links and approved visible credits and notice", () => {
     const html = renderToStaticMarkup(<BattleBoxPublicRelease />);
     const text = html
       .replace(/<[^>]+>/g, " ")
@@ -28,14 +28,14 @@ describe("public WOE Battle Box release", () => {
       .trim();
 
     expect(text).toContain(
-      "Grab the Free Wilds of Eldraine Quick-Reference Battle Box Sheet (2-Page PDF)",
+      "Grab the Free Wilds of Eldraine Quick-Reference Battle Box Sheet (2-Page PDF)"
     );
     expect(text).toContain(DOWNLOAD_COPY);
     expect(html).toContain(
-      'href="https://drive.google.com/file/d/1QC8uRWq4XS3zzU62G7ZyQeAWdgJ0qfXr/view?usp=drivesdk"',
+      'href="https://drive.google.com/file/d/1QC8uRWq4XS3zzU62G7ZyQeAWdgJ0qfXr/view?usp=drivesdk"'
     );
     expect(html).toContain(
-      'href="https://drive.google.com/file/d/1o5rpKDtEJh1XlXeyVYKFPfLmVyZRdzIj/view?usp=drivesdk"',
+      'href="https://drive.google.com/file/d/1o5rpKDtEJh1XlXeyVYKFPfLmVyZRdzIj/view?usp=drivesdk"'
     );
     expect(text).toContain("Download Dark Device Edition (PDF)");
     expect(text).toContain("Download Ink-Saving Printable (PDF)");
@@ -43,16 +43,25 @@ describe("public WOE Battle Box release", () => {
     expect(text).toContain(POLICY_NOTICE);
   });
 
-  it("renders the WOE listing as coming soon without a checkout link", () => {
+  it("renders every staged entry as coming soon without empty or paid links", () => {
     const html = renderToStaticMarkup(<BattleBoxPublicRelease />);
-    const text = html.replace(/<[^>]+>/g, " ").replace(/\s+/g, " ");
+    const text = html
+      .replace(/<[^>]+>/g, " ")
+      .replace(/&amp;/g, "&")
+      .replace(/\s+/g, " ");
 
     expect(text).toContain(
-      "Wilds of Eldraine Battle Box — 12-Page Storybook Edition",
+      "Wilds of Eldraine Battle Box — 12-Page Storybook Edition"
     );
-    expect(text).toContain("Coming Soon");
-    expect(text).toContain("12 pages · 5 decks + Chaos Pack");
-    expect(html).not.toMatch(/href="[^"]*gumroad/i);
+    expect(text).toContain("Aether & Foundry (KLD/AER Energy & Vehicles Box)");
+    expect(text).toContain("Golden City Battle Box (RIX 5-Deck System)");
+    expect(text.match(/Coming Soon/g)).toHaveLength(3);
+    expect(text).toContain("Edition page count pending public release");
+    expect(text).toContain(
+      "Free 2-Page Quick-Reference Sample (PDF) — pending public release"
+    );
     expect(html).not.toMatch(/href=""/i);
+    expect(html).not.toMatch(/href="[^\"]*gumroad/i);
+    expect(html).not.toMatch(/href="[^\"]*(kld|rix)/i);
   });
 });

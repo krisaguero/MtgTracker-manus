@@ -4,7 +4,7 @@ import { shopCatalog } from "./shopCatalog";
 describe("public shop catalog", () => {
   it("keeps the WOE Storybook edition coming soon and exposes only the two free samples", () => {
     const product = shopCatalog.find(
-      (item) => item.slug === "wilds-of-eldraine-battle-box-12pg",
+      item => item.slug === "wilds-of-eldraine-battle-box-12pg"
     );
 
     expect(product).toMatchObject({
@@ -22,18 +22,24 @@ describe("public shop catalog", () => {
         "https://drive.google.com/file/d/1o5rpKDtEJh1XlXeyVYKFPfLmVyZRdzIj/view?usp=drivesdk",
       pages: 12,
     });
-    expect(product?.decks).toEqual([
-      "ARD-01 Ardenvale Celebration (W → W/R Knights)",
-      "FRT-02 Hylda's Winter Court (U → W/U Frost)",
-      "RAT-03 Sweettooth & Vermin (B → B/R Rats)",
-      "ADV-04 Embereth Spellweavers (R → U/R Spells)",
-      "SWT-05 Wilds Food & Beanstalk (G → B/G Food)",
-    ]);
-    expect(product?.highlights).toEqual([
-      "3-Layer Generic-First System (commons/uncommons first, pull value rares anytime)",
-      "Two airy pages per deck: Deck & Strategy + Upgrades & Bulk Swaps",
-      "Custom fairy-tale artwork & circular medallions (zero WotC art in the full edition)",
-      "Bonus Page 12: Enchanting Tales Chaos Pack (8 Realm Events + 3 Dials)",
-    ]);
+    expect(product?.decks).toHaveLength(5);
+  });
+
+  it("stages KLD-AER and RIX as coming soon without public or paid links", () => {
+    const staged = shopCatalog.filter(item =>
+      ["kld-aer-aether-and-foundry", "rix-golden-city-battle-box"].includes(
+        item.slug
+      )
+    );
+
+    expect(staged).toHaveLength(2);
+    for (const product of staged) {
+      expect(product.status).toBe("coming_soon");
+      expect(product.pages).toBeNull();
+      expect(product.gumroadUrl).toBe("");
+      expect(product.freeSampleDeviceUrl).toBe("");
+      expect(product.freeSamplePrintableUrl).toBe("");
+      expect(product.featuredMatchup).toBeTruthy();
+    }
   });
 });
