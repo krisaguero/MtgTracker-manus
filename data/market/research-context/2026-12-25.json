@@ -1,44 +1,151 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-12-25T13:28:53.867Z",
+  "generatedAt": "2026-12-25T19:42:02.638Z",
   "pricingDate": "2026-12-25",
   "dataWindow": "2026-11-26 through 2026-12-25",
   "marketStatus": [
+    "Reprint-heavy",
     "Commander-driven"
   ],
   "signalCount": 12511,
-  "positiveSignals": 0,
-  "negativeSignals": 0,
+  "positiveSignals": 2152,
+  "negativeSignals": 2170,
   "sourceCoverage": {
     "declaredSources": [
       "MTGJSON set data",
       "MTGJSON paper price data",
       "Scryfall image endpoint"
     ],
-    "singleSourceSignals": 156,
-    "multiSourceSignals": 12355,
+    "singleSourceSignals": 151,
+    "multiSourceSignals": 12360,
     "limitation": "Price snapshots are not completed-sale or broad-market volume evidence; single-source and thin-listing moves remain unverified."
   },
   "categoryStats": [
     {
-      "category": "commander-picks",
-      "cards": 12511,
-      "positiveSignals": 0,
+      "category": "penny-risers",
+      "cards": 58,
+      "positiveSignals": 58,
       "negativeSignals": 0,
-      "averagePctChange": 0
+      "averagePctChange": 22.59
+    },
+    {
+      "category": "commander-picks",
+      "cards": 12417,
+      "positiveSignals": 2094,
+      "negativeSignals": 2134,
+      "averagePctChange": 0.02
+    },
+    {
+      "category": "reprint-squashes",
+      "cards": 36,
+      "positiveSignals": 0,
+      "negativeSignals": 36,
+      "averagePctChange": -21.39
     }
   ],
   "executiveSummary": [
-    "12511 exact-printing price observations were screened for 2026-12-25; 0 rose and 0 fell in the latest snapshot.",
-    "commander-picks has the strongest latest average movement at +0% across 12511 cards.",
-    "156 signals have fewer than two price sources; treat large percentage changes as a research queue, not confirmed demand.",
-    "No reprint-floor observations were present in the latest snapshot.",
+    "12511 exact-printing price observations were screened for 2026-12-25; 2152 rose and 2170 fell in the latest snapshot.",
+    "penny-risers has the strongest latest average movement at +22.59% across 58 cards.",
+    "151 signals have fewer than two price sources; treat large percentage changes as a research queue, not confirmed demand.",
+    "36 reprint-floor observations require supply and reprint-risk review before buying.",
     "Live catalyst, policy, tournament, EDHREC, completed-sale, and retailer evidence must be reviewed separately before a signal is promoted to Confirmed."
   ],
   "whatChangedSinceYesterday": {
     "newSignals": [],
-    "topGainers": [],
-    "topDecliners": [],
+    "topGainers": [
+      {
+        "name": "Skyward Eye Prophets",
+        "setCode": "c13",
+        "collectorNumber": "214",
+        "currentUsd": 0.09,
+        "percentChange": 80,
+        "sourceCount": 2,
+        "category": "penny-risers"
+      },
+      {
+        "name": "Spark Reaper",
+        "setCode": "scd",
+        "collectorNumber": "109",
+        "currentUsd": 0.15,
+        "percentChange": 50,
+        "sourceCount": 2,
+        "category": "penny-risers"
+      },
+      {
+        "name": "Druid of Purification",
+        "setCode": "afc",
+        "collectorNumber": "39",
+        "currentUsd": 0.91,
+        "percentChange": 37.88,
+        "sourceCount": 2,
+        "category": "penny-risers"
+      },
+      {
+        "name": "Command Tower",
+        "setCode": "tdc",
+        "collectorNumber": "107",
+        "currentUsd": 0.26,
+        "percentChange": 36.84,
+        "sourceCount": 2,
+        "category": "penny-risers"
+      },
+      {
+        "name": "Path of Ancestry",
+        "setCode": "msc",
+        "collectorNumber": "254",
+        "currentUsd": 0.34,
+        "percentChange": 36,
+        "sourceCount": 2,
+        "category": "penny-risers"
+      }
+    ],
+    "topDecliners": [
+      {
+        "name": "Command Tower",
+        "setCode": "soc",
+        "collectorNumber": "129",
+        "currentUsd": 0.2,
+        "percentChange": -45.95,
+        "sourceCount": 2,
+        "category": "reprint-squashes"
+      },
+      {
+        "name": "Giant Adephage",
+        "setCode": "dsc",
+        "collectorNumber": "179",
+        "currentUsd": 0.51,
+        "percentChange": -37.04,
+        "sourceCount": 2,
+        "category": "reprint-squashes"
+      },
+      {
+        "name": "Bast, Panther Goddess",
+        "setCode": "msc",
+        "collectorNumber": "75",
+        "currentUsd": 0.53,
+        "percentChange": -35.37,
+        "sourceCount": 2,
+        "category": "reprint-squashes"
+      },
+      {
+        "name": "Gerrard, Weatherlight Hero",
+        "setCode": "c19",
+        "collectorNumber": "41",
+        "currentUsd": 0.79,
+        "percentChange": -32.48,
+        "sourceCount": 2,
+        "category": "reprint-squashes"
+      },
+      {
+        "name": "Karplusan Forest",
+        "setCode": "drc",
+        "collectorNumber": "163",
+        "currentUsd": 0.62,
+        "percentChange": -30.34,
+        "sourceCount": 2,
+        "category": "reprint-squashes"
+      }
+    ],
     "snapshotWarnings": []
   },
   "historicalSignalCheck": {
@@ -52,8 +159,8 @@
         "observations": 8,
         "firstDate": "2026-11-26",
         "lastDate": "2026-12-25",
-        "totalPctChange": 1180.33,
-        "positiveDays": 5,
+        "totalPctChange": 1274.59,
+        "positiveDays": 6,
         "negativeDays": 1
       },
       {
@@ -74,8 +181,8 @@
         "observations": 8,
         "firstDate": "2026-11-26",
         "lastDate": "2026-12-25",
-        "totalPctChange": 523.53,
-        "positiveDays": 4,
+        "totalPctChange": 529.41,
+        "positiveDays": 5,
         "negativeDays": 1
       },
       {
@@ -96,9 +203,9 @@
         "observations": 8,
         "firstDate": "2026-11-26",
         "lastDate": "2026-12-25",
-        "totalPctChange": 410,
+        "totalPctChange": 395,
         "positiveDays": 3,
-        "negativeDays": 2
+        "negativeDays": 3
       }
     ],
     "predictionsDue": [],

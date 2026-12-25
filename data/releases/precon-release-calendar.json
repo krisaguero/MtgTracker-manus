@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "kind": "precon-release-calendar",
-  "sourceBuildDate": "2026-12-24",
+  "sourceBuildDate": "2026-12-25",
   "asOf": "2026-12-25",
   "window": {
     "pastDays": 180,
@@ -35,7 +35,7 @@
       ],
       "officialSourceUrl": null,
       "notes": null,
-      "sourceBuildDate": "2026-12-24"
+      "sourceBuildDate": "2026-12-25"
     },
     {
       "id": "SLD:OddsAndEnds_SLD",
@@ -64,7 +64,7 @@
       ],
       "officialSourceUrl": null,
       "notes": null,
-      "sourceBuildDate": "2026-12-24"
+      "sourceBuildDate": "2026-12-25"
     },
     {
       "id": "FDC:CallingAllAngels_FDC",
@@ -93,7 +93,7 @@
       ],
       "officialSourceUrl": null,
       "notes": null,
-      "sourceBuildDate": "2026-12-24"
+      "sourceBuildDate": "2026-12-25"
     },
     {
       "id": "FDC:KeenEngineering_FDC",
@@ -122,7 +122,7 @@
       ],
       "officialSourceUrl": null,
       "notes": null,
-      "sourceBuildDate": "2026-12-24"
+      "sourceBuildDate": "2026-12-25"
     },
     {
       "id": "FRC:MultiverseReforged_FRC",
@@ -151,7 +151,7 @@
       ],
       "officialSourceUrl": null,
       "notes": null,
-      "sourceBuildDate": "2026-12-24"
+      "sourceBuildDate": "2026-12-25"
     },
     {
       "id": "FDC:ReignOfDragons_FDC",
@@ -180,7 +180,7 @@
       ],
       "officialSourceUrl": null,
       "notes": null,
-      "sourceBuildDate": "2026-12-24"
+      "sourceBuildDate": "2026-12-25"
     },
     {
       "id": "FDC:TramplesaurusRex_FDC",
@@ -209,7 +209,7 @@
       ],
       "officialSourceUrl": null,
       "notes": null,
-      "sourceBuildDate": "2026-12-24"
+      "sourceBuildDate": "2026-12-25"
     },
     {
       "id": "FDC:WretchedRanks_FDC",
@@ -238,7 +238,7 @@
       ],
       "officialSourceUrl": null,
       "notes": null,
-      "sourceBuildDate": "2026-12-24"
+      "sourceBuildDate": "2026-12-25"
     },
     {
       "id": "TRC:FederationFleet_TRC",
@@ -267,7 +267,7 @@
       ],
       "officialSourceUrl": null,
       "notes": null,
-      "sourceBuildDate": "2026-12-24"
+      "sourceBuildDate": "2026-12-25"
     },
     {
       "id": "TRC:FederationFleetCollectorSEdition_TRC",
@@ -296,7 +296,7 @@
       ],
       "officialSourceUrl": null,
       "notes": null,
-      "sourceBuildDate": "2026-12-24"
+      "sourceBuildDate": "2026-12-25"
     },
     {
       "id": "TRC:KlingonFury_TRC",
@@ -325,7 +325,7 @@
       ],
       "officialSourceUrl": null,
       "notes": null,
-      "sourceBuildDate": "2026-12-24"
+      "sourceBuildDate": "2026-12-25"
     },
     {
       "id": "TRC:KlingonFuryCollectorSEdition_TRC",
@@ -354,7 +354,7 @@
       ],
       "officialSourceUrl": null,
       "notes": null,
-      "sourceBuildDate": "2026-12-24"
+      "sourceBuildDate": "2026-12-25"
     },
     {
       "id": "TRC:LandingParty_TRC",
@@ -383,7 +383,7 @@
       ],
       "officialSourceUrl": null,
       "notes": null,
-      "sourceBuildDate": "2026-12-24"
+      "sourceBuildDate": "2026-12-25"
     },
     {
       "id": "TRC:LandingPartyCollectorSEdition_TRC",
@@ -412,7 +412,7 @@
       ],
       "officialSourceUrl": null,
       "notes": null,
-      "sourceBuildDate": "2026-12-24"
+      "sourceBuildDate": "2026-12-25"
     },
     {
       "id": "TRC:WeAreTheBorg_TRC",
@@ -441,7 +441,7 @@
       ],
       "officialSourceUrl": null,
       "notes": null,
-      "sourceBuildDate": "2026-12-24"
+      "sourceBuildDate": "2026-12-25"
     },
     {
       "id": "TRC:WeAreTheBorgCollectorSEdition_TRC",
@@ -470,7 +470,7 @@
       ],
       "officialSourceUrl": null,
       "notes": null,
-      "sourceBuildDate": "2026-12-24"
+      "sourceBuildDate": "2026-12-25"
     }
   ]
 }
