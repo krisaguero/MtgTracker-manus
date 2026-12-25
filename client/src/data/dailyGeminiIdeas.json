@@ -1,11 +1,11 @@
 {
   "schemaVersion": 3,
-  "updatedAt": "2026-12-24T22:01:25.180Z",
+  "updatedAt": "2026-12-25T21:59:10.545Z",
   "entries": [
     {
       "id": "2026-12-21",
       "weekKey": "2026-12-21",
-      "lastUpdatedDate": "2026-12-24",
+      "lastUpdatedDate": "2026-12-25",
       "status": "Unreviewed Gemini candidate",
       "boxTitle": "Temporal Invaders Battle Box",
       "boxTheme": "Time and Dimensional Invasions",
@@ -274,8 +274,8 @@
       ],
       "model": "gemini-3.5-flash-lite",
       "createdAt": "2026-12-23T21:57:22.960Z",
-      "updatedAt": "2026-12-24T22:00:24.762Z",
-      "validatedAt": "2026-12-24T22:01:25.180Z",
+      "updatedAt": "2026-12-25T21:58:21.867Z",
+      "validatedAt": "2026-12-25T21:59:10.545Z",
       "referenceUrl": "https://mtg-tracker-manus-current.vercel.app/gemini/MTG_Tracker_Battle_Box_Gemini_Reference.md",
       "validation": {
         "deckCount": 3,
@@ -555,6 +555,28 @@
       "reviewStatus": "needs_review",
       "createdAt": "2026-12-23T21:57:22.960Z",
       "updatedAt": "2026-12-23T21:57:22.960Z",
+      "source": "public_battle_box"
+    },
+    {
+      "id": "2026-12-21-expand_existing-expand-pod-with-izzet-spellslinger",
+      "weekKey": "2026-12-21",
+      "projectType": "expand_existing",
+      "title": "Expand Pod with Izzet Spellslinger",
+      "relatedDecks": [
+        {
+          "title": "Lightning Burn",
+          "url": "https://mtg-tracker-manus-current.vercel.app/battle-box/lightning-burn"
+        },
+        {
+          "title": "Jeskai Ascendancy Cantrip Storm",
+          "url": "https://mtg-tracker-manus-current.vercel.app/battle-box/jeskai-ascendancy-cantrip-storm"
+        }
+      ],
+      "rationale": "Adding another focused spellslinger option would complement the existing Izzet tempo strategy by introducing higher burst potential.",
+      "suggestedNextStep": "Draft an optional 60-card Izzet spellslinger list adhering to 36 nonland spells and 24 lands.",
+      "reviewStatus": "needs_review",
+      "createdAt": "2026-12-25T21:58:21.867Z",
+      "updatedAt": "2026-12-25T21:58:21.867Z",
       "source": "public_battle_box"
     }
   ],
