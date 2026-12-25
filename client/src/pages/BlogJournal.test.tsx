@@ -75,6 +75,20 @@ describe('published journal', () => {
     expect(article.body.length).toBeGreaterThan(2000);
     expect(html).not.toMatch(/Phantasy Codex|aura0\.com|aura\.gg|room=mtg-/);
   });
+  it('keeps the Mega Borg candidate article public-safe and format-explicit', () => {
+    const article = articles.find(entry => entry.slug === 'mega-borg-box-old-cards-new-worlds-2026-12-25');
+    expect(article).toBeDefined();
+    expect(article!.body).toContain('a 2016 *Kaladesh* Vehicle');
+    expect(article!.body).toContain('60-card singleton Command Zone');
+    expect(article!.body).toContain('This is a custom, separate 60-card singleton experiment.');
+    expect(article!.body).not.toMatch(/https?:\/\//);
+    const html = page(`/blog/${article!.slug}`);
+    expect(html).toContain('From Bulk Binders to the Mega Borg Box');
+    expect(html).toContain('Published article / journal');
+    expect(html).toContain('journal-cover--art');
+    expect(html).toContain('Representative card artwork');
+    expect(html).toContain('Borg Cube');
+  });
   it('publishes the four approved beginner series posts in date order with their covers and exact related links', () => {
     const series = [
       { slug: 'your-first-mtg-deck-start-with-the-table', title: 'Your First MTG Deck: Start With the Table, Not the Shopping Cart', category: 'First Steps', relatedSlugs: ['simple-mtg-collection-management-for-beginners', 'mtg-boosters-vs-singles-for-new-players', 'find-your-mtg-playstyle-and-build-a-friendly-pod'] },
