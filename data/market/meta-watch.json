@@ -1,9 +1,9 @@
 {
   "schemaVersion": 1,
-  "asOf": "2026-12-24",
+  "asOf": "2026-12-25",
   "generatedFrom": {
-    "priceSnapshotDate": "2026-12-24",
-    "priceBaselineDate": "2026-11-25",
+    "priceSnapshotDate": "2026-12-25",
+    "priceBaselineDate": "2026-11-26",
     "edhrecSource": "client/src/data/edhrecTopCommanders.ts",
     "brawlStrategyDirectory": "client/src/data/brawlStrategy*.json"
   },
@@ -17,10 +17,10 @@
     "topBrawlCardSignals": 25
   },
   "priceSpikes": {
-    "asOf": "2026-12-24",
-    "latestDate": "2026-12-24",
-    "previousDate": "2026-12-23",
-    "baselineDate": "2026-11-25",
+    "asOf": "2026-12-25",
+    "latestDate": "2026-12-25",
+    "previousDate": "2026-12-24",
+    "baselineDate": "2026-11-26",
     "signals": [
       {
         "key": "3a52154c-3a7c-5e92-a38e-11232eb963bc",
@@ -29,20 +29,20 @@
         "setName": "OTC",
         "collectorNumber": "31",
         "currentUsd": 15.62,
-        "previousUsd": 15.79,
+        "previousUsd": 15.62,
         "baselineUsd": 1.22,
-        "latestDayPct": -1.08,
+        "latestDayPct": 0,
         "sevenDayPct": 1180.33,
-        "absoluteMove": -0.17,
+        "absoluteMove": 0,
         "direction": "up",
         "category": "commander-picks",
         "sourceCount": 2,
         "imageUrl": "https://api.scryfall.com/cards/named?exact=Dune%20Chanter&format=image&version=normal",
         "qualifies": true,
         "evidenceDates": {
-          "latest": "2026-12-24",
-          "previous": "2026-12-23",
-          "baseline": "2026-11-25"
+          "latest": "2026-12-25",
+          "previous": "2026-12-24",
+          "baseline": "2026-11-26"
         }
       },
       {
@@ -63,9 +63,9 @@
         "imageUrl": "https://api.scryfall.com/cards/named?exact=Stoneshock%20Giant&format=image&version=normal",
         "qualifies": true,
         "evidenceDates": {
-          "latest": "2026-12-24",
-          "previous": "2026-12-23",
-          "baseline": "2026-11-25"
+          "latest": "2026-12-25",
+          "previous": "2026-12-24",
+          "baseline": "2026-11-26"
         }
       },
       {
@@ -75,20 +75,20 @@
         "setName": "MSH",
         "collectorNumber": "217",
         "currentUsd": 1.06,
-        "previousUsd": 1.02,
+        "previousUsd": 1.06,
         "baselineUsd": 0.17,
-        "latestDayPct": 3.92,
+        "latestDayPct": 0,
         "sevenDayPct": 523.53,
-        "absoluteMove": 0.04,
+        "absoluteMove": 0,
         "direction": "up",
         "category": "commander-picks",
         "sourceCount": 2,
         "imageUrl": "https://api.scryfall.com/cards/named?exact=Kang%2C%20Temporal%20Tyrant&format=image&version=normal",
         "qualifies": true,
         "evidenceDates": {
-          "latest": "2026-12-24",
-          "previous": "2026-12-23",
-          "baseline": "2026-11-25"
+          "latest": "2026-12-25",
+          "previous": "2026-12-24",
+          "baseline": "2026-11-26"
         }
       },
       {
@@ -98,20 +98,20 @@
         "setName": "MSH",
         "collectorNumber": "276",
         "currentUsd": 1.04,
-        "previousUsd": 0.96,
+        "previousUsd": 1.04,
         "baselineUsd": 0.19,
-        "latestDayPct": 8.33,
+        "latestDayPct": 0,
         "sevenDayPct": 447.37,
-        "absoluteMove": 0.08,
+        "absoluteMove": 0,
         "direction": "up",
         "category": "commander-picks",
         "sourceCount": 2,
         "imageUrl": "https://api.scryfall.com/cards/named?exact=Villainous%20Hideout&format=image&version=normal",
         "qualifies": true,
         "evidenceDates": {
-          "latest": "2026-12-24",
-          "previous": "2026-12-23",
-          "baseline": "2026-11-25"
+          "latest": "2026-12-25",
+          "previous": "2026-12-24",
+          "baseline": "2026-11-26"
         }
       },
       {
@@ -121,20 +121,20 @@
         "setName": "MSH",
         "collectorNumber": "221",
         "currentUsd": 1.02,
-        "previousUsd": 1.03,
+        "previousUsd": 1.02,
         "baselineUsd": 0.2,
-        "latestDayPct": -0.97,
+        "latestDayPct": 0,
         "sevenDayPct": 410,
-        "absoluteMove": -0.01,
+        "absoluteMove": 0,
         "direction": "up",
         "category": "commander-picks",
         "sourceCount": 2,
         "imageUrl": "https://api.scryfall.com/cards/named?exact=Madame%20Hydra&format=image&version=normal",
         "qualifies": true,
         "evidenceDates": {
-          "latest": "2026-12-24",
-          "previous": "2026-12-23",
-          "baseline": "2026-11-25"
+          "latest": "2026-12-25",
+          "previous": "2026-12-24",
+          "baseline": "2026-11-26"
         }
       },
       {
@@ -144,20 +144,20 @@
         "setName": "DRC",
         "collectorNumber": "106",
         "currentUsd": 2.3,
-        "previousUsd": 2.87,
+        "previousUsd": 2.3,
         "baselineUsd": 0.49,
-        "latestDayPct": -19.86,
+        "latestDayPct": 0,
         "sevenDayPct": 369.39,
-        "absoluteMove": -0.57,
+        "absoluteMove": 0,
         "direction": "up",
-        "category": "reprint-squashes",
+        "category": "commander-picks",
         "sourceCount": 2,
         "imageUrl": "https://api.scryfall.com/cards/named?exact=Reckless%20Fireweaver&format=image&version=normal",
         "qualifies": true,
         "evidenceDates": {
-          "latest": "2026-12-24",
-          "previous": "2026-12-23",
-          "baseline": "2026-11-25"
+          "latest": "2026-12-25",
+          "previous": "2026-12-24",
+          "baseline": "2026-11-26"
         }
       },
       {
@@ -167,20 +167,20 @@
         "setName": "PIP",
         "collectorNumber": "102",
         "currentUsd": 1.28,
-        "previousUsd": 1.26,
+        "previousUsd": 1.28,
         "baselineUsd": 0.28,
-        "latestDayPct": 1.59,
+        "latestDayPct": 0,
         "sevenDayPct": 357.14,
-        "absoluteMove": 0.02,
+        "absoluteMove": 0,
         "direction": "up",
         "category": "commander-picks",
         "sourceCount": 2,
         "imageUrl": "https://api.scryfall.com/cards/named?exact=Elder%20Arthur%20Maxson&format=image&version=normal",
         "qualifies": true,
         "evidenceDates": {
-          "latest": "2026-12-24",
-          "previous": "2026-12-23",
-          "baseline": "2026-11-25"
+          "latest": "2026-12-25",
+          "previous": "2026-12-24",
+          "baseline": "2026-11-26"
         }
       },
       {
@@ -201,9 +201,9 @@
         "imageUrl": "https://api.scryfall.com/cards/named?exact=Boros%20Guildmage&format=image&version=normal",
         "qualifies": true,
         "evidenceDates": {
-          "latest": "2026-12-24",
-          "previous": "2026-12-23",
-          "baseline": "2026-11-25"
+          "latest": "2026-12-25",
+          "previous": "2026-12-24",
+          "baseline": "2026-11-26"
         }
       },
       {
@@ -224,9 +224,9 @@
         "imageUrl": "https://api.scryfall.com/cards/named?exact=Explosion%20of%20Riches&format=image&version=normal",
         "qualifies": true,
         "evidenceDates": {
-          "latest": "2026-12-24",
-          "previous": "2026-12-23",
-          "baseline": "2026-11-25"
+          "latest": "2026-12-25",
+          "previous": "2026-12-24",
+          "baseline": "2026-11-26"
         }
       },
       {
@@ -236,20 +236,20 @@
         "setName": "C19",
         "collectorNumber": "81",
         "currentUsd": 0.94,
-        "previousUsd": 0.92,
+        "previousUsd": 0.94,
         "baselineUsd": 0.25,
-        "latestDayPct": 2.17,
+        "latestDayPct": 0,
         "sevenDayPct": 276,
-        "absoluteMove": 0.02,
+        "absoluteMove": 0,
         "direction": "up",
         "category": "commander-picks",
         "sourceCount": 2,
         "imageUrl": "https://api.scryfall.com/cards/named?exact=Chromeshell%20Crab&format=image&version=normal",
         "qualifies": true,
         "evidenceDates": {
-          "latest": "2026-12-24",
-          "previous": "2026-12-23",
-          "baseline": "2026-11-25"
+          "latest": "2026-12-25",
+          "previous": "2026-12-24",
+          "baseline": "2026-11-26"
         }
       },
       {
@@ -270,9 +270,9 @@
         "imageUrl": "https://api.scryfall.com/cards/named?exact=Orzhov%20Signet&format=image&version=normal",
         "qualifies": true,
         "evidenceDates": {
-          "latest": "2026-12-24",
-          "previous": "2026-12-23",
-          "baseline": "2026-11-25"
+          "latest": "2026-12-25",
+          "previous": "2026-12-24",
+          "baseline": "2026-11-26"
         }
       },
       {
@@ -282,20 +282,20 @@
         "setName": "DRC",
         "collectorNumber": "112",
         "currentUsd": 1.22,
-        "previousUsd": 1.07,
+        "previousUsd": 1.22,
         "baselineUsd": 0.35,
-        "latestDayPct": 14.02,
+        "latestDayPct": 0,
         "sevenDayPct": 248.57,
-        "absoluteMove": 0.15,
+        "absoluteMove": 0,
         "direction": "up",
         "category": "commander-picks",
         "sourceCount": 2,
         "imageUrl": "https://api.scryfall.com/cards/named?exact=Explosive%20Vegetation&format=image&version=normal",
         "qualifies": true,
         "evidenceDates": {
-          "latest": "2026-12-24",
-          "previous": "2026-12-23",
-          "baseline": "2026-11-25"
+          "latest": "2026-12-25",
+          "previous": "2026-12-24",
+          "baseline": "2026-11-26"
         }
       },
       {
@@ -305,20 +305,20 @@
         "setName": "LCC",
         "collectorNumber": "187",
         "currentUsd": 0.98,
-        "previousUsd": 0.77,
+        "previousUsd": 0.98,
         "baselineUsd": 0.3,
-        "latestDayPct": 27.27,
+        "latestDayPct": 0,
         "sevenDayPct": 226.67,
-        "absoluteMove": 0.21,
+        "absoluteMove": 0,
         "direction": "up",
-        "category": "penny-risers",
+        "category": "commander-picks",
         "sourceCount": 2,
         "imageUrl": "https://api.scryfall.com/cards/named?exact=Butcher%20of%20Malakir&format=image&version=normal",
         "qualifies": true,
         "evidenceDates": {
-          "latest": "2026-12-24",
-          "previous": "2026-12-23",
-          "baseline": "2026-11-25"
+          "latest": "2026-12-25",
+          "previous": "2026-12-24",
+          "baseline": "2026-11-26"
         }
       },
       {
@@ -328,20 +328,20 @@
         "setName": "LCC",
         "collectorNumber": "213",
         "currentUsd": 4.43,
-        "previousUsd": 4.54,
+        "previousUsd": 4.43,
         "baselineUsd": 1.38,
-        "latestDayPct": -2.42,
+        "latestDayPct": 0,
         "sevenDayPct": 221.01,
-        "absoluteMove": -0.11,
+        "absoluteMove": 0,
         "direction": "up",
         "category": "commander-picks",
         "sourceCount": 2,
         "imageUrl": "https://api.scryfall.com/cards/named?exact=Viscera%20Seer&format=image&version=normal",
         "qualifies": true,
         "evidenceDates": {
-          "latest": "2026-12-24",
-          "previous": "2026-12-23",
-          "baseline": "2026-11-25"
+          "latest": "2026-12-25",
+          "previous": "2026-12-24",
+          "baseline": "2026-11-26"
         }
       },
       {
@@ -351,20 +351,20 @@
         "setName": "SCD",
         "collectorNumber": "290",
         "currentUsd": 0.38,
-        "previousUsd": 0.36,
+        "previousUsd": 0.38,
         "baselineUsd": 0.12,
-        "latestDayPct": 5.56,
+        "latestDayPct": 0,
         "sevenDayPct": 216.67,
-        "absoluteMove": 0.02,
+        "absoluteMove": 0,
         "direction": "up",
         "category": "commander-picks",
         "sourceCount": 2,
         "imageUrl": "https://api.scryfall.com/cards/named?exact=Bloodfell%20Caves&format=image&version=normal",
         "qualifies": true,
         "evidenceDates": {
-          "latest": "2026-12-24",
-          "previous": "2026-12-23",
-          "baseline": "2026-11-25"
+          "latest": "2026-12-25",
+          "previous": "2026-12-24",
+          "baseline": "2026-11-26"
         }
       },
       {
@@ -385,9 +385,9 @@
         "imageUrl": "https://api.scryfall.com/cards/named?exact=Choked%20Estuary&format=image&version=normal",
         "qualifies": true,
         "evidenceDates": {
-          "latest": "2026-12-24",
-          "previous": "2026-12-23",
-          "baseline": "2026-11-25"
+          "latest": "2026-12-25",
+          "previous": "2026-12-24",
+          "baseline": "2026-11-26"
         }
       },
       {
@@ -397,20 +397,20 @@
         "setName": "C19",
         "collectorNumber": "169",
         "currentUsd": 1.7,
-        "previousUsd": 1.62,
+        "previousUsd": 1.7,
         "baselineUsd": 0.54,
-        "latestDayPct": 4.94,
+        "latestDayPct": 0,
         "sevenDayPct": 214.81,
-        "absoluteMove": 0.08,
+        "absoluteMove": 0,
         "direction": "up",
         "category": "commander-picks",
         "sourceCount": 2,
         "imageUrl": "https://api.scryfall.com/cards/named?exact=Giant%20Adephage&format=image&version=normal",
         "qualifies": true,
         "evidenceDates": {
-          "latest": "2026-12-24",
-          "previous": "2026-12-23",
-          "baseline": "2026-11-25"
+          "latest": "2026-12-25",
+          "previous": "2026-12-24",
+          "baseline": "2026-11-26"
         }
       },
       {
@@ -420,20 +420,20 @@
         "setName": "DRC",
         "collectorNumber": "184",
         "currentUsd": 0.88,
-        "previousUsd": 0.78,
+        "previousUsd": 0.88,
         "baselineUsd": 0.29,
-        "latestDayPct": 12.82,
+        "latestDayPct": 0,
         "sevenDayPct": 203.45,
-        "absoluteMove": 0.1,
+        "absoluteMove": 0,
         "direction": "up",
         "category": "commander-picks",
         "sourceCount": 2,
         "imageUrl": "https://api.scryfall.com/cards/named?exact=Yavimaya%20Coast&format=image&version=normal",
         "qualifies": true,
         "evidenceDates": {
-          "latest": "2026-12-24",
-          "previous": "2026-12-23",
-          "baseline": "2026-11-25"
+          "latest": "2026-12-25",
+          "previous": "2026-12-24",
+          "baseline": "2026-11-26"
         }
       },
       {
@@ -454,9 +454,9 @@
         "imageUrl": "https://api.scryfall.com/cards/named?exact=Deadly%20Dispute&format=image&version=normal",
         "qualifies": true,
         "evidenceDates": {
-          "latest": "2026-12-24",
-          "previous": "2026-12-23",
-          "baseline": "2026-11-25"
+          "latest": "2026-12-25",
+          "previous": "2026-12-24",
+          "baseline": "2026-11-26"
         }
       },
       {
@@ -477,9 +477,9 @@
         "imageUrl": "https://api.scryfall.com/cards/named?exact=Warping%20Wail&format=image&version=normal",
         "qualifies": true,
         "evidenceDates": {
-          "latest": "2026-12-24",
-          "previous": "2026-12-23",
-          "baseline": "2026-11-25"
+          "latest": "2026-12-25",
+          "previous": "2026-12-24",
+          "baseline": "2026-11-26"
         }
       },
       {
@@ -489,20 +489,20 @@
         "setName": "PIP",
         "collectorNumber": "184",
         "currentUsd": 1.21,
-        "previousUsd": 1.23,
+        "previousUsd": 1.21,
         "baselineUsd": 0.42,
-        "latestDayPct": -1.63,
+        "latestDayPct": 0,
         "sevenDayPct": 188.1,
-        "absoluteMove": -0.02,
+        "absoluteMove": 0,
         "direction": "up",
         "category": "commander-picks",
         "sourceCount": 2,
         "imageUrl": "https://api.scryfall.com/cards/named?exact=Deadly%20Dispute&format=image&version=normal",
         "qualifies": true,
         "evidenceDates": {
-          "latest": "2026-12-24",
-          "previous": "2026-12-23",
-          "baseline": "2026-11-25"
+          "latest": "2026-12-25",
+          "previous": "2026-12-24",
+          "baseline": "2026-11-26"
         }
       },
       {
@@ -512,20 +512,20 @@
         "setName": "FIC",
         "collectorNumber": "99",
         "currentUsd": 0.98,
-        "previousUsd": 1.05,
+        "previousUsd": 0.98,
         "baselineUsd": 0.35,
-        "latestDayPct": -6.67,
+        "latestDayPct": 0,
         "sevenDayPct": 180,
-        "absoluteMove": -0.07,
+        "absoluteMove": 0,
         "direction": "up",
         "category": "commander-picks",
         "sourceCount": 2,
         "imageUrl": "https://api.scryfall.com/cards/named?exact=The%20Warring%20Triad&format=image&version=normal",
         "qualifies": true,
         "evidenceDates": {
-          "latest": "2026-12-24",
-          "previous": "2026-12-23",
-          "baseline": "2026-11-25"
+          "latest": "2026-12-25",
+          "previous": "2026-12-24",
+          "baseline": "2026-11-26"
         }
       },
       {
@@ -535,20 +535,20 @@
         "setName": "IKO",
         "collectorNumber": "269",
         "currentUsd": 1.78,
-        "previousUsd": 1.77,
+        "previousUsd": 1.78,
         "baselineUsd": 0.64,
-        "latestDayPct": 0.56,
+        "latestDayPct": 0,
         "sevenDayPct": 178.13,
-        "absoluteMove": 0.01,
+        "absoluteMove": 0,
         "direction": "up",
         "category": "commander-picks",
         "sourceCount": 2,
         "imageUrl": "https://api.scryfall.com/cards/named?exact=Mountain&format=image&version=normal",
         "qualifies": true,
         "evidenceDates": {
-          "latest": "2026-12-24",
-          "previous": "2026-12-23",
-          "baseline": "2026-11-25"
+          "latest": "2026-12-25",
+          "previous": "2026-12-24",
+          "baseline": "2026-11-26"
         }
       },
       {
@@ -569,9 +569,9 @@
         "imageUrl": "https://api.scryfall.com/cards/named?exact=Vorel%20of%20the%20Hull%20Clade&format=image&version=normal",
         "qualifies": true,
         "evidenceDates": {
-          "latest": "2026-12-24",
-          "previous": "2026-12-23",
-          "baseline": "2026-11-25"
+          "latest": "2026-12-25",
+          "previous": "2026-12-24",
+          "baseline": "2026-11-26"
         }
       },
       {
@@ -581,20 +581,20 @@
         "setName": "C19",
         "collectorNumber": "95",
         "currentUsd": 1.96,
-        "previousUsd": 2.06,
+        "previousUsd": 1.96,
         "baselineUsd": 0.71,
-        "latestDayPct": -4.85,
+        "latestDayPct": 0,
         "sevenDayPct": 176.06,
-        "absoluteMove": -0.1,
+        "absoluteMove": 0,
         "direction": "up",
         "category": "commander-picks",
         "sourceCount": 2,
         "imageUrl": "https://api.scryfall.com/cards/named?exact=Secrets%20of%20the%20Dead&format=image&version=normal",
         "qualifies": true,
         "evidenceDates": {
-          "latest": "2026-12-24",
-          "previous": "2026-12-23",
-          "baseline": "2026-11-25"
+          "latest": "2026-12-25",
+          "previous": "2026-12-24",
+          "baseline": "2026-11-26"
         }
       }
     ]
