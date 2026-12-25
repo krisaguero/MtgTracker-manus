@@ -163,6 +163,13 @@ const features = {
     takeaways: ['Compresses Mutant Menace and Science! into a proposed 60-card closed ecosystem.', 'Keeps Rad-Aggro and Brotherhood Control separate instead of inventing one blended list.', 'Treats thematic playsets as test requirements, not verified market buys.'],
     action: 'Open the Fallout set index', target: '/pip',
   }, 'star-trek-mtg-zero-cut-battle-box-commander-guide': { label: 'Battle Box · Star Trek Guide', icon: TrendingUp, card: 'Command Tower', href: '/battle-box', imageUrl: 'https://api.scryfall.com/cards/named?exact=Command%20Tower&format=image&version=normal', takeaways: ['Zero-cut commander guide for the Star Trek Battle Box.', 'Compare decklists and track live card prices in Battle Box.'], action: 'Open Battle Box', target: '/battle-box', },
+  'mega-borg-box-old-cards-new-worlds-2026-12-25': {
+    label: 'Battle Box · Mega Borg journal', icon: Layers3, card: 'Borg Cube',
+    href: '/battle-box',
+    imageUrl: 'https://api.scryfall.com/cards/named?exact=Borg%20Cube&format=image&version=normal',
+    takeaways: ['A five-stage retrospective follows the Mega Borg project.', 'The article labels its featured list a custom, separate 60-card singleton experiment.', 'It distinguishes that format from official Brawl and 100-card Commander.'],
+    action: 'Browse the Battle Box shelf', target: '/battle-box',
+  },
 };
 export function readingFeature(slug: string) { return features[slug as keyof typeof features]; }
 export function readingMinutes(body: string) { return Math.max(1, Math.ceil(body.split(/\s+/).length / 220)); }
@@ -184,7 +191,7 @@ export function ArticleCover({ slug, compact = false, article }: { slug: string;
   if (!feature) { const primaryCommander = article?.commander?.split(/\s+vs\.?\s+/i)[0]?.trim(); if (!primaryCommander) return null; const imageUrl = `https://api.scryfall.com/cards/named?exact=${encodeURIComponent(primaryCommander)}&format=image&version=normal`; const cardHref = `/card/${encodeURIComponent(primaryCommander)}`; const image = <img src={imageUrl} alt={primaryCommander} width="488" height="680" loading={compact ? 'lazy' : 'eager'} />; return <figure className={`journal-cover ${compact ? 'journal-cover--compact' : ''} journal-cover--commander`}><Link href={cardHref} aria-label={`Explore ${primaryCommander}`} className="journal-cover-link">{image}</Link><figcaption><span>Primary commander · full card</span><Link href={cardHref}>{primaryCommander} <ArrowRight size={14} aria-hidden="true" /></Link>{cardReference(primaryCommander)?.oracleText && <p className="journal-cover-oracle"><strong>Oracle text</strong><br />{cardReference(primaryCommander)!.oracleText}</p>}<small>Card art and Oracle text via Scryfall · © Wizards of the Coast</small></figcaption></figure>; }
   const ref = journalCardImage(slug);
   if (!ref?.imageUrl) return null;
-  const representativeCardArt = ['welcome-to-magic-the-gathering', 'your-first-mtg-deck-start-with-the-table', 'simple-mtg-collection-management-for-beginners', 'mtg-boosters-vs-singles-for-new-players', 'find-your-mtg-playstyle-and-build-a-friendly-pod', 'alesha-as-a-switchboard-five-whacky-routes-through-one-friends-brew'].includes(slug);
+  const representativeCardArt = ['welcome-to-magic-the-gathering', 'your-first-mtg-deck-start-with-the-table', 'simple-mtg-collection-management-for-beginners', 'mtg-boosters-vs-singles-for-new-players', 'find-your-mtg-playstyle-and-build-a-friendly-pod', 'alesha-as-a-switchboard-five-whacky-routes-through-one-friends-brew', 'the-40-to-60-card-battle-box', 'mega-borg-box-old-cards-new-worlds-2026-12-25'].includes(slug);
   const artOnly = slug === 'battle-box-october-17-recap' || slug.startsWith('star-trek-') || representativeCardArt;
   const external = feature.href.startsWith('https://');
   const coverSrc = (artOnly ? ref.artUrl : ref.imageUrl)?.trim(); if (!coverSrc) return null; const image = <img src={coverSrc} alt={artOnly ? `Representative artwork for ${article?.title ?? feature.card}` : feature.card} width={artOnly ? '626' : '488'} height={artOnly ? '457' : '680'} loading={compact ? 'lazy' : 'eager'} />;
