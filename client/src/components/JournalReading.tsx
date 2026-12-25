@@ -52,6 +52,13 @@ const features = {
     takeaways: ['Nine shared 60-card decks, each with its own game plan.', 'The build record and new deck pages have distinct dates.', 'Check source warnings and agree on house rules first.'],
     action: 'Choose a Battle Box deck', target: '#deck-library',
   },
+  'the-40-to-60-card-battle-box': {
+    label: 'Battle Box · 40-to-60 Guide', icon: Layers3, card: 'Treasure Vault',
+    href: '/card/Treasure%20Vault',
+    imageUrl: 'https://api.scryfall.com/cards/named?exact=Treasure%20Vault&format=image&version=normal',
+    takeaways: ['Build a Core 40 with 24 spells and 16 lands.', 'Add a Phase 2 packet with 12 spells and 8 lands.', 'Treat the shared land ratio as a starting point, not a promise against flood or screw.'],
+    action: 'Browse the Battle Box shelf', target: '/battle-box',
+  },
   'commanders-100-percent-worth-building-around': {
     label: 'Watch, then build', icon: MonitorPlay, card: 'Sakiko, Mother of Summer',
     href: '/card/Sakiko%2C%20Mother%20of%20Summer',
@@ -184,7 +191,7 @@ export function ArticleCover({ slug, compact = false, article }: { slug: string;
   if (!feature) { const primaryCommander = article?.commander?.split(/\s+vs\.?\s+/i)[0]?.trim(); if (!primaryCommander) return null; const imageUrl = `https://api.scryfall.com/cards/named?exact=${encodeURIComponent(primaryCommander)}&format=image&version=normal`; const cardHref = `/card/${encodeURIComponent(primaryCommander)}`; const image = <img src={imageUrl} alt={primaryCommander} width="488" height="680" loading={compact ? 'lazy' : 'eager'} />; return <figure className={`journal-cover ${compact ? 'journal-cover--compact' : ''} journal-cover--commander`}><Link href={cardHref} aria-label={`Explore ${primaryCommander}`} className="journal-cover-link">{image}</Link><figcaption><span>Primary commander · full card</span><Link href={cardHref}>{primaryCommander} <ArrowRight size={14} aria-hidden="true" /></Link>{cardReference(primaryCommander)?.oracleText && <p className="journal-cover-oracle"><strong>Oracle text</strong><br />{cardReference(primaryCommander)!.oracleText}</p>}<small>Card art and Oracle text via Scryfall · © Wizards of the Coast</small></figcaption></figure>; }
   const ref = journalCardImage(slug);
   if (!ref?.imageUrl) return null;
-  const representativeCardArt = ['welcome-to-magic-the-gathering', 'your-first-mtg-deck-start-with-the-table', 'simple-mtg-collection-management-for-beginners', 'mtg-boosters-vs-singles-for-new-players', 'find-your-mtg-playstyle-and-build-a-friendly-pod', 'alesha-as-a-switchboard-five-whacky-routes-through-one-friends-brew'].includes(slug);
+  const representativeCardArt = ['welcome-to-magic-the-gathering', 'your-first-mtg-deck-start-with-the-table', 'simple-mtg-collection-management-for-beginners', 'mtg-boosters-vs-singles-for-new-players', 'find-your-mtg-playstyle-and-build-a-friendly-pod', 'alesha-as-a-switchboard-five-whacky-routes-through-one-friends-brew', 'the-40-to-60-card-battle-box', 'mega-borg-box-old-cards-new-worlds-2026-12-25'].includes(slug);
   const artOnly = slug === 'battle-box-october-17-recap' || slug.startsWith('star-trek-') || representativeCardArt;
   const external = feature.href.startsWith('https://');
   const coverSrc = (artOnly ? ref.artUrl : ref.imageUrl)?.trim(); if (!coverSrc) return null; const image = <img src={coverSrc} alt={artOnly ? `Representative artwork for ${article?.title ?? feature.card}` : feature.card} width={artOnly ? '626' : '488'} height={artOnly ? '457' : '680'} loading={compact ? 'lazy' : 'eager'} />;
