@@ -189,8 +189,9 @@ function main() {
   if (!Array.isArray(articles)) {
     throw new Error("client/src/data/journalArticles.json must be an array");
   }
-  const urlCount = generateSitemap(articles);
-  const rssCount = generateRss(articles);
+  const publicArticles = articles.filter((article) => article?.status !== "draft");
+  const urlCount = generateSitemap(publicArticles);
+  const rssCount = generateRss(publicArticles);
   console.log(`Generated client/public/sitemap.xml (${urlCount} URLs) and client/public/rss.xml (${rssCount} items).`);
 }
 

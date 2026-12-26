@@ -11,6 +11,9 @@ import marketBacklog from '@/data/marketWatchBacklog.json';
 import { brawlDecks, brawlProposedDecks } from '@/lib/brawlDecks';
 import { retroBattleBoxDecks } from '@/lib/retroBattleBox';
 import { BuyOnlinePanel } from '@/components/BuyOnlinePanel';
+import { publishedJournalArticles } from '@/lib/journalArticleVisibility';
+
+const publicArticles = publishedJournalArticles(articles);
 
 function page(path: string) { return renderToStaticMarkup(<Router ssrPath={path}><Route path="/blog/:slug?" component={BlogJournal} /></Router>); }
 function prose(html: string) { return html.match(/<article\b[^>]*class="[^"]*\bjournal-prose\b[^"]*"[^>]*>[\s\S]*?<\/article>/)?.[0] ?? ''; }
@@ -30,6 +33,22 @@ describe('published journal', () => {
     for (const desk of marketBacklog.weekly) expect(html).toContain(`href="/blog/market-week-${desk.week}"`);
     expect(html).toContain('<details>');
     expect(html).not.toContain('href="/market-watch?date=');
+  });
+  it('keeps draft records out of the public hub and article routes', () => {
+    const drafts = (articles as Array<{ slug: string; title: string; status?: string }>).filter(article => article.status === 'draft');
+    expect(drafts.map(article => article.slug).sort()).toEqual([
+      'old-border-cardboard-modern-pace-mirage-masques-zero-cut-battle-box',
+      'precon-swerve-mkm-clue-trial',
+      'precon-swerve-ravnica-guild-hall-showdown',
+      'print-and-build-budget-battle-box-five-matchups',
+    ].sort());
+    const hub = page('/blog');
+    for (const article of drafts) {
+      expect(hub).not.toContain(article.title);
+      const route = page(`/blog/${article.slug}`);
+      expect(route).toContain('Article not found');
+      expect(route).not.toContain(article.title);
+    }
   });
   it('shows the newest editorial posts first and uses landscape Star Trek covers', () => {
     const html = page('/blog');
@@ -65,7 +84,7 @@ describe('published journal', () => {
     expect(html).toContain(desk.label);
     expect(html).toContain('Market Watch terminal');
   });
-  it.each(articles)('renders complete prose and one title for $slug', article => {
+  it.each(publicArticles)('renders complete prose and one title for $slug', article => {
     const html = page(`/blog/${article.slug}`);
     expect(html.match(/<h1\b/g)).toHaveLength(1);
     expect(html).toContain('Published article / journal');
@@ -155,7 +174,7 @@ describe('published journal', () => {
     expect(brawlProposedDecks).toHaveLength(3);
   });
   it('gives each article with h2 sections a TOC whose anchors match every h2 id', () => {
-    const articlesWithH2 = articles.filter(article => /^## .+$/m.test(article.body));
+    const articlesWithH2 = publicArticles.filter(article => /^## .+$/m.test(article.body));
     expect(articlesWithH2.length).toBeGreaterThan(0);
     for (const article of articlesWithH2) {
       const html = page(`/blog/${article.slug}`);
@@ -181,8 +200,8 @@ describe('published journal', () => {
   });
   it('keeps the hub illustrated and each article connected to three curated related links', () => {
     const hub = page('/blog');
-    expect(hub.match(/<img\b/g)).toHaveLength(articles.length);
-    for (const article of articles) {
+    expect(hub.match(/<img\b/g)).toHaveLength(publicArticles.length);
+    for (const article of publicArticles) {
       const html = page('/blog/' + article.slug);
       expect(html).toContain('aria-label="Keep reading"');
       const navStart = html.indexOf('<nav class="journal-related"');
@@ -191,7 +210,7 @@ describe('published journal', () => {
       expect(navEnd).toBeGreaterThan(navStart);
       const navHtml = html.slice(navStart, navEnd);
       const relatedSlugs = Array.from(navHtml.matchAll(new RegExp('href="/blog/([^"]+)"', 'g')), match => match[1]);
-      expect(relatedSlugs).toHaveLength(article.relatedSlugs?.length ?? Math.min(3, articles.length - 1));
+      expect(relatedSlugs).toHaveLength(article.relatedSlugs?.length ?? Math.min(3, publicArticles.length - 1));
       expect(new Set(relatedSlugs).size).toBe(relatedSlugs.length);
       expect(relatedSlugs).not.toContain(article.slug);
       if (article.relatedSlugs) expect(relatedSlugs).toEqual(article.relatedSlugs);
