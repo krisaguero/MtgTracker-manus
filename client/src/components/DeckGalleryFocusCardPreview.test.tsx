@@ -20,7 +20,7 @@ function galleryEntry(id: string) {
 
 describe("DeckGalleryFocusCardPreview", () => {
   it("shows a focus label, card name, and responsive direct-CDN card image", () => {
-    const entry = galleryEntry("borg-cube-zero-dollar-collective");
+    const entry = galleryEntry("star-trek-zero-cut-picard-commander");
     const focus = getDeckGalleryFocusCard(entry);
     if (!focus) throw new Error("Expected the source entry to have a focus card");
 
@@ -32,8 +32,8 @@ describe("DeckGalleryFocusCardPreview", () => {
       <DeckGalleryFocusCardPreview focus={focus} density="cozy" />
     );
 
-    expect(html).toContain('aria-label="Commander focus: Borg Cube"');
-    expect(html).toContain('alt="Borg Cube"');
+    expect(html).toContain('aria-label="Commander focus: Captain Jean-Luc Picard"');
+    expect(html).toContain('alt="Captain Jean-Luc Picard"');
     expect(html).toContain(imageUri);
     expect(html).toContain(srcSet);
     expect(html).toContain("https://cards.scryfall.io/");

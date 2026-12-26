@@ -793,7 +793,6 @@ function DeckGalleryPage({ mode }: { mode: GalleryMode }) {
       } else if (quickFilter === "featured") {
         const text = `${entry.id} ${entry.title} ${meta.displayStatus}`.toLowerCase();
         if (
-          entry.id !== "borg-cube-zero-dollar-collective" &&
           !text.includes("star-trek") &&
           !text.includes("star trek") &&
           !text.includes("zero-cut") &&
@@ -841,7 +840,6 @@ function DeckGalleryPage({ mode }: { mode: GalleryMode }) {
       }
       if (statusFilter !== "all") return 0;
       const rank = (e: (typeof baseEntries)[number]) => {
-        if (e.id === "borg-cube-zero-dollar-collective") return 0;
         const text = `${e.id} ${e.title}`.toLowerCase();
         if (text.includes("star-trek") || text.includes("star trek") || text.includes("zero-cut") || text.includes("zero cut")) return 1;
         return 2;

@@ -5,32 +5,6 @@ export type MakeItHumPick = {
 };
 
 export const CURATED_MAKES_IT_HUM: Record<string, MakeItHumPick[]> = {
-  "borg-cube-zero-dollar-collective": [
-    {
-      card: "Kambal, Profiteering Mayor",
-      role: "Token Payoff",
-      reason:
-        "Mirrors opponents' token creation and drains the table whenever tokens enter under your control.",
-    },
-    {
-      card: "Marionette Apprentice",
-      role: "Drain Engine",
-      reason:
-        "Punishes every artifact or creature leaving your board with reliable life drain while bringing a Servo body.",
-    },
-    {
-      card: "Mirkwood Bats",
-      role: "Token Drain",
-      reason:
-        "Triggers life loss on both creating and sacrificing tokens, doubling the damage output of every treasure or creature loop.",
-    },
-    {
-      card: "Nadier's Nightblade",
-      role: "Aristocrats Payoff",
-      reason:
-        "Turns every sacrificed or dying token into a table-wide drain to close out stalled boards.",
-    },
-  ],
 "precon-swerve-part-1-atraxa-eclipsed-perfection": [
   { card: "Midnight Banshee", role: "Wither Sweeper", reason: "Places -1/-1 counters on all nonblack creatures each upkeep, fueling proliferate and attrition." },
 { card: "Necroskitter", role: "Counter Theft", reason: "Steals opposing creatures that die with -1/-1 counters on them, turning removal into board presence." },

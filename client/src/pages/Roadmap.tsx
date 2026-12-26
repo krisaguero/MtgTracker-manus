@@ -247,7 +247,6 @@ const majorFeaturesTimeline = [
   { title: "Site-Wide Makes It Hum · Engine Cards & Decklist Flags", links: [{ href: "/battle-box", label: "Battle Box (/battle-box)" }] },
   { title: "5-Part Commander Precon Swerve Blog Series + .txt Exports", links: [{ href: "/blog", label: "Blog Series (/blog)" }] },
   { title: "Precon Swerve Part 1–5 Deck Archive Indexing & DeckPlaytestWidgets", links: [{ href: "/deck-gallery?q=Precon+Swerve", label: "Precon Swerve Decks" }] },
-  { title: "Borg Cube Zero-Dollar 100-Card Commander Build", links: [{ href: "/deck-gallery/borg-cube-zero-dollar-collective", label: "Borg Cube Build" }] },
   { title: "Star Trek Zero-Cut Battle Box", links: [{ href: "/battle-box/star-trek-zero-cut", label: "Star Trek Battle Box" }] },
   { title: "Brawlternatives 1v1 Grid & Mazirek Fixes", links: [{ href: "/brawl-box", label: "Brawlternatives (/brawl-box)" }] },
   { title: "Market Watch, Movers & Precon Studio Cleanup", links: [{ href: "/market-watch", label: "Market Watch (/market-watch)" }, { href: "/precon-studio", label: "Precon Studio (/precon-studio)" }] },
