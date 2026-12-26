@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "status": "ready",
-  "generatedAt": "2026-12-26T18:44:28.736Z",
+  "generatedAt": "2026-12-26T23:30:24.357Z",
   "marketScope": "Curated market-signal matrix and tracked Commander deck printings; not the complete MTG singles universe.",
   "sources": [
     "MTGJSON set data",
@@ -46,7 +46,7 @@
           "imageUrl": "https://api.scryfall.com/cards/named?exact=Ogre%20Slumlord&format=image&version=normal",
           "scryfallSearchUrl": "https://scryfall.com/search?q=!%22Ogre%20Slumlord%22%20set:blc%20cn:186",
           "reason": "Commander decklist; rose 24.8% since the prior saved observation across 2 available price sources.",
-          "lastUpdated": "2026-12-26T18:44:28.736Z"
+          "lastUpdated": "2026-12-26T23:30:24.357Z"
         },
         {
           "rank": 2,
@@ -68,7 +68,7 @@
           "imageUrl": "https://api.scryfall.com/cards/named?exact=Cyberdrive%20Awakener&format=image&version=normal",
           "scryfallSearchUrl": "https://scryfall.com/search?q=!%22Cyberdrive%20Awakener%22%20set:eoc%20cn:69",
           "reason": "Commander decklist; rose 22.9% since the prior saved observation across 2 available price sources.",
-          "lastUpdated": "2026-12-26T18:44:28.736Z"
+          "lastUpdated": "2026-12-26T23:30:24.357Z"
         },
         {
           "rank": 3,
@@ -90,7 +90,7 @@
           "imageUrl": "https://api.scryfall.com/cards/named?exact=Glaring%20Fleshraker&format=image&version=normal",
           "scryfallSearchUrl": "https://scryfall.com/search?q=!%22Glaring%20Fleshraker%22%20set:mh3%20cn:7",
           "reason": "Commander decklist; rose 17.6% since the prior saved observation across 2 available price sources.",
-          "lastUpdated": "2026-12-26T18:44:28.736Z"
+          "lastUpdated": "2026-12-26T23:30:24.357Z"
         },
         {
           "rank": 4,
@@ -112,7 +112,7 @@
           "imageUrl": "https://api.scryfall.com/cards/named?exact=Idol%20of%20Oblivion&format=image&version=normal",
           "scryfallSearchUrl": "https://scryfall.com/search?q=!%22Idol%20of%20Oblivion%22%20set:c19%20cn:55",
           "reason": "Commander decklist; rose 16.9% since the prior saved observation across 2 available price sources.",
-          "lastUpdated": "2026-12-26T18:44:28.736Z"
+          "lastUpdated": "2026-12-26T23:30:24.357Z"
         },
         {
           "rank": 5,
@@ -134,7 +134,7 @@
           "imageUrl": "https://api.scryfall.com/cards/named?exact=Sol%20Ring&format=image&version=normal",
           "scryfallSearchUrl": "https://scryfall.com/search?q=!%22Sol%20Ring%22%20set:eoc%20cn:57",
           "reason": "Commander decklist; rose 16.4% since the prior saved observation across 2 available price sources.",
-          "lastUpdated": "2026-12-26T18:44:28.736Z"
+          "lastUpdated": "2026-12-26T23:30:24.357Z"
         },
         {
           "rank": 6,
@@ -156,7 +156,7 @@
           "imageUrl": "https://api.scryfall.com/cards/named?exact=Mirkwood%20Bats&format=image&version=normal",
           "scryfallSearchUrl": "https://scryfall.com/search?q=!%22Mirkwood%20Bats%22%20set:ltr%20cn:95",
           "reason": "Commander decklist; rose 16.4% since the prior saved observation across 2 available price sources.",
-          "lastUpdated": "2026-12-26T18:44:28.736Z"
+          "lastUpdated": "2026-12-26T23:30:24.357Z"
         },
         {
           "rank": 7,
@@ -178,7 +178,7 @@
           "imageUrl": "https://api.scryfall.com/cards/named?exact=Skullclamp&format=image&version=normal",
           "scryfallSearchUrl": "https://scryfall.com/search?q=!%22Skullclamp%22%20set:pip%20cn:238",
           "reason": "Commander decklist; rose 16.1% since the prior saved observation across 2 available price sources.",
-          "lastUpdated": "2026-12-26T18:44:28.736Z"
+          "lastUpdated": "2026-12-26T23:30:24.357Z"
         },
         {
           "rank": 8,
@@ -200,7 +200,7 @@
           "imageUrl": "https://api.scryfall.com/cards/named?exact=Fellwar%20Stone&format=image&version=normal",
           "scryfallSearchUrl": "https://scryfall.com/search?q=!%22Fellwar%20Stone%22%20set:ecc%20cn:141",
           "reason": "Commander decklist; rose 15.7% since the prior saved observation across 2 available price sources.",
-          "lastUpdated": "2026-12-26T18:44:28.736Z"
+          "lastUpdated": "2026-12-26T23:30:24.357Z"
         },
         {
           "rank": 9,
@@ -222,7 +222,7 @@
           "imageUrl": "https://api.scryfall.com/cards/named?exact=Swamp&format=image&version=normal",
           "scryfallSearchUrl": "https://scryfall.com/search?q=!%22Swamp%22%20set:iko%20cn:266",
           "reason": "Commander decklist; rose 14.9% since the prior saved observation across 2 available price sources.",
-          "lastUpdated": "2026-12-26T18:44:28.736Z"
+          "lastUpdated": "2026-12-26T23:30:24.357Z"
         },
         {
           "rank": 10,
@@ -244,7 +244,7 @@
           "imageUrl": "https://api.scryfall.com/cards/named?exact=Relentless%20Assault&format=image&version=normal",
           "scryfallSearchUrl": "https://scryfall.com/search?q=!%22Relentless%20Assault%22%20set:cmr%20cn:416",
           "reason": "Commander decklist; rose 14.6% since the prior saved observation across 2 available price sources.",
-          "lastUpdated": "2026-12-26T18:44:28.736Z"
+          "lastUpdated": "2026-12-26T23:30:24.357Z"
         }
       ]
     },
@@ -273,7 +273,7 @@
           "imageUrl": "https://api.scryfall.com/cards/named?exact=Seize%20the%20Day&format=image&version=normal",
           "scryfallSearchUrl": "https://scryfall.com/search?q=!%22Seize%20the%20Day%22%20set:msc%20cn:166",
           "reason": "Commander decklist; fell 24.7% since the prior saved observation across 2 available price sources.",
-          "lastUpdated": "2026-12-26T18:44:28.736Z"
+          "lastUpdated": "2026-12-26T23:30:24.357Z"
         },
         {
           "rank": 2,
@@ -295,7 +295,7 @@
           "imageUrl": "https://api.scryfall.com/cards/named?exact=Reckless%20Fireweaver&format=image&version=normal",
           "scryfallSearchUrl": "https://scryfall.com/search?q=!%22Reckless%20Fireweaver%22%20set:drc%20cn:106",
           "reason": "Commander decklist; fell 23.9% since the prior saved observation across 2 available price sources.",
-          "lastUpdated": "2026-12-26T18:44:28.736Z"
+          "lastUpdated": "2026-12-26T23:30:24.357Z"
         },
         {
           "rank": 3,
@@ -317,7 +317,7 @@
           "imageUrl": "https://api.scryfall.com/cards/named?exact=Sangromancer&format=image&version=normal",
           "scryfallSearchUrl": "https://scryfall.com/search?q=!%22Sangromancer%22%20set:c16%20cn:116",
           "reason": "Commander decklist; fell 20.6% since the prior saved observation across 2 available price sources.",
-          "lastUpdated": "2026-12-26T18:44:28.736Z"
+          "lastUpdated": "2026-12-26T23:30:24.357Z"
         },
         {
           "rank": 4,
@@ -339,7 +339,7 @@
           "imageUrl": "https://api.scryfall.com/cards/named?exact=Rapacious%20Guest&format=image&version=normal",
           "scryfallSearchUrl": "https://scryfall.com/search?q=!%22Rapacious%20Guest%22%20set:ltc%20cn:28",
           "reason": "Commander decklist; fell 17.9% since the prior saved observation across 2 available price sources.",
-          "lastUpdated": "2026-12-26T18:44:28.736Z"
+          "lastUpdated": "2026-12-26T23:30:24.357Z"
         },
         {
           "rank": 5,
@@ -361,7 +361,7 @@
           "imageUrl": "https://api.scryfall.com/cards/named?exact=Gogo%2C%20Mysterious%20Mime&format=image&version=normal",
           "scryfallSearchUrl": "https://scryfall.com/search?q=!%22Gogo%2C%20Mysterious%20Mime%22%20set:fic%20cn:56",
           "reason": "Commander decklist; fell 17.4% since the prior saved observation across 2 available price sources.",
-          "lastUpdated": "2026-12-26T18:44:28.736Z"
+          "lastUpdated": "2026-12-26T23:30:24.357Z"
         },
         {
           "rank": 6,
@@ -383,7 +383,7 @@
           "imageUrl": "https://api.scryfall.com/cards/named?exact=Treasure%20Vault&format=image&version=normal",
           "scryfallSearchUrl": "https://scryfall.com/search?q=!%22Treasure%20Vault%22%20set:pip%20cn:314",
           "reason": "Commander decklist; fell 16.0% since the prior saved observation across 2 available price sources.",
-          "lastUpdated": "2026-12-26T18:44:28.736Z"
+          "lastUpdated": "2026-12-26T23:30:24.357Z"
         },
         {
           "rank": 7,
@@ -405,7 +405,7 @@
           "imageUrl": "https://api.scryfall.com/cards/named?exact=Sulfurous%20Springs&format=image&version=normal",
           "scryfallSearchUrl": "https://scryfall.com/search?q=!%22Sulfurous%20Springs%22%20set:eoc%20cn:185",
           "reason": "Commander decklist; fell 14.2% since the prior saved observation across 2 available price sources.",
-          "lastUpdated": "2026-12-26T18:44:28.736Z"
+          "lastUpdated": "2026-12-26T23:30:24.357Z"
         },
         {
           "rank": 8,
@@ -427,7 +427,7 @@
           "imageUrl": "https://api.scryfall.com/cards/named?exact=Gravecrawler&format=image&version=normal",
           "scryfallSearchUrl": "https://scryfall.com/search?q=!%22Gravecrawler%22%20set:drc%20cn:43",
           "reason": "Commander decklist; fell 13.3% since the prior saved observation across 2 available price sources.",
-          "lastUpdated": "2026-12-26T18:44:28.736Z"
+          "lastUpdated": "2026-12-26T23:30:24.357Z"
         },
         {
           "rank": 9,
@@ -449,7 +449,7 @@
           "imageUrl": "https://api.scryfall.com/cards/named?exact=Basalt%20Monolith&format=image&version=normal",
           "scryfallSearchUrl": "https://scryfall.com/search?q=!%22Basalt%20Monolith%22%20set:ltc%20cn:274",
           "reason": "Commander decklist; fell 13.2% since the prior saved observation across 2 available price sources.",
-          "lastUpdated": "2026-12-26T18:44:28.736Z"
+          "lastUpdated": "2026-12-26T23:30:24.357Z"
         },
         {
           "rank": 10,
@@ -471,7 +471,7 @@
           "imageUrl": "https://api.scryfall.com/cards/named?exact=Metallic%20Mimic&format=image&version=normal",
           "scryfallSearchUrl": "https://scryfall.com/search?q=!%22Metallic%20Mimic%22%20set:msc%20cn:203",
           "reason": "Commander decklist; fell 13.0% since the prior saved observation across 2 available price sources.",
-          "lastUpdated": "2026-12-26T18:44:28.736Z"
+          "lastUpdated": "2026-12-26T23:30:24.357Z"
         }
       ]
     },
@@ -500,7 +500,7 @@
           "imageUrl": "https://api.scryfall.com/cards/named?exact=Dune%20Chanter&format=image&version=normal",
           "scryfallSearchUrl": "https://scryfall.com/search?q=!%22Dune%20Chanter%22%20set:otc%20cn:31",
           "reason": "Commander decklist; rose 11.1% since the prior saved observation across 2 available price sources.",
-          "lastUpdated": "2026-12-26T18:44:28.736Z"
+          "lastUpdated": "2026-12-26T23:30:24.357Z"
         },
         {
           "rank": 2,
@@ -522,7 +522,7 @@
           "imageUrl": "https://api.scryfall.com/cards/named?exact=Deadly%20Rollick&format=image&version=normal",
           "scryfallSearchUrl": "https://scryfall.com/search?q=!%22Deadly%20Rollick%22%20set:c20%20cn:42",
           "reason": "Commander decklist; rose 5.5% since the prior saved observation across 2 available price sources.",
-          "lastUpdated": "2026-12-26T18:44:28.736Z"
+          "lastUpdated": "2026-12-26T23:30:24.357Z"
         },
         {
           "rank": 3,
@@ -544,7 +544,7 @@
           "imageUrl": "https://api.scryfall.com/cards/named?exact=Exquisite%20Blood&format=image&version=normal",
           "scryfallSearchUrl": "https://scryfall.com/search?q=!%22Exquisite%20Blood%22%20set:lcc%20cn:195",
           "reason": "Commander decklist; rose 3.3% since the prior saved observation across 2 available price sources.",
-          "lastUpdated": "2026-12-26T18:44:28.736Z"
+          "lastUpdated": "2026-12-26T23:30:24.357Z"
         }
       ]
     },
@@ -573,7 +573,7 @@
           "imageUrl": "https://api.scryfall.com/cards/named?exact=Kalemne%2C%20Disciple%20of%20Iroas&format=image&version=normal",
           "scryfallSearchUrl": "https://scryfall.com/search?q=!%22Kalemne%2C%20Disciple%20of%20Iroas%22%20set:c15%20cn:45",
           "reason": "Commander decklist; fell 10.5% since the prior saved observation across 2 available price sources.",
-          "lastUpdated": "2026-12-26T18:44:28.736Z"
+          "lastUpdated": "2026-12-26T23:30:24.357Z"
         }
       ]
     },
@@ -602,7 +602,7 @@
           "imageUrl": "https://api.scryfall.com/cards/named?exact=Vile%20Mutilator&format=image&version=normal",
           "scryfallSearchUrl": "https://scryfall.com/search?q=!%22Vile%20Mutilator%22%20set:dsk%20cn:122",
           "reason": "Commander decklist; rose 279.3% since the prior saved observation across 2 available price sources.",
-          "lastUpdated": "2026-12-26T18:44:28.736Z"
+          "lastUpdated": "2026-12-26T23:30:24.357Z"
         },
         {
           "rank": 2,
@@ -624,7 +624,7 @@
           "imageUrl": "https://api.scryfall.com/cards/named?exact=Arcane%20Signet&format=image&version=normal",
           "scryfallSearchUrl": "https://scryfall.com/search?q=!%22Arcane%20Signet%22%20set:pip%20cn:224",
           "reason": "Commander decklist; rose 38.5% since the prior saved observation across 2 available price sources.",
-          "lastUpdated": "2026-12-26T18:44:28.736Z"
+          "lastUpdated": "2026-12-26T23:30:24.357Z"
         },
         {
           "rank": 3,
@@ -646,7 +646,7 @@
           "imageUrl": "https://api.scryfall.com/cards/named?exact=Ogre%20Slumlord&format=image&version=normal",
           "scryfallSearchUrl": "https://scryfall.com/search?q=!%22Ogre%20Slumlord%22%20set:blc%20cn:186",
           "reason": "Commander decklist; rose 24.8% since the prior saved observation across 2 available price sources.",
-          "lastUpdated": "2026-12-26T18:44:28.736Z"
+          "lastUpdated": "2026-12-26T23:30:24.357Z"
         },
         {
           "rank": 4,
@@ -668,7 +668,7 @@
           "imageUrl": "https://api.scryfall.com/cards/named?exact=Cyberdrive%20Awakener&format=image&version=normal",
           "scryfallSearchUrl": "https://scryfall.com/search?q=!%22Cyberdrive%20Awakener%22%20set:eoc%20cn:69",
           "reason": "Commander decklist; rose 22.9% since the prior saved observation across 2 available price sources.",
-          "lastUpdated": "2026-12-26T18:44:28.736Z"
+          "lastUpdated": "2026-12-26T23:30:24.357Z"
         },
         {
           "rank": 5,
@@ -690,7 +690,7 @@
           "imageUrl": "https://api.scryfall.com/cards/named?exact=Glaring%20Fleshraker&format=image&version=normal",
           "scryfallSearchUrl": "https://scryfall.com/search?q=!%22Glaring%20Fleshraker%22%20set:mh3%20cn:7",
           "reason": "Commander decklist; rose 17.6% since the prior saved observation across 2 available price sources.",
-          "lastUpdated": "2026-12-26T18:44:28.736Z"
+          "lastUpdated": "2026-12-26T23:30:24.357Z"
         },
         {
           "rank": 6,
@@ -712,7 +712,7 @@
           "imageUrl": "https://api.scryfall.com/cards/named?exact=Idol%20of%20Oblivion&format=image&version=normal",
           "scryfallSearchUrl": "https://scryfall.com/search?q=!%22Idol%20of%20Oblivion%22%20set:c19%20cn:55",
           "reason": "Commander decklist; rose 16.9% since the prior saved observation across 2 available price sources.",
-          "lastUpdated": "2026-12-26T18:44:28.736Z"
+          "lastUpdated": "2026-12-26T23:30:24.357Z"
         },
         {
           "rank": 7,
@@ -734,7 +734,7 @@
           "imageUrl": "https://api.scryfall.com/cards/named?exact=Sol%20Ring&format=image&version=normal",
           "scryfallSearchUrl": "https://scryfall.com/search?q=!%22Sol%20Ring%22%20set:eoc%20cn:57",
           "reason": "Commander decklist; rose 16.4% since the prior saved observation across 2 available price sources.",
-          "lastUpdated": "2026-12-26T18:44:28.736Z"
+          "lastUpdated": "2026-12-26T23:30:24.357Z"
         },
         {
           "rank": 8,
@@ -756,7 +756,7 @@
           "imageUrl": "https://api.scryfall.com/cards/named?exact=Skullclamp&format=image&version=normal",
           "scryfallSearchUrl": "https://scryfall.com/search?q=!%22Skullclamp%22%20set:pip%20cn:238",
           "reason": "Commander decklist; rose 16.1% since the prior saved observation across 2 available price sources.",
-          "lastUpdated": "2026-12-26T18:44:28.736Z"
+          "lastUpdated": "2026-12-26T23:30:24.357Z"
         },
         {
           "rank": 9,
@@ -778,7 +778,7 @@
           "imageUrl": "https://api.scryfall.com/cards/named?exact=Relentless%20Assault&format=image&version=normal",
           "scryfallSearchUrl": "https://scryfall.com/search?q=!%22Relentless%20Assault%22%20set:cmr%20cn:416",
           "reason": "Commander decklist; rose 14.6% since the prior saved observation across 2 available price sources.",
-          "lastUpdated": "2026-12-26T18:44:28.736Z"
+          "lastUpdated": "2026-12-26T23:30:24.357Z"
         },
         {
           "rank": 10,
@@ -800,7 +800,7 @@
           "imageUrl": "https://api.scryfall.com/cards/named?exact=Rakdos%20Charm&format=image&version=normal",
           "scryfallSearchUrl": "https://scryfall.com/search?q=!%22Rakdos%20Charm%22%20set:scd%20cn:239",
           "reason": "Commander decklist; rose 14.4% since the prior saved observation across 2 available price sources.",
-          "lastUpdated": "2026-12-26T18:44:28.736Z"
+          "lastUpdated": "2026-12-26T23:30:24.357Z"
         }
       ]
     }
