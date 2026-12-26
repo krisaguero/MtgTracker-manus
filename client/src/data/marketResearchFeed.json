@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-12-26T05:30:04.609Z",
+  "generatedAt": "2026-12-26T12:47:11.624Z",
   "schedule": {
     "daily": "08:00 UTC",
     "topicExpansion": "weekday rotation",
@@ -16,11 +16,11 @@
       "kind": "topic-expansion",
       "dataWindow": "Most recent verified daily snapshot; compare against the prior saved observation.",
       "selectionMode": "historical-fallback",
-      "selectionNote": "No non-zero movers qualified in the 2026-12-26 snapshot. Showing the most recent non-zero comparison board from 2026-12-25; these cards are not new moves for today.",
+      "selectionNote": "No non-zero movers qualified in the 2026-12-26 snapshot. Showing the most recent non-zero comparison board from 2026-12-26; these cards are not new moves for today.",
       "generatedAt": "2026-12-26T08:00:00.000Z",
-      "summary": "Collection Buy List · 2026-12-26. No non-zero movers qualified in today’s snapshot, so this page preserves 10 cards from the latest non-zero comparison board (2026-12-25) without labeling them as new movement.",
+      "summary": "Collection Buy List · 2026-12-26. No non-zero movers qualified in today’s snapshot, so this page preserves 10 cards from the latest non-zero comparison board (2026-12-26) without labeling them as new movement.",
       "body": [
-        "Collection Buy List · 2026-12-26. No non-zero movers qualified in today’s snapshot, so this page preserves 10 cards from the latest non-zero comparison board (2026-12-25) without labeling them as new movement.",
+        "Collection Buy List · 2026-12-26. No non-zero movers qualified in today’s snapshot, so this page preserves 10 cards from the latest non-zero comparison board (2026-12-26) without labeling them as new movement.",
         "Flat-day handling: the comparison board is retained for continuity only. Check the weekly desk for cross-day context and wait for a new exact-printing change before acting.",
         "Purchase discipline: compare targeted singles or a verified sealed precon opportunity against random booster or gift-box spending. If a dip, sale volume, or catalyst cannot be verified, the correct action is to watch rather than chase."
       ],
