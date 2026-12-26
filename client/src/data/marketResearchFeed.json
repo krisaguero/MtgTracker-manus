@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-12-26T12:47:11.624Z",
+  "generatedAt": "2026-12-26T18:44:39.936Z",
   "schedule": {
     "daily": "08:00 UTC",
     "topicExpansion": "weekday rotation",
@@ -15,107 +15,322 @@
       "label": "Collection Buy List",
       "kind": "topic-expansion",
       "dataWindow": "Most recent verified daily snapshot; compare against the prior saved observation.",
-      "selectionMode": "historical-fallback",
-      "selectionNote": "No non-zero movers qualified in the 2026-12-26 snapshot. Showing the most recent non-zero comparison board from 2026-12-26; these cards are not new moves for today.",
+      "selectionMode": "topic-filter",
+      "selectionNote": null,
       "generatedAt": "2026-12-26T08:00:00.000Z",
-      "summary": "Collection Buy List · 2026-12-26. No non-zero movers qualified in today’s snapshot, so this page preserves 10 cards from the latest non-zero comparison board (2026-12-26) without labeling them as new movement.",
+      "summary": "Collection Buy List · 2026-12-26. The generated screen contains 12511 priced signals, with 2196 positive moves in the current snapshot. Today’s lens is owned-card sellout queues, missing precon cards, and targeted purchases instead of random sealed product. The leading screened name is Vile Mutilator (DSK) at $1.10 and +279.3%. This is a research queue, not confirmed transaction demand; source coverage, completed sales, format adoption, and reprint risk still require review.",
       "body": [
-        "Collection Buy List · 2026-12-26. No non-zero movers qualified in today’s snapshot, so this page preserves 10 cards from the latest non-zero comparison board (2026-12-26) without labeling them as new movement.",
-        "Flat-day handling: the comparison board is retained for continuity only. Check the weekly desk for cross-day context and wait for a new exact-printing change before acting.",
+        "Collection Buy List · 2026-12-26. The generated screen contains 12511 priced signals, with 2196 positive moves in the current snapshot. Today’s lens is owned-card sellout queues, missing precon cards, and targeted purchases instead of random sealed product. The leading screened name is Vile Mutilator (DSK) at $1.10 and +279.3%. This is a research queue, not confirmed transaction demand; source coverage, completed sales, format adoption, and reprint risk still require review.",
+        "Historical context: the local mover ledger currently retains 21 daily observations. Repeated movement should be checked against exact printing identity and liquidity before being called a streak. The feed labels snapshot-derived ideas as Developing or Unverified rather than financial advice.",
         "Purchase discipline: compare targeted singles or a verified sealed precon opportunity against random booster or gift-box spending. If a dip, sale volume, or catalyst cannot be verified, the correct action is to watch rather than chase."
       ],
       "cards": [
         {
           "rank": 1,
-          "name": "Skyward Eye Prophets",
-          "setCode": "c13",
-          "setName": "C13",
-          "collectorNumber": "214",
-          "currentUsd": 0.09,
-          "previousUsd": 0.05,
-          "percentChange": 80,
+          "name": "Vile Mutilator",
+          "setCode": "dsk",
+          "setName": "DSK",
+          "collectorNumber": "122",
+          "currentUsd": 1.1,
+          "previousUsd": 0.29,
+          "percentChange": 279.31,
           "category": "penny-risers",
           "sourceCount": 2,
           "confidence": "Developing",
           "action": "MONITOR",
-          "thesis": "Commander decklist; rose 80.0% since the prior saved observation across 2 available price sources.",
+          "thesis": "Commander decklist; rose 279.3% since the prior saved observation across 2 available price sources.",
           "risk": "Thin-listing or reversal risk; do not treat velocity alone as durable demand.",
-          "verifiedAt": "2026-12-25T23:50:55.146Z"
+          "verifiedAt": "2026-12-26T18:44:28.736Z",
+          "prediction": {
+            "horizonDays": 14,
+            "expectedDirection": "UP",
+            "projectedPctRange": [
+              8,
+              24
+            ],
+            "model": "granular-v2 momentum bands; not a verified AI forecast",
+            "rangeFormula": "14-day range selected by direction and absolute observed momentum: <1%, 1–3%, 3–5%, 5–8%, 8–12%, 12–20%, 20–30%, or ≥30%",
+            "confidence": "Developing",
+            "openedAt": "2026-12-26",
+            "evaluationDate": "2027-01-09"
+          }
         },
         {
           "rank": 2,
-          "name": "Spark Reaper",
-          "setCode": "scd",
-          "setName": "SCD",
-          "collectorNumber": "109",
-          "currentUsd": 0.15,
-          "previousUsd": 0.1,
-          "percentChange": 50,
-          "category": "penny-risers",
+          "name": "Villainous Hideout",
+          "setCode": "msh",
+          "setName": "MSH",
+          "collectorNumber": "276",
+          "currentUsd": 0.25,
+          "previousUsd": 1.04,
+          "percentChange": -75.96,
+          "category": "reprint-squashes",
           "sourceCount": 2,
           "confidence": "Developing",
-          "action": "MONITOR",
-          "thesis": "Commander decklist; rose 50.0% since the prior saved observation across 2 available price sources.",
-          "risk": "Thin-listing or reversal risk; do not treat velocity alone as durable demand.",
-          "verifiedAt": "2026-12-25T23:50:55.146Z"
+          "action": "WAIT_FOR_DIP",
+          "thesis": "Commander decklist; fell 76.0% since the prior saved observation across 2 available price sources.",
+          "risk": "Reprint, supply release, or metagame pressure may be creating a temporary floor.",
+          "verifiedAt": "2026-12-26T18:44:28.736Z",
+          "prediction": {
+            "horizonDays": 14,
+            "expectedDirection": "DOWN",
+            "projectedPctRange": [
+              -24,
+              -8
+            ],
+            "model": "granular-v2 momentum bands; not a verified AI forecast",
+            "rangeFormula": "14-day range selected by direction and absolute observed momentum: <1%, 1–3%, 3–5%, 5–8%, 8–12%, 12–20%, 20–30%, or ≥30%",
+            "confidence": "Developing",
+            "openedAt": "2026-12-26",
+            "evaluationDate": "2027-01-09"
+          }
         },
         {
           "rank": 3,
-          "name": "Command Tower",
-          "setCode": "soc",
-          "setName": "SOC",
-          "collectorNumber": "129",
-          "currentUsd": 0.2,
-          "previousUsd": 0.37,
-          "percentChange": -45.95,
-          "category": "reprint-squashes",
-          "sourceCount": 2,
-          "confidence": "Developing",
-          "action": "WAIT_FOR_DIP",
-          "thesis": "Commander decklist; fell 46.0% since the prior saved observation across 2 available price sources.",
-          "risk": "Reprint, supply release, or metagame pressure may be creating a temporary floor.",
-          "verifiedAt": "2026-12-25T23:50:55.146Z"
-        },
-        {
-          "rank": 4,
-          "name": "Druid of Purification",
-          "setCode": "afc",
-          "setName": "AFC",
-          "collectorNumber": "39",
-          "currentUsd": 0.91,
-          "previousUsd": 0.66,
-          "percentChange": 37.88,
+          "name": "Path of Ancestry",
+          "setCode": "tdc",
+          "setName": "TDC",
+          "collectorNumber": "382",
+          "currentUsd": 0.35,
+          "previousUsd": 0.2,
+          "percentChange": 75,
           "category": "penny-risers",
           "sourceCount": 2,
           "confidence": "Developing",
           "action": "MONITOR",
-          "thesis": "Commander decklist; rose 37.9% since the prior saved observation across 2 available price sources.",
+          "thesis": "Commander decklist; rose 75.0% since the prior saved observation across 2 available price sources.",
           "risk": "Thin-listing or reversal risk; do not treat velocity alone as durable demand.",
-          "verifiedAt": "2026-12-25T23:50:55.146Z"
+          "verifiedAt": "2026-12-26T18:44:28.736Z",
+          "prediction": {
+            "horizonDays": 14,
+            "expectedDirection": "UP",
+            "projectedPctRange": [
+              8,
+              24
+            ],
+            "model": "granular-v2 momentum bands; not a verified AI forecast",
+            "rangeFormula": "14-day range selected by direction and absolute observed momentum: <1%, 1–3%, 3–5%, 5–8%, 8–12%, 12–20%, 20–30%, or ≥30%",
+            "confidence": "Developing",
+            "openedAt": "2026-12-26",
+            "evaluationDate": "2027-01-09"
+          }
         },
         {
-          "rank": 5,
-          "name": "Giant Adephage",
-          "setCode": "dsc",
-          "setName": "DSC",
-          "collectorNumber": "179",
-          "currentUsd": 0.51,
-          "previousUsd": 0.81,
-          "percentChange": -37.04,
+          "rank": 4,
+          "name": "Kang, Temporal Tyrant",
+          "setCode": "msh",
+          "setName": "MSH",
+          "collectorNumber": "217",
+          "currentUsd": 0.37,
+          "previousUsd": 1.07,
+          "percentChange": -65.42,
           "category": "reprint-squashes",
           "sourceCount": 2,
           "confidence": "Developing",
           "action": "WAIT_FOR_DIP",
-          "thesis": "Commander decklist; fell 37.0% since the prior saved observation across 2 available price sources.",
+          "thesis": "Commander decklist; fell 65.4% since the prior saved observation across 2 available price sources.",
           "risk": "Reprint, supply release, or metagame pressure may be creating a temporary floor.",
-          "verifiedAt": "2026-12-25T23:50:55.146Z"
+          "verifiedAt": "2026-12-26T18:44:28.736Z",
+          "prediction": {
+            "horizonDays": 14,
+            "expectedDirection": "DOWN",
+            "projectedPctRange": [
+              -24,
+              -8
+            ],
+            "model": "granular-v2 momentum bands; not a verified AI forecast",
+            "rangeFormula": "14-day range selected by direction and absolute observed momentum: <1%, 1–3%, 3–5%, 5–8%, 8–12%, 12–20%, 20–30%, or ≥30%",
+            "confidence": "Developing",
+            "openedAt": "2026-12-26",
+            "evaluationDate": "2027-01-09"
+          }
+        },
+        {
+          "rank": 5,
+          "name": "Dawnglare Invoker",
+          "setCode": "cm2",
+          "setName": "CM2",
+          "collectorNumber": "25",
+          "currentUsd": 0.29,
+          "previousUsd": 0.18,
+          "percentChange": 61.11,
+          "category": "penny-risers",
+          "sourceCount": 2,
+          "confidence": "Developing",
+          "action": "MONITOR",
+          "thesis": "Commander decklist; rose 61.1% since the prior saved observation across 2 available price sources.",
+          "risk": "Thin-listing or reversal risk; do not treat velocity alone as durable demand.",
+          "verifiedAt": "2026-12-26T18:44:28.736Z",
+          "prediction": {
+            "horizonDays": 14,
+            "expectedDirection": "UP",
+            "projectedPctRange": [
+              8,
+              24
+            ],
+            "model": "granular-v2 momentum bands; not a verified AI forecast",
+            "rangeFormula": "14-day range selected by direction and absolute observed momentum: <1%, 1–3%, 3–5%, 5–8%, 8–12%, 12–20%, 20–30%, or ≥30%",
+            "confidence": "Developing",
+            "openedAt": "2026-12-26",
+            "evaluationDate": "2027-01-09"
+          }
         },
         {
           "rank": 6,
-          "name": "Command Tower",
-          "setCode": "tdc",
-          "setName": "TDC",
-          "collectorNumber": "107",
+          "name": "Fiery Inscription",
+          "setCode": "ltr",
+          "setName": "LTR",
+          "collectorNumber": "126",
+          "currentUsd": 0.74,
+          "previousUsd": 0.49,
+          "percentChange": 51.02,
+          "category": "penny-risers",
+          "sourceCount": 2,
+          "confidence": "Developing",
+          "action": "MONITOR",
+          "thesis": "Commander decklist; rose 51.0% since the prior saved observation across 2 available price sources.",
+          "risk": "Thin-listing or reversal risk; do not treat velocity alone as durable demand.",
+          "verifiedAt": "2026-12-26T18:44:28.736Z",
+          "prediction": {
+            "horizonDays": 14,
+            "expectedDirection": "UP",
+            "projectedPctRange": [
+              8,
+              24
+            ],
+            "model": "granular-v2 momentum bands; not a verified AI forecast",
+            "rangeFormula": "14-day range selected by direction and absolute observed momentum: <1%, 1–3%, 3–5%, 5–8%, 8–12%, 12–20%, 20–30%, or ≥30%",
+            "confidence": "Developing",
+            "openedAt": "2026-12-26",
+            "evaluationDate": "2027-01-09"
+          }
+        },
+        {
+          "rank": 7,
+          "name": "Sun Titan",
+          "setCode": "c19",
+          "setName": "C19",
+          "collectorNumber": "76",
+          "currentUsd": 0.41,
+          "previousUsd": 0.71,
+          "percentChange": -42.25,
+          "category": "reprint-squashes",
+          "sourceCount": 2,
+          "confidence": "Developing",
+          "action": "WAIT_FOR_DIP",
+          "thesis": "Commander decklist; fell 42.3% since the prior saved observation across 2 available price sources.",
+          "risk": "Reprint, supply release, or metagame pressure may be creating a temporary floor.",
+          "verifiedAt": "2026-12-26T18:44:28.736Z",
+          "prediction": {
+            "horizonDays": 14,
+            "expectedDirection": "DOWN",
+            "projectedPctRange": [
+              -24,
+              -8
+            ],
+            "model": "granular-v2 momentum bands; not a verified AI forecast",
+            "rangeFormula": "14-day range selected by direction and absolute observed momentum: <1%, 1–3%, 3–5%, 5–8%, 8–12%, 12–20%, 20–30%, or ≥30%",
+            "confidence": "Developing",
+            "openedAt": "2026-12-26",
+            "evaluationDate": "2027-01-09"
+          }
+        },
+        {
+          "rank": 8,
+          "name": "Morbid Opportunist",
+          "setCode": "fic",
+          "setName": "FIC",
+          "collectorNumber": "278",
+          "currentUsd": 0.26,
+          "previousUsd": 0.43,
+          "percentChange": -39.53,
+          "category": "reprint-squashes",
+          "sourceCount": 2,
+          "confidence": "Developing",
+          "action": "WAIT_FOR_DIP",
+          "thesis": "Commander decklist; fell 39.5% since the prior saved observation across 2 available price sources.",
+          "risk": "Reprint, supply release, or metagame pressure may be creating a temporary floor.",
+          "verifiedAt": "2026-12-26T18:44:28.736Z",
+          "prediction": {
+            "horizonDays": 14,
+            "expectedDirection": "DOWN",
+            "projectedPctRange": [
+              -24,
+              -8
+            ],
+            "model": "granular-v2 momentum bands; not a verified AI forecast",
+            "rangeFormula": "14-day range selected by direction and absolute observed momentum: <1%, 1–3%, 3–5%, 5–8%, 8–12%, 12–20%, 20–30%, or ≥30%",
+            "confidence": "Developing",
+            "openedAt": "2026-12-26",
+            "evaluationDate": "2027-01-09"
+          }
+        },
+        {
+          "rank": 9,
+          "name": "Arcane Signet",
+          "setCode": "pip",
+          "setName": "PIP",
+          "collectorNumber": "224",
+          "currentUsd": 1.08,
+          "previousUsd": 0.78,
+          "percentChange": 38.46,
+          "category": "penny-risers",
+          "sourceCount": 2,
+          "confidence": "Developing",
+          "action": "MONITOR",
+          "thesis": "Commander decklist; rose 38.5% since the prior saved observation across 2 available price sources.",
+          "risk": "Thin-listing or reversal risk; do not treat velocity alone as durable demand.",
+          "verifiedAt": "2026-12-26T18:44:28.736Z",
+          "prediction": {
+            "horizonDays": 14,
+            "expectedDirection": "UP",
+            "projectedPctRange": [
+              8,
+              24
+            ],
+            "model": "granular-v2 momentum bands; not a verified AI forecast",
+            "rangeFormula": "14-day range selected by direction and absolute observed momentum: <1%, 1–3%, 3–5%, 5–8%, 8–12%, 12–20%, 20–30%, or ≥30%",
+            "confidence": "Developing",
+            "openedAt": "2026-12-26",
+            "evaluationDate": "2027-01-09"
+          }
+        },
+        {
+          "rank": 10,
+          "name": "Angelic Destiny",
+          "setCode": "soc",
+          "setName": "SOC",
+          "collectorNumber": "134",
+          "currentUsd": 0.49,
+          "previousUsd": 0.78,
+          "percentChange": -37.18,
+          "category": "reprint-squashes",
+          "sourceCount": 2,
+          "confidence": "Developing",
+          "action": "WAIT_FOR_DIP",
+          "thesis": "Commander decklist; fell 37.2% since the prior saved observation across 2 available price sources.",
+          "risk": "Reprint, supply release, or metagame pressure may be creating a temporary floor.",
+          "verifiedAt": "2026-12-26T18:44:28.736Z",
+          "prediction": {
+            "horizonDays": 14,
+            "expectedDirection": "DOWN",
+            "projectedPctRange": [
+              -24,
+              -8
+            ],
+            "model": "granular-v2 momentum bands; not a verified AI forecast",
+            "rangeFormula": "14-day range selected by direction and absolute observed momentum: <1%, 1–3%, 3–5%, 5–8%, 8–12%, 12–20%, 20–30%, or ≥30%",
+            "confidence": "Developing",
+            "openedAt": "2026-12-26",
+            "evaluationDate": "2027-01-09"
+          }
+        },
+        {
+          "rank": 11,
+          "name": "Exotic Orchard",
+          "setCode": "c21",
+          "setName": "C21",
+          "collectorNumber": "288",
           "currentUsd": 0.26,
           "previousUsd": 0.19,
           "percentChange": 36.84,
@@ -125,75 +340,440 @@
           "action": "MONITOR",
           "thesis": "Commander decklist; rose 36.8% since the prior saved observation across 2 available price sources.",
           "risk": "Thin-listing or reversal risk; do not treat velocity alone as durable demand.",
-          "verifiedAt": "2026-12-25T23:50:55.146Z"
+          "verifiedAt": "2026-12-26T18:44:28.736Z",
+          "prediction": {
+            "horizonDays": 14,
+            "expectedDirection": "UP",
+            "projectedPctRange": [
+              8,
+              24
+            ],
+            "model": "granular-v2 momentum bands; not a verified AI forecast",
+            "rangeFormula": "14-day range selected by direction and absolute observed momentum: <1%, 1–3%, 3–5%, 5–8%, 8–12%, 12–20%, 20–30%, or ≥30%",
+            "confidence": "Developing",
+            "openedAt": "2026-12-26",
+            "evaluationDate": "2027-01-09"
+          }
         },
         {
-          "rank": 7,
-          "name": "Path of Ancestry",
-          "setCode": "msc",
-          "setName": "MSC",
-          "collectorNumber": "254",
-          "currentUsd": 0.34,
+          "rank": 12,
+          "name": "Forest",
+          "setCode": "c15",
+          "setName": "C15",
+          "collectorNumber": "340",
+          "currentUsd": 0.12,
+          "previousUsd": 0.19,
+          "percentChange": -36.84,
+          "category": "reprint-squashes",
+          "sourceCount": 2,
+          "confidence": "Developing",
+          "action": "WAIT_FOR_DIP",
+          "thesis": "Commander decklist; fell 36.8% since the prior saved observation across 2 available price sources.",
+          "risk": "Reprint, supply release, or metagame pressure may be creating a temporary floor.",
+          "verifiedAt": "2026-12-26T18:44:28.736Z",
+          "prediction": {
+            "horizonDays": 14,
+            "expectedDirection": "DOWN",
+            "projectedPctRange": [
+              -24,
+              -8
+            ],
+            "model": "granular-v2 momentum bands; not a verified AI forecast",
+            "rangeFormula": "14-day range selected by direction and absolute observed momentum: <1%, 1–3%, 3–5%, 5–8%, 8–12%, 12–20%, 20–30%, or ≥30%",
+            "confidence": "Developing",
+            "openedAt": "2026-12-26",
+            "evaluationDate": "2027-01-09"
+          }
+        },
+        {
+          "rank": 13,
+          "name": "Command Tower",
+          "setCode": "blc",
+          "setName": "BLC",
+          "collectorNumber": "130",
+          "currentUsd": 0.19,
+          "previousUsd": 0.14,
+          "percentChange": 35.71,
+          "category": "penny-risers",
+          "sourceCount": 2,
+          "confidence": "Developing",
+          "action": "MONITOR",
+          "thesis": "Commander decklist; rose 35.7% since the prior saved observation across 2 available price sources.",
+          "risk": "Thin-listing or reversal risk; do not treat velocity alone as durable demand.",
+          "verifiedAt": "2026-12-26T18:44:28.736Z",
+          "prediction": {
+            "horizonDays": 14,
+            "expectedDirection": "UP",
+            "projectedPctRange": [
+              8,
+              24
+            ],
+            "model": "granular-v2 momentum bands; not a verified AI forecast",
+            "rangeFormula": "14-day range selected by direction and absolute observed momentum: <1%, 1–3%, 3–5%, 5–8%, 8–12%, 12–20%, 20–30%, or ≥30%",
+            "confidence": "Developing",
+            "openedAt": "2026-12-26",
+            "evaluationDate": "2027-01-09"
+          }
+        },
+        {
+          "rank": 14,
+          "name": "Exotic Orchard",
+          "setCode": "fic",
+          "setName": "FIC",
+          "collectorNumber": "390",
+          "currentUsd": 0.24,
+          "previousUsd": 0.37,
+          "percentChange": -35.14,
+          "category": "reprint-squashes",
+          "sourceCount": 2,
+          "confidence": "Developing",
+          "action": "WAIT_FOR_DIP",
+          "thesis": "Commander decklist; fell 35.1% since the prior saved observation across 2 available price sources.",
+          "risk": "Reprint, supply release, or metagame pressure may be creating a temporary floor.",
+          "verifiedAt": "2026-12-26T18:44:28.736Z",
+          "prediction": {
+            "horizonDays": 14,
+            "expectedDirection": "DOWN",
+            "projectedPctRange": [
+              -24,
+              -8
+            ],
+            "model": "granular-v2 momentum bands; not a verified AI forecast",
+            "rangeFormula": "14-day range selected by direction and absolute observed momentum: <1%, 1–3%, 3–5%, 5–8%, 8–12%, 12–20%, 20–30%, or ≥30%",
+            "confidence": "Developing",
+            "openedAt": "2026-12-26",
+            "evaluationDate": "2027-01-09"
+          }
+        },
+        {
+          "rank": 15,
+          "name": "Evolving Wilds",
+          "setCode": "blc",
+          "setName": "BLC",
+          "collectorNumber": "302",
+          "currentUsd": 0.36,
+          "previousUsd": 0.27,
+          "percentChange": 33.33,
+          "category": "penny-risers",
+          "sourceCount": 2,
+          "confidence": "Developing",
+          "action": "MONITOR",
+          "thesis": "Commander decklist; rose 33.3% since the prior saved observation across 2 available price sources.",
+          "risk": "Thin-listing or reversal risk; do not treat velocity alone as durable demand.",
+          "verifiedAt": "2026-12-26T18:44:28.736Z",
+          "prediction": {
+            "horizonDays": 14,
+            "expectedDirection": "UP",
+            "projectedPctRange": [
+              8,
+              24
+            ],
+            "model": "granular-v2 momentum bands; not a verified AI forecast",
+            "rangeFormula": "14-day range selected by direction and absolute observed momentum: <1%, 1–3%, 3–5%, 5–8%, 8–12%, 12–20%, 20–30%, or ≥30%",
+            "confidence": "Developing",
+            "openedAt": "2026-12-26",
+            "evaluationDate": "2027-01-09"
+          }
+        },
+        {
+          "rank": 16,
+          "name": "Seize the Spoils",
+          "setCode": "sos",
+          "setName": "SOS",
+          "collectorNumber": "129",
+          "currentUsd": 0.32,
+          "previousUsd": 0.24,
+          "percentChange": 33.33,
+          "category": "penny-risers",
+          "sourceCount": 2,
+          "confidence": "Developing",
+          "action": "MONITOR",
+          "thesis": "Commander decklist; rose 33.3% since the prior saved observation across 2 available price sources.",
+          "risk": "Thin-listing or reversal risk; do not treat velocity alone as durable demand.",
+          "verifiedAt": "2026-12-26T18:44:28.736Z",
+          "prediction": {
+            "horizonDays": 14,
+            "expectedDirection": "UP",
+            "projectedPctRange": [
+              8,
+              24
+            ],
+            "model": "granular-v2 momentum bands; not a verified AI forecast",
+            "rangeFormula": "14-day range selected by direction and absolute observed momentum: <1%, 1–3%, 3–5%, 5–8%, 8–12%, 12–20%, 20–30%, or ≥30%",
+            "confidence": "Developing",
+            "openedAt": "2026-12-26",
+            "evaluationDate": "2027-01-09"
+          }
+        },
+        {
+          "rank": 17,
+          "name": "Druid of Purification",
+          "setCode": "afc",
+          "setName": "AFC",
+          "collectorNumber": "39",
+          "currentUsd": 0.61,
+          "previousUsd": 0.91,
+          "percentChange": -32.97,
+          "category": "reprint-squashes",
+          "sourceCount": 2,
+          "confidence": "Developing",
+          "action": "WAIT_FOR_DIP",
+          "thesis": "Commander decklist; fell 33.0% since the prior saved observation across 2 available price sources.",
+          "risk": "Reprint, supply release, or metagame pressure may be creating a temporary floor.",
+          "verifiedAt": "2026-12-26T18:44:28.736Z",
+          "prediction": {
+            "horizonDays": 14,
+            "expectedDirection": "DOWN",
+            "projectedPctRange": [
+              -24,
+              -8
+            ],
+            "model": "granular-v2 momentum bands; not a verified AI forecast",
+            "rangeFormula": "14-day range selected by direction and absolute observed momentum: <1%, 1–3%, 3–5%, 5–8%, 8–12%, 12–20%, 20–30%, or ≥30%",
+            "confidence": "Developing",
+            "openedAt": "2026-12-26",
+            "evaluationDate": "2027-01-09"
+          }
+        },
+        {
+          "rank": 18,
+          "name": "Evolving Wilds",
+          "setCode": "tdm",
+          "setName": "TDM",
+          "collectorNumber": "255",
+          "currentUsd": 0.17,
           "previousUsd": 0.25,
-          "percentChange": 36,
-          "category": "penny-risers",
-          "sourceCount": 2,
-          "confidence": "Developing",
-          "action": "MONITOR",
-          "thesis": "Commander decklist; rose 36.0% since the prior saved observation across 2 available price sources.",
-          "risk": "Thin-listing or reversal risk; do not treat velocity alone as durable demand.",
-          "verifiedAt": "2026-12-25T23:50:55.146Z"
-        },
-        {
-          "rank": 8,
-          "name": "Bast, Panther Goddess",
-          "setCode": "msc",
-          "setName": "MSC",
-          "collectorNumber": "75",
-          "currentUsd": 0.53,
-          "previousUsd": 0.82,
-          "percentChange": -35.37,
+          "percentChange": -32,
           "category": "reprint-squashes",
           "sourceCount": 2,
           "confidence": "Developing",
           "action": "WAIT_FOR_DIP",
-          "thesis": "Commander decklist; fell 35.4% since the prior saved observation across 2 available price sources.",
+          "thesis": "Commander decklist; fell 32.0% since the prior saved observation across 2 available price sources.",
           "risk": "Reprint, supply release, or metagame pressure may be creating a temporary floor.",
-          "verifiedAt": "2026-12-25T23:50:55.146Z"
+          "verifiedAt": "2026-12-26T18:44:28.736Z",
+          "prediction": {
+            "horizonDays": 14,
+            "expectedDirection": "DOWN",
+            "projectedPctRange": [
+              -24,
+              -8
+            ],
+            "model": "granular-v2 momentum bands; not a verified AI forecast",
+            "rangeFormula": "14-day range selected by direction and absolute observed momentum: <1%, 1–3%, 3–5%, 5–8%, 8–12%, 12–20%, 20–30%, or ≥30%",
+            "confidence": "Developing",
+            "openedAt": "2026-12-26",
+            "evaluationDate": "2027-01-09"
+          }
         },
         {
-          "rank": 9,
-          "name": "The Frightful Four",
-          "setCode": "msc",
-          "setName": "MSC",
-          "collectorNumber": "44",
-          "currentUsd": 0.43,
-          "previousUsd": 0.32,
-          "percentChange": 34.37,
+          "rank": 19,
+          "name": "Gravedigger",
+          "setCode": "cmd",
+          "setName": "CMD",
+          "collectorNumber": "86",
+          "currentUsd": 0.21,
+          "previousUsd": 0.16,
+          "percentChange": 31.25,
           "category": "penny-risers",
           "sourceCount": 2,
           "confidence": "Developing",
           "action": "MONITOR",
-          "thesis": "Commander decklist; rose 34.4% since the prior saved observation across 2 available price sources.",
+          "thesis": "Commander decklist; rose 31.3% since the prior saved observation across 2 available price sources.",
           "risk": "Thin-listing or reversal risk; do not treat velocity alone as durable demand.",
-          "verifiedAt": "2026-12-25T23:50:55.146Z"
+          "verifiedAt": "2026-12-26T18:44:28.736Z",
+          "prediction": {
+            "horizonDays": 14,
+            "expectedDirection": "UP",
+            "projectedPctRange": [
+              8,
+              24
+            ],
+            "model": "granular-v2 momentum bands; not a verified AI forecast",
+            "rangeFormula": "14-day range selected by direction and absolute observed momentum: <1%, 1–3%, 3–5%, 5–8%, 8–12%, 12–20%, 20–30%, or ≥30%",
+            "confidence": "Developing",
+            "openedAt": "2026-12-26",
+            "evaluationDate": "2027-01-09"
+          }
         },
         {
-          "rank": 10,
-          "name": "Gerrard, Weatherlight Hero",
-          "setCode": "c19",
-          "setName": "C19",
-          "collectorNumber": "41",
-          "currentUsd": 0.79,
-          "previousUsd": 1.17,
-          "percentChange": -32.48,
+          "rank": 20,
+          "name": "Nemesis Trap",
+          "setCode": "cmd",
+          "setName": "CMD",
+          "collectorNumber": "91",
+          "currentUsd": 0.17,
+          "previousUsd": 0.13,
+          "percentChange": 30.77,
+          "category": "penny-risers",
+          "sourceCount": 2,
+          "confidence": "Developing",
+          "action": "MONITOR",
+          "thesis": "Commander decklist; rose 30.8% since the prior saved observation across 2 available price sources.",
+          "risk": "Thin-listing or reversal risk; do not treat velocity alone as durable demand.",
+          "verifiedAt": "2026-12-26T18:44:28.736Z",
+          "prediction": {
+            "horizonDays": 14,
+            "expectedDirection": "UP",
+            "projectedPctRange": [
+              8,
+              24
+            ],
+            "model": "granular-v2 momentum bands; not a verified AI forecast",
+            "rangeFormula": "14-day range selected by direction and absolute observed momentum: <1%, 1–3%, 3–5%, 5–8%, 8–12%, 12–20%, 20–30%, or ≥30%",
+            "confidence": "Developing",
+            "openedAt": "2026-12-26",
+            "evaluationDate": "2027-01-09"
+          }
+        },
+        {
+          "rank": 21,
+          "name": "Prophetic Prism",
+          "setCode": "cmd",
+          "setName": "CMD",
+          "collectorNumber": "256",
+          "currentUsd": 0.17,
+          "previousUsd": 0.13,
+          "percentChange": 30.77,
+          "category": "penny-risers",
+          "sourceCount": 2,
+          "confidence": "Developing",
+          "action": "MONITOR",
+          "thesis": "Commander decklist; rose 30.8% since the prior saved observation across 2 available price sources.",
+          "risk": "Thin-listing or reversal risk; do not treat velocity alone as durable demand.",
+          "verifiedAt": "2026-12-26T18:44:28.736Z",
+          "prediction": {
+            "horizonDays": 14,
+            "expectedDirection": "UP",
+            "projectedPctRange": [
+              8,
+              24
+            ],
+            "model": "granular-v2 momentum bands; not a verified AI forecast",
+            "rangeFormula": "14-day range selected by direction and absolute observed momentum: <1%, 1–3%, 3–5%, 5–8%, 8–12%, 12–20%, 20–30%, or ≥30%",
+            "confidence": "Developing",
+            "openedAt": "2026-12-26",
+            "evaluationDate": "2027-01-09"
+          }
+        },
+        {
+          "rank": 22,
+          "name": "Circle of Power",
+          "setCode": "fin",
+          "setName": "FIN",
+          "collectorNumber": "92",
+          "currentUsd": 0.14,
+          "previousUsd": 0.2,
+          "percentChange": -30,
           "category": "reprint-squashes",
           "sourceCount": 2,
           "confidence": "Developing",
           "action": "WAIT_FOR_DIP",
-          "thesis": "Commander decklist; fell 32.5% since the prior saved observation across 2 available price sources.",
+          "thesis": "Commander decklist; fell 30.0% since the prior saved observation across 2 available price sources.",
           "risk": "Reprint, supply release, or metagame pressure may be creating a temporary floor.",
-          "verifiedAt": "2026-12-25T23:50:55.146Z"
+          "verifiedAt": "2026-12-26T18:44:28.736Z",
+          "prediction": {
+            "horizonDays": 14,
+            "expectedDirection": "DOWN",
+            "projectedPctRange": [
+              -24,
+              -8
+            ],
+            "model": "granular-v2 momentum bands; not a verified AI forecast",
+            "rangeFormula": "14-day range selected by direction and absolute observed momentum: <1%, 1–3%, 3–5%, 5–8%, 8–12%, 12–20%, 20–30%, or ≥30%",
+            "confidence": "Developing",
+            "openedAt": "2026-12-26",
+            "evaluationDate": "2027-01-09"
+          }
+        },
+        {
+          "rank": 23,
+          "name": "Command Tower",
+          "setCode": "soc",
+          "setName": "SOC",
+          "collectorNumber": "129",
+          "currentUsd": 0.14,
+          "previousUsd": 0.2,
+          "percentChange": -30,
+          "category": "reprint-squashes",
+          "sourceCount": 2,
+          "confidence": "Developing",
+          "action": "WAIT_FOR_DIP",
+          "thesis": "Commander decklist; fell 30.0% since the prior saved observation across 2 available price sources.",
+          "risk": "Reprint, supply release, or metagame pressure may be creating a temporary floor.",
+          "verifiedAt": "2026-12-26T18:44:28.736Z",
+          "prediction": {
+            "horizonDays": 14,
+            "expectedDirection": "DOWN",
+            "projectedPctRange": [
+              -24,
+              -8
+            ],
+            "model": "granular-v2 momentum bands; not a verified AI forecast",
+            "rangeFormula": "14-day range selected by direction and absolute observed momentum: <1%, 1–3%, 3–5%, 5–8%, 8–12%, 12–20%, 20–30%, or ≥30%",
+            "confidence": "Developing",
+            "openedAt": "2026-12-26",
+            "evaluationDate": "2027-01-09"
+          }
+        },
+        {
+          "rank": 24,
+          "name": "Sunken Ruins",
+          "setCode": "fic",
+          "setName": "FIC",
+          "collectorNumber": "430",
+          "currentUsd": 0.4,
+          "previousUsd": 0.56,
+          "percentChange": -28.57,
+          "category": "reprint-squashes",
+          "sourceCount": 2,
+          "confidence": "Developing",
+          "action": "WAIT_FOR_DIP",
+          "thesis": "Commander decklist; fell 28.6% since the prior saved observation across 2 available price sources.",
+          "risk": "Reprint, supply release, or metagame pressure may be creating a temporary floor.",
+          "verifiedAt": "2026-12-26T18:44:28.736Z",
+          "prediction": {
+            "horizonDays": 14,
+            "expectedDirection": "DOWN",
+            "projectedPctRange": [
+              -18,
+              -6
+            ],
+            "model": "granular-v2 momentum bands; not a verified AI forecast",
+            "rangeFormula": "14-day range selected by direction and absolute observed momentum: <1%, 1–3%, 3–5%, 5–8%, 8–12%, 12–20%, 20–30%, or ≥30%",
+            "confidence": "Developing",
+            "openedAt": "2026-12-26",
+            "evaluationDate": "2027-01-09"
+          }
+        },
+        {
+          "rank": 25,
+          "name": "Migration Path",
+          "setCode": "iko",
+          "setName": "IKO",
+          "collectorNumber": "164",
+          "currentUsd": 0.42,
+          "previousUsd": 0.33,
+          "percentChange": 27.27,
+          "category": "penny-risers",
+          "sourceCount": 2,
+          "confidence": "Developing",
+          "action": "MONITOR",
+          "thesis": "Commander decklist; rose 27.3% since the prior saved observation across 2 available price sources.",
+          "risk": "Thin-listing or reversal risk; do not treat velocity alone as durable demand.",
+          "verifiedAt": "2026-12-26T18:44:28.736Z",
+          "prediction": {
+            "horizonDays": 14,
+            "expectedDirection": "UP",
+            "projectedPctRange": [
+              6,
+              18
+            ],
+            "model": "granular-v2 momentum bands; not a verified AI forecast",
+            "rangeFormula": "14-day range selected by direction and absolute observed momentum: <1%, 1–3%, 3–5%, 5–8%, 8–12%, 12–20%, 20–30%, or ≥30%",
+            "confidence": "Developing",
+            "openedAt": "2026-12-26",
+            "evaluationDate": "2027-01-09"
+          }
         }
       ],
       "sources": [
@@ -202,21 +782,113 @@
         "Scryfall image endpoint"
       ],
       "methodology": "Signals compare the current normalized MTGJSON paper price with the prior local daily snapshot. A flat first observation establishes a baseline rather than fabricating movement.",
-      "marketStatus": "Commander-driven",
+      "marketStatus": "Reprint-heavy; Commander-driven",
       "researchContext": {
         "pricingDate": "2026-12-26",
         "dataWindow": "2026-11-30 through 2026-12-26",
         "executiveSummary": [
-          "12511 exact-printing price observations were screened for 2026-12-26; 0 rose and 0 fell in the latest snapshot.",
-          "commander-picks has the strongest latest average movement at +0% across 12511 cards.",
-          "151 signals have fewer than two price sources; treat large percentage changes as a research queue, not confirmed demand.",
-          "No reprint-floor observations were present in the latest snapshot.",
+          "12511 exact-printing price observations were screened for 2026-12-26; 2196 rose and 2110 fell in the latest snapshot.",
+          "penny-risers has the strongest latest average movement at +27.48% across 63 cards.",
+          "152 signals have fewer than two price sources; treat large percentage changes as a research queue, not confirmed demand.",
+          "37 reprint-floor observations require supply and reprint-risk review before buying.",
           "Live catalyst, policy, tournament, EDHREC, completed-sale, and retailer evidence must be reviewed separately before a signal is promoted to Confirmed."
         ],
         "whatChangedSinceYesterday": {
           "newSignals": [],
-          "topGainers": [],
-          "topDecliners": [],
+          "topGainers": [
+            {
+              "name": "Vile Mutilator",
+              "setCode": "dsk",
+              "collectorNumber": "122",
+              "currentUsd": 1.1,
+              "percentChange": 279.31,
+              "sourceCount": 2,
+              "category": "penny-risers"
+            },
+            {
+              "name": "Path of Ancestry",
+              "setCode": "tdc",
+              "collectorNumber": "382",
+              "currentUsd": 0.35,
+              "percentChange": 75,
+              "sourceCount": 2,
+              "category": "penny-risers"
+            },
+            {
+              "name": "Dawnglare Invoker",
+              "setCode": "cm2",
+              "collectorNumber": "25",
+              "currentUsd": 0.29,
+              "percentChange": 61.11,
+              "sourceCount": 2,
+              "category": "penny-risers"
+            },
+            {
+              "name": "Fiery Inscription",
+              "setCode": "ltr",
+              "collectorNumber": "126",
+              "currentUsd": 0.74,
+              "percentChange": 51.02,
+              "sourceCount": 2,
+              "category": "penny-risers"
+            },
+            {
+              "name": "Arcane Signet",
+              "setCode": "pip",
+              "collectorNumber": "224",
+              "currentUsd": 1.08,
+              "percentChange": 38.46,
+              "sourceCount": 2,
+              "category": "penny-risers"
+            }
+          ],
+          "topDecliners": [
+            {
+              "name": "Villainous Hideout",
+              "setCode": "msh",
+              "collectorNumber": "276",
+              "currentUsd": 0.25,
+              "percentChange": -75.96,
+              "sourceCount": 2,
+              "category": "reprint-squashes"
+            },
+            {
+              "name": "Kang, Temporal Tyrant",
+              "setCode": "msh",
+              "collectorNumber": "217",
+              "currentUsd": 0.37,
+              "percentChange": -65.42,
+              "sourceCount": 2,
+              "category": "reprint-squashes"
+            },
+            {
+              "name": "Sun Titan",
+              "setCode": "c19",
+              "collectorNumber": "76",
+              "currentUsd": 0.41,
+              "percentChange": -42.25,
+              "sourceCount": 2,
+              "category": "reprint-squashes"
+            },
+            {
+              "name": "Morbid Opportunist",
+              "setCode": "fic",
+              "collectorNumber": "278",
+              "currentUsd": 0.26,
+              "percentChange": -39.53,
+              "sourceCount": 2,
+              "category": "reprint-squashes"
+            },
+            {
+              "name": "Angelic Destiny",
+              "setCode": "soc",
+              "collectorNumber": "134",
+              "currentUsd": 0.49,
+              "percentChange": -37.18,
+              "sourceCount": 2,
+              "category": "reprint-squashes"
+            }
+          ],
           "snapshotWarnings": []
         },
         "historicalSignalCheck": {
@@ -230,19 +902,8 @@
               "observations": 8,
               "firstDate": "2026-11-30",
               "lastDate": "2026-12-26",
-              "totalPctChange": 1151.49,
-              "positiveDays": 6,
-              "negativeDays": 1
-            },
-            {
-              "name": "Kang, Temporal Tyrant",
-              "setCode": "msh",
-              "collectorNumber": "217",
-              "observations": 8,
-              "firstDate": "2026-11-30",
-              "lastDate": "2026-12-26",
-              "totalPctChange": 872.73,
-              "positiveDays": 5,
+              "totalPctChange": 1290.3,
+              "positiveDays": 7,
               "negativeDays": 1
             },
             {
@@ -274,9 +935,20 @@
               "observations": 8,
               "firstDate": "2026-11-30",
               "lastDate": "2026-12-26",
-              "totalPctChange": 607.14,
-              "positiveDays": 3,
+              "totalPctChange": 628.57,
+              "positiveDays": 4,
               "negativeDays": 3
+            },
+            {
+              "name": "Explosion of Riches",
+              "setCode": "scd",
+              "collectorNumber": "140",
+              "observations": 8,
+              "firstDate": "2026-11-30",
+              "lastDate": "2026-12-26",
+              "totalPctChange": 433.33,
+              "positiveDays": 3,
+              "negativeDays": 1
             }
           ],
           "predictionsDue": [],
