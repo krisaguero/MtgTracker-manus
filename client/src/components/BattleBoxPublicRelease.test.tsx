@@ -56,9 +56,10 @@ describe("public Battle Box release", () => {
     expect(text).toContain("Aether & Foundry (KLD/AER Energy & Vehicles Box)");
     expect(text).toContain("Theros Block Battle Box");
     expect(text).toContain("Mirage & Masques Battle Box");
+    expect(text).toContain("Magic Origins (ORI) — Vanilla Starter Battle Box");
     expect(text).toContain("Free 40→60 Battle Box Worksheet");
     expect(text).toContain("Golden City Battle Box (RIX 5-Deck System)");
-    expect(text.match(/Full edition coming soon/g)).toHaveLength(5);
+    expect(text.match(/Full edition coming soon/g)).toHaveLength(6);
     expect(text).toContain("Edition page count pending public release");
     expect(text).toContain(
       "Free 2-Page Quick-Reference Sample (PDF) — pending public release"
@@ -70,13 +71,21 @@ describe("public Battle Box release", () => {
       "1nGhzbTKDHKMNBnkRN3OeWV00nSSAbl5t",
       "1wmoorX6RXaP9PkdrkZdzoimQlpQuKInK",
       "1s-Kg2VK8b8p6rzJxocEq10pldxTe390C",
+      "1EoxvfNVos01r628v40XPpPMgKcNdWT7X",
+      "14JcV9HsHM6yKIzA-xsMerqxBcVwd8HpJ",
       "1RTxiaxIOUVjuRA288mUyo2aUgWyyKbmi",
     ]) expect(html).toContain(id);
     expect(text).toContain("Aether Swooper — James Ryman");
     expect(text).toContain("Mtenda Herder — Zina Saunders");
     expect(text).toContain("Akroan Crusader — Johann Bodin");
+    expect(text).toContain("Topan Freeblade — Johannes Voss");
+    expect(text).toContain("Aspiring Aeronaut — Willian Murai");
+    expect(text).toContain("Nantuko Husk — Carl Critchlow");
+    expect(text).toContain("Ghirapur Gearcrafter — Victor Adame Minguez");
+    expect(text).toContain("Shaman of the Pack — Dan Murayama Scott");
+    expect(text).toContain("Leaf Gilder — Quinton Hoover");
     expect(text).toContain("US Letter · 100% Actual Size");
-    expect(text.match(/Unofficial Fan Content permitted/g)).toHaveLength(6);
+    expect(text.match(/Unofficial Fan Content permitted/g)).toHaveLength(7);
     expect(html).not.toMatch(/href=""/i);
     expect(html).not.toMatch(/href="[^\"]*gumroad/i);
   });

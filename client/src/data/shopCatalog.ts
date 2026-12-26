@@ -156,6 +156,45 @@ export const shopCatalog: ShopCatalogEntry[] = [
     ],
   },
   {
+    slug: "magic-origins-ori-battle-box",
+    setCode: "ORI",
+    title: "Magic Origins (ORI) — Vanilla Starter Battle Box",
+    tagline:
+      "Five beginner-friendly 40→60 deck concepts; free 2-page quick-start samples for the featured duel",
+    tier: "digital-pdf",
+    status: "coming_soon",
+    gumroadUrl: "",
+    freeSampleLabel: "Free 2-page quick-start samples (PDF)",
+    freeSampleDeviceUrl:
+      "https://drive.google.com/file/d/1EoxvfNVos01r628v40XPpPMgKcNdWT7X/view?usp=drivesdk",
+    freeSamplePrintableUrl:
+      "https://drive.google.com/file/d/14JcV9HsHM6yKIzA-xsMerqxBcVwd8HpJ/view?usp=drivesdk",
+    format: "5 × 40 Core + 20-card modular upgrades (40→60)",
+    featuredMatchup:
+      "Akros & Theros Vanguard (W) vs. Dominaria's Dark Pact (B)",
+    pages: null,
+    decks: [
+      "ORI-01 Akros & Theros Vanguard (W → W/R)",
+      "ORI-02 Vryn & Kaladesh Skies (U → U/R)",
+      "ORI-03 Dominaria's Dark Pact (B → B/R)",
+      "ORI-04 Regatha Ember Corps (R → R/G)",
+      "ORI-05 Lorwyn Glade & Beasts (G → G/W)",
+    ],
+    highlights: [
+      "The free 2-page samples include both ORI-01 and ORI-03 Core 40 lists",
+      "Five starter-color archetypes previewed; the featured sample duel uses white Renown and black sacrifice themes",
+      "* Website updates may not appear in printed versions.",
+    ],
+    artistCredits: [
+      "Topan Freeblade — Johannes Voss",
+      "Aspiring Aeronaut — Willian Murai",
+      "Nantuko Husk — Carl Critchlow",
+      "Ghirapur Gearcrafter — Victor Adame Minguez",
+      "Shaman of the Pack — Dan Murayama Scott",
+      "Leaf Gilder — Quinton Hoover",
+    ],
+  },
+  {
     slug: "rix-golden-city-battle-box",
     setCode: "RIX",
     title: "Golden City Battle Box (RIX 5-Deck System)",

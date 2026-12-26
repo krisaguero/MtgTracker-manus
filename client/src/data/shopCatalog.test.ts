@@ -30,6 +30,7 @@ describe("public shop catalog", () => {
       ["theros-block-battle-box", "1hkIeWt5BarHl6pbFW9BGCD5U7PsXbyf4", "1TbGbAPEljkrcthInbjZ9MXy4ZVHkVVrH"],
       ["mirage-masques-battle-box", "1xvVLn6RIkGSphn4r7B5R_8yQFIlsupqo", "1nGhzbTKDHKMNBnkRN3OeWV00nSSAbl5t"],
       ["kld-aer-aether-and-foundry", "1wmoorX6RXaP9PkdrkZdzoimQlpQuKInK", "1s-Kg2VK8b8p6rzJxocEq10pldxTe390C"],
+      ["magic-origins-ori-battle-box", "1EoxvfNVos01r628v40XPpPMgKcNdWT7X", "14JcV9HsHM6yKIzA-xsMerqxBcVwd8HpJ"],
     ];
     for (const [slug, deviceId, printId] of expected) {
       const product = shopCatalog.find(item => item.slug === slug);
@@ -43,6 +44,18 @@ describe("public shop catalog", () => {
       expect(product.artistCredits?.length).toBeGreaterThan(0);
       expect(product.featuredMatchup).toBeTruthy();
     }
+    const ori = shopCatalog.find(item => item.slug === "magic-origins-ori-battle-box");
+    expect(ori?.title).toBe("Magic Origins (ORI) — Vanilla Starter Battle Box");
+    expect(ori?.format).toBe("5 × 40 Core + 20-card modular upgrades (40→60)");
+    expect(ori?.decks).toHaveLength(5);
+    expect(ori?.artistCredits).toEqual([
+      "Topan Freeblade — Johannes Voss",
+      "Aspiring Aeronaut — Willian Murai",
+      "Nantuko Husk — Carl Critchlow",
+      "Ghirapur Gearcrafter — Victor Adame Minguez",
+      "Shaman of the Pack — Dan Murayama Scott",
+      "Leaf Gilder — Quinton Hoover",
+    ]);
     const rix = shopCatalog.find(item => item.slug === "rix-golden-city-battle-box");
     expect(rix?.status).toBe("coming_soon");
     expect(rix?.freeSampleDeviceUrl).toBe("");
