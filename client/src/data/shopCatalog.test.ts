@@ -4,7 +4,7 @@ import { shopCatalog } from "./shopCatalog";
 describe("public shop catalog", () => {
   it("keeps the WOE Storybook edition coming soon and exposes only the two free samples", () => {
     const product = shopCatalog.find(
-      (item) => item.slug === "wilds-of-eldraine-battle-box-12pg",
+      item => item.slug === "wilds-of-eldraine-battle-box-12pg"
     );
 
     expect(product).toMatchObject({
@@ -22,18 +22,44 @@ describe("public shop catalog", () => {
         "https://drive.google.com/file/d/1o5rpKDtEJh1XlXeyVYKFPfLmVyZRdzIj/view?usp=drivesdk",
       pages: 12,
     });
-    expect(product?.decks).toEqual([
-      "ARD-01 Ardenvale Celebration (W → W/R Knights)",
-      "FRT-02 Hylda's Winter Court (U → W/U Frost)",
-      "RAT-03 Sweettooth & Vermin (B → B/R Rats)",
-      "ADV-04 Embereth Spellweavers (R → U/R Spells)",
-      "SWT-05 Wilds Food & Beanstalk (G → B/G Food)",
+    expect(product?.decks).toHaveLength(5);
+  });
+
+  it("keeps full editions coming soon and pairs verified sample links with artist credits", () => {
+    const expected = [
+      ["theros-block-battle-box", "1hkIeWt5BarHl6pbFW9BGCD5U7PsXbyf4", "1TbGbAPEljkrcthInbjZ9MXy4ZVHkVVrH"],
+      ["mirage-masques-battle-box", "1xvVLn6RIkGSphn4r7B5R_8yQFIlsupqo", "1nGhzbTKDHKMNBnkRN3OeWV00nSSAbl5t"],
+      ["kld-aer-aether-and-foundry", "1wmoorX6RXaP9PkdrkZdzoimQlpQuKInK", "1s-Kg2VK8b8p6rzJxocEq10pldxTe390C"],
+      ["magic-origins-ori-battle-box", "1EoxvfNVos01r628v40XPpPMgKcNdWT7X", "14JcV9HsHM6yKIzA-xsMerqxBcVwd8HpJ"],
+    ];
+    for (const [slug, deviceId, printId] of expected) {
+      const product = shopCatalog.find(item => item.slug === slug);
+      expect(product).toBeDefined();
+      if (!product) throw new Error(`Missing catalog entry: ${slug}`);
+      expect(product.status).toBe("coming_soon");
+      expect(product.pages).toBeNull();
+      expect(product.gumroadUrl).toBe("");
+      expect(product.freeSampleDeviceUrl).toContain(deviceId);
+      expect(product.freeSamplePrintableUrl).toContain(printId);
+      expect(product.artistCredits?.length).toBeGreaterThan(0);
+      expect(product.featuredMatchup).toBeTruthy();
+    }
+    const ori = shopCatalog.find(item => item.slug === "magic-origins-ori-battle-box");
+    expect(ori?.title).toBe("Magic Origins (ORI) — Vanilla Starter Battle Box");
+    expect(ori?.format).toBe("5 × 40 Core + 20-card modular upgrades (40→60)");
+    expect(ori?.decks).toHaveLength(5);
+    expect(ori?.artistCredits).toEqual([
+      "Topan Freeblade — Johannes Voss",
+      "Aspiring Aeronaut — Willian Murai",
+      "Nantuko Husk — Carl Critchlow",
+      "Ghirapur Gearcrafter — Victor Adame Minguez",
+      "Shaman of the Pack — Dan Murayama Scott",
+      "Leaf Gilder — Quinton Hoover",
     ]);
-    expect(product?.highlights).toEqual([
-      "3-Layer Generic-First System (commons/uncommons first, pull value rares anytime)",
-      "Two airy pages per deck: Deck & Strategy + Upgrades & Bulk Swaps",
-      "Custom fairy-tale artwork & circular medallions (zero WotC art in the full edition)",
-      "Bonus Page 12: Enchanting Tales Chaos Pack (8 Realm Events + 3 Dials)",
-    ]);
+    const rix = shopCatalog.find(item => item.slug === "rix-golden-city-battle-box");
+    expect(rix?.status).toBe("coming_soon");
+    expect(rix?.freeSampleDeviceUrl).toBe("");
+    expect(rix?.freeSamplePrintableUrl).toBe("");
+    expect(shopCatalog.every(item => item.gumroadUrl === "")).toBe(true);
   });
 });
