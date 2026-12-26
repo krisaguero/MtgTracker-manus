@@ -14,6 +14,9 @@ const ARTIST_CREDITS = [
 const FAN_CONTENT_POLICY_NOTICE =
   "Unofficial Fan Content permitted under the Wizards of the Coast Fan Content Policy. Not approved/endorsed by Wizards. Portions of the materials used are property of Wizards of the Coast. ©Wizards of the Coast LLC. Free download for personal, kitchen-table use only — not for resale.";
 
+const WORKSHEET_URL =
+  "https://drive.google.com/file/d/1RTxiaxIOUVjuRA288mUyo2aUgWyyKbmi/view?usp=drivesdk";
+
 const wildsOfEldraineProduct = shopCatalog.find(
   item => item.slug === "wilds-of-eldraine-battle-box-12pg"
 );
@@ -94,14 +97,28 @@ function CatalogListing({ product }: { product: ShopCatalogEntry }) {
                 ))}
               </ul>
               {product.freeSampleDeviceUrl || product.freeSamplePrintableUrl ? (
-                <div className="mt-4 flex flex-wrap gap-3">
-                  <DownloadLink href={product.freeSampleDeviceUrl} primary>
-                    Download Dark Device Edition (PDF)
-                  </DownloadLink>
-                  <DownloadLink href={product.freeSamplePrintableUrl}>
-                    Download Ink-Saving Printable (PDF)
-                  </DownloadLink>
-                </div>
+                <>
+                  <div className="mt-4 flex flex-wrap gap-3">
+                    <DownloadLink href={product.freeSampleDeviceUrl} primary>
+                      Download Dark Device Edition (PDF)
+                    </DownloadLink>
+                    <DownloadLink href={product.freeSamplePrintableUrl}>
+                      Download Ink-Saving Printable (PDF)
+                    </DownloadLink>
+                  </div>
+                  <p className="mt-3 text-xs leading-5 text-muted-foreground">
+                    Print: US Letter · 100% Actual Size
+                  </p>
+                  <p className="mt-3 text-xs font-bold">Scryfall artist credits</p>
+                  <ul className="mt-1 space-y-1 text-xs leading-5 text-muted-foreground">
+                    {(product.artistCredits ?? ARTIST_CREDITS).map(credit => (
+                      <li key={credit}>{credit}</li>
+                    ))}
+                  </ul>
+                  <p className="mt-3 text-xs leading-5 text-muted-foreground">
+                    {FAN_CONTENT_POLICY_NOTICE}
+                  </p>
+                </>
               ) : (
                 <p className="mt-4 text-xs font-semibold leading-5 text-muted-foreground">
                   {product.freeSampleLabel}
@@ -116,7 +133,7 @@ function CatalogListing({ product }: { product: ShopCatalogEntry }) {
           </p>
         </div>
         <span className="inline-flex min-h-10 items-center justify-center border-2 border-amber-600/40 bg-amber-500/10 px-4 py-2 font-mono text-xs font-black uppercase tracking-widest text-amber-800 dark:text-amber-200">
-          {product.status === "coming_soon" ? "Coming Soon" : "Available"}
+          {product.status === "coming_soon" ? "Full edition coming soon" : "Available"}
         </span>
       </div>
     </section>
@@ -163,6 +180,9 @@ export default function BattleBoxPublicRelease() {
               Download Ink-Saving Printable (PDF)
             </DownloadLink>
           </div>
+          <p className="mt-3 text-xs leading-5 text-muted-foreground">
+            Print: US Letter · 100% Actual Size
+          </p>
           <ul
             aria-label="Quick-reference artist credits"
             className="mt-5 grid gap-x-6 gap-y-1 border-t border-border pt-4 text-xs leading-5 text-muted-foreground sm:grid-cols-2 lg:grid-cols-3"
@@ -175,6 +195,30 @@ export default function BattleBoxPublicRelease() {
             {FAN_CONTENT_POLICY_NOTICE}
           </p>
         </div>
+      </section>
+
+      <section
+        aria-labelledby="battle-box-worksheet-heading"
+        className="border-2 border-border bg-card p-5 sm:p-7"
+      >
+        <h2 id="battle-box-worksheet-heading" className="text-2xl font-black">
+          Free 40→60 Battle Box Worksheet
+        </h2>
+        <p className="mt-2 text-sm leading-6 text-muted-foreground">
+          A one-page, no-art checklist for building your 40-card core and +20-card packet.
+        </p>
+        <div className="mt-4">
+          <DownloadLink href={WORKSHEET_URL}>Download Printable Worksheet (PDF)</DownloadLink>
+        </div>
+        <p className="mt-3 text-xs leading-5 text-muted-foreground">
+          Print: US Letter · 100% Actual Size. This worksheet contains no card artwork.
+        </p>
+        <p className="mt-3 text-xs leading-5 text-muted-foreground">
+          {FAN_CONTENT_POLICY_NOTICE}
+        </p>
+        <p className="mt-3 text-xs leading-5 text-muted-foreground">
+          * Website updates may not appear in printed versions.
+        </p>
       </section>
 
       <div className="space-y-5">

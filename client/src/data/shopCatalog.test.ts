@@ -25,21 +25,28 @@ describe("public shop catalog", () => {
     expect(product?.decks).toHaveLength(5);
   });
 
-  it("stages KLD-AER and RIX as coming soon without public or paid links", () => {
-    const staged = shopCatalog.filter(item =>
-      ["kld-aer-aether-and-foundry", "rix-golden-city-battle-box"].includes(
-        item.slug
-      )
-    );
-
-    expect(staged).toHaveLength(2);
-    for (const product of staged) {
+  it("keeps full editions coming soon and pairs verified sample links with artist credits", () => {
+    const expected = [
+      ["theros-block-battle-box", "1hkIeWt5BarHl6pbFW9BGCD5U7PsXbyf4", "1TbGbAPEljkrcthInbjZ9MXy4ZVHkVVrH"],
+      ["mirage-masques-battle-box", "1xvVLn6RIkGSphn4r7B5R_8yQFIlsupqo", "1nGhzbTKDHKMNBnkRN3OeWV00nSSAbl5t"],
+      ["kld-aer-aether-and-foundry", "1wmoorX6RXaP9PkdrkZdzoimQlpQuKInK", "1s-Kg2VK8b8p6rzJxocEq10pldxTe390C"],
+    ];
+    for (const [slug, deviceId, printId] of expected) {
+      const product = shopCatalog.find(item => item.slug === slug);
+      expect(product).toBeDefined();
+      if (!product) throw new Error(`Missing catalog entry: ${slug}`);
       expect(product.status).toBe("coming_soon");
       expect(product.pages).toBeNull();
       expect(product.gumroadUrl).toBe("");
-      expect(product.freeSampleDeviceUrl).toBe("");
-      expect(product.freeSamplePrintableUrl).toBe("");
+      expect(product.freeSampleDeviceUrl).toContain(deviceId);
+      expect(product.freeSamplePrintableUrl).toContain(printId);
+      expect(product.artistCredits?.length).toBeGreaterThan(0);
       expect(product.featuredMatchup).toBeTruthy();
     }
+    const rix = shopCatalog.find(item => item.slug === "rix-golden-city-battle-box");
+    expect(rix?.status).toBe("coming_soon");
+    expect(rix?.freeSampleDeviceUrl).toBe("");
+    expect(rix?.freeSamplePrintableUrl).toBe("");
+    expect(shopCatalog.every(item => item.gumroadUrl === "")).toBe(true);
   });
 });

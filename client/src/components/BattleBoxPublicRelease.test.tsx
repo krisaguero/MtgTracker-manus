@@ -43,7 +43,7 @@ describe("public Battle Box release", () => {
     expect(text).toContain(POLICY_NOTICE);
   });
 
-  it("renders every staged entry as coming soon without empty or paid links", () => {
+  it("renders the public samples and worksheet with credits and notices beside their links", () => {
     const html = renderToStaticMarkup(<BattleBoxPublicRelease />);
     const text = html
       .replace(/<[^>]+>/g, " ")
@@ -54,14 +54,30 @@ describe("public Battle Box release", () => {
       "Wilds of Eldraine Battle Box — 12-Page Storybook Edition"
     );
     expect(text).toContain("Aether & Foundry (KLD/AER Energy & Vehicles Box)");
+    expect(text).toContain("Theros Block Battle Box");
+    expect(text).toContain("Mirage & Masques Battle Box");
+    expect(text).toContain("Free 40→60 Battle Box Worksheet");
     expect(text).toContain("Golden City Battle Box (RIX 5-Deck System)");
-    expect(text.match(/Coming Soon/g)).toHaveLength(3);
+    expect(text.match(/Full edition coming soon/g)).toHaveLength(5);
     expect(text).toContain("Edition page count pending public release");
     expect(text).toContain(
       "Free 2-Page Quick-Reference Sample (PDF) — pending public release"
     );
+    for (const id of [
+      "1hkIeWt5BarHl6pbFW9BGCD5U7PsXbyf4",
+      "1TbGbAPEljkrcthInbjZ9MXy4ZVHkVVrH",
+      "1xvVLn6RIkGSphn4r7B5R_8yQFIlsupqo",
+      "1nGhzbTKDHKMNBnkRN3OeWV00nSSAbl5t",
+      "1wmoorX6RXaP9PkdrkZdzoimQlpQuKInK",
+      "1s-Kg2VK8b8p6rzJxocEq10pldxTe390C",
+      "1RTxiaxIOUVjuRA288mUyo2aUgWyyKbmi",
+    ]) expect(html).toContain(id);
+    expect(text).toContain("Aether Swooper — James Ryman");
+    expect(text).toContain("Mtenda Herder — Zina Saunders");
+    expect(text).toContain("Akroan Crusader — Johann Bodin");
+    expect(text).toContain("US Letter · 100% Actual Size");
+    expect(text.match(/Unofficial Fan Content permitted/g)).toHaveLength(6);
     expect(html).not.toMatch(/href=""/i);
     expect(html).not.toMatch(/href="[^\"]*gumroad/i);
-    expect(html).not.toMatch(/href="[^\"]*(kld|rix)/i);
   });
 });
