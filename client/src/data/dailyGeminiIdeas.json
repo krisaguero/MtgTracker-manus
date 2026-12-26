@@ -1,11 +1,11 @@
 {
   "schemaVersion": 3,
-  "updatedAt": "2026-12-25T21:59:10.545Z",
+  "updatedAt": "2026-12-26T20:57:15.528Z",
   "entries": [
     {
       "id": "2026-12-21",
       "weekKey": "2026-12-21",
-      "lastUpdatedDate": "2026-12-25",
+      "lastUpdatedDate": "2026-12-26",
       "status": "Unreviewed Gemini candidate",
       "boxTitle": "Temporal Invaders Battle Box",
       "boxTheme": "Time and Dimensional Invasions",
@@ -270,15 +270,102 @@
             "colorIdentity": "matched to Scryfall",
             "nonbasicCopyLimit": 4
           }
+        },
+        {
+          "title": "Chrono-Invasion Vanguard",
+          "concept": "Red-Green Aggression and Dimensional Stompy",
+          "colorIdentity": [
+            "R",
+            "G"
+          ],
+          "archetype": "Gruul Stompy",
+          "playPattern": "Ramp early with mana elves, then smash through defenses with heavy trampling threats and burn.",
+          "cards": [
+            {
+              "name": "Llanowar Elves",
+              "count": 4,
+              "role": "spell",
+              "scryfallUrl": "https://scryfall.com/card/lea/210/llanowar-elves?utm_source=api"
+            },
+            {
+              "name": "Elvish Mystic",
+              "count": 4,
+              "role": "spell",
+              "scryfallUrl": "https://scryfall.com/card/m14/169/elvish-mystic?utm_source=api"
+            },
+            {
+              "name": "Garruk's Companion",
+              "count": 4,
+              "role": "spell",
+              "scryfallUrl": "https://scryfall.com/card/m11/176/garruks-companion?utm_source=api"
+            },
+            {
+              "name": "Leatherback Baloth",
+              "count": 4,
+              "role": "spell",
+              "scryfallUrl": "https://scryfall.com/card/wwk/107/leatherback-baloth?utm_source=api"
+            },
+            {
+              "name": "Lightning Bolt",
+              "count": 4,
+              "role": "spell",
+              "scryfallUrl": "https://scryfall.com/card/lea/161/lightning-bolt?utm_source=api"
+            },
+            {
+              "name": "Incinerate",
+              "count": 4,
+              "role": "spell",
+              "scryfallUrl": "https://scryfall.com/card/ice/194/incinerate?utm_source=api"
+            },
+            {
+              "name": "Rampant Growth",
+              "count": 4,
+              "role": "spell",
+              "scryfallUrl": "https://scryfall.com/card/mir/235/rampant-growth?utm_source=api"
+            },
+            {
+              "name": "Cultivate",
+              "count": 4,
+              "role": "spell",
+              "scryfallUrl": "https://scryfall.com/card/m11/168/cultivate?utm_source=api"
+            },
+            {
+              "name": "Overrun",
+              "count": 4,
+              "role": "spell",
+              "scryfallUrl": "https://scryfall.com/card/tmp/243/overrun?utm_source=api"
+            },
+            {
+              "name": "Mountain",
+              "count": 12,
+              "role": "land",
+              "scryfallUrl": "https://scryfall.com/card/lea/292/mountain?utm_source=api"
+            },
+            {
+              "name": "Forest",
+              "count": 12,
+              "role": "land",
+              "scryfallUrl": "https://scryfall.com/card/lea/294/forest?utm_source=api"
+            }
+          ],
+          "status": "Unreviewed Gemini candidate",
+          "validation": {
+            "deckSize": 60,
+            "spells": 36,
+            "lands": 24,
+            "cardNames": "Scryfall exact-name lookup",
+            "colorIdentity": "matched to Scryfall",
+            "nonbasicCopyLimit": 4
+          }
         }
       ],
       "model": "gemini-3.5-flash-lite",
       "createdAt": "2026-12-23T21:57:22.960Z",
-      "updatedAt": "2026-12-25T21:58:21.867Z",
-      "validatedAt": "2026-12-25T21:59:10.545Z",
+      "updatedAt": "2026-12-26T20:56:12.866Z",
+      "validatedAt": "2026-12-26T20:57:15.528Z",
       "referenceUrl": "https://mtg-tracker-manus-current.vercel.app/gemini/MTG_Tracker_Battle_Box_Gemini_Reference.md",
       "validation": {
-        "deckCount": 3,
+        "deckCount": 4,
         "distinctFromCuratedBattleBox": true,
         "distinctWithinPod": true
       }
@@ -577,6 +664,24 @@
       "reviewStatus": "needs_review",
       "createdAt": "2026-12-25T21:58:21.867Z",
       "updatedAt": "2026-12-25T21:58:21.867Z",
+      "source": "public_battle_box"
+    },
+    {
+      "id": "2026-12-21-expand_existing-add-gruul-stompy-matchup",
+      "weekKey": "2026-12-21",
+      "projectType": "expand_existing",
+      "title": "Add Gruul Stompy Matchup",
+      "relatedDecks": [
+        {
+          "title": "Might of the Wild",
+          "url": "https://mtg-tracker-manus-current.vercel.app/battle-box/mono-green-might-of-the-wild"
+        }
+      ],
+      "rationale": "Integrating a proactive Gruul mid-range stompy list provides an aggressive green-red archetype that balances the existing spellslinger, control, and token strategies.",
+      "suggestedNextStep": "Review matchup win rates between the Gruul stompy addition and the current Azorius and Selesnya lists.",
+      "reviewStatus": "needs_review",
+      "createdAt": "2026-12-26T20:56:12.866Z",
+      "updatedAt": "2026-12-26T20:56:12.866Z",
       "source": "public_battle_box"
     }
   ],
