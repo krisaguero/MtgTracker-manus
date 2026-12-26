@@ -27,13 +27,13 @@ function allKeys(value: unknown): string[] {
 describe("approved public Deck Gallery payload", () => {
   it("contains the approved archive entries and 18 Robogles title-credit entries", () => {
     expect(payload.schemaVersion).toBe(1);
-    expect(payload.entries).toHaveLength(175);
+    expect(payload.entries).toHaveLength(174);
     expect(
       payload.entries.filter(entry => entry.group === "robert_title_credit")
     ).toHaveLength(18);
     expect(
       payload.entries.filter(entry => entry.group !== "robert_title_credit")
-    ).toHaveLength(157);
+    ).toHaveLength(156);
   });
 
   it("preserves both public Moxfield Krang builds, all zones, and source evidence", () => {

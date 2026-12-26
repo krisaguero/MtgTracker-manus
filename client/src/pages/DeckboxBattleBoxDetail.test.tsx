@@ -125,11 +125,7 @@ describe("Deckbox 60-card Battle Box references", () => {
         .filter(group => genericRoleIds.has(group.id))
         .map(group => group.id)
         .sort();
-      expect(genericIds, source.id).toEqual(
-        source.id === "borg-cube-zero-dollar-collective"
-          ? ["draw", "engines", "lands", "ramp"]
-          : []
-      );
+      expect(genericIds, source.id).toEqual([]);
       for (const [section, rows, copies, groups] of [
         ["main", source.main, source.mainCopies, reading.main],
         ["sideboard", source.sideboard, source.sideboardCopies, reading.sideboard],

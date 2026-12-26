@@ -107,7 +107,7 @@ describe("individual public Deck Gallery pages", () => {
   );
 
   it("reconciles every approved source count without duplicate category names or category/remainder overlap", () => {
-    expect(payload.entries).toHaveLength(175);
+    expect(payload.entries).toHaveLength(174);
     const entriesWithoutRoleReadings = new Set([
       "star-trek-zero-cut-starfleet-command",
       "star-trek-zero-cut-science-temporal",
@@ -154,11 +154,7 @@ describe("individual public Deck Gallery pages", () => {
         .filter(group => genericRoleIds.has(group.id))
         .map(group => group.id)
         .sort();
-      expect(genericIds, deck.id).toEqual(
-        deck.id === "borg-cube-zero-dollar-collective"
-          ? ["draw", "engines", "lands", "ramp"]
-          : []
-      );
+      expect(genericIds, deck.id).toEqual([]);
 
       for (const [section, sourceRows, categories, expectedCopies] of [
         ["main", deck.main, reading.main, deck.mainCopies],
@@ -347,7 +343,7 @@ describe("individual public Deck Gallery pages", () => {
     expect(catalog).toContain("detailHref={buildPublicBrowseHref(");
     expect(catalog).toContain("`/deck-gallery/${entry.id}`");
     expect(catalog).toContain("Visual deck page");
-    expect(payload.entries).toHaveLength(175);
+    expect(payload.entries).toHaveLength(174);
     expect(payload.entries.every(deck => deck.helm)).toBe(true);
     expect(
       payload.entries.every(deck =>

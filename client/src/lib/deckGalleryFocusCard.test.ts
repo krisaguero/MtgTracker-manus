@@ -18,10 +18,10 @@ function deck(id: string) {
 
 describe("Deck Gallery focus-card selection", () => {
   it("uses an assigned helm card as the main visual focus", () => {
-    const entry = deck("borg-cube-zero-dollar-collective");
+    const entry = deck("star-trek-zero-cut-picard-commander");
 
     expect(getDeckGalleryFocusCard(entry)).toEqual({
-      name: "Borg Cube",
+      name: "Captain Jean-Luc Picard",
       label: "Commander focus",
     });
   });
