@@ -4,6 +4,7 @@ import { ArrowUp, BookOpen, Layers, Search, Shuffle, SunMoon, Swords, X } from '
 import { buildUnifiedBattleBox, type UnifiedBattleBoxDeck } from '@/lib/unifiedBattleBox';
 import { loadDeckGallery } from '@/lib/deckGallery';
 import journalArticles from '@/data/journalArticles.json';
+import { publishedJournalArticles } from '@/lib/journalArticleVisibility';
 
 type PaletteCategory = 'Battle Box' | 'Deck Gallery' | 'Blog';
 
@@ -78,7 +79,7 @@ export function CommandPalette() {
     const articles = Array.isArray(journalArticles)
       ? (journalArticles as JournalArticleRecord[])
       : [];
-    return articles
+    return publishedJournalArticles(articles)
       .filter((a) => Boolean(a.slug && a.title))
       .map((a) => ({
         id: `blog-${a.slug}`,

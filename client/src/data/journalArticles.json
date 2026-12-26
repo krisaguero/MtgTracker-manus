@@ -852,5 +852,88 @@
       "format-hopper-gauntlet-60-card",
       "story-driven-precon-swerves-2026-tech"
     ]
+  },
+  {
+    "slug": "old-border-cardboard-modern-pace-mirage-masques-zero-cut-battle-box",
+    "status": "draft",
+    "category": "Battle Box",
+    "title": "Old-Border Cardboard, Modern Pace: Turning 1996–2000 Themes into a Zero-Cut 40→60 Battle Box",
+    "dateLabel": "December 25, 2026 · Draft",
+    "summary": "Flanking and combat tricks meet Mercenaries, Spellshapers, and burn in two old-border-inspired duel plans, with optional routes into longer play.",
+    "body": "Sets such as Mirage, Nemesis, and Mercadian Masques packed memorable game plans into compact card text and striking art. The era’s mechanics support two distinct kitchen-table approaches: a white-green team built around Flanking, combat tricks, and ramp, and a black-red plan using Mercenaries, Spellshapers, and burn.\n\n## The matchup: Jamuraan Vanguard vs. Mercadian Shadow-Court\n\nThe modular idea is simple: start with a short duel version, then add a focused extension for a longer 60-card game without changing the deck’s identity. The extension should strengthen the original plan rather than turn the deck into an unrelated pile.\n\n### Jamuraan Vanguard · W/G · Flanking, combat tricks, and ramp\n\nFlanking makes blocks more demanding: an un-Flanked blocker shrinks when it faces a Flanking attacker. Mtenda Herder and Femeref Knight give the early game a clear direction, while Rampant Growth supports the deck’s ramp plan. Pacifism can hold a key opposing creature back, and Invigorate creates a surprising combat swing. Blastoderm adds a hard-to-answer threat as the game develops.\n\nThe functional thread is pressure plus timing. Attack with small creatures, make blocks awkward, and save combat tricks for the moment they matter. A hand clogged with expensive creatures that have no evasion or protection can slow this plan down.\n\n### Mercadian Shadow-Court · B/R · Mercenaries, Spellshapers, and burn\n\nCateran Persuader can find another Mercenary, helping the deck keep its creature plan moving. Kris Mage turns a discarded card into a ping, which can pick off a small attacker before combat. Vendetta answers a threat efficiently, while Flame Rift and Kaervek’s Torch give the deck reach when combat stalls.\n\nThis plan asks a different question from the green-white deck: how much pressure can be applied before the opponent stabilizes? Use removal to open attacks, then let direct damage close the game. Over-costed burn that does not offer another useful mode can become a dead draw when the cheaper finishers are already doing the job.\n\n## From short duel to 60-card play\n\nThe added cards should support each deck’s existing rhythm. For Jamuraan Vanguard, keep the extension focused on creatures and combat that reward attacking together. For Mercadian Shadow-Court, preserve the Mercenary and Spellshaper engine while adding ways to interact and finish. The 60-card version is an expansion of the same theme, not a separate deck hidden inside the first one.\n\n## Optional Commander paths\n\nFor a multiplayer night, pursue distinct Commander upgrade paths rather than a shared add-on package. Mirri, Weatherlight Duelist emphasizes combat restrictions and go-wide attacks; Selvala, Explorer Returned points toward politics, life gain, and Parley. Greven, Predator Captain turns life-loss effects into combat pressure, while Chainer, Nightmare Adept offers a graveyard-recursion route. Each Commander would need its own legal 100-card list and a plan built around that Commander.\n\nThe throughline is the same at every size: keep the table’s story legible. Flanking and combat tricks make the first deck’s attacks matter; Mercenaries, Spellshapers, and burn give the second deck a different way to create pressure. For more on choosing a format and a play pattern, see [Your First MTG Deck](/blog/your-first-mtg-deck-start-with-the-table) and [Eight Simple Commander Deck Blueprints](/blog/eight-simple-commander-deck-blueprints).",
+    "tags": [
+      "Battle Box",
+      "Old Border",
+      "Mirage",
+      "Mercadian Masques",
+      "Nemesis",
+      "Commander"
+    ],
+    "relatedSlugs": [
+      "battle-box-october-17-recap",
+      "your-first-mtg-deck-start-with-the-table",
+      "eight-simple-commander-deck-blueprints"
+    ]
+  },
+  {
+    "slug": "print-and-build-budget-battle-box-five-matchups",
+    "status": "draft",
+    "category": "Battle Box",
+    "title": "Print & Build: Budget Battle Box — Five Themed 40-Card Duels",
+    "dateLabel": "December 25, 2026 · Draft",
+    "summary": "Five themed 40-card matchups pair clear plans for quick casual duels, from Innistrad Humans versus Zombies to Burn versus Control.",
+    "body": "A Battle Box is a pair of focused decks ready for a head-to-head game. The goal is a short, welcoming duel with a clear theme on each side, so players can spend less time building and more time learning how the matchups work.\n\n## Five themed matchups\n\n### 1. Innistrad · Humans vs. Zombies\n\nThe Humans plan uses Coven and counters to build a team, while the Zombie deck leans on Decayed creatures and self-mill. One side wants its creatures working together; the other uses the graveyard and expendable bodies to keep pressure on.\n\n### 2. Kamigawa: Neon Dynasty · Samurai vs. Ninjas\n\nSamurai reward focused, lone attacks. Ninjas use Ninjutsu and infiltration to turn an open combat lane into a new threat. The matchup is about choosing when to commit attackers and when to leave room for a surprise.\n\n### 3. Wilds of Eldraine · Fae vs. Knights\n\nThe Fae plan emphasizes flash, flying, and tempo plays. The Knights lean on Celebration, Roles, and Equipment. One deck can make combat difficult to predict; the other tries to build a board that rewards coordinated attacks.\n\n### 4. Tokens & Go-Wide vs. Spellslinger\n\nGreen-white tokens aim to widen the battlefield and turn a group of creatures into a finish. Blue-red Spellslinger uses prowess, tempo, and burn to make individual spells change combat. The contrast is broad board pressure against a sequence of carefully timed spells.\n\n### 5. Mono-Red Burn & Aggro vs. Blue-Black Control & Evasion\n\nThe red deck pushes direct damage and fast attacks. The blue-black deck uses disruption, removal, and evasive threats to slow the clock and take over later. This matchup asks red to make early pressure count and control to spend its answers carefully.\n\n## Keep the plans easy to read\n\nThese five matchups are intended as 40-card duels. Keep each side centered on its named theme, and make sure both decks have ways to affect the game when the first plan is challenged. After a few games, note whether one side consistently runs out of pressure or interaction; adjust the theme support rather than adding unrelated power.\n\nWhen a group wants a longer game, a modular expansion can add lands, consistency pieces, interaction, and a small number of signature cards while keeping the central plan intact. Treat that as a play-design direction, not a promise of a tested list. Confirm each build’s name and exact card list before playing.\n\nThese five matchups offer different lessons: teamwork and graveyard play, combat tricks and infiltration, flash and equipment, go-wide attacks and spell timing, then burn against control. Pick the story your table wants to play first, shuffle up, and let the next round show what needs tuning. For more format context, see [Your First MTG Deck](/blog/your-first-mtg-deck-start-with-the-table) and [Find Your Playstyle](/blog/find-your-mtg-playstyle-and-build-a-friendly-pod).",
+    "tags": [
+      "Battle Box",
+      "Budget",
+      "40-Card Duels",
+      "Casual Play"
+    ],
+    "relatedSlugs": [
+      "your-first-mtg-deck-start-with-the-table",
+      "battle-box-october-17-recap",
+      "find-your-mtg-playstyle-and-build-a-friendly-pod"
+    ]
+  },
+  {
+    "slug": "precon-swerve-ravnica-guild-hall-showdown",
+    "status": "draft",
+    "category": "Format Ideas",
+    "title": "The Precon Swerve: Ravnica Guild Hall Showdown (Pauper / Budget Two-Headed Giant)",
+    "dateLabel": "December 25, 2026 · Draft",
+    "summary": "A Ravnica Two-Headed Giant concept pairs complementary guild themes into a shared-team showdown with quick decisions and a clear city-street story.",
+    "body": "Classic Ravnica guild themes already carry their own story: Golgari can lean into graveyard recursion, while Boros can emphasize battalion and equipment. The Guild Hall Showdown reframes those themes as a Two-Headed Giant team game, pairing complementary guild decks on the same side in a street-level turf war across the Tenth District. Choose with your group whether to use a Pauper-inspired card pool or a broader budget build; the concept does not include a verified list.\n\n## Step 1: Clear the Tenth District\n\nFour-player Commander often allows time for slow setups, political deals, and large late-game turns. Two-Headed Giant compresses the tension: teammates share a 30-life total and take their turns together, so each attack and answer has an immediate team consequence.\n\nWhen a guild-themed Commander shell is adapted for this format, trim slow multiplayer padding and keep what makes the guild rivalry recognizable: a tight curve, clean interaction, and abilities that cover a teammate’s blind spots. One deck can pressure early while its partner keeps answers available.\n\n## Step 2: Play the guild rivalry\n\nThe cross-guild idea is to put two distinct identities on the same team. The early-pressure deck asks the opposing team to respond; its partner can add interaction or card flow so the alliance feels coordinated rather than like two unrelated decks sharing a table.\n\nRavnica supplies the narrative. Enforcers can clash with an underground syndicate; relentless attackers can be backed by a patient control plan. In each pairing, let the cards’ mechanics make the scene clear to both teammates and opponents.\n\n## Step 3: Build a tight, replayable lineup\n\nA compact rotation of story-driven team decks can make a game night feel different without requiring a long multiplayer session. Keep the guild pairing visible, give each deck a distinct job, and let the shared life total make teamwork part of every combat decision.\n\nThis is a format concept rather than a finished list. Choose the guilds and rules with your table, then playtest the pairings to see whether both partners get meaningful turns. For related format ideas, see [Your First MTG Deck](/blog/your-first-mtg-deck-start-with-the-table) and [Eight Simple Commander Deck Blueprints](/blog/eight-simple-commander-deck-blueprints).",
+    "tags": [
+      "Ravnica",
+      "Two-Headed Giant",
+      "Precon Swerve",
+      "Format Ideas"
+    ],
+    "relatedSlugs": [
+      "your-first-mtg-deck-start-with-the-table",
+      "eight-simple-commander-deck-blueprints",
+      "battle-box-october-17-recap"
+    ]
+  },
+  {
+    "slug": "precon-swerve-mkm-clue-trial",
+    "status": "draft",
+    "category": "Format Ideas",
+    "title": "The Precon Swerve: Murders at Karlov Manor “Clue Trial” (1v1 Clue Investigation Duel)",
+    "dateLabel": "December 25, 2026 · Draft",
+    "summary": "A one-on-one Clue Trial reframes a Karlov Manor mystery as a fast, 60-card investigation where each token, graveyard clue, and disguised creature can reveal a lead.",
+    "body": "Revenant Recon and Deadly Disguise provide two different starting points for a Murders at Karlov Manor story. The Clue Trial concept shifts the focus from a sprawling multiplayer game to a compact, 60-card one-on-one investigation: Clue tokens, graveyard clues, and face-down suspects become pieces of evidence to manage as the case unfolds.\n\n## Step 1: Clear the crime scene\n\nA focused 1v1 duel runs on a sharper clock than a four-player Commander game. To keep the investigation moving, favor low-cost plays that reveal information or interact with the opponent, rather than slow multiplayer padding that expects a long table to provide extra time.\n\nA useful investigation texture combines cheap cantrips, graveyard clues, disguised creatures, and clean interactive spells. Those pieces help the game feel like a sequence of leads instead of a race to a single late-game threat.\n\n## Step 2: Follow the evidence trail\n\nLean into Clue generation, surveil or self-mill, and low-cost interaction so each turn uncovers another lead. Cracking a Clue at instant speed can leave an opponent guessing whether the mana is reserved for an answer or for more information. Disguise adds another question: is the face-down card a decoy, a threat, or the clue that changes the next combat?\n\nThe aim is not simply to make more tokens. It is to make each piece of evidence matter to the pacing of the duel: when to investigate, when to hold up interaction, and when to turn a hidden suspect face up.\n\n## Step 3: Keep the trial replayable\n\nA compact duel format works best when both sides have room to investigate and respond. Keep the Clue theme visible, give the opponent meaningful ways to contest the board, and adjust after playtesting if one side gets too much uninterrupted time to assemble evidence.\n\nTreat this as a design direction, not a verified 60-card list. Choose the rules and exact cards with the table, then test whether the investigation theme creates interesting decisions in a short game. For more on choosing a format, see [Your First MTG Deck](/blog/your-first-mtg-deck-start-with-the-table) and [Find Your Playstyle](/blog/find-your-mtg-playstyle-and-build-a-friendly-pod).",
+    "tags": [
+      "Murders at Karlov Manor",
+      "Clue",
+      "1v1",
+      "Precon Swerve",
+      "Format Ideas"
+    ],
+    "relatedSlugs": [
+      "your-first-mtg-deck-start-with-the-table",
+      "find-your-mtg-playstyle-and-build-a-friendly-pod",
+      "eight-simple-commander-deck-blueprints"
+    ]
   }
 ]

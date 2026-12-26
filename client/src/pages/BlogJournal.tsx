@@ -4,6 +4,7 @@ import { Link, useParams } from 'wouter';
 import { ArticleCover, CardSpotlightGallery, ReadingBody, ReadingMeta, ReadingOverview, RelatedReading, journalCardImage } from '@/components/JournalReading';
 import { chronologicalMarketEntries } from '@/data/marketChronology';
 import articles from '@/data/journalArticles.json';
+import { publishedJournalArticles } from '@/lib/journalArticleVisibility';
 import automatedArticles from '@/data/automatedSpoilerArticles.json';
 import spoilerFeed from '@/data/spoilerAnnouncementFeed.json';
 import marketReports from '@/data/marketJournalReports.json';
@@ -50,7 +51,7 @@ const weeklyDesks: JournalArticle[] = (marketBacklog.weekly as WeeklyDesk[]).map
   };
 });
 const marketArchiveArticles: JournalArticle[] = marketReports.map(report => ({ slug: `market-watch-${report.date}`, category: 'Historical Market Watch', title: report.title, dateLabel: `${report.date} original report · published journal copy`, summary: report.summary, body: report.body, sourceUrl: report.sourceUrl, dataWindow: report.dataWindow, caveat: report.caveat }));
-const editorialArticles: JournalArticle[] = newestFirst([...articles]);
+const editorialArticles: JournalArticle[] = newestFirst(publishedJournalArticles([...articles]));
 const allArticles: JournalArticle[] = newestFirst([...editorialArticles, ...automatedArticles, ...weeklyDesks, ...marketArchiveArticles]);
 const dashboards = [
   { title: 'Market Movers dashboards', href: '/movers', description: 'Price charts, categories, and signal exploration. Start here for the numbers, not the daily prose.' },

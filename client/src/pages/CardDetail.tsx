@@ -10,11 +10,12 @@ import { useCommanderArchive } from '@/lib/commanderArchive';
 import { MarketBuyActions } from '@/components/MarketPostCard';
 import { MakesItHumCardSection } from '@/components/MakesItHumSection';
 import journalArticles from '@/data/journalArticles.json';
+import { publishedJournalArticles } from '@/lib/journalArticleVisibility';
 import { loadDeckGallery, type DeckGalleryEntry } from '@/lib/deckGallery';
 import { buildMakesItHumRecords, makesItHumForCard } from '@/lib/makesItHumGallery';
 
-type JournalCardArticle = { slug: string; title: string; category: string; dateLabel: string; summary: string; body: string };
-const journalCardArticles = journalArticles as JournalCardArticle[];
+type JournalCardArticle = { status?: unknown; slug: string; title: string; category: string; dateLabel: string; summary: string; body: string; decklists?: unknown };
+const journalCardArticles = publishedJournalArticles(journalArticles as JournalCardArticle[]);
 
 const WATCHLIST_STORAGE_KEY = 'mtgtracker-watchlist';
 const BASIC_LAND_NAMES = new Set(['plains', 'island', 'swamp', 'mountain', 'forest', 'wastes']);
@@ -412,7 +413,7 @@ export default function CardDetail() {
       .sort((a, b) => b.count - a.count || a.name.localeCompare(b.name))
       .slice(0, 6);
   }, [deckGalleryEntries, decodedCardName]);
-  const appearsInArticles = useMemo(() => { const needle = decodedCardName.trim().toLowerCase(); if (!needle) return []; return (journalArticles as Array<{ slug: string; title: string; category?: string; dateLabel?: string; body?: string; decklists?: unknown }>).filter((article) => { const bodyText = (article.body ?? '').toLowerCase(); const decklistsText = article.decklists ? JSON.stringify(article.decklists).toLowerCase() : ''; return bodyText.includes(needle) || decklistsText.includes(needle); }).slice(0, 8); }, [decodedCardName]);
+  const appearsInArticles = useMemo(() => { const needle = decodedCardName.trim().toLowerCase(); if (!needle) return []; return journalCardArticles.filter((article) => { const bodyText = article.body.toLowerCase(); const decklistsText = article.decklists ? JSON.stringify(article.decklists).toLowerCase() : ''; return bodyText.includes(needle) || decklistsText.includes(needle); }).slice(0, 8); }, [decodedCardName]);
   
   const activeImage = selectedPrinting?.imageUrl || cardData.imageUrl;
 
