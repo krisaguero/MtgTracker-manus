@@ -1,6 +1,6 @@
 {
   "schemaVersion": 3,
-  "updatedAt": "2026-12-26T20:57:15.528Z",
+  "updatedAt": "2026-12-27T00:06:03.891Z",
   "entries": [
     {
       "id": "2026-12-21",
@@ -75,14 +75,32 @@
               "scryfallUrl": "https://scryfall.com/card/lrw/79/ponder?utm_source=api"
             },
             {
+              "name": "Sulfur Falls",
+              "count": 4,
+              "role": "land",
+              "scryfallUrl": "https://scryfall.com/card/isd/248/sulfur-falls?utm_source=api"
+            },
+            {
+              "name": "Shivan Reef",
+              "count": 4,
+              "role": "land",
+              "scryfallUrl": "https://scryfall.com/card/apc/142/shivan-reef?utm_source=api"
+            },
+            {
+              "name": "Swiftwater Cliffs",
+              "count": 4,
+              "role": "land",
+              "scryfallUrl": "https://scryfall.com/card/ktk/243/swiftwater-cliffs?utm_source=api"
+            },
+            {
               "name": "Island",
-              "count": 12,
+              "count": 6,
               "role": "land",
               "scryfallUrl": "https://scryfall.com/card/lea/288/island?utm_source=api"
             },
             {
               "name": "Mountain",
-              "count": 12,
+              "count": 6,
               "role": "land",
               "scryfallUrl": "https://scryfall.com/card/lea/292/mountain?utm_source=api"
             }
@@ -162,14 +180,32 @@
               "scryfallUrl": "https://scryfall.com/card/usg/15/glorious-anthem?utm_source=api"
             },
             {
+              "name": "Sunpetal Grove",
+              "count": 4,
+              "role": "land",
+              "scryfallUrl": "https://scryfall.com/card/m10/228/sunpetal-grove?utm_source=api"
+            },
+            {
+              "name": "Brushland",
+              "count": 4,
+              "role": "land",
+              "scryfallUrl": "https://scryfall.com/card/ice/352/brushland?utm_source=api"
+            },
+            {
+              "name": "Blossoming Sands",
+              "count": 4,
+              "role": "land",
+              "scryfallUrl": "https://scryfall.com/card/ktk/231/blossoming-sands?utm_source=api"
+            },
+            {
               "name": "Plains",
-              "count": 12,
+              "count": 6,
               "role": "land",
               "scryfallUrl": "https://scryfall.com/card/lea/286/plains?utm_source=api"
             },
             {
               "name": "Forest",
-              "count": 12,
+              "count": 6,
               "role": "land",
               "scryfallUrl": "https://scryfall.com/card/lea/294/forest?utm_source=api"
             }
@@ -249,14 +285,32 @@
               "scryfallUrl": "https://scryfall.com/card/lea/45/wrath-of-god?utm_source=api"
             },
             {
+              "name": "Glacial Fortress",
+              "count": 4,
+              "role": "land",
+              "scryfallUrl": "https://scryfall.com/card/m10/226/glacial-fortress?utm_source=api"
+            },
+            {
+              "name": "Adarkar Wastes",
+              "count": 4,
+              "role": "land",
+              "scryfallUrl": "https://scryfall.com/card/ice/351/adarkar-wastes?utm_source=api"
+            },
+            {
+              "name": "Tranquil Cove",
+              "count": 4,
+              "role": "land",
+              "scryfallUrl": "https://scryfall.com/card/ktk/246/tranquil-cove?utm_source=api"
+            },
+            {
               "name": "Plains",
-              "count": 12,
+              "count": 6,
               "role": "land",
               "scryfallUrl": "https://scryfall.com/card/lea/286/plains?utm_source=api"
             },
             {
               "name": "Island",
-              "count": 12,
+              "count": 6,
               "role": "land",
               "scryfallUrl": "https://scryfall.com/card/lea/288/island?utm_source=api"
             }
@@ -272,78 +326,96 @@
           }
         },
         {
-          "title": "Chrono-Invasion Vanguard",
-          "concept": "Red-Green Aggression and Dimensional Stompy",
+          "title": "Riftborn Entropy Swarm",
+          "concept": "Black-Green Self-Mill and Dimensional Decay",
           "colorIdentity": [
-            "R",
+            "B",
             "G"
           ],
-          "archetype": "Gruul Stompy",
-          "playPattern": "Ramp early with mana elves, then smash through defenses with heavy trampling threats and burn.",
+          "archetype": "Golgari Midrange",
+          "playPattern": "Fuel the graveyard early with self-mill and ramp creatures, answer key threats and enchantments, then recur value and close games with delve finishers.",
           "cards": [
             {
-              "name": "Llanowar Elves",
+              "name": "Stitcher's Supplier",
               "count": 4,
               "role": "spell",
-              "scryfallUrl": "https://scryfall.com/card/lea/210/llanowar-elves?utm_source=api"
+              "scryfallUrl": "https://scryfall.com/card/m19/121/stitchers-supplier?utm_source=api"
             },
             {
-              "name": "Elvish Mystic",
+              "name": "Sakura-Tribe Elder",
               "count": 4,
               "role": "spell",
-              "scryfallUrl": "https://scryfall.com/card/m14/169/elvish-mystic?utm_source=api"
+              "scryfallUrl": "https://scryfall.com/card/chk/239/sakura-tribe-elder?utm_source=api"
             },
             {
-              "name": "Garruk's Companion",
+              "name": "Satyr Wayfinder",
               "count": 4,
               "role": "spell",
-              "scryfallUrl": "https://scryfall.com/card/m11/176/garruks-companion?utm_source=api"
+              "scryfallUrl": "https://scryfall.com/card/bng/136/satyr-wayfinder?utm_source=api"
             },
             {
-              "name": "Leatherback Baloth",
+              "name": "Go for the Throat",
               "count": 4,
               "role": "spell",
-              "scryfallUrl": "https://scryfall.com/card/wwk/107/leatherback-baloth?utm_source=api"
+              "scryfallUrl": "https://scryfall.com/card/f11/11/go-for-the-throat?utm_source=api"
             },
             {
-              "name": "Lightning Bolt",
+              "name": "Grisly Salvage",
               "count": 4,
               "role": "spell",
-              "scryfallUrl": "https://scryfall.com/card/lea/161/lightning-bolt?utm_source=api"
+              "scryfallUrl": "https://scryfall.com/card/rtr/165/grisly-salvage?utm_source=api"
             },
             {
-              "name": "Incinerate",
+              "name": "Grapple with the Past",
               "count": 4,
               "role": "spell",
-              "scryfallUrl": "https://scryfall.com/card/ice/194/incinerate?utm_source=api"
+              "scryfallUrl": "https://scryfall.com/card/emn/160/grapple-with-the-past?utm_source=api"
             },
             {
-              "name": "Rampant Growth",
+              "name": "Reclamation Sage",
               "count": 4,
               "role": "spell",
-              "scryfallUrl": "https://scryfall.com/card/mir/235/rampant-growth?utm_source=api"
+              "scryfallUrl": "https://scryfall.com/card/pm15/194/reclamation-sage?utm_source=api"
             },
             {
-              "name": "Cultivate",
+              "name": "Eternal Witness",
               "count": 4,
               "role": "spell",
-              "scryfallUrl": "https://scryfall.com/card/m11/168/cultivate?utm_source=api"
+              "scryfallUrl": "https://scryfall.com/card/5dn/86/eternal-witness?utm_source=api"
             },
             {
-              "name": "Overrun",
+              "name": "Gurmag Angler",
               "count": 4,
               "role": "spell",
-              "scryfallUrl": "https://scryfall.com/card/tmp/243/overrun?utm_source=api"
+              "scryfallUrl": "https://scryfall.com/card/frf/72/gurmag-angler?utm_source=api"
             },
             {
-              "name": "Mountain",
-              "count": 12,
+              "name": "Woodland Cemetery",
+              "count": 4,
               "role": "land",
-              "scryfallUrl": "https://scryfall.com/card/lea/292/mountain?utm_source=api"
+              "scryfallUrl": "https://scryfall.com/card/isd/249/woodland-cemetery?utm_source=api"
+            },
+            {
+              "name": "Llanowar Wastes",
+              "count": 4,
+              "role": "land",
+              "scryfallUrl": "https://scryfall.com/card/apc/141/llanowar-wastes?utm_source=api"
+            },
+            {
+              "name": "Jungle Hollow",
+              "count": 4,
+              "role": "land",
+              "scryfallUrl": "https://scryfall.com/card/ktk/235/jungle-hollow?utm_source=api"
+            },
+            {
+              "name": "Swamp",
+              "count": 6,
+              "role": "land",
+              "scryfallUrl": "https://scryfall.com/card/lea/290/swamp?utm_source=api"
             },
             {
               "name": "Forest",
-              "count": 12,
+              "count": 6,
               "role": "land",
               "scryfallUrl": "https://scryfall.com/card/lea/294/forest?utm_source=api"
             }
@@ -361,8 +433,8 @@
       ],
       "model": "gemini-3.5-flash-lite",
       "createdAt": "2026-12-23T21:57:22.960Z",
-      "updatedAt": "2026-12-26T20:56:12.866Z",
-      "validatedAt": "2026-12-26T20:57:15.528Z",
+      "updatedAt": "2026-12-27T00:06:03.891Z",
+      "validatedAt": "2026-12-27T00:06:03.891Z",
       "referenceUrl": "https://mtg-tracker-manus-current.vercel.app/gemini/MTG_Tracker_Battle_Box_Gemini_Reference.md",
       "validation": {
         "deckCount": 4,
@@ -667,21 +739,25 @@
       "source": "public_battle_box"
     },
     {
-      "id": "2026-12-21-expand_existing-add-gruul-stompy-matchup",
+      "id": "2026-12-21-expand_existing-add-black-green-graveyard-pressure-to-balance-bl",
       "weekKey": "2026-12-21",
       "projectType": "expand_existing",
-      "title": "Add Gruul Stompy Matchup",
+      "title": "Add Black-Green Graveyard Pressure to Balance Blue-Heavy Pods",
       "relatedDecks": [
         {
-          "title": "Might of the Wild",
-          "url": "https://mtg-tracker-manus-current.vercel.app/battle-box/mono-green-might-of-the-wild"
+          "title": "Black - Grave Delrach/Sac",
+          "url": "https://mtg-tracker-manus-current.vercel.app/battle-box/deck-black-grave-delrach-sac"
+        },
+        {
+          "title": "Star Trek Zero-Cut · 3. Borg Collective & Section 31",
+          "url": "https://mtg-tracker-manus-current.vercel.app/battle-box/star-trek-zero-cut-borg-section-31"
         }
       ],
-      "rationale": "Integrating a proactive Gruul mid-range stompy list provides an aggressive green-red archetype that balances the existing spellslinger, control, and token strategies.",
-      "suggestedNextStep": "Review matchup win rates between the Gruul stompy addition and the current Azorius and Selesnya lists.",
+      "rationale": "The 2026-12-21 pod skewed heavily toward Blue and White before adding a Black-Green deck. Comparing curated graveyard engines shows how self-mill and recursion create interactive attrition matchups against spellslinger and go-wide token builds.",
+      "suggestedNextStep": "Review Riftborn Entropy Swarm alongside curated Black and Golgari lists for removal density and threat pacing before promoting any graveyard slot into a Battle Box pod.",
       "reviewStatus": "needs_review",
-      "createdAt": "2026-12-26T20:56:12.866Z",
-      "updatedAt": "2026-12-26T20:56:12.866Z",
+      "createdAt": "2026-12-27T00:06:03.891Z",
+      "updatedAt": "2026-12-27T00:06:03.891Z",
       "source": "public_battle_box"
     }
   ],
@@ -690,27 +766,17 @@
       "id": "2026-12-21-weekly_companion",
       "weekKey": "2026-12-21",
       "draftType": "weekly_companion",
-      "title": "Storms and Sprouts: Welcome to the New Battle Box Pod",
-      "dek": "Dive into our latest weekly pod featuring high-velocity Izzet spells and resilient Selesnya tokens.",
-      "bodyMarkdown": "### Welcome to the Table\n\nWelcome back to our weekly Battle Box tracking! Whether you are a seasoned veteran or just joining us for your very first match, this project is built for quick-fire, accessible magic. This week, we are putting two distinct approaches to the test: rapid spellcasting and wide creature formations.\n\n### The Two-Deck Core\n\nAt the heart of this week's pod are two contrasting strategies. On one side, the **Temporal Storm Vanguard** leans into Izzet spellslinging. As noted on **Goblin Electromancer**, when asked how much power is required, Izzet mages always answer \"more.\" You will be casting cheap cantrips, fueling prowess, and keeping your opponent on their back foot.\n\nOn the other side, we have the **Invasion Resistance Force**, taking a Selesnya go-wide approach. Grounded in the deep roots of the forest, **Llanowar Elves** remind us of the care these communities take, leaving nature's portion untouched while they gather resources. You will build a resilient wall of tokens and pump them up to overwhelm enemy defenses.\n\n### What Lies Ahead\n\nFollow along as this week's pod develops! We will keep tracking how these two lists interact and invite you to test them out in your own playgroups.",
-      "loreMode": "card_flavor_grounded",
-      "sourceCards": [
-        {
-          "cardName": "Goblin Electromancer",
-          "url": "https://scryfall.com/card/ddj/3/goblin-electromancer?utm_source=api",
-          "evidenceExcerpt": "When asked how much power is required, Izzet mages always answer \"more.\""
-        },
-        {
-          "cardName": "Llanowar Elves",
-          "url": "https://scryfall.com/card/lea/210/llanowar-elves?utm_source=api",
-          "evidenceExcerpt": "Whenever the Llanowar Elves gather the fruits of their forest, they leave one plant of each type untouched, considering that nature's portion."
-        }
-      ],
-      "supportAngle": "As a hypothetical future concept, a printable play-kit could offer downloadable token sheets and deck-box insert templates via Gumroad to help players easily organize and run this specific two-deck pod at home.",
-      "supportDisclosure": "Hypothetical future concept only; this draft does not announce a product, price, or purchase link.",
+      "title": "Full-Color Temporal Invaders: Adding Golgari Entropy to the 4-Deck Battle Box Pod",
+      "dek": "Temporal Storm Vanguard, Invasion Resistance Force, and Dimensional Chrono-Shield get dual-land upgrades—and a new Black-Green graveyard deck rounds out all five colors.",
+      "bodyMarkdown": "# Full-Color Temporal Invaders: Adding Golgari Entropy to the 4-Deck Battle Box Pod\n\nThe **Temporal Invaders Battle Box** started the week heavy on Blue and White tempo and defense. With the latest Saturday pass, the pod now covers all five colors across four balanced 60-card casual decks (36 spells, 24 lands each), and every mana base moves from pure basics to a smoother mix of basics plus affordable checklands, painlands, and gainlands.\n\n## The Four-Deck Pod\n\n### 1. Temporal Storm Vanguard (`U/R` — Izzet Spellslinger)\nCast cheap cantrips (`Brainstorm`, `Opt`, `Preordain`, `Ponder`) and `Lightning Bolt` to fuel `Monastery Swiftspear`, flip `Delver of Secrets // Insectile Aberration`, and keep threats off-balance with `Counterspell`. Upgraded mana base adds `Sulfur Falls`, `Shivan Reef`, and `Swiftwater Cliffs`.\n\n### 2. Invasion Resistance Force (`W/G` — Selesnya Go-Wide)\nRamp early with `Llanowar Elves` and `Elvish Mystic`, flood the board via `Doomed Traveler`, `Raise the Alarm`, `Selesnya Guildmage`, and `Call of the Conclave`, then turn sideways behind `Glorious Anthem` and `Giant Growth`. Upgraded mana base adds `Sunpetal Grove`, `Brushland`, and `Blossoming Sands`.\n\n### 3. Dimensional Chrono-Shield (`W/U` — Azorius Control)\nSlow the game with `Counterspell`, `Mana Leak`, `Swords to Plowshares`, and `Wrath of God`, refill cards through `Fact or Fiction` and `Squadron Hawk`, and hold the door shut until the opponent runs out of gas. Upgraded mana base adds `Glacial Fortress`, `Adarkar Wastes`, and `Tranquil Cove`.\n\n### 4. Riftborn Entropy Swarm (`B/G` — Golgari Midrange)\nBlack enters the pod with a self-mill and recursion engine built to grind against all three decks:\n- **Graveyard setup:** `Stitcher's Supplier`, `Sakura-Tribe Elder`, `Satyr Wayfinder`, and `Grisly Salvage`\n- **Interaction:** `Go for the Throat` for tempo threats and `Reclamation Sage` to answer `Glorious Anthem`\n- **Recursion & payoff:** `Grapple with the Past`, `Eternal Witness`, and delve finisher `Gurmag Angler`\n- **Mana base:** `Woodland Cemetery`, `Llanowar Wastes`, `Jungle Hollow`, plus `6 Swamp` and `6 Forest`\n\n## Why This 4-Deck Wheel Works\n\nBefore adding `Riftborn Entropy Swarm`, the pod had zero Black cards and relied heavily on spell-based tempo and control. Putting a graveyard-focused Golgari deck across from Izzet Prowess, Selesnya Tokens, and Azorius Control creates distinct resource battles: spellslinger races delve threats, tokens have to play around removal plus `Reclamation Sage`, and control has to respect recursion from `Eternal Witness` and `Grapple with the Past`.",
+      "loreMode": "theme_commentary_only",
+      "sourceCards": [],
+      "supportAngle": "No product or purchase pitch is included in the supplied companion draft.",
+      "supportDisclosure": "Review-only draft; no product, price, or purchase link is announced.",
       "reviewStatus": "needs_review",
       "createdAt": "2026-12-23T21:57:22.960Z",
-      "updatedAt": "2026-12-23T21:57:22.960Z"
+      "updatedAt": "2026-12-27T00:06:03.891Z",
+      "status": "Unreviewed Gemini candidate"
     }
   ]
 }

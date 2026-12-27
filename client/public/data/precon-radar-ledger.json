@@ -1,5 +1,5 @@
 {
-  "lastUpdated": "2026-12-16T08:41:00-07:00",
+  "lastUpdated": "2026-12-23T20:47:00-07:00",
   "posture": "Upgrade selectively",
   "rulesetVersion": "CFP-2026.4",
   "budgetRules": {
@@ -73,6 +73,23 @@
         "Wade into Battle (C15)"
       ],
       "strategicNotes": "Introduces group-hug Treasure and counter politics relevant to Stalwart Unity; confirms 63 reprints including Gisela, Blade of Goldnight."
+    },
+    {
+      "id": "mechanics-crossover-20261223",
+      "name": "Cross-Precon Swerves & Modular Mechanics",
+      "type": "Mechanics & Synergies",
+      "status": "Active Analysis",
+      "effectiveDate": "2026-12-23",
+      "rulesText": "Lorwyn Eclipsed evoke/changeling/kindred and blight, Marvel Super Heroes connive/land-discard and noncreature-spell triggers, and Tarkir: Dragonstorm toughness/armor engines.",
+      "impactedPrecons": [
+        "Dance of the Elements (ECC)",
+        "Plunder the Graves (C15)",
+        "Doom Prevails (MSC)",
+        "Revival Trance (FIC)",
+        "The Fantastic Four (MSC)",
+        "Abzan Armor (TDC)"
+      ],
+      "strategicNotes": "Enables modular 60-card Brawlternative and cross-precon swerves across the 29 owned precons while preserving sealed/sleeved collector archives."
     }
   ],
   "victories": [
@@ -105,6 +122,12 @@
       "type": "Budget Discovery Victory",
       "title": "The Fantastic Four Sub-$0.35 MSC Trio Discovery",
       "description": "Verified Playgroup.gg community data confirming Negative Zone Portal (59% cut) and Dragon Man, Reformed Robot (58% cut) as top deadweight in The Fantastic Four, solvable under $0.90 total with Fantastic Bounce ($0.20), Wall Off ($0.31), and Thing Swing ($0.29)."
+    },
+    {
+      "date": "2026-12-23",
+      "type": "Discipline & Crossover Victory",
+      "title": "Cross-Precon Swerves & Penny-Watch Discipline Validation",
+      "description": "Validated low-cost cross-precon swerves and penny-watch discipline across C13–C18, OTC, TDC, FIC, ECC, and MSC—keeping collector shelves intact while using sub-$0.50 upgrades (such as Containment Construct and Graveshifter) instead of chasing post-unban spikes or dismantling flagship precons."
     }
   ],
   "trackedCards": [
@@ -116,7 +139,7 @@
         "Abzan Armor (TDC)"
       ],
       "firstSeenDate": "2026-12-12",
-      "reportsMentioned": 7,
+      "reportsMentioned": 8,
       "firstPrice": 0.45,
       "latestPrice": 0.45,
       "status": "Buy for play",
@@ -130,7 +153,7 @@
         "Abzan Armor (TDC)"
       ],
       "firstSeenDate": "2026-12-12",
-      "reportsMentioned": 7,
+      "reportsMentioned": 8,
       "firstPrice": 0.77,
       "latestPrice": 0.66,
       "status": "Buy for play",
@@ -144,7 +167,7 @@
         "Dance of the Elements (ECC)"
       ],
       "firstSeenDate": "2026-12-12",
-      "reportsMentioned": 7,
+      "reportsMentioned": 8,
       "firstPrice": 0.21,
       "latestPrice": 0.29,
       "status": "Buy for play",
@@ -158,7 +181,7 @@
         "Dance of the Elements (ECC)"
       ],
       "firstSeenDate": "2026-12-12",
-      "reportsMentioned": 7,
+      "reportsMentioned": 8,
       "firstPrice": 0.33,
       "latestPrice": 0.34,
       "status": "Buy for play",
@@ -172,7 +195,7 @@
         "Dance of the Elements (ECC)"
       ],
       "firstSeenDate": "2026-12-12",
-      "reportsMentioned": 7,
+      "reportsMentioned": 8,
       "firstPrice": 0.48,
       "latestPrice": 0.43,
       "status": "Buy for play",
@@ -200,7 +223,7 @@
         "Doom Prevails / Doctor Doom (MSC)"
       ],
       "firstSeenDate": "2026-12-16",
-      "reportsMentioned": 3,
+      "reportsMentioned": 4,
       "firstPrice": 0.31,
       "latestPrice": 0.33,
       "status": "Buy for play",
@@ -215,7 +238,7 @@
         "Sworn to Darkness (C14)"
       ],
       "firstSeenDate": "2026-12-16",
-      "reportsMentioned": 3,
+      "reportsMentioned": 4,
       "firstPrice": 0.33,
       "latestPrice": 0.25,
       "status": "Buy for play",
@@ -230,7 +253,7 @@
         "Revival Trance (FIC)"
       ],
       "firstSeenDate": "2026-12-16",
-      "reportsMentioned": 2,
+      "reportsMentioned": 3,
       "firstPrice": 0.26,
       "latestPrice": 0.37,
       "status": "Buy for play",
@@ -364,6 +387,21 @@
       "latestPrice": 55.32,
       "status": "Leave alone",
       "notes": "Leave alone (Unbanned Dec 14; Game Changer; exceeds $3.00 ceiling)"
+    },
+    {
+      "cardName": "Graveshifter",
+      "collectorNumber": "ECL",
+      "finish": "nonfoil",
+      "targetPrecons": [
+        "Dance of the Elements (ECC)",
+        "Plunder the Graves (C15)"
+      ],
+      "firstSeenDate": "2026-12-23",
+      "reportsMentioned": 1,
+      "firstPrice": 0.35,
+      "latestPrice": 0.4,
+      "status": "Buy for play",
+      "notes": "Sub-$0.40 Changeling recursion bridging Elemental evoke copies and Meren/graveyard loops."
     }
   ]
 }
