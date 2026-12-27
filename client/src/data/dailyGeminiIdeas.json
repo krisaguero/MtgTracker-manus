@@ -1,11 +1,11 @@
 {
   "schemaVersion": 3,
-  "updatedAt": "2026-12-26T20:57:15.528Z",
+  "updatedAt": "2026-12-27T21:28:57.473Z",
   "entries": [
     {
       "id": "2026-12-21",
       "weekKey": "2026-12-21",
-      "lastUpdatedDate": "2026-12-26",
+      "lastUpdatedDate": "2026-12-27",
       "status": "Unreviewed Gemini candidate",
       "boxTitle": "Temporal Invaders Battle Box",
       "boxTheme": "Time and Dimensional Invasions",
@@ -361,8 +361,8 @@
       ],
       "model": "gemini-3.5-flash-lite",
       "createdAt": "2026-12-23T21:57:22.960Z",
-      "updatedAt": "2026-12-26T20:56:12.866Z",
-      "validatedAt": "2026-12-26T20:57:15.528Z",
+      "updatedAt": "2026-12-27T21:27:56.339Z",
+      "validatedAt": "2026-12-27T21:28:57.473Z",
       "referenceUrl": "https://mtg-tracker-manus-current.vercel.app/gemini/MTG_Tracker_Battle_Box_Gemini_Reference.md",
       "validation": {
         "deckCount": 4,
