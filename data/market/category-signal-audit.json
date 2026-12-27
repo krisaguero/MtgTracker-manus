@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-12-27T12:58:06.849Z",
+  "generatedAt": "2026-12-27T18:47:16.965Z",
   "pricingDate": "2026-12-27",
   "snapshotCount": 9,
   "configuredCategories": [
@@ -32,16 +32,16 @@
       "id": "penny-risers",
       "label": "2. Penny Risers & Buyout Targets",
       "observedInDailyFeed": true,
-      "observationCount": 1959,
-      "latestCount": 0,
-      "lastObservedDate": "2026-12-26"
+      "observationCount": 2037,
+      "latestCount": 78,
+      "lastObservedDate": "2026-12-27"
     },
     {
       "id": "commander-picks",
       "label": "3. Commander Format Staples",
       "observedInDailyFeed": true,
-      "observationCount": 108752,
-      "latestCount": 12511,
+      "observationCount": 108640,
+      "latestCount": 12399,
       "lastObservedDate": "2026-12-27"
     },
     {
@@ -96,9 +96,9 @@
       "id": "reprint-squashes",
       "label": "10. Reprint Floor Squashes",
       "observedInDailyFeed": true,
-      "observationCount": 1882,
-      "latestCount": 0,
-      "lastObservedDate": "2026-12-26"
+      "observationCount": 1916,
+      "latestCount": 34,
+      "lastObservedDate": "2026-12-27"
     },
     {
       "id": "constructed-watch",
@@ -116,16 +116,32 @@
     "reprint-squashes"
   ],
   "latestDailyCategories": [
-    "commander-picks"
+    "commander-picks",
+    "penny-risers",
+    "reprint-squashes"
   ],
   "unconfiguredObservedCategories": [],
   "categoryMomentum": [
     {
+      "category": "penny-risers",
+      "cards": 78,
+      "averagePctChange": 24.1,
+      "positiveSignals": 59,
+      "negativeSignals": 17
+    },
+    {
       "category": "commander-picks",
-      "cards": 12511,
-      "averagePctChange": 0.23,
-      "positiveSignals": 4259,
-      "negativeSignals": 5001
+      "cards": 12399,
+      "averagePctChange": 0.36,
+      "positiveSignals": 4384,
+      "negativeSignals": 4983
+    },
+    {
+      "category": "reprint-squashes",
+      "cards": 34,
+      "averagePctChange": -24.67,
+      "positiveSignals": 4,
+      "negativeSignals": 30
     }
   ],
   "reprintSquashesTrend": [
@@ -5377,11 +5393,16 @@
           "date": "2026-11-30",
           "price": 0.23,
           "dailyPct": -25.81
+        },
+        {
+          "date": "2026-12-27",
+          "price": 0.23,
+          "dailyPct": -20.69
         }
       ],
-      "observations": 1,
+      "observations": 2,
       "firstDate": "2026-11-30",
-      "lastDate": "2026-11-30",
+      "lastDate": "2026-12-27",
       "firstPrice": 0.23,
       "lastPrice": 0.23,
       "totalPctChange": 0,
@@ -5394,6 +5415,11 @@
           "date": "2026-11-30",
           "price": 0.23,
           "dailyPct": -25.81
+        },
+        {
+          "date": "2026-12-27",
+          "price": 0.23,
+          "dailyPct": -20.69
         }
       ]
     },
@@ -21791,23 +21817,33 @@
           "date": "2026-12-16",
           "price": 0.31,
           "dailyPct": -36.73
+        },
+        {
+          "date": "2026-12-27",
+          "price": 0.35,
+          "dailyPct": -16.67
         }
       ],
-      "observations": 1,
+      "observations": 2,
       "firstDate": "2026-12-16",
-      "lastDate": "2026-12-16",
+      "lastDate": "2026-12-27",
       "firstPrice": 0.31,
-      "lastPrice": 0.31,
-      "totalPctChange": 0,
-      "peakPrice": 0.31,
+      "lastPrice": 0.35,
+      "totalPctChange": 12.9,
+      "peakPrice": 0.35,
       "troughPrice": 0.31,
-      "maxDailyGain": 0,
-      "maxDailyDrop": 0,
+      "maxDailyGain": 12.9,
+      "maxDailyDrop": 12.9,
       "recentPrices": [
         {
           "date": "2026-12-16",
           "price": 0.31,
           "dailyPct": -36.73
+        },
+        {
+          "date": "2026-12-27",
+          "price": 0.35,
+          "dailyPct": -16.67
         }
       ]
     },
@@ -27365,23 +27401,33 @@
           "date": "2026-12-16",
           "price": 0.26,
           "dailyPct": -23.53
+        },
+        {
+          "date": "2026-12-27",
+          "price": 0.21,
+          "dailyPct": -27.59
         }
       ],
-      "observations": 1,
+      "observations": 2,
       "firstDate": "2026-12-16",
-      "lastDate": "2026-12-16",
+      "lastDate": "2026-12-27",
       "firstPrice": 0.26,
-      "lastPrice": 0.26,
-      "totalPctChange": 0,
+      "lastPrice": 0.21,
+      "totalPctChange": -19.23,
       "peakPrice": 0.26,
-      "troughPrice": 0.26,
-      "maxDailyGain": 0,
-      "maxDailyDrop": 0,
+      "troughPrice": 0.21,
+      "maxDailyGain": -19.23,
+      "maxDailyDrop": -19.23,
       "recentPrices": [
         {
           "date": "2026-12-16",
           "price": 0.26,
           "dailyPct": -23.53
+        },
+        {
+          "date": "2026-12-27",
+          "price": 0.21,
+          "dailyPct": -27.59
         }
       ]
     },
@@ -38010,18 +38056,23 @@
           "date": "2026-12-24",
           "price": 0.23,
           "dailyPct": -17.86
+        },
+        {
+          "date": "2026-12-27",
+          "price": 0.2,
+          "dailyPct": -16.67
         }
       ],
-      "observations": 2,
+      "observations": 3,
       "firstDate": "2026-12-16",
-      "lastDate": "2026-12-24",
+      "lastDate": "2026-12-27",
       "firstPrice": 0.26,
-      "lastPrice": 0.23,
-      "totalPctChange": -11.54,
+      "lastPrice": 0.2,
+      "totalPctChange": -23.08,
       "peakPrice": 0.26,
-      "troughPrice": 0.23,
+      "troughPrice": 0.2,
       "maxDailyGain": -11.54,
-      "maxDailyDrop": -11.54,
+      "maxDailyDrop": -13.04,
       "recentPrices": [
         {
           "date": "2026-12-16",
@@ -38032,6 +38083,11 @@
           "date": "2026-12-24",
           "price": 0.23,
           "dailyPct": -17.86
+        },
+        {
+          "date": "2026-12-27",
+          "price": 0.2,
+          "dailyPct": -16.67
         }
       ]
     },
@@ -41117,23 +41173,33 @@
           "date": "2026-12-17",
           "price": 0.28,
           "dailyPct": -17.65
+        },
+        {
+          "date": "2026-12-27",
+          "price": 0.25,
+          "dailyPct": -34.21
         }
       ],
-      "observations": 1,
+      "observations": 2,
       "firstDate": "2026-12-17",
-      "lastDate": "2026-12-17",
+      "lastDate": "2026-12-27",
       "firstPrice": 0.28,
-      "lastPrice": 0.28,
-      "totalPctChange": 0,
+      "lastPrice": 0.25,
+      "totalPctChange": -10.71,
       "peakPrice": 0.28,
-      "troughPrice": 0.28,
-      "maxDailyGain": 0,
-      "maxDailyDrop": 0,
+      "troughPrice": 0.25,
+      "maxDailyGain": -10.71,
+      "maxDailyDrop": -10.71,
       "recentPrices": [
         {
           "date": "2026-12-17",
           "price": 0.28,
           "dailyPct": -17.65
+        },
+        {
+          "date": "2026-12-27",
+          "price": 0.25,
+          "dailyPct": -34.21
         }
       ]
     },
@@ -41946,17 +42012,22 @@
           "date": "2026-12-23",
           "price": 0.34,
           "dailyPct": -29.17
+        },
+        {
+          "date": "2026-12-27",
+          "price": 0.31,
+          "dailyPct": -16.22
         }
       ],
-      "observations": 2,
+      "observations": 3,
       "firstDate": "2026-12-18",
-      "lastDate": "2026-12-23",
+      "lastDate": "2026-12-27",
       "firstPrice": 0.48,
-      "lastPrice": 0.34,
-      "totalPctChange": -29.17,
+      "lastPrice": 0.31,
+      "totalPctChange": -35.42,
       "peakPrice": 0.48,
-      "troughPrice": 0.34,
-      "maxDailyGain": -29.17,
+      "troughPrice": 0.31,
+      "maxDailyGain": -8.82,
       "maxDailyDrop": -29.17,
       "recentPrices": [
         {
@@ -41968,6 +42039,11 @@
           "date": "2026-12-23",
           "price": 0.34,
           "dailyPct": -29.17
+        },
+        {
+          "date": "2026-12-27",
+          "price": 0.31,
+          "dailyPct": -16.22
         }
       ]
     },
@@ -48111,23 +48187,33 @@
           "date": "2026-12-24",
           "price": 0.31,
           "dailyPct": -16.22
+        },
+        {
+          "date": "2026-12-27",
+          "price": 0.28,
+          "dailyPct": -15.15
         }
       ],
-      "observations": 1,
+      "observations": 2,
       "firstDate": "2026-12-24",
-      "lastDate": "2026-12-24",
+      "lastDate": "2026-12-27",
       "firstPrice": 0.31,
-      "lastPrice": 0.31,
-      "totalPctChange": 0,
+      "lastPrice": 0.28,
+      "totalPctChange": -9.68,
       "peakPrice": 0.31,
-      "troughPrice": 0.31,
-      "maxDailyGain": 0,
-      "maxDailyDrop": 0,
+      "troughPrice": 0.28,
+      "maxDailyGain": -9.68,
+      "maxDailyDrop": -9.68,
       "recentPrices": [
         {
           "date": "2026-12-24",
           "price": 0.31,
           "dailyPct": -16.22
+        },
+        {
+          "date": "2026-12-27",
+          "price": 0.28,
+          "dailyPct": -15.15
         }
       ]
     },
@@ -49073,23 +49159,33 @@
           "date": "2026-12-26",
           "price": 1.19,
           "dailyPct": -17.93
+        },
+        {
+          "date": "2026-12-27",
+          "price": 0.98,
+          "dailyPct": -17.65
         }
       ],
-      "observations": 1,
+      "observations": 2,
       "firstDate": "2026-12-26",
-      "lastDate": "2026-12-26",
+      "lastDate": "2026-12-27",
       "firstPrice": 1.19,
-      "lastPrice": 1.19,
-      "totalPctChange": 0,
+      "lastPrice": 0.98,
+      "totalPctChange": -17.65,
       "peakPrice": 1.19,
-      "troughPrice": 1.19,
-      "maxDailyGain": 0,
-      "maxDailyDrop": 0,
+      "troughPrice": 0.98,
+      "maxDailyGain": -17.65,
+      "maxDailyDrop": -17.65,
       "recentPrices": [
         {
           "date": "2026-12-26",
           "price": 1.19,
           "dailyPct": -17.93
+        },
+        {
+          "date": "2026-12-27",
+          "price": 0.98,
+          "dailyPct": -17.65
         }
       ]
     },
@@ -49157,23 +49253,33 @@
           "date": "2026-12-26",
           "price": 0.47,
           "dailyPct": -17.54
+        },
+        {
+          "date": "2026-12-27",
+          "price": 0.35,
+          "dailyPct": -25.53
         }
       ],
-      "observations": 1,
+      "observations": 2,
       "firstDate": "2026-12-26",
-      "lastDate": "2026-12-26",
+      "lastDate": "2026-12-27",
       "firstPrice": 0.47,
-      "lastPrice": 0.47,
-      "totalPctChange": 0,
+      "lastPrice": 0.35,
+      "totalPctChange": -25.53,
       "peakPrice": 0.47,
-      "troughPrice": 0.47,
-      "maxDailyGain": 0,
-      "maxDailyDrop": 0,
+      "troughPrice": 0.35,
+      "maxDailyGain": -25.53,
+      "maxDailyDrop": -25.53,
       "recentPrices": [
         {
           "date": "2026-12-26",
           "price": 0.47,
           "dailyPct": -17.54
+        },
+        {
+          "date": "2026-12-27",
+          "price": 0.35,
+          "dailyPct": -25.53
         }
       ]
     },
@@ -49260,6 +49366,706 @@
           "dailyPct": -16.67
         }
       ]
+    },
+    {
+      "name": "Enduring Scalelord",
+      "setCode": "cm2",
+      "prices": [
+        {
+          "date": "2026-12-27",
+          "price": 0.1,
+          "dailyPct": -71.43
+        }
+      ],
+      "observations": 1,
+      "firstDate": "2026-12-27",
+      "lastDate": "2026-12-27",
+      "firstPrice": 0.1,
+      "lastPrice": 0.1,
+      "totalPctChange": 0,
+      "peakPrice": 0.1,
+      "troughPrice": 0.1,
+      "maxDailyGain": 0,
+      "maxDailyDrop": 0,
+      "recentPrices": [
+        {
+          "date": "2026-12-27",
+          "price": 0.1,
+          "dailyPct": -71.43
+        }
+      ]
+    },
+    {
+      "name": "Elder Arthur Maxson",
+      "setCode": "pip",
+      "prices": [
+        {
+          "date": "2026-12-27",
+          "price": 0.55,
+          "dailyPct": -58.02
+        }
+      ],
+      "observations": 1,
+      "firstDate": "2026-12-27",
+      "lastDate": "2026-12-27",
+      "firstPrice": 0.55,
+      "lastPrice": 0.55,
+      "totalPctChange": 0,
+      "peakPrice": 0.55,
+      "troughPrice": 0.55,
+      "maxDailyGain": 0,
+      "maxDailyDrop": 0,
+      "recentPrices": [
+        {
+          "date": "2026-12-27",
+          "price": 0.55,
+          "dailyPct": -58.02
+        }
+      ]
+    },
+    {
+      "name": "Temple of Malady",
+      "setCode": "m3c",
+      "prices": [
+        {
+          "date": "2026-12-27",
+          "price": 0.28,
+          "dailyPct": -52.54
+        }
+      ],
+      "observations": 1,
+      "firstDate": "2026-12-27",
+      "lastDate": "2026-12-27",
+      "firstPrice": 0.28,
+      "lastPrice": 0.28,
+      "totalPctChange": 0,
+      "peakPrice": 0.28,
+      "troughPrice": 0.28,
+      "maxDailyGain": 0,
+      "maxDailyDrop": 0,
+      "recentPrices": [
+        {
+          "date": "2026-12-27",
+          "price": 0.28,
+          "dailyPct": -52.54
+        }
+      ]
+    },
+    {
+      "name": "Myriad Landscape",
+      "setCode": "c19",
+      "prices": [
+        {
+          "date": "2026-12-27",
+          "price": 0.31,
+          "dailyPct": -50.79
+        }
+      ],
+      "observations": 1,
+      "firstDate": "2026-12-27",
+      "lastDate": "2026-12-27",
+      "firstPrice": 0.31,
+      "lastPrice": 0.31,
+      "totalPctChange": 0,
+      "peakPrice": 0.31,
+      "troughPrice": 0.31,
+      "maxDailyGain": 0,
+      "maxDailyDrop": 0,
+      "recentPrices": [
+        {
+          "date": "2026-12-27",
+          "price": 0.31,
+          "dailyPct": -50.79
+        }
+      ]
+    },
+    {
+      "name": "Shriekwood Devourer",
+      "setCode": "dsc",
+      "prices": [
+        {
+          "date": "2026-12-27",
+          "price": 0.47,
+          "dailyPct": -39.74
+        }
+      ],
+      "observations": 1,
+      "firstDate": "2026-12-27",
+      "lastDate": "2026-12-27",
+      "firstPrice": 0.47,
+      "lastPrice": 0.47,
+      "totalPctChange": 0,
+      "peakPrice": 0.47,
+      "troughPrice": 0.47,
+      "maxDailyGain": 0,
+      "maxDailyDrop": 0,
+      "recentPrices": [
+        {
+          "date": "2026-12-27",
+          "price": 0.47,
+          "dailyPct": -39.74
+        }
+      ]
+    },
+    {
+      "name": "Dimir Aqueduct",
+      "setCode": "c19",
+      "prices": [
+        {
+          "date": "2026-12-27",
+          "price": 0.49,
+          "dailyPct": -38.75
+        }
+      ],
+      "observations": 1,
+      "firstDate": "2026-12-27",
+      "lastDate": "2026-12-27",
+      "firstPrice": 0.49,
+      "lastPrice": 0.49,
+      "totalPctChange": 0,
+      "peakPrice": 0.49,
+      "troughPrice": 0.49,
+      "maxDailyGain": 0,
+      "maxDailyDrop": 0,
+      "recentPrices": [
+        {
+          "date": "2026-12-27",
+          "price": 0.49,
+          "dailyPct": -38.75
+        }
+      ]
+    },
+    {
+      "name": "Llanowar Reborn",
+      "setCode": "lcc",
+      "prices": [
+        {
+          "date": "2026-12-27",
+          "price": 0.45,
+          "dailyPct": -36.62
+        }
+      ],
+      "observations": 1,
+      "firstDate": "2026-12-27",
+      "lastDate": "2026-12-27",
+      "firstPrice": 0.45,
+      "lastPrice": 0.45,
+      "totalPctChange": 0,
+      "peakPrice": 0.45,
+      "troughPrice": 0.45,
+      "maxDailyGain": 0,
+      "maxDailyDrop": 0,
+      "recentPrices": [
+        {
+          "date": "2026-12-27",
+          "price": 0.45,
+          "dailyPct": -36.62
+        }
+      ]
+    },
+    {
+      "name": "Forest",
+      "setCode": "c15",
+      "prices": [
+        {
+          "date": "2026-12-27",
+          "price": 0.13,
+          "dailyPct": -35
+        }
+      ],
+      "observations": 1,
+      "firstDate": "2026-12-27",
+      "lastDate": "2026-12-27",
+      "firstPrice": 0.13,
+      "lastPrice": 0.13,
+      "totalPctChange": 0,
+      "peakPrice": 0.13,
+      "troughPrice": 0.13,
+      "maxDailyGain": 0,
+      "maxDailyDrop": 0,
+      "recentPrices": [
+        {
+          "date": "2026-12-27",
+          "price": 0.13,
+          "dailyPct": -35
+        }
+      ]
+    },
+    {
+      "name": "Prophetic Bolt",
+      "setCode": "c15",
+      "prices": [
+        {
+          "date": "2026-12-27",
+          "price": 0.12,
+          "dailyPct": -33.33
+        }
+      ],
+      "observations": 1,
+      "firstDate": "2026-12-27",
+      "lastDate": "2026-12-27",
+      "firstPrice": 0.12,
+      "lastPrice": 0.12,
+      "totalPctChange": 0,
+      "peakPrice": 0.12,
+      "troughPrice": 0.12,
+      "maxDailyGain": 0,
+      "maxDailyDrop": 0,
+      "recentPrices": [
+        {
+          "date": "2026-12-27",
+          "price": 0.12,
+          "dailyPct": -33.33
+        }
+      ]
+    },
+    {
+      "name": "Eater of Hope",
+      "setCode": "c15",
+      "prices": [
+        {
+          "date": "2026-12-27",
+          "price": 0.31,
+          "dailyPct": -26.19
+        }
+      ],
+      "observations": 1,
+      "firstDate": "2026-12-27",
+      "lastDate": "2026-12-27",
+      "firstPrice": 0.31,
+      "lastPrice": 0.31,
+      "totalPctChange": 0,
+      "peakPrice": 0.31,
+      "troughPrice": 0.31,
+      "maxDailyGain": 0,
+      "maxDailyDrop": 0,
+      "recentPrices": [
+        {
+          "date": "2026-12-27",
+          "price": 0.31,
+          "dailyPct": -26.19
+        }
+      ]
+    },
+    {
+      "name": "Plains",
+      "setCode": "cm2",
+      "prices": [
+        {
+          "date": "2026-12-27",
+          "price": 0.3,
+          "dailyPct": -25
+        }
+      ],
+      "observations": 1,
+      "firstDate": "2026-12-27",
+      "lastDate": "2026-12-27",
+      "firstPrice": 0.3,
+      "lastPrice": 0.3,
+      "totalPctChange": 0,
+      "peakPrice": 0.3,
+      "troughPrice": 0.3,
+      "maxDailyGain": 0,
+      "maxDailyDrop": 0,
+      "recentPrices": [
+        {
+          "date": "2026-12-27",
+          "price": 0.3,
+          "dailyPct": -25
+        }
+      ]
+    },
+    {
+      "name": "Path of Ancestry",
+      "setCode": "msc",
+      "prices": [
+        {
+          "date": "2026-12-27",
+          "price": 0.24,
+          "dailyPct": -25
+        }
+      ],
+      "observations": 1,
+      "firstDate": "2026-12-27",
+      "lastDate": "2026-12-27",
+      "firstPrice": 0.24,
+      "lastPrice": 0.24,
+      "totalPctChange": 0,
+      "peakPrice": 0.24,
+      "troughPrice": 0.24,
+      "maxDailyGain": 0,
+      "maxDailyDrop": 0,
+      "recentPrices": [
+        {
+          "date": "2026-12-27",
+          "price": 0.24,
+          "dailyPct": -25
+        }
+      ]
+    },
+    {
+      "name": "God-Eternal Oketra",
+      "setCode": "drc",
+      "prices": [
+        {
+          "date": "2026-12-27",
+          "price": 0.58,
+          "dailyPct": -24.68
+        }
+      ],
+      "observations": 1,
+      "firstDate": "2026-12-27",
+      "lastDate": "2026-12-27",
+      "firstPrice": 0.58,
+      "lastPrice": 0.58,
+      "totalPctChange": 0,
+      "peakPrice": 0.58,
+      "troughPrice": 0.58,
+      "maxDailyGain": 0,
+      "maxDailyDrop": 0,
+      "recentPrices": [
+        {
+          "date": "2026-12-27",
+          "price": 0.58,
+          "dailyPct": -24.68
+        }
+      ]
+    },
+    {
+      "name": "Jungle Shrine",
+      "setCode": "c16",
+      "prices": [
+        {
+          "date": "2026-12-27",
+          "price": 0.36,
+          "dailyPct": -21.74
+        }
+      ],
+      "observations": 1,
+      "firstDate": "2026-12-27",
+      "lastDate": "2026-12-27",
+      "firstPrice": 0.36,
+      "lastPrice": 0.36,
+      "totalPctChange": 0,
+      "peakPrice": 0.36,
+      "troughPrice": 0.36,
+      "maxDailyGain": 0,
+      "maxDailyDrop": 0,
+      "recentPrices": [
+        {
+          "date": "2026-12-27",
+          "price": 0.36,
+          "dailyPct": -21.74
+        }
+      ]
+    },
+    {
+      "name": "Talisman of Dominance",
+      "setCode": "drc",
+      "prices": [
+        {
+          "date": "2026-12-27",
+          "price": 0.59,
+          "dailyPct": -20.27
+        }
+      ],
+      "observations": 1,
+      "firstDate": "2026-12-27",
+      "lastDate": "2026-12-27",
+      "firstPrice": 0.59,
+      "lastPrice": 0.59,
+      "totalPctChange": 0,
+      "peakPrice": 0.59,
+      "troughPrice": 0.59,
+      "maxDailyGain": 0,
+      "maxDailyDrop": 0,
+      "recentPrices": [
+        {
+          "date": "2026-12-27",
+          "price": 0.59,
+          "dailyPct": -20.27
+        }
+      ]
+    },
+    {
+      "name": "Scavenger Grounds",
+      "setCode": "c21",
+      "prices": [
+        {
+          "date": "2026-12-27",
+          "price": 0.4,
+          "dailyPct": -18.37
+        }
+      ],
+      "observations": 1,
+      "firstDate": "2026-12-27",
+      "lastDate": "2026-12-27",
+      "firstPrice": 0.4,
+      "lastPrice": 0.4,
+      "totalPctChange": 0,
+      "peakPrice": 0.4,
+      "troughPrice": 0.4,
+      "maxDailyGain": 0,
+      "maxDailyDrop": 0,
+      "recentPrices": [
+        {
+          "date": "2026-12-27",
+          "price": 0.4,
+          "dailyPct": -18.37
+        }
+      ]
+    },
+    {
+      "name": "Blasphemous Act",
+      "setCode": "msc",
+      "prices": [
+        {
+          "date": "2026-12-27",
+          "price": 1.5,
+          "dailyPct": -17.13
+        }
+      ],
+      "observations": 1,
+      "firstDate": "2026-12-27",
+      "lastDate": "2026-12-27",
+      "firstPrice": 1.5,
+      "lastPrice": 1.5,
+      "totalPctChange": 0,
+      "peakPrice": 1.5,
+      "troughPrice": 1.5,
+      "maxDailyGain": 0,
+      "maxDailyDrop": 0,
+      "recentPrices": [
+        {
+          "date": "2026-12-27",
+          "price": 1.5,
+          "dailyPct": -17.13
+        }
+      ]
+    },
+    {
+      "name": "Meren of Clan Nel Toth",
+      "setCode": "c15",
+      "prices": [
+        {
+          "date": "2026-12-27",
+          "price": 2.49,
+          "dailyPct": -16.72
+        }
+      ],
+      "observations": 1,
+      "firstDate": "2026-12-27",
+      "lastDate": "2026-12-27",
+      "firstPrice": 2.49,
+      "lastPrice": 2.49,
+      "totalPctChange": 0,
+      "peakPrice": 2.49,
+      "troughPrice": 2.49,
+      "maxDailyGain": 0,
+      "maxDailyDrop": 0,
+      "recentPrices": [
+        {
+          "date": "2026-12-27",
+          "price": 2.49,
+          "dailyPct": -16.72
+        }
+      ]
+    },
+    {
+      "name": "Behemoth Sledge",
+      "setCode": "fic",
+      "prices": [
+        {
+          "date": "2026-12-27",
+          "price": 0.2,
+          "dailyPct": -16.67
+        }
+      ],
+      "observations": 1,
+      "firstDate": "2026-12-27",
+      "lastDate": "2026-12-27",
+      "firstPrice": 0.2,
+      "lastPrice": 0.2,
+      "totalPctChange": 0,
+      "peakPrice": 0.2,
+      "troughPrice": 0.2,
+      "maxDailyGain": 0,
+      "maxDailyDrop": 0,
+      "recentPrices": [
+        {
+          "date": "2026-12-27",
+          "price": 0.2,
+          "dailyPct": -16.67
+        }
+      ]
+    },
+    {
+      "name": "Clifftop Retreat",
+      "setCode": "tdc",
+      "prices": [
+        {
+          "date": "2026-12-27",
+          "price": 0.26,
+          "dailyPct": -16.13
+        }
+      ],
+      "observations": 1,
+      "firstDate": "2026-12-27",
+      "lastDate": "2026-12-27",
+      "firstPrice": 0.26,
+      "lastPrice": 0.26,
+      "totalPctChange": 0,
+      "peakPrice": 0.26,
+      "troughPrice": 0.26,
+      "maxDailyGain": 0,
+      "maxDailyDrop": 0,
+      "recentPrices": [
+        {
+          "date": "2026-12-27",
+          "price": 0.26,
+          "dailyPct": -16.13
+        }
+      ]
+    },
+    {
+      "name": "Chameleon, Master of Disguise",
+      "setCode": "msc",
+      "prices": [
+        {
+          "date": "2026-12-27",
+          "price": 0.42,
+          "dailyPct": -16
+        }
+      ],
+      "observations": 1,
+      "firstDate": "2026-12-27",
+      "lastDate": "2026-12-27",
+      "firstPrice": 0.42,
+      "lastPrice": 0.42,
+      "totalPctChange": 0,
+      "peakPrice": 0.42,
+      "troughPrice": 0.42,
+      "maxDailyGain": 0,
+      "maxDailyDrop": 0,
+      "recentPrices": [
+        {
+          "date": "2026-12-27",
+          "price": 0.42,
+          "dailyPct": -16
+        }
+      ]
+    },
+    {
+      "name": "White Auracite",
+      "setCode": "fin",
+      "prices": [
+        {
+          "date": "2026-12-27",
+          "price": 0.16,
+          "dailyPct": -15.79
+        }
+      ],
+      "observations": 1,
+      "firstDate": "2026-12-27",
+      "lastDate": "2026-12-27",
+      "firstPrice": 0.16,
+      "lastPrice": 0.16,
+      "totalPctChange": 0,
+      "peakPrice": 0.16,
+      "troughPrice": 0.16,
+      "maxDailyGain": 0,
+      "maxDailyDrop": 0,
+      "recentPrices": [
+        {
+          "date": "2026-12-27",
+          "price": 0.16,
+          "dailyPct": -15.79
+        }
+      ]
+    },
+    {
+      "name": "Blasphemous Act",
+      "setCode": "blc",
+      "prices": [
+        {
+          "date": "2026-12-27",
+          "price": 1.25,
+          "dailyPct": -15.54
+        }
+      ],
+      "observations": 1,
+      "firstDate": "2026-12-27",
+      "lastDate": "2026-12-27",
+      "firstPrice": 1.25,
+      "lastPrice": 1.25,
+      "totalPctChange": 0,
+      "peakPrice": 1.25,
+      "troughPrice": 1.25,
+      "maxDailyGain": 0,
+      "maxDailyDrop": 0,
+      "recentPrices": [
+        {
+          "date": "2026-12-27",
+          "price": 1.25,
+          "dailyPct": -15.54
+        }
+      ]
+    },
+    {
+      "name": "Wooded Ridgeline",
+      "setCode": "fic",
+      "prices": [
+        {
+          "date": "2026-12-27",
+          "price": 0.22,
+          "dailyPct": -15.38
+        }
+      ],
+      "observations": 1,
+      "firstDate": "2026-12-27",
+      "lastDate": "2026-12-27",
+      "firstPrice": 0.22,
+      "lastPrice": 0.22,
+      "totalPctChange": 0,
+      "peakPrice": 0.22,
+      "troughPrice": 0.22,
+      "maxDailyGain": 0,
+      "maxDailyDrop": 0,
+      "recentPrices": [
+        {
+          "date": "2026-12-27",
+          "price": 0.22,
+          "dailyPct": -15.38
+        }
+      ]
+    },
+    {
+      "name": "Mayael the Anima",
+      "setCode": "c13",
+      "prices": [
+        {
+          "date": "2026-12-27",
+          "price": 2.92,
+          "dailyPct": -15.36
+        }
+      ],
+      "observations": 1,
+      "firstDate": "2026-12-27",
+      "lastDate": "2026-12-27",
+      "firstPrice": 2.92,
+      "lastPrice": 2.92,
+      "totalPctChange": 0,
+      "peakPrice": 2.92,
+      "troughPrice": 2.92,
+      "maxDailyGain": 0,
+      "maxDailyDrop": 0,
+      "recentPrices": [
+        {
+          "date": "2026-12-27",
+          "price": 2.92,
+          "dailyPct": -15.36
+        }
+      ]
     }
   ],
   "topGainers": [
@@ -49273,22 +50079,22 @@
       "rarity": "uncommon",
       "format": "Commander",
       "category": "commander-picks",
-      "currentUsd": 1.02,
+      "currentUsd": 1,
       "previousUsd": 1.02,
-      "percentChange": 0,
-      "trend": "flat",
-      "tcgplayerMarketUsd": 1.02,
+      "percentChange": -1.96,
+      "trend": "down",
+      "tcgplayerMarketUsd": 1,
       "cardKingdomUsd": 0.35,
       "sourceCount": 2,
       "imageUrl": "https://api.scryfall.com/cards/named?exact=Madame%20Hydra&format=image&version=normal",
-      "reason": "Commander decklist; held flat 0.0% since the prior saved observation across 2 available price sources.",
+      "reason": "Commander decklist; fell 2.0% since the prior saved observation across 2 available price sources.",
       "source": "MTGJSON",
       "isCatalyst": false,
-      "lastUpdated": "2026-12-27T12:57:59.453Z",
-      "priceDelta": 0,
-      "pctDelta": 0,
-      "sevenDayPriceDelta": 0.82,
-      "sevenDayPctChange": 410,
+      "lastUpdated": "2026-12-27T18:47:08.322Z",
+      "priceDelta": -0.02,
+      "pctDelta": -1.96,
+      "sevenDayPriceDelta": 0.8,
+      "sevenDayPctChange": 400,
       "firstObservedDate": "2026-12-17"
     },
     {
@@ -49312,67 +50118,11 @@
       "reason": "Commander decklist; held flat 0.0% since the prior saved observation across 2 available price sources.",
       "source": "MTGJSON",
       "isCatalyst": false,
-      "lastUpdated": "2026-12-27T12:57:59.453Z",
+      "lastUpdated": "2026-12-27T18:47:08.322Z",
       "priceDelta": 0,
       "pctDelta": 0,
       "sevenDayPriceDelta": 0.82,
       "sevenDayPctChange": 292.86,
-      "firstObservedDate": "2026-12-17"
-    },
-    {
-      "id": "3ad31ffb-7829-52e0-8153-310f2eb94376",
-      "key": "3ad31ffb-7829-52e0-8153-310f2eb94376",
-      "name": "Ogre Slumlord",
-      "setCode": "blc",
-      "setName": "BLC",
-      "collectorNumber": "186",
-      "rarity": "rare",
-      "format": "Commander",
-      "category": "commander-picks",
-      "currentUsd": 1.26,
-      "previousUsd": 1.26,
-      "percentChange": 0,
-      "trend": "flat",
-      "tcgplayerMarketUsd": 1.26,
-      "cardKingdomUsd": 0.2,
-      "sourceCount": 2,
-      "imageUrl": "https://api.scryfall.com/cards/named?exact=Ogre%20Slumlord&format=image&version=normal",
-      "reason": "Commander decklist; held flat 0.0% since the prior saved observation across 2 available price sources.",
-      "source": "MTGJSON",
-      "isCatalyst": false,
-      "lastUpdated": "2026-12-27T12:57:59.453Z",
-      "priceDelta": 0,
-      "pctDelta": 0,
-      "sevenDayPriceDelta": 0.88,
-      "sevenDayPctChange": 231.58,
-      "firstObservedDate": "2026-12-17"
-    },
-    {
-      "id": "bf6c74f1-206c-54e8-b9a3-06fb627f0350",
-      "key": "bf6c74f1-206c-54e8-b9a3-06fb627f0350",
-      "name": "Choked Estuary",
-      "setCode": "mic",
-      "setName": "MIC",
-      "collectorNumber": "169",
-      "rarity": "rare",
-      "format": "Commander",
-      "category": "commander-picks",
-      "currentUsd": 1.19,
-      "previousUsd": 1.19,
-      "percentChange": 0,
-      "trend": "flat",
-      "tcgplayerMarketUsd": 1.19,
-      "cardKingdomUsd": 0.69,
-      "sourceCount": 2,
-      "imageUrl": "https://api.scryfall.com/cards/named?exact=Choked%20Estuary&format=image&version=normal",
-      "reason": "Commander decklist; held flat 0.0% since the prior saved observation across 2 available price sources.",
-      "source": "MTGJSON",
-      "isCatalyst": false,
-      "lastUpdated": "2026-12-27T12:57:59.453Z",
-      "priceDelta": 0,
-      "pctDelta": 0,
-      "sevenDayPriceDelta": 0.81,
-      "sevenDayPctChange": 213.16,
       "firstObservedDate": "2026-12-17"
     },
     {
@@ -49385,26 +50135,110 @@
       "rarity": "rare",
       "format": "Commander",
       "category": "commander-picks",
-      "currentUsd": 3.84,
+      "currentUsd": 4.55,
       "previousUsd": 3.84,
-      "percentChange": 0,
-      "trend": "flat",
-      "tcgplayerMarketUsd": 3.84,
+      "percentChange": 18.49,
+      "trend": "up",
+      "tcgplayerMarketUsd": 4.55,
       "cardKingdomUsd": 1.75,
       "sourceCount": 2,
       "imageUrl": "https://api.scryfall.com/cards/named?exact=Reality%20Scramble&format=image&version=normal",
-      "reason": "Commander decklist; held flat 0.0% since the prior saved observation across 2 available price sources.",
+      "reason": "Commander decklist; rose 18.5% since the prior saved observation across 2 available price sources.",
       "source": "MTGJSON",
       "isCatalyst": false,
-      "lastUpdated": "2026-12-27T12:57:59.453Z",
-      "priceDelta": 0,
-      "pctDelta": 0,
-      "sevenDayPriceDelta": 2.59,
-      "sevenDayPctChange": 207.2,
+      "lastUpdated": "2026-12-27T18:47:08.322Z",
+      "priceDelta": 0.71,
+      "pctDelta": 18.49,
+      "sevenDayPriceDelta": 3.3,
+      "sevenDayPctChange": 264,
+      "firstObservedDate": "2026-12-17"
+    },
+    {
+      "id": "3ad31ffb-7829-52e0-8153-310f2eb94376",
+      "key": "3ad31ffb-7829-52e0-8153-310f2eb94376",
+      "name": "Ogre Slumlord",
+      "setCode": "blc",
+      "setName": "BLC",
+      "collectorNumber": "186",
+      "rarity": "rare",
+      "format": "Commander",
+      "category": "commander-picks",
+      "currentUsd": 1.25,
+      "previousUsd": 1.26,
+      "percentChange": -0.79,
+      "trend": "down",
+      "tcgplayerMarketUsd": 1.25,
+      "cardKingdomUsd": 0.79,
+      "sourceCount": 2,
+      "imageUrl": "https://api.scryfall.com/cards/named?exact=Ogre%20Slumlord&format=image&version=normal",
+      "reason": "Commander decklist; fell 0.8% since the prior saved observation across 2 available price sources.",
+      "source": "MTGJSON",
+      "isCatalyst": false,
+      "lastUpdated": "2026-12-27T18:47:08.322Z",
+      "priceDelta": -0.01,
+      "pctDelta": -0.79,
+      "sevenDayPriceDelta": 0.87,
+      "sevenDayPctChange": 228.95,
+      "firstObservedDate": "2026-12-17"
+    },
+    {
+      "id": "bf6c74f1-206c-54e8-b9a3-06fb627f0350",
+      "key": "bf6c74f1-206c-54e8-b9a3-06fb627f0350",
+      "name": "Choked Estuary",
+      "setCode": "mic",
+      "setName": "MIC",
+      "collectorNumber": "169",
+      "rarity": "rare",
+      "format": "Commander",
+      "category": "commander-picks",
+      "currentUsd": 1.2,
+      "previousUsd": 1.19,
+      "percentChange": 0.84,
+      "trend": "up",
+      "tcgplayerMarketUsd": 1.2,
+      "cardKingdomUsd": 0.69,
+      "sourceCount": 2,
+      "imageUrl": "https://api.scryfall.com/cards/named?exact=Choked%20Estuary&format=image&version=normal",
+      "reason": "Commander decklist; rose 0.8% since the prior saved observation across 2 available price sources.",
+      "source": "MTGJSON",
+      "isCatalyst": false,
+      "lastUpdated": "2026-12-27T18:47:08.322Z",
+      "priceDelta": 0.01,
+      "pctDelta": 0.84,
+      "sevenDayPriceDelta": 0.82,
+      "sevenDayPctChange": 215.79,
       "firstObservedDate": "2026-12-17"
     }
   ],
   "topDecliners": [
+    {
+      "id": "ca480946-4cef-5ea3-b396-1af23e186e2a",
+      "key": "ca480946-4cef-5ea3-b396-1af23e186e2a",
+      "name": "Enduring Scalelord",
+      "setCode": "cm2",
+      "setName": "CM2",
+      "collectorNumber": "155",
+      "rarity": "uncommon",
+      "format": "Commander",
+      "category": "reprint-squashes",
+      "currentUsd": 0.1,
+      "previousUsd": 0.35,
+      "percentChange": -71.43,
+      "trend": "down",
+      "tcgplayerMarketUsd": 0.1,
+      "cardKingdomUsd": 0.35,
+      "sourceCount": 2,
+      "imageUrl": "https://api.scryfall.com/cards/named?exact=Enduring%20Scalelord&format=image&version=normal",
+      "reason": "Commander decklist; fell 71.4% since the prior saved observation across 2 available price sources.",
+      "source": "MTGJSON",
+      "isCatalyst": true,
+      "lastUpdated": "2026-12-27T18:47:08.322Z",
+      "priceDelta": -0.25,
+      "pctDelta": -71.43,
+      "sevenDayPriceDelta": -0.25,
+      "sevenDayPctChange": -71.43,
+      "firstObservedDate": "2026-12-17"
+    },
     {
       "id": "30ac44df-ca1d-5dbd-8110-b9a34105e479",
       "key": "30ac44df-ca1d-5dbd-8110-b9a34105e479",
@@ -49415,50 +50249,22 @@
       "rarity": "rare",
       "format": "Commander",
       "category": "commander-picks",
-      "currentUsd": 0.38,
+      "currentUsd": 0.39,
       "previousUsd": 0.38,
-      "percentChange": 0,
-      "trend": "flat",
-      "tcgplayerMarketUsd": 0.38,
+      "percentChange": 2.63,
+      "trend": "up",
+      "tcgplayerMarketUsd": 0.39,
       "cardKingdomUsd": 0.49,
       "sourceCount": 2,
       "imageUrl": "https://api.scryfall.com/cards/named?exact=Harold%20and%20Bob%2C%20First%20Numens&format=image&version=normal",
-      "reason": "Commander decklist; held flat 0.0% since the prior saved observation across 2 available price sources.",
+      "reason": "Commander decklist; rose 2.6% since the prior saved observation across 2 available price sources.",
       "source": "MTGJSON",
       "isCatalyst": false,
-      "lastUpdated": "2026-12-27T12:57:59.453Z",
-      "priceDelta": 0,
-      "pctDelta": 0,
-      "sevenDayPriceDelta": -0.86,
-      "sevenDayPctChange": -69.35,
-      "firstObservedDate": "2026-12-17"
-    },
-    {
-      "id": "0be1748c-e85e-59e1-b9a5-27965f1411ce",
-      "key": "0be1748c-e85e-59e1-b9a5-27965f1411ce",
-      "name": "Blasphemous Act",
-      "setCode": "ltc",
-      "setName": "LTC",
-      "collectorNumber": "211",
-      "rarity": "rare",
-      "format": "Commander",
-      "category": "commander-picks",
-      "currentUsd": 1.15,
-      "previousUsd": 1.15,
-      "percentChange": 0,
-      "trend": "flat",
-      "tcgplayerMarketUsd": 1.15,
-      "cardKingdomUsd": 2.99,
-      "sourceCount": 2,
-      "imageUrl": "https://api.scryfall.com/cards/named?exact=Blasphemous%20Act&format=image&version=normal",
-      "reason": "Commander decklist; held flat 0.0% since the prior saved observation across 2 available price sources.",
-      "source": "MTGJSON",
-      "isCatalyst": false,
-      "lastUpdated": "2026-12-27T12:57:59.453Z",
-      "priceDelta": 0,
-      "pctDelta": 0,
-      "sevenDayPriceDelta": -2.22,
-      "sevenDayPctChange": -65.88,
+      "lastUpdated": "2026-12-27T18:47:08.322Z",
+      "priceDelta": 0.01,
+      "pctDelta": 2.63,
+      "sevenDayPriceDelta": -0.85,
+      "sevenDayPctChange": -68.55,
       "firstObservedDate": "2026-12-17"
     },
     {
@@ -49482,7 +50288,7 @@
       "reason": "Commander decklist; held flat 0.0% since the prior saved observation across 2 available price sources.",
       "source": "MTGJSON",
       "isCatalyst": false,
-      "lastUpdated": "2026-12-27T12:57:59.453Z",
+      "lastUpdated": "2026-12-27T18:47:08.322Z",
       "priceDelta": 0,
       "pctDelta": 0,
       "sevenDayPriceDelta": -0.79,
@@ -49499,59 +50305,59 @@
       "rarity": "common",
       "format": "Commander",
       "category": "commander-picks",
-      "currentUsd": 1.27,
+      "currentUsd": 1.16,
       "previousUsd": 1.27,
-      "percentChange": 0,
-      "trend": "flat",
-      "tcgplayerMarketUsd": 1.27,
+      "percentChange": -8.66,
+      "trend": "down",
+      "tcgplayerMarketUsd": 1.16,
       "cardKingdomUsd": 1.29,
       "sourceCount": 2,
       "imageUrl": "https://api.scryfall.com/cards/named?exact=Reckless%20Fireweaver&format=image&version=normal",
-      "reason": "Commander decklist; held flat 0.0% since the prior saved observation across 2 available price sources.",
+      "reason": "Commander decklist; fell 8.7% since the prior saved observation across 2 available price sources.",
       "source": "MTGJSON",
       "isCatalyst": false,
-      "lastUpdated": "2026-12-27T12:57:59.453Z",
-      "priceDelta": 0,
-      "pctDelta": 0,
-      "sevenDayPriceDelta": -2.06,
-      "sevenDayPctChange": -61.86,
+      "lastUpdated": "2026-12-27T18:47:08.322Z",
+      "priceDelta": -0.11,
+      "pctDelta": -8.66,
+      "sevenDayPriceDelta": -2.17,
+      "sevenDayPctChange": -65.17,
       "firstObservedDate": "2026-12-17"
     },
     {
-      "id": "d090ef93-d90f-5f1f-95ce-157f1c3eceb6",
-      "key": "d090ef93-d90f-5f1f-95ce-157f1c3eceb6",
-      "name": "Crystalline Crawler",
-      "setCode": "eoc",
-      "setName": "EOC",
-      "collectorNumber": "133",
+      "id": "0be1748c-e85e-59e1-b9a5-27965f1411ce",
+      "key": "0be1748c-e85e-59e1-b9a5-27965f1411ce",
+      "name": "Blasphemous Act",
+      "setCode": "ltc",
+      "setName": "LTC",
+      "collectorNumber": "211",
       "rarity": "rare",
       "format": "Commander",
       "category": "commander-picks",
-      "currentUsd": 0.3,
-      "previousUsd": 0.3,
-      "percentChange": 0,
-      "trend": "flat",
-      "tcgplayerMarketUsd": 0.3,
-      "cardKingdomUsd": 0.59,
+      "currentUsd": 1.3,
+      "previousUsd": 1.15,
+      "percentChange": 13.04,
+      "trend": "up",
+      "tcgplayerMarketUsd": 1.3,
+      "cardKingdomUsd": 2.99,
       "sourceCount": 2,
-      "imageUrl": "https://api.scryfall.com/cards/named?exact=Crystalline%20Crawler&format=image&version=normal",
-      "reason": "Commander decklist; held flat 0.0% since the prior saved observation across 2 available price sources.",
+      "imageUrl": "https://api.scryfall.com/cards/named?exact=Blasphemous%20Act&format=image&version=normal",
+      "reason": "Commander decklist; rose 13.0% since the prior saved observation across 2 available price sources.",
       "source": "MTGJSON",
       "isCatalyst": false,
-      "lastUpdated": "2026-12-27T12:57:59.453Z",
-      "priceDelta": 0,
-      "pctDelta": 0,
-      "sevenDayPriceDelta": -0.45,
-      "sevenDayPctChange": -60,
+      "lastUpdated": "2026-12-27T18:47:08.322Z",
+      "priceDelta": 0.15,
+      "pctDelta": 13.04,
+      "sevenDayPriceDelta": -2.07,
+      "sevenDayPctChange": -61.42,
       "firstObservedDate": "2026-12-17"
     }
   ],
   "findings": [
-    "The latest feed is dated 2026-12-27 and contains 12511 signals across 1 observed categories; seven-day momentum is used when the latest file is flat.",
-    "commander-picks is the strongest latest category by average observed change (0.23%).",
+    "The latest feed is dated 2026-12-27 and contains 12511 signals across 3 observed categories; seven-day momentum is used when the latest file is flat.",
+    "penny-risers is the strongest latest category by average observed change (24.1%).",
     "Clifftop Retreat is the only card currently driving Reprint Squashes: 1 observations, $0.22 to $0.22 (0%), with a maximum daily drop of 0%.",
-    "Madame Hydra is the strongest seven-day gainer at 410.00%. Verify liquidity before treating it as a trend.",
-    "Harold and Bob, First Numens is the sharpest seven-day decliner at -69.35%, making reprint or demand exhaustion a risk to investigate.",
+    "Madame Hydra is the strongest seven-day gainer at 400.00%. Verify liquidity before treating it as a trend.",
+    "Enduring Scalelord is the sharpest seven-day decliner at -71.43%, making reprint or demand exhaustion a risk to investigate.",
     "All observed daily categories are represented in the configured site tabs."
   ],
   "moverPrompt": "Act as an MTG market analyst. Using only the attached site snapshot, explain the strongest market signals without treating a single low-liquidity print as proof of durable demand. Prioritize: (1) category momentum, (2) cards with repeat observations, (3) price direction and absolute move, (4) reprint or variant risk, and (5) what evidence would invalidate the thesis. Cite the pricing date 2026-12-27 and distinguish observed data from speculation.",
