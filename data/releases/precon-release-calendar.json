@@ -2,7 +2,7 @@
   "schemaVersion": 1,
   "kind": "precon-release-calendar",
   "sourceBuildDate": "2026-12-27",
-  "asOf": "2026-12-27",
+  "asOf": "2026-12-28",
   "window": {
     "pastDays": 180,
     "futureDays": 730

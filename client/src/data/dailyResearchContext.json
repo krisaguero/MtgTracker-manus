@@ -1,15 +1,14 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-12-27T23:38:50.279Z",
-  "pricingDate": "2026-12-27",
-  "dataWindow": "2026-11-30 through 2026-12-27",
+  "generatedAt": "2026-12-28T05:49:41.160Z",
+  "pricingDate": "2026-12-28",
+  "dataWindow": "2026-11-30 through 2026-12-28",
   "marketStatus": [
-    "Reprint-heavy",
     "Commander-driven"
   ],
   "signalCount": 12511,
-  "positiveSignals": 2370,
-  "negativeSignals": 2116,
+  "positiveSignals": 0,
+  "negativeSignals": 0,
   "sourceCoverage": {
     "declaredSources": [
       "MTGJSON set data",
@@ -22,143 +21,37 @@
   },
   "categoryStats": [
     {
-      "category": "penny-risers",
-      "cards": 78,
-      "positiveSignals": 78,
-      "negativeSignals": 0,
-      "averagePctChange": 23.57
-    },
-    {
       "category": "commander-picks",
-      "cards": 12399,
-      "positiveSignals": 2292,
-      "negativeSignals": 2082,
-      "averagePctChange": 0.13
-    },
-    {
-      "category": "reprint-squashes",
-      "cards": 34,
+      "cards": 12511,
       "positiveSignals": 0,
-      "negativeSignals": 34,
-      "averagePctChange": -26.84
+      "negativeSignals": 0,
+      "averagePctChange": 0
     }
   ],
   "executiveSummary": [
-    "12511 exact-printing price observations were screened for 2026-12-27; 2370 rose and 2116 fell in the latest snapshot.",
-    "penny-risers has the strongest latest average movement at +23.57% across 78 cards.",
+    "12511 exact-printing price observations were screened for 2026-12-28; 0 rose and 0 fell in the latest snapshot.",
+    "commander-picks has the strongest latest average movement at +0% across 12511 cards.",
     "154 signals have fewer than two price sources; treat large percentage changes as a research queue, not confirmed demand.",
-    "34 reprint-floor observations require supply and reprint-risk review before buying.",
+    "No reprint-floor observations were present in the latest snapshot.",
     "Live catalyst, policy, tournament, EDHREC, completed-sale, and retailer evidence must be reviewed separately before a signal is promoted to Confirmed."
   ],
   "whatChangedSinceYesterday": {
     "newSignals": [],
-    "topGainers": [
-      {
-        "name": "Exotic Orchard",
-        "setCode": "fic",
-        "collectorNumber": "390",
-        "currentUsd": 0.39,
-        "percentChange": 62.5,
-        "sourceCount": 2,
-        "category": "penny-risers"
-      },
-      {
-        "name": "Bast, Panther Goddess",
-        "setCode": "msc",
-        "collectorNumber": "75",
-        "currentUsd": 0.92,
-        "percentChange": 61.4,
-        "sourceCount": 2,
-        "category": "penny-risers"
-      },
-      {
-        "name": "Bident of Thassa",
-        "setCode": "scd",
-        "collectorNumber": "44",
-        "currentUsd": 1.78,
-        "percentChange": 53.45,
-        "sourceCount": 2,
-        "category": "penny-risers"
-      },
-      {
-        "name": "Phyrexian Rager",
-        "setCode": "cma",
-        "collectorNumber": "62",
-        "currentUsd": 0.3,
-        "percentChange": 50,
-        "sourceCount": 2,
-        "category": "penny-risers"
-      },
-      {
-        "name": "Adarkar Wastes",
-        "setCode": "eoc",
-        "collectorNumber": "147",
-        "currentUsd": 1.46,
-        "percentChange": 43.14,
-        "sourceCount": 2,
-        "category": "penny-risers"
-      }
-    ],
-    "topDecliners": [
-      {
-        "name": "Enduring Scalelord",
-        "setCode": "cm2",
-        "collectorNumber": "155",
-        "currentUsd": 0.1,
-        "percentChange": -71.43,
-        "sourceCount": 2,
-        "category": "reprint-squashes"
-      },
-      {
-        "name": "Elder Arthur Maxson",
-        "setCode": "pip",
-        "collectorNumber": "102",
-        "currentUsd": 0.55,
-        "percentChange": -58.02,
-        "sourceCount": 2,
-        "category": "reprint-squashes"
-      },
-      {
-        "name": "Temple of Malady",
-        "setCode": "m3c",
-        "collectorNumber": "388",
-        "currentUsd": 0.28,
-        "percentChange": -52.54,
-        "sourceCount": 2,
-        "category": "reprint-squashes"
-      },
-      {
-        "name": "Myriad Landscape",
-        "setCode": "c19",
-        "collectorNumber": "261",
-        "currentUsd": 0.31,
-        "percentChange": -50.79,
-        "sourceCount": 2,
-        "category": "reprint-squashes"
-      },
-      {
-        "name": "Shriekwood Devourer",
-        "setCode": "dsc",
-        "collectorNumber": "35",
-        "currentUsd": 0.47,
-        "percentChange": -39.74,
-        "sourceCount": 2,
-        "category": "reprint-squashes"
-      }
-    ],
+    "topGainers": [],
+    "topDecliners": [],
     "snapshotWarnings": []
   },
   "historicalSignalCheck": {
     "windowDays": 21,
-    "snapshotsReviewed": 9,
+    "snapshotsReviewed": 10,
     "repeatedMovers": [
       {
         "name": "Dune Chanter",
         "setCode": "otc",
         "collectorNumber": "31",
-        "observations": 9,
+        "observations": 10,
         "firstDate": "2026-11-30",
-        "lastDate": "2026-12-27",
+        "lastDate": "2026-12-28",
         "totalPctChange": 1338.06,
         "positiveDays": 8,
         "negativeDays": 1
@@ -167,9 +60,9 @@
         "name": "Stoneshock Giant",
         "setCode": "c15",
         "collectorNumber": "165",
-        "observations": 9,
+        "observations": 10,
         "firstDate": "2026-11-30",
-        "lastDate": "2026-12-27",
+        "lastDate": "2026-12-28",
         "totalPctChange": 800,
         "positiveDays": 1,
         "negativeDays": 1
@@ -178,9 +71,9 @@
         "name": "Boros Guildmage",
         "setCode": "cma",
         "collectorNumber": "199",
-        "observations": 9,
+        "observations": 10,
         "firstDate": "2026-11-30",
-        "lastDate": "2026-12-27",
+        "lastDate": "2026-12-28",
         "totalPctChange": 680,
         "positiveDays": 1,
         "negativeDays": 1
@@ -189,9 +82,9 @@
         "name": "Madame Hydra",
         "setCode": "msh",
         "collectorNumber": "221",
-        "observations": 9,
+        "observations": 10,
         "firstDate": "2026-11-30",
-        "lastDate": "2026-12-27",
+        "lastDate": "2026-12-28",
         "totalPctChange": 614.29,
         "positiveDays": 4,
         "negativeDays": 4
@@ -200,9 +93,9 @@
         "name": "Explosion of Riches",
         "setCode": "scd",
         "collectorNumber": "140",
-        "observations": 9,
+        "observations": 10,
         "firstDate": "2026-11-30",
-        "lastDate": "2026-12-27",
+        "lastDate": "2026-12-28",
         "totalPctChange": 433.33,
         "positiveDays": 3,
         "negativeDays": 1
