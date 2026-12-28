@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-12-21T17:55:16.162Z",
+  "generatedAt": "2026-12-28T19:01:06.772Z",
   "source": "Weekly Scryfall refresh for Star Trek Commander signal baskets; sealed product quotes remain separate and null until sourced.",
   "snapshots": [
     {
@@ -215,6 +215,34 @@
         "Miles O'Brien, Transporter Ops": 0.25,
         "The Holodeck": 0.45,
         "Quark, Humble Proprietor": 8.39
+      },
+      "resolution": {
+        "cardsRequested": 9,
+        "cardsResolved": 9,
+        "unresolvedCards": []
+      }
+    },
+    {
+      "date": "2026-12-28",
+      "source": "Scryfall card prices; sealed product quotes intentionally not inferred",
+      "sealedPricesUsd": {},
+      "collectorSealedPricesUsd": {},
+      "signalBasketUsd": {
+        "federation-fleet": 19.54,
+        "landing-party": 7.1499999999999995,
+        "klingon-fury": 2.9,
+        "we-are-the-borg": 8.22
+      },
+      "cardPricesUsd": {
+        "Captain Jean-Luc Picard": 9.32,
+        "Sarek, Federation Ambassador": 0.21,
+        "Dr. Beverly Crusher": 10.01,
+        "Starfleet Academy": 1.14,
+        "Hallowed Fountain": 6.01,
+        "Khan, Vengeful Heart": 2.33,
+        "Miles O'Brien, Transporter Ops": 0.19,
+        "The Holodeck": 0.38,
+        "Quark, Humble Proprietor": 8.22
       },
       "resolution": {
         "cardsRequested": 9,
