@@ -8,6 +8,9 @@ dist/
 build/
 .next/
 
+# Playwright test reports
+playwright-report/
+
 # Environment
 .env
 .env.*
