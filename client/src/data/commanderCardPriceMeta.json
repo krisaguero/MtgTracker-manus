@@ -1,13 +1,13 @@
 {
-  "generatedAt": "2026-12-29T01:41:59.999Z",
-  "priceDate": "2026-12-28",
+  "generatedAt": "2026-12-29T17:50:31.935Z",
+  "priceDate": "2026-12-29",
   "source": "MTGJSON AllPricesToday",
   "coverage": {
     "total": 14760,
     "resolved": 14060,
     "unresolved": 700,
     "tcgplayer": 14055,
-    "cardkingdom": 13528,
+    "cardkingdom": 13603,
     "cardmarket": 14045,
     "usdCurrency": "USD",
     "cardmarketCurrency": "EUR"

@@ -1,44 +1,151 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-12-29T01:42:11.032Z",
+  "generatedAt": "2026-12-29T17:50:42.539Z",
   "pricingDate": "2026-12-29",
   "dataWindow": "2026-11-30 through 2026-12-29",
   "marketStatus": [
+    "Reprint-heavy",
     "Commander-driven"
   ],
   "signalCount": 12511,
-  "positiveSignals": 0,
-  "negativeSignals": 0,
+  "positiveSignals": 2283,
+  "negativeSignals": 2473,
   "sourceCoverage": {
     "declaredSources": [
       "MTGJSON set data",
       "MTGJSON paper price data",
       "Scryfall image endpoint"
     ],
-    "singleSourceSignals": 153,
-    "multiSourceSignals": 12358,
+    "singleSourceSignals": 158,
+    "multiSourceSignals": 12353,
     "limitation": "Price snapshots are not completed-sale or broad-market volume evidence; single-source and thin-listing moves remain unverified."
   },
   "categoryStats": [
     {
-      "category": "commander-picks",
-      "cards": 12511,
-      "positiveSignals": 0,
+      "category": "penny-risers",
+      "cards": 71,
+      "positiveSignals": 71,
       "negativeSignals": 0,
-      "averagePctChange": 0
+      "averagePctChange": 27.1
+    },
+    {
+      "category": "commander-picks",
+      "cards": 12392,
+      "positiveSignals": 2212,
+      "negativeSignals": 2425,
+      "averagePctChange": -0.04
+    },
+    {
+      "category": "reprint-squashes",
+      "cards": 48,
+      "positiveSignals": 0,
+      "negativeSignals": 48,
+      "averagePctChange": -20.81
     }
   ],
   "executiveSummary": [
-    "12511 exact-printing price observations were screened for 2026-12-29; 0 rose and 0 fell in the latest snapshot.",
-    "commander-picks has the strongest latest average movement at +0% across 12511 cards.",
-    "153 signals have fewer than two price sources; treat large percentage changes as a research queue, not confirmed demand.",
-    "No reprint-floor observations were present in the latest snapshot.",
+    "12511 exact-printing price observations were screened for 2026-12-29; 2283 rose and 2473 fell in the latest snapshot.",
+    "penny-risers has the strongest latest average movement at +27.1% across 71 cards.",
+    "158 signals have fewer than two price sources; treat large percentage changes as a research queue, not confirmed demand.",
+    "48 reprint-floor observations require supply and reprint-risk review before buying.",
     "Live catalyst, policy, tournament, EDHREC, completed-sale, and retailer evidence must be reviewed separately before a signal is promoted to Confirmed."
   ],
   "whatChangedSinceYesterday": {
     "newSignals": [],
-    "topGainers": [],
-    "topDecliners": [],
+    "topGainers": [
+      {
+        "name": "Bastion Protector",
+        "setCode": "msc",
+        "collectorNumber": "122",
+        "currentUsd": 0.67,
+        "percentChange": 97.06,
+        "sourceCount": 2,
+        "category": "penny-risers"
+      },
+      {
+        "name": "Smoldering Marsh",
+        "setCode": "m3c",
+        "collectorNumber": "379",
+        "currentUsd": 0.67,
+        "percentChange": 97.06,
+        "sourceCount": 2,
+        "category": "penny-risers"
+      },
+      {
+        "name": "Arcane Signet",
+        "setCode": "msc",
+        "collectorNumber": "193",
+        "currentUsd": 0.73,
+        "percentChange": 73.81,
+        "sourceCount": 2,
+        "category": "penny-risers"
+      },
+      {
+        "name": "Elvish Visionary",
+        "setCode": "c15",
+        "collectorNumber": "182",
+        "currentUsd": 0.13,
+        "percentChange": 62.5,
+        "sourceCount": 2,
+        "category": "penny-risers"
+      },
+      {
+        "name": "Dimir Aqueduct",
+        "setCode": "c19",
+        "collectorNumber": "239",
+        "currentUsd": 0.79,
+        "percentChange": 61.22,
+        "sourceCount": 2,
+        "category": "penny-risers"
+      }
+    ],
+    "topDecliners": [
+      {
+        "name": "Theater of Horrors",
+        "setCode": "dsc",
+        "collectorNumber": "236",
+        "currentUsd": 0.33,
+        "percentChange": -47.62,
+        "sourceCount": 2,
+        "category": "reprint-squashes"
+      },
+      {
+        "name": "Frostboil Snarl",
+        "setCode": "m3c",
+        "collectorNumber": "344",
+        "currentUsd": 0.43,
+        "percentChange": -41.1,
+        "sourceCount": 2,
+        "category": "reprint-squashes"
+      },
+      {
+        "name": "Outpost Siege",
+        "setCode": "afc",
+        "collectorNumber": "135",
+        "currentUsd": 0.45,
+        "percentChange": -40.79,
+        "sourceCount": 2,
+        "category": "reprint-squashes"
+      },
+      {
+        "name": "Vulpine Harvester",
+        "setCode": "moc",
+        "collectorNumber": "19",
+        "currentUsd": 0.48,
+        "percentChange": -39.24,
+        "sourceCount": 2,
+        "category": "reprint-squashes"
+      },
+      {
+        "name": "Soul Foundry",
+        "setCode": "c19",
+        "collectorNumber": "223",
+        "currentUsd": 0.57,
+        "percentChange": -35.96,
+        "sourceCount": 2,
+        "category": "reprint-squashes"
+      }
+    ],
     "snapshotWarnings": []
   },
   "historicalSignalCheck": {
@@ -52,8 +159,8 @@
         "observations": 11,
         "firstDate": "2026-11-30",
         "lastDate": "2026-12-29",
-        "totalPctChange": 1381.34,
-        "positiveDays": 9,
+        "totalPctChange": 1516.42,
+        "positiveDays": 10,
         "negativeDays": 1
       },
       {
@@ -85,8 +192,8 @@
         "observations": 11,
         "firstDate": "2026-11-30",
         "lastDate": "2026-12-29",
-        "totalPctChange": 628.57,
-        "positiveDays": 5,
+        "totalPctChange": 657.14,
+        "positiveDays": 6,
         "negativeDays": 4
       },
       {
