@@ -1,11 +1,11 @@
 {
   "schemaVersion": 3,
-  "updatedAt": "2026-12-29T01:08:46.984Z",
+  "updatedAt": "2026-12-29T22:44:42.820Z",
   "entries": [
     {
       "id": "2026-12-28",
       "weekKey": "2026-12-28",
-      "lastUpdatedDate": "2026-12-28",
+      "lastUpdatedDate": "2026-12-29",
       "status": "Unreviewed Gemini candidate",
       "boxTitle": "Chronicles of the Realm Duel Box",
       "boxTheme": "Fantasy Clash of Magic Icons",
@@ -187,8 +187,8 @@
       ],
       "model": "gemini-3.5-flash-lite",
       "createdAt": "2026-12-29T01:08:00.149Z",
-      "updatedAt": "2026-12-29T01:08:00.149Z",
-      "validatedAt": "2026-12-29T01:08:46.984Z",
+      "updatedAt": "2026-12-29T22:44:09.444Z",
+      "validatedAt": "2026-12-29T22:44:42.820Z",
       "referenceUrl": "https://mtg-tracker-manus-current.vercel.app/gemini/MTG_Tracker_Battle_Box_Gemini_Reference.md",
       "validation": {
         "deckCount": 2,
