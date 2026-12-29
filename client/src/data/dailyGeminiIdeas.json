@@ -1,7 +1,201 @@
 {
   "schemaVersion": 3,
-  "updatedAt": "2026-12-27T21:28:57.473Z",
+  "updatedAt": "2026-12-29T01:08:46.984Z",
   "entries": [
+    {
+      "id": "2026-12-28",
+      "weekKey": "2026-12-28",
+      "lastUpdatedDate": "2026-12-28",
+      "status": "Unreviewed Gemini candidate",
+      "boxTitle": "Chronicles of the Realm Duel Box",
+      "boxTheme": "Fantasy Clash of Magic Icons",
+      "decks": [
+        {
+          "title": "Selesnya Vanguard Cadre",
+          "concept": "Green-White token swarm and reliable anthem synergies",
+          "colorIdentity": [
+            "W",
+            "G"
+          ],
+          "archetype": "Tokens & Go-Wide",
+          "playPattern": "Build a wide board of creatures and tokens early, then amplify them with anthems for a decisive alpha strike.",
+          "cards": [
+            {
+              "name": "Llanowar Elves",
+              "count": 4,
+              "role": "spell",
+              "scryfallUrl": "https://scryfall.com/card/lea/210/llanowar-elves?utm_source=api"
+            },
+            {
+              "name": "Doomed Traveler",
+              "count": 4,
+              "role": "spell",
+              "scryfallUrl": "https://scryfall.com/card/isd/11/doomed-traveler?utm_source=api"
+            },
+            {
+              "name": "Elite Vanguard",
+              "count": 4,
+              "role": "spell",
+              "scryfallUrl": "https://scryfall.com/card/m10/9/elite-vanguard?utm_source=api"
+            },
+            {
+              "name": "Raise the Alarm",
+              "count": 4,
+              "role": "spell",
+              "scryfallUrl": "https://scryfall.com/card/mrd/16/raise-the-alarm?utm_source=api"
+            },
+            {
+              "name": "Selesnya Guildmage",
+              "count": 4,
+              "role": "spell",
+              "scryfallUrl": "https://scryfall.com/card/psal/B51/es/mago-del-gremio-selesnya-(selesnya-guildmage)?utm_source=api"
+            },
+            {
+              "name": "Glorious Anthem",
+              "count": 4,
+              "role": "spell",
+              "scryfallUrl": "https://scryfall.com/card/usg/15/glorious-anthem?utm_source=api"
+            },
+            {
+              "name": "Sundering Growth",
+              "count": 4,
+              "role": "spell",
+              "scryfallUrl": "https://scryfall.com/card/rtr/223/sundering-growth?utm_source=api"
+            },
+            {
+              "name": "Swords to Plowshares",
+              "count": 4,
+              "role": "spell",
+              "scryfallUrl": "https://scryfall.com/card/lea/40/swords-to-plowshares?utm_source=api"
+            },
+            {
+              "name": "Selesnya Charm",
+              "count": 4,
+              "role": "spell",
+              "scryfallUrl": "https://scryfall.com/card/rtr/194/selesnya-charm?utm_source=api"
+            },
+            {
+              "name": "Plains",
+              "count": 12,
+              "role": "land",
+              "scryfallUrl": "https://scryfall.com/card/lea/286/plains?utm_source=api"
+            },
+            {
+              "name": "Forest",
+              "count": 12,
+              "role": "land",
+              "scryfallUrl": "https://scryfall.com/card/lea/294/forest?utm_source=api"
+            }
+          ],
+          "status": "Unreviewed Gemini candidate",
+          "validation": {
+            "deckSize": 60,
+            "spells": 36,
+            "lands": 24,
+            "cardNames": "Scryfall exact-name lookup",
+            "colorIdentity": "matched to Scryfall",
+            "nonbasicCopyLimit": 4
+          }
+        },
+        {
+          "title": "Dimir Shadow & Deception",
+          "concept": "Blue-Black tempo and evasive shadow aggression",
+          "colorIdentity": [
+            "U",
+            "B"
+          ],
+          "archetype": "Tempo & Evasion",
+          "playPattern": "Deploy unblockable shadow threats and disrupt the opponent's strategy with efficient counterspells and removal.",
+          "cards": [
+            {
+              "name": "Dauthi Slayer",
+              "count": 4,
+              "role": "spell",
+              "scryfallUrl": "https://scryfall.com/card/tmp/126/dauthi-slayer?utm_source=api"
+            },
+            {
+              "name": "Dauthi Horror",
+              "count": 4,
+              "role": "spell",
+              "scryfallUrl": "https://scryfall.com/card/tmp/122/dauthi-horror?utm_source=api"
+            },
+            {
+              "name": "Dauthi Marauder",
+              "count": 4,
+              "role": "spell",
+              "scryfallUrl": "https://scryfall.com/card/tmp/123/dauthi-marauder?utm_source=api"
+            },
+            {
+              "name": "Counterspell",
+              "count": 4,
+              "role": "spell",
+              "scryfallUrl": "https://scryfall.com/card/lea/54/counterspell?utm_source=api"
+            },
+            {
+              "name": "Mana Leak",
+              "count": 4,
+              "role": "spell",
+              "scryfallUrl": "https://scryfall.com/card/sth/36/mana-leak?utm_source=api"
+            },
+            {
+              "name": "Doom Blade",
+              "count": 4,
+              "role": "spell",
+              "scryfallUrl": "https://scryfall.com/card/m10/93/doom-blade?utm_source=api"
+            },
+            {
+              "name": "Go for the Throat",
+              "count": 4,
+              "role": "spell",
+              "scryfallUrl": "https://scryfall.com/card/f11/11/go-for-the-throat?utm_source=api"
+            },
+            {
+              "name": "Opt",
+              "count": 4,
+              "role": "spell",
+              "scryfallUrl": "https://scryfall.com/card/inv/64/opt?utm_source=api"
+            },
+            {
+              "name": "Fact or Fiction",
+              "count": 4,
+              "role": "spell",
+              "scryfallUrl": "https://scryfall.com/card/inv/57/fact-or-fiction?utm_source=api"
+            },
+            {
+              "name": "Island",
+              "count": 12,
+              "role": "land",
+              "scryfallUrl": "https://scryfall.com/card/lea/288/island?utm_source=api"
+            },
+            {
+              "name": "Swamp",
+              "count": 12,
+              "role": "land",
+              "scryfallUrl": "https://scryfall.com/card/lea/290/swamp?utm_source=api"
+            }
+          ],
+          "status": "Unreviewed Gemini candidate",
+          "validation": {
+            "deckSize": 60,
+            "spells": 36,
+            "lands": 24,
+            "cardNames": "Scryfall exact-name lookup",
+            "colorIdentity": "matched to Scryfall",
+            "nonbasicCopyLimit": 4
+          }
+        }
+      ],
+      "model": "gemini-3.5-flash-lite",
+      "createdAt": "2026-12-29T01:08:00.149Z",
+      "updatedAt": "2026-12-29T01:08:00.149Z",
+      "validatedAt": "2026-12-29T01:08:46.984Z",
+      "referenceUrl": "https://mtg-tracker-manus-current.vercel.app/gemini/MTG_Tracker_Battle_Box_Gemini_Reference.md",
+      "validation": {
+        "deckCount": 2,
+        "distinctFromCuratedBattleBox": true,
+        "distinctWithinPod": true
+      }
+    },
     {
       "id": "2026-12-21",
       "weekKey": "2026-12-21",
@@ -683,6 +877,24 @@
       "createdAt": "2026-12-26T20:56:12.866Z",
       "updatedAt": "2026-12-26T20:56:12.866Z",
       "source": "public_battle_box"
+    },
+    {
+      "id": "2026-12-28-expand_existing-expand-pod-with-white-blue-control",
+      "weekKey": "2026-12-28",
+      "projectType": "expand_existing",
+      "title": "Expand Pod with White-Blue Control",
+      "relatedDecks": [
+        {
+          "title": "Azorius Control",
+          "url": "https://mtg-tracker-manus-current.vercel.app/battle-box/azorius-control"
+        }
+      ],
+      "rationale": "Adding an Azorius control list would offer a contrasting defensive option against the proactive token and tempo strategies currently in the core pod.",
+      "suggestedNextStep": "Draft a 60-card Azorius control list keeping 36 spells and 24 lands to serve as a potential third duel option.",
+      "reviewStatus": "needs_review",
+      "createdAt": "2026-12-29T01:08:00.149Z",
+      "updatedAt": "2026-12-29T01:08:00.149Z",
+      "source": "public_battle_box"
     }
   ],
   "editorialDrafts": [
@@ -711,6 +923,37 @@
       "reviewStatus": "needs_review",
       "createdAt": "2026-12-23T21:57:22.960Z",
       "updatedAt": "2026-12-23T21:57:22.960Z"
+    },
+    {
+      "id": "2026-12-28-weekly_companion",
+      "weekKey": "2026-12-28",
+      "draftType": "weekly_companion",
+      "title": "Vanguard Cadres and Shadows in the Dark",
+      "dek": "Welcome to our latest weekly battle box breakdown, featuring a clash between the go-wide Selesnya swarm and the evasive power of Dimir shadow agents.",
+      "bodyMarkdown": "### Welcome to the Battle Box\n\nHello, casual and newer players! Welcome to another exciting week of our public MTG Tracker Battle Box project. Whether you are cracking packs for the first time or looking for a balanced table experience, our weekly pods offer a streamlined way to jump straight into the action without the hassle of building a 60-card deck from scratch.\n\n### The Two-Deck Core\n\nThis week features two distinct strategies designed to test your tactical decision-making:\n\n* **Selesnya Vanguard Cadre**: A Green-White token and go-wide strategy. As noted on *Elite Vanguard*, this vanguard is skilled at waging war alone, but with the help of token producers and the divine encouragement of *Glorious Anthem*, your forces will quickly swell into an overwhelming army.\n* **Dimir Shadow & Deception**: A Blue-Black tempo strategy that relies on unblockable shadow creatures and efficient disruption. When navigating this deck, remember the advice of Volrath found on *Mana Leak*: the fatal flaw in every plan is the assumption that you know more than your enemy.\n\n### Follow the Pod's Development\n\nBe sure to follow along as our pod develops throughout the week. We will continue exploring how these two archetypes match up and sharing insights on how to pilot them effectively at your kitchen table.",
+      "loreMode": "card_flavor_grounded",
+      "sourceCards": [
+        {
+          "cardName": "Elite Vanguard",
+          "url": "https://scryfall.com/card/m10/9/elite-vanguard?utm_source=api",
+          "evidenceExcerpt": "The vanguard is skilled at waging war alone. The enemy is often defeated before its reinforcements reach the front."
+        },
+        {
+          "cardName": "Glorious Anthem",
+          "url": "https://scryfall.com/card/usg/15/glorious-anthem?utm_source=api",
+          "evidenceExcerpt": "Once heard, the battle song of an angel becomes part of the listener forever."
+        },
+        {
+          "cardName": "Mana Leak",
+          "url": "https://scryfall.com/card/sth/36/mana-leak?utm_source=api",
+          "evidenceExcerpt": "\"The fatal flaw in every plan is the assumption that you know more than your enemy.\"\n—Volrath"
+        }
+      ],
+      "supportAngle": "As a hypothetical future concept, a Gumroad-supported printable play-kit could offer rules references, token tracking sheets, and deckbuilding guides for this pod.",
+      "supportDisclosure": "Hypothetical future concept only; this draft does not announce a product, price, or purchase link.",
+      "reviewStatus": "needs_review",
+      "createdAt": "2026-12-29T01:08:00.149Z",
+      "updatedAt": "2026-12-29T01:08:00.149Z"
     }
   ]
 }
