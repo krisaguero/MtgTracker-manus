@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-12-30T05:52:56.555Z",
+  "generatedAt": "2026-12-30T13:58:32.149Z",
   "pricingDate": "2026-12-30",
   "dataWindow": "2026-12-16 through 2026-12-30",
   "marketStatus": [
@@ -101,69 +101,89 @@
         "negativeDays": 1
       }
     ],
-    "predictionsDue": [
+    "predictionsDue": [],
+    "predictionsResolved": [
       {
         "name": "Stoneshock Giant",
         "setCode": "c15",
         "collectorNumber": "165",
-        "evaluationDate": "2026-12-30"
+        "status": "EVALUATED",
+        "correct": false,
+        "actualChangePct": -28
       },
       {
         "name": "Boros Guildmage",
         "setCode": "cma",
         "collectorNumber": "199",
-        "evaluationDate": "2026-12-30"
+        "status": "EVALUATED",
+        "correct": false,
+        "actualChangePct": 0
       },
       {
         "name": "Dune Chanter",
         "setCode": "otc",
         "collectorNumber": "31",
-        "evaluationDate": "2026-12-30"
+        "status": "EVALUATED",
+        "correct": true,
+        "actualChangePct": 150.4
       },
       {
         "name": "Viscera Seer",
         "setCode": "lcc",
         "collectorNumber": "213",
-        "evaluationDate": "2026-12-30"
+        "status": "EVALUATED",
+        "correct": false,
+        "actualChangePct": -39.37
       },
       {
         "name": "Harold and Bob, First Numens",
         "setCode": "pip",
         "collectorNumber": "78",
-        "evaluationDate": "2026-12-30"
+        "status": "EVALUATED",
+        "correct": false,
+        "actualChangePct": -71.77
       },
       {
         "name": "Elder Arthur Maxson",
         "setCode": "pip",
         "collectorNumber": "102",
-        "evaluationDate": "2026-12-30"
+        "status": "EVALUATED",
+        "correct": false,
+        "actualChangePct": -57.14
       },
       {
         "name": "ED-E, Lonesome Eyebot",
         "setCode": "pip",
         "collectorNumber": "131",
-        "evaluationDate": "2026-12-30"
+        "status": "EVALUATED",
+        "correct": false,
+        "actualChangePct": -65.83
       },
       {
         "name": "Explosion of Riches",
         "setCode": "scd",
         "collectorNumber": "140",
-        "evaluationDate": "2026-12-30"
+        "status": "EVALUATED",
+        "correct": true,
+        "actualChangePct": 47.22
       },
       {
         "name": "Command Tower",
         "setCode": "ltc",
         "collectorNumber": "301",
-        "evaluationDate": "2026-12-30"
+        "status": "EVALUATED",
+        "correct": false,
+        "actualChangePct": -65.06
       },
       {
         "name": "Access Tunnel",
         "setCode": "ltc",
         "collectorNumber": "294",
-        "evaluationDate": "2026-12-30"
+        "status": "EVALUATED",
+        "correct": false,
+        "actualChangePct": -4.79
       }
     ],
-    "predictionsResolved": [],
     "recurringCatalystsToReview": [
       "spoilers",
       "precons",
