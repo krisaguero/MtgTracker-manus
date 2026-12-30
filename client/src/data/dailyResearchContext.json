@@ -1,44 +1,151 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-12-30T13:58:32.149Z",
+  "generatedAt": "2026-12-30T20:40:51.440Z",
   "pricingDate": "2026-12-30",
   "dataWindow": "2026-12-16 through 2026-12-30",
   "marketStatus": [
+    "Reprint-heavy",
     "Commander-driven"
   ],
   "signalCount": 12511,
-  "positiveSignals": 0,
-  "negativeSignals": 0,
+  "positiveSignals": 2244,
+  "negativeSignals": 2479,
   "sourceCoverage": {
     "declaredSources": [
       "MTGJSON set data",
       "MTGJSON paper price data",
       "Scryfall image endpoint"
     ],
-    "singleSourceSignals": 158,
-    "multiSourceSignals": 12353,
+    "singleSourceSignals": 155,
+    "multiSourceSignals": 12356,
     "limitation": "Price snapshots are not completed-sale or broad-market volume evidence; single-source and thin-listing moves remain unverified."
   },
   "categoryStats": [
     {
-      "category": "commander-picks",
-      "cards": 12511,
-      "positiveSignals": 0,
+      "category": "penny-risers",
+      "cards": 59,
+      "positiveSignals": 59,
       "negativeSignals": 0,
-      "averagePctChange": 0
+      "averagePctChange": 24.84
+    },
+    {
+      "category": "commander-picks",
+      "cards": 12411,
+      "positiveSignals": 2185,
+      "negativeSignals": 2438,
+      "averagePctChange": -0.05
+    },
+    {
+      "category": "reprint-squashes",
+      "cards": 41,
+      "positiveSignals": 0,
+      "negativeSignals": 41,
+      "averagePctChange": -21.86
     }
   ],
   "executiveSummary": [
-    "12511 exact-printing price observations were screened for 2026-12-30; 0 rose and 0 fell in the latest snapshot.",
-    "commander-picks has the strongest latest average movement at +0% across 12511 cards.",
-    "158 signals have fewer than two price sources; treat large percentage changes as a research queue, not confirmed demand.",
-    "No reprint-floor observations were present in the latest snapshot.",
+    "12511 exact-printing price observations were screened for 2026-12-30; 2244 rose and 2479 fell in the latest snapshot.",
+    "penny-risers has the strongest latest average movement at +24.84% across 59 cards.",
+    "155 signals have fewer than two price sources; treat large percentage changes as a research queue, not confirmed demand.",
+    "41 reprint-floor observations require supply and reprint-risk review before buying.",
     "Live catalyst, policy, tournament, EDHREC, completed-sale, and retailer evidence must be reviewed separately before a signal is promoted to Confirmed."
   ],
   "whatChangedSinceYesterday": {
     "newSignals": [],
-    "topGainers": [],
-    "topDecliners": [],
+    "topGainers": [
+      {
+        "name": "Mind Stone",
+        "setCode": "dsc",
+        "collectorNumber": "248",
+        "currentUsd": 0.64,
+        "percentChange": 88.24,
+        "sourceCount": 2,
+        "category": "penny-risers"
+      },
+      {
+        "name": "Tomik, Wielder of Law",
+        "setCode": "soc",
+        "collectorNumber": "333",
+        "currentUsd": 0.65,
+        "percentChange": 85.71,
+        "sourceCount": 2,
+        "category": "penny-risers"
+      },
+      {
+        "name": "Talisman of Progress",
+        "setCode": "pip",
+        "collectorNumber": "249",
+        "currentUsd": 0.7,
+        "percentChange": 84.21,
+        "sourceCount": 2,
+        "category": "penny-risers"
+      },
+      {
+        "name": "Exotic Orchard",
+        "setCode": "ncc",
+        "collectorNumber": "400",
+        "currentUsd": 0.35,
+        "percentChange": 40,
+        "sourceCount": 2,
+        "category": "penny-risers"
+      },
+      {
+        "name": "Command Tower",
+        "setCode": "soc",
+        "collectorNumber": "129",
+        "currentUsd": 0.21,
+        "percentChange": 40,
+        "sourceCount": 2,
+        "category": "penny-risers"
+      }
+    ],
+    "topDecliners": [
+      {
+        "name": "Evolving Wilds",
+        "setCode": "cma",
+        "collectorNumber": "247",
+        "currentUsd": 0.11,
+        "percentChange": -54.17,
+        "sourceCount": 2,
+        "category": "reprint-squashes"
+      },
+      {
+        "name": "Return to Nature",
+        "setCode": "moc",
+        "collectorNumber": "309",
+        "currentUsd": 0.4,
+        "percentChange": -42.03,
+        "sourceCount": 2,
+        "category": "reprint-squashes"
+      },
+      {
+        "name": "Triskelion",
+        "setCode": "moc",
+        "collectorNumber": "387",
+        "currentUsd": 0.49,
+        "percentChange": -37.97,
+        "sourceCount": 2,
+        "category": "reprint-squashes"
+      },
+      {
+        "name": "Glaring Fleshraker",
+        "setCode": "mh3",
+        "collectorNumber": "7",
+        "currentUsd": 1.53,
+        "percentChange": -32.89,
+        "sourceCount": 2,
+        "category": "reprint-squashes"
+      },
+      {
+        "name": "Falcon and Redwing",
+        "setCode": "msc",
+        "collectorNumber": "14",
+        "currentUsd": 0.55,
+        "percentChange": -28.57,
+        "sourceCount": 2,
+        "category": "reprint-squashes"
+      }
+    ],
     "snapshotWarnings": []
   },
   "historicalSignalCheck": {
@@ -52,9 +159,20 @@
         "observations": 11,
         "firstDate": "2026-12-16",
         "lastDate": "2026-12-30",
-        "totalPctChange": 466.67,
-        "positiveDays": 9,
+        "totalPctChange": 612.82,
+        "positiveDays": 10,
         "negativeDays": 0
+      },
+      {
+        "name": "Roiling Regrowth",
+        "setCode": "eoc",
+        "collectorNumber": "105",
+        "observations": 11,
+        "firstDate": "2026-12-16",
+        "lastDate": "2026-12-30",
+        "totalPctChange": 472.97,
+        "positiveDays": 8,
+        "negativeDays": 2
       },
       {
         "name": "Madame Hydra",
@@ -68,37 +186,26 @@
         "negativeDays": 3
       },
       {
-        "name": "Roiling Regrowth",
-        "setCode": "eoc",
-        "collectorNumber": "105",
-        "observations": 11,
-        "firstDate": "2026-12-16",
-        "lastDate": "2026-12-30",
-        "totalPctChange": 378.38,
-        "positiveDays": 7,
-        "negativeDays": 2
-      },
-      {
-        "name": "Adarkar Wastes",
-        "setCode": "eoc",
-        "collectorNumber": "147",
-        "observations": 11,
-        "firstDate": "2026-12-16",
-        "lastDate": "2026-12-30",
-        "totalPctChange": 337.78,
-        "positiveDays": 9,
-        "negativeDays": 1
-      },
-      {
         "name": "Ogre Slumlord",
         "setCode": "blc",
         "collectorNumber": "186",
         "observations": 11,
         "firstDate": "2026-12-16",
         "lastDate": "2026-12-30",
-        "totalPctChange": 313.51,
+        "totalPctChange": 297.3,
         "positiveDays": 9,
-        "negativeDays": 1
+        "negativeDays": 2
+      },
+      {
+        "name": "Vile Mutilator",
+        "setCode": "dsk",
+        "collectorNumber": "122",
+        "observations": 11,
+        "firstDate": "2026-12-16",
+        "lastDate": "2026-12-30",
+        "totalPctChange": 278.57,
+        "positiveDays": 3,
+        "negativeDays": 2
       }
     ],
     "predictionsDue": [],
