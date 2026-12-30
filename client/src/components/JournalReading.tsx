@@ -502,6 +502,9 @@ const EDITORIAL_BOLD_ARTICLE_SLUGS = new Set([
   'simple-mtg-collection-management-for-beginners',
   'mtg-boosters-vs-singles-for-new-players',
   'find-your-mtg-playstyle-and-build-a-friendly-pod',
+  'nauctis-casual-tables-preview',
+  'why-bigger-graveyards-make-better-games',
+  'sea-monster-rules-smooth-table-nights',
 ]);
 
 const relatedReadingCards: Record<string, string> = {

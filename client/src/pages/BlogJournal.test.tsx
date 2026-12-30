@@ -87,6 +87,13 @@ describe('published journal', () => {
       expect(html).toContain(`/blog/${slug}`);
     }
   });
+  it.each([
+    'nauctis-casual-tables-preview',
+    'why-bigger-graveyards-make-better-games',
+    'sea-monster-rules-smooth-table-nights',
+  ])('does not convert editorial emphasis into card links in %s', slug => {
+    expect(prose(page(`/blog/${slug}`))).not.toMatch(/href="\/card\//);
+  });
   it('publishes the four approved beginner series posts in date order with their covers and exact related links', () => {
     const series = [
       { slug: 'your-first-mtg-deck-start-with-the-table', title: 'Your First MTG Deck: Start With the Table, Not the Shopping Cart', category: 'First Steps', relatedSlugs: ['simple-mtg-collection-management-for-beginners', 'mtg-boosters-vs-singles-for-new-players', 'find-your-mtg-playstyle-and-build-a-friendly-pod'] },
