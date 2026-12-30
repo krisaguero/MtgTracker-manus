@@ -1,5 +1,68 @@
 [
   {
+    "slug": "nauctis-casual-tables-preview",
+    "category": "New Sets",
+    "title": "The Deep End Just Got Friendly: What Nauctis Brings to Casual Tables",
+    "dateLabel": "December 29, 2026 · Owner-review draft",
+    "summary": "Nauctis offers four distinct Commander themes to watch while casual groups wait for the official decklists.",
+    "draft": true,
+    "series": "Precon & Set Watch",
+    "tags": [
+      "Nauctis: The Sunken Realm",
+      "Commander",
+      "Battle Box"
+    ],
+    "relatedSlugs": [
+      "star-trek-mtg-zero-cut-battle-box-commander-guide",
+      "your-first-mtg-deck-start-with-the-table",
+      "find-your-mtg-playstyle-and-build-a-friendly-pod"
+    ],
+    "body": "Most set previews can make it feel as if you have to memorize a hundred cards overnight. *Nauctis: The Sunken Realm* gives casual tables four distinct themes to think about while they wait for the full Commander decklists.\n\n## Dates and decks to watch\n\nWizards says the story begins **January 4, 2027**. Standard rotates and Prerelease begins **January 29**, MTG Arena gets the set **February 2**, and tabletop release follows **February 5**. See [Wizards' Nauctis release schedule](https://magic.wizards.com/en/news/feature/collecting-nauctis-the-sunken-realm) for the full Prerelease window.\n\nThe four [Commander deck themes](https://magic.wizards.com/en/products/nauctis-the-sunken-realm) are easy to picture at a kitchen table: **Merfolk** grow stronger as their numbers grow; **Abyssal Monsters** bring Krakens, Leviathans, Octopuses, Serpents, and Whales together around the graveyard; **Sharks** attack and collect Blood tokens; and **Seals** offer Treasure and make alliances, with room for artifacts. [Wizards' shop descriptions](https://magic.wizards.com/en/shop) offer a closer look at those plans.\n\n## A shared box needs different jobs\n\nDistinct play patterns make a good starting point for a shared **Battle Box**. Give each deck a memorable job, keep games interactive, and test the matchups before deciding whether the box is balanced. Our [Star Trek Battle Box and Commander guide](/blog/star-trek-mtg-zero-cut-battle-box-commander-guide) takes a similar approach across 40-, 60-, and 100-card builds.\n\nFor now, mark **January 4** for the story kickoff, enjoy what you already have sleeved up, and wait for the official decklists before planning swaps."
+  },
+  {
+    "slug": "why-bigger-graveyards-make-better-games",
+    "category": "Commander",
+    "title": "Why Bigger Graveyards Make Better Games",
+    "dateLabel": "December 29, 2026 · Owner-review draft",
+    "summary": "Graveyard decks can create memorable comebacks when their plans and power level fit the table.",
+    "draft": true,
+    "series": "Kitchen Table Mechanics",
+    "tags": [
+      "Graveyard",
+      "Reanimation",
+      "Commander Brackets",
+      "Nauctis"
+    ],
+    "relatedSlugs": [
+      "full-color-temporal-invaders-golgari-entropy",
+      "find-your-mtg-playstyle-and-build-a-friendly-pod",
+      "star-trek-mtg-zero-cut-battle-box-commander-guide"
+    ],
+    "body": "When Wizards [unbanned Griselbrand and Sylvan Primordial on December 14, 2026](https://magic.wizards.com/en/news/announcements/commander-banned-and-restricted-december-14-2026), it also placed both on the [Game Changers list](https://magic.wizards.com/en/news/announcements/commander-brackets-beta-update-december-14-2026). The change is a good reason to talk with your group about what kind of game everyone wants before the first turn.\n\n## Give the graveyard a role\n\n*Nauctis* has an Abyssal Monsters deck built around sea creatures and the graveyard. In [Reanimation | Graveyard Series](https://legendarycreaturepocast.libsyn.com/reanimation-graveyard-series), the Legendary Creature Podcast discusses why reanimating different permanent types can play differently in Commander than in other formats. That opens a useful deckbuilding question: which cards matter to your deck's story, and why do you want them back?\n\nA graveyard plan can make a casual game more interesting in a few ways:\n\n- **Comebacks:** A board wipe does not have to leave a player without a way back into the game.\n- **Deckbuilding choices:** Sea monsters resurfacing from the deep can be a more memorable plan than adding every familiar staple. Match the power level to the group.\n- **Table conversations:** Use Game Changers and the Commander Brackets as starting points for talking through expectations; the label alone cannot describe every deck or player.\n\nYou do not need the fastest reanimation spell in Magic to have a good time. Build a deck that knows what it wants to do when the board gets cleared.\n\nFor a different graveyard plan, the [four-deck Temporal Invaders pod](/blog/full-color-temporal-invaders-golgari-entropy) adds Golgari recursion to a 60-card Battle Box. The [friendly-pod guide](/blog/find-your-mtg-playstyle-and-build-a-friendly-pod) offers a starting point for those table conversations."
+  },
+  {
+    "slug": "sea-monster-rules-smooth-table-nights",
+    "category": "Rules & Play",
+    "title": "Three Rules Interactions That Make Sea-Monster Nights Run Smoother",
+    "dateLabel": "December 29, 2026 · Owner-review draft",
+    "summary": "Keep Whale exceptions, Slinn Voda’s kicker, and Living Death’s sequence straight at the table.",
+    "draft": true,
+    "series": "Rules Made Friendly",
+    "tags": [
+      "Rules",
+      "Krakens",
+      "Leviathans",
+      "Graveyard",
+      "Battle Box"
+    ],
+    "relatedSlugs": [
+      "star-trek-mtg-zero-cut-battle-box-commander-guide",
+      "your-first-mtg-deck-start-with-the-table",
+      "full-color-temporal-invaders-golgari-entropy"
+    ],
+    "body": "A big spell is more fun when everyone knows what happens as it resolves. With *Nauctis* spotlighting Krakens, Leviathans, Octopuses, Serpents, and Whales alongside graveyard synergies, these three older interactions are worth keeping handy.\n\n## 1. Whelming Wave and Whales\n\n[Whelming Wave](https://scryfall.com/card/bng/57/whelming-wave) returns creatures to their owners' hands except Krakens, Leviathans, Octopuses, and Serpents. **Whales are not on that list**, so a Whale without one of the listed creature types is returned. Bouncing an opponent's creature with an enter-the-battlefield ability, such as Sylvan Primordial, can also give them a chance to use that ability again if they recast it.\n\n## 2. Slinn Voda and kicker\n\n[Slinn Voda, the Rising Deep](https://scryfall.com/card/dom/66/slinn-voda-the-rising-deep) has kicker `{1}{U}`. Its bounce ability triggers when it enters only if it was kicked. Scryfall's rulings explain that if a permanent with kicker is put onto the battlefield without being cast, it cannot be kicked. Reanimating Slinn Voda gives you the creature, but not the kicked bounce. Save that effect for a turn when you cast Slinn Voda and pay its kicker cost.\n\n## 3. Living Death happens in order\n\n[Living Death](https://scryfall.com/card/tdc/185/living-death) resolves in three sequential instructions: each player exiles all creature cards from their graveyard; then each player sacrifices all creatures they control; then each player puts all cards they exiled this way onto the battlefield. Each instruction happens for all players simultaneously before the next begins. Creatures sacrificed during the second instruction were not exiled by the first and do not return as a result of this resolution, even if a replacement effect sends them to exile instead of the graveyard. See the [Living Death rulings](https://gatherer.wizards.com/LTC/en-us/203/living-death) for the sequence.\n\nA little preparation gives everyone more time to plan around the wave and enjoy the game."
+  },
+  {
     "slug": "full-color-temporal-invaders-golgari-entropy",
     "category": "Battle Box",
     "title": "Full-Color Temporal Invaders: Adding Golgari Entropy to the Four-Deck Battle Box Pod",

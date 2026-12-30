@@ -65,7 +65,7 @@ describe('published journal', () => {
     expect(html).toContain(desk.label);
     expect(html).toContain('Market Watch terminal');
   });
-  it.each(articles)('renders complete prose and one title for $slug', article => {
+  it.each(articles.filter(article => !('draft' in article) || !article.draft))('renders complete prose and one title for $slug', article => {
     const html = page(`/blog/${article.slug}`);
     expect(html.match(/<h1\b/g)).toHaveLength(1);
     expect(html).toContain('Published article / journal');
@@ -74,6 +74,18 @@ describe('published journal', () => {
     expect(html).not.toContain('not published');
     expect(article.body.length).toBeGreaterThan(2000);
     expect(html).not.toMatch(/Phantasy Codex|aura0\.com|aura\.gg|room=mtg-/);
+  });
+  it.each(articles.filter(article => 'draft' in article && article.draft))('labels $slug as an owner-review draft and resolves its related reading', article => {
+    const html = page(`/blog/${article.slug}`);
+    expect(html.match(/<h1\b/g)).toHaveLength(1);
+    expect(html).toContain('Owner-review draft');
+    expect(html).not.toContain('Published article / journal');
+    expect(article.relatedSlugs?.length).toBeGreaterThanOrEqual(2);
+    expect(article.relatedSlugs?.length).toBeLessThanOrEqual(3);
+    for (const slug of article.relatedSlugs ?? []) {
+      expect(articles.some(other => other.slug === slug)).toBe(true);
+      expect(html).toContain(`/blog/${slug}`);
+    }
   });
   it('publishes the four approved beginner series posts in date order with their covers and exact related links', () => {
     const series = [
@@ -178,6 +190,18 @@ describe('published journal', () => {
     expect(remote).toContain('<ul>');
     expect(battle).toContain('<ul>');
     expect(battle).not.toContain('<ol>');
+  });
+  it.each([
+    ['nauctis-casual-tables-preview', 'Dimitar Marinski'],
+    ['why-bigger-graveyards-make-better-games', 'Mark Winters'],
+    ['sea-monster-rules-smooth-table-nights', 'Slawomir Maniak'],
+    ['full-color-temporal-invaders-golgari-entropy', 'YW Tang'],
+  ])('shows the mapped cover and artist credit for %s', (slug, artist) => {
+    const hub = page('/blog');
+    const article = page(`/blog/${slug}`);
+    expect(hub).toContain(`Card art by ${artist} via Scryfall`);
+    expect(article).toContain(`Card art by ${artist}`);
+    expect(article).toContain('© Wizards of the Coast');
   });
   it('keeps the hub illustrated and each article connected to three curated related links', () => {
     const hub = page('/blog');
