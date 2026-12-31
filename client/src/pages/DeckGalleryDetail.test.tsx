@@ -91,6 +91,10 @@ describe("individual public Deck Gallery pages", () => {
       expect(html).not.toContain("api.scryfall.com/cards/named");
       expect(html).toContain("https://cards.scryfall.io/normal/");
       expect(html).toContain("not categories supplied by the source list’s author");
+      expect(html).toContain('aria-label="Share this page on Facebook"');
+      expect(html).toContain('aria-label="Share this page on X"');
+      expect(html).toContain('aria-label="Share this page on WhatsApp"');
+      expect(html).toContain("Copy link");
 
       for (const card of [...deck.main, ...deck.sideboard]) {
         expect(html).toContain(escapeHtml(card.name));
@@ -105,6 +109,16 @@ describe("individual public Deck Gallery pages", () => {
       );
     }
   );
+
+  it("places the saved-list disclaimer after page navigation and not in the header", () => {
+    const html = page(samples[0]);
+    const disclaimer =
+      "A precon-inspired visual layout for this saved list—not an official preconstructed deck, format certification, or claim that the source is complete. Card names, quantities, order, and main/sideboard separation stay as saved.";
+    const navIndex = html.indexOf('aria-label="More Deck Gallery pages"');
+    const disclaimerIndex = html.indexOf(disclaimer);
+    expect(disclaimerIndex).toBeGreaterThan(navIndex);
+    expect(html.indexOf(disclaimer, disclaimerIndex + 1)).toBe(-1);
+  });
 
   it("reconciles every approved source count without duplicate category names or category/remainder overlap", () => {
     expect(payload.entries).toHaveLength(175);

@@ -1,13 +1,14 @@
 import React, { useEffect, useState } from "react";
 import { ArrowLeft, ArrowRight, Check, Copy, Download } from "lucide-react";
 import { Link } from "wouter";
-import { CardImageZoom } from "@/components/CardImageZoom";
+import { BattleBoxGuideCard } from "@/components/BattleBoxGuideCard";
 import { DeckExportPanel } from "@/components/DeckExportPanel";
+import { SocialShare } from "@/components/SocialShare";
 import { BuyOnlinePanel } from "@/components/BuyOnlinePanel";
 import { MakesItHumSection } from "@/components/MakesItHumSection";
 import { DeckPlaytestWidgets } from "@/components/DeckPlaytestWidgets";
 import { getMakesItHumMap } from "@/lib/makesItHum";
-import { loadDeckGallery } from "@/lib/deckGallery"; import { getDeckGalleryCardImageUri } from "@/lib/deckGalleryImageUris"; import { getMarketCardImageUrls } from "@/lib/marketCardArtLookup"; function scryfallNormalUrl(cardName: string): string { return `https://api.scryfall.com/cards/named?exact=${encodeURIComponent(cardName)}&format=image&version=normal`; }
+import { loadDeckGallery } from "@/lib/deckGallery"; import { getDeckGalleryCardImageUri } from "@/lib/deckGalleryImageUris"; import { getMarketCardImageUrls } from "@/lib/marketCardArtLookup";
 import {
   computeUnmatchedCards,
   computeOwnedDeckCount,
@@ -27,7 +28,6 @@ import {
 } from "@/lib/retroBattleBox";
 import {
   battleBoxDeckPath,
-  battleBoxOracleText,
   battleBoxPackageRows,
   battleBoxReferences,
   battleBoxStrategy,
@@ -274,6 +274,7 @@ export default function BattleBoxDeckDetail({
               for every visitor; it does not describe anyone’s collection or
               ownership.
             </p>
+            <SocialShare path={`/battle-box/${encodeURIComponent(deck.id)}`} title={deck.name} />
             <nav aria-label="Jump to deck sections" className="mt-4 flex flex-wrap gap-2">
               <a
                 href="#battle-box-cards"
@@ -328,7 +329,9 @@ export default function BattleBoxDeckDetail({
               Every source row appears once; repeated rows retain their
               quantities and proxy labels. Representative Scryfall editions are
               not a claim about the submitted printing or ownership. Select art
-              to enlarge it; open rules evidence for exact card text.
+              to enlarge it, or View Card to open the MTG Tracker card page.
+              TCGplayer purchase searches are separate; Scryfall is a secondary
+              printing and rules reference.
             </p>
             <nav
               aria-label="Strategy packages"
@@ -401,74 +404,8 @@ export default function BattleBoxDeckDetail({
                       >
                         {rows.map(card => {
                           const ref = battleBoxReferences[card.name];
-                          const image =
-                            ref?.image_uris?.normal ??
-                            ref?.card_faces?.[0]?.image_uris?.normal ?? getDeckGalleryCardImageUri(card.name, "normal") ?? liveImages[card.name];
-                          const humPick = makesItHumMap.get(card.name.trim().toLowerCase());
-                          return (
-                            <article
-                              key={card.sourceKey}
-                              data-source-row={card.sourceKey}
-                              className={
-                                view === "visual"
-                                  ? (humPick ? "min-w-0 border border-primary ring-2 ring-primary/60 bg-primary/5" : "min-w-0 border border-border bg-background")
-                                  : (humPick ? "min-w-0 border-t border-primary ring-2 ring-primary/60 bg-primary/5 py-4" : "min-w-0 border-t border-border py-4")
-                              }
-                            >
-                              {view === "visual" && (
-                                <div className="aspect-[488/680] bg-muted">
-                                  <CardImageZoom src={image} fallbackSrc={[scryfallNormalUrl(card.name)]} alt={card.name} />
-                                </div>
-                              )}
-                              <div
-                                className={
-                                  view === "visual" ? "min-w-0 p-3" : "min-w-0"
-                                }
-                              >
-                                <div className="flex flex-wrap gap-1.5 text-[10px] font-bold">
-                                  <span className="border border-border px-1.5 py-0.5">
-                                    {card.quantity}×
-                                  </span>
-                                  {card.proxy && (
-                                    <span className="border border-amber-700/40 bg-amber-500/10 px-1.5 py-0.5 text-amber-800 dark:text-amber-300">
-                                      Source proxy
-                                    </span>
-                                  )}
-                                  {humPick && (<span title={humPick.reason} className="inline-block bg-primary px-1.5 py-0.5 font-mono text-[9px] font-black uppercase tracking-wider text-primary-foreground">Makes it hum</span>)}
-                                </div>
-                                <h3 className="mt-2 break-words text-sm font-black leading-5">
-                                  {card.name}
-                                </h3>
-                                <p className="mt-2 text-xs leading-6 text-muted-foreground">
-                                  {card.role}
-                                </p>
-                                <a
-                                  href={
-                                    ref?.scryfall_uri ??
-                                    `https://scryfall.com/search?q=${encodeURIComponent(`!"${card.name}"`)}`
-                                  }
-                                  target="_blank"
-                                  rel="noopener noreferrer"
-                                  className="mt-2 inline-flex min-h-9 items-center text-[10px] font-semibold text-primary underline"
-                                >
-                                  {ref
-                                    ? `${ref.set.toUpperCase()} #${ref.collector_number} · Scryfall`
-                                    : "Card reference unavailable · search Scryfall"}
-                                </a>
-                                <details className="mt-1 text-xs leading-6">
-                                  <summary className="min-h-9 cursor-pointer content-center font-bold text-primary">
-                                    Rules evidence
-                                  </summary>
-                                  <p className="mt-2 whitespace-pre-line break-words text-muted-foreground">
-                                    {battleBoxOracleText(ref) ||
-                                      (ref?.type_line.includes("Basic Land")
-                                        ? "Basic land · intrinsic mana ability follows its land subtype."
-                                        : "Rules text unavailable. No ability inferred.")}
-                                  </p>
-                                </details>
-                              </div>
-                            </article>
-                          );
+                          const image = ref?.image_uris?.normal ?? ref?.card_faces?.[0]?.image_uris?.normal ?? getDeckGalleryCardImageUri(card.name, "normal") ?? liveImages[card.name];
+                          return <BattleBoxGuideCard key={card.sourceKey} card={card} view={view} image={image} humPick={makesItHumMap.get(card.name.trim().toLowerCase())} />;
                         })}
                       </div>
                     </section>
@@ -503,64 +440,8 @@ export default function BattleBoxDeckDetail({
                     >
                       {group.cards.map((card, cardIdx) => {
                         const ref = battleBoxReferences[card.name];
-                        const image =
-                          ref?.image_uris?.normal ??
-                          ref?.card_faces?.[0]?.image_uris?.normal ?? getDeckGalleryCardImageUri(card.name, "normal") ?? liveImages[card.name];
-                        const humPick = makesItHumMap.get(card.name.trim().toLowerCase());
-                        return (
-                          <article
-                            key={`${group.label}-${card.name}-${cardIdx}`}
-                            className={
-                              view === "visual"
-                                ? (humPick ? "min-w-0 border border-primary ring-2 ring-primary/60 bg-primary/5" : "min-w-0 border border-border bg-background")
-                                : (humPick ? "min-w-0 border-t border-primary ring-2 ring-primary/60 bg-primary/5 py-4" : "min-w-0 border-t border-border py-4")
-                            }
-                          >
-                            {view === "visual" && (
-                              <div className="aspect-[488/680] bg-muted">
-                                <CardImageZoom src={image} fallbackSrc={[scryfallNormalUrl(card.name)]} alt={card.name} />
-                              </div>
-                            )}
-                            <div
-                              className={
-                                view === "visual" ? "min-w-0 p-3" : "min-w-0"
-                              }
-                            >
-                              <div className="flex flex-wrap gap-1.5 text-[10px] font-bold">
-                                <span className="border border-border px-1.5 py-0.5">
-                                  {card.quantity}×
-                                </span>
-                                {card.proxy && (
-                                  <span className="border border-amber-700/40 bg-amber-500/10 px-1.5 py-0.5 text-amber-800 dark:text-amber-300">
-                                    Source proxy
-                                  </span>
-                                )}
-                                {humPick && (<span title={humPick.reason} className="inline-block bg-primary px-1.5 py-0.5 font-mono text-[9px] font-black uppercase tracking-wider text-primary-foreground">Makes it hum</span>)}
-                              </div>
-                              <h3 className="mt-2 break-words text-sm font-black leading-5">
-                                {card.name}
-                              </h3>
-                              {humPick && (
-                                <p className="mt-2 text-xs leading-6 text-muted-foreground">
-                                  {humPick.reason}
-                                </p>
-                              )}
-                              <a
-                                href={
-                                  ref?.scryfall_uri ??
-                                  `https://scryfall.com/search?q=${encodeURIComponent(`!"${card.name}"`)}`
-                                }
-                                target="_blank"
-                                rel="noopener noreferrer"
-                                className="mt-2 inline-flex min-h-9 items-center text-[10px] font-semibold text-primary underline"
-                              >
-                                {ref
-                                  ? `${ref.set.toUpperCase()} #${ref.collector_number} · Scryfall`
-                                  : "Card reference unavailable · search Scryfall"}
-                              </a>
-                            </div>
-                          </article>
-                        );
+                        const image = ref?.image_uris?.normal ?? ref?.card_faces?.[0]?.image_uris?.normal ?? getDeckGalleryCardImageUri(card.name, "normal") ?? liveImages[card.name];
+                        return <BattleBoxGuideCard key={`${group.label}-${card.name}-${cardIdx}`} card={card} view={view} image={image} humPick={makesItHumMap.get(card.name.trim().toLowerCase())} />;
                       })}
                     </div>
                   </section>
@@ -649,10 +530,7 @@ export default function BattleBoxDeckDetail({
                         {group.cards.map(card => {
                           const ref = battleBoxReferences[card.name];
                           const image = ref?.image_uris?.normal ?? ref?.card_faces?.[0]?.image_uris?.normal ?? getDeckGalleryCardImageUri(card.name, "normal") ?? liveImages[card.name];
-                          return <article key={`${group.label}-${card.name}`} className="min-w-0 border border-border bg-card">
-                            <div className="aspect-[488/680] bg-muted"><CardImageZoom src={image} fallbackSrc={[scryfallNormalUrl(card.name)]} alt={card.name} /></div>
-                            <div className="p-2"><p className="text-xs font-black leading-4">{card.name}</p><p className="mt-1 font-mono text-[10px] text-muted-foreground">{card.quantity}× · proposed companion</p><a href={ref?.scryfall_uri ?? `https://scryfall.com/search?q=${encodeURIComponent(`!"${card.name}"`)}`} target="_blank" rel="noopener noreferrer" className="mt-1 inline-flex text-[10px] font-semibold text-primary underline">Scryfall reference</a></div>
-                          </article>;
+                          return <BattleBoxGuideCard key={`${group.label}-${card.name}`} card={{ ...card, role: "Proposed Commander companion" }} view="visual" image={image} humPick={makesItHumMap.get(card.name.trim().toLowerCase())} />;
                         })}
                       </div>
                     </section>

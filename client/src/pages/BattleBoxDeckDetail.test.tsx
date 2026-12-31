@@ -6,6 +6,8 @@ import { Route, Router, Switch } from "wouter";
 import { afterAll, beforeAll, describe, expect, it, vi } from "vitest";
 import BattleBoxDeckDetail from "./BattleBoxDeckDetail";
 import RetroBattleBox from "./RetroBattleBox";
+import { CURATED_MAKES_IT_HUM } from "@/lib/makesItHum";
+import { normalizePeriodBoxDecks } from "@/lib/unifiedBattleBox";
 import { retroBattleBoxDecks, deckListText } from "@/lib/retroBattleBox";
 import {
   battleBoxDeckPath,
@@ -51,6 +53,26 @@ describe("shared Battle Box visual detail pages", () => {
     expect(html).toContain("Featured card artwork");
     expect(html).toContain("Inventory stays local");
     expect(html).not.toContain("View / print full 60-card list");
+  });
+  it.each([
+    "email550-mono-green-beanstalk-cascade",
+    "email550-izzet-pirate-wizard-monarch",
+  ])("renders internal card actions and specific engine reasoning for %s", (id) => {
+    const deck = normalizePeriodBoxDecks().find((entry) => entry.id === id);
+    expect(deck).toBeDefined();
+    const html = routeMarkup(`/battle-box/${id}`);
+    expect(html).toContain('aria-label="Share this page on Facebook"');
+    expect(html).toContain(encodeURIComponent(`https://mtg-tracker-manus-current.vercel.app/battle-box/${id}`));
+    expect(html).toContain("View Card");
+    expect(html).toContain("Buy on TCGplayer");
+    expect(html).toContain("Rules evidence");
+    for (const card of deck!.cards) {
+      expect(html).toContain(`href="${escaped(`/card/${encodeURIComponent(card.name)}`)}"`);
+    }
+    for (const pick of CURATED_MAKES_IT_HUM[id]) {
+      expect(deck!.engines).toContainEqual(pick);
+      expect(html).toContain(escaped(pick.reason));
+    }
   });
   it.each(retroBattleBoxDecks)(
     "renders $id directly with visual default and accurate totals",
