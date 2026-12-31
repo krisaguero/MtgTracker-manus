@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "status": "ready",
-  "generatedAt": "2026-12-31T02:22:43.410Z",
+  "generatedAt": "2026-12-31T12:05:06.650Z",
   "marketScope": "Curated market-signal matrix and tracked Commander deck printings; not the complete MTG singles universe.",
   "sources": [
     "MTGJSON set data",

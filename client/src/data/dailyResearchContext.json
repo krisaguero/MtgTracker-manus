@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-12-31T02:22:50.971Z",
+  "generatedAt": "2026-12-31T12:05:17.465Z",
   "pricingDate": "2026-12-31",
   "dataWindow": "2026-12-16 through 2026-12-31",
   "marketStatus": [
@@ -101,69 +101,89 @@
         "negativeDays": 2
       }
     ],
-    "predictionsDue": [
+    "predictionsDue": [],
+    "predictionsResolved": [
       {
         "name": "Akoum Refuge",
         "setCode": "cma",
         "collectorNumber": "238",
-        "evaluationDate": "2026-12-31"
+        "status": "EVALUATED",
+        "correct": false,
+        "actualChangePct": 0
       },
       {
         "name": "Command Tower",
         "setCode": "ltc",
         "collectorNumber": "301",
-        "evaluationDate": "2026-12-31"
+        "status": "EVALUATED",
+        "correct": true,
+        "actualChangePct": -16.22
       },
       {
         "name": "Path of Ancestry",
         "setCode": "ltc",
         "collectorNumber": "322",
-        "evaluationDate": "2026-12-31"
+        "status": "EVALUATED",
+        "correct": false,
+        "actualChangePct": 2.7
       },
       {
         "name": "Brushland",
         "setCode": "fic",
         "collectorNumber": "377",
-        "evaluationDate": "2026-12-31"
+        "status": "EVALUATED",
+        "correct": false,
+        "actualChangePct": -20.37
       },
       {
         "name": "Exotic Orchard",
         "setCode": "fic",
         "collectorNumber": "390",
-        "evaluationDate": "2026-12-31"
+        "status": "EVALUATED",
+        "correct": true,
+        "actualChangePct": 59.38
       },
       {
         "name": "Hornet Queen",
         "setCode": "dsc",
         "collectorNumber": "184",
-        "evaluationDate": "2026-12-31"
+        "status": "EVALUATED",
+        "correct": false,
+        "actualChangePct": 5.26
       },
       {
         "name": "Sulfur Falls",
         "setCode": "msc",
         "collectorNumber": "269",
-        "evaluationDate": "2026-12-31"
+        "status": "EVALUATED",
+        "correct": true,
+        "actualChangePct": -12.82
       },
       {
         "name": "Arcane Signet",
         "setCode": "msc",
         "collectorNumber": "191",
-        "evaluationDate": "2026-12-31"
+        "status": "EVALUATED",
+        "correct": true,
+        "actualChangePct": -5.08
       },
       {
         "name": "Battlefield Forge",
         "setCode": "fic",
         "collectorNumber": "375",
-        "evaluationDate": "2026-12-31"
+        "status": "EVALUATED",
+        "correct": false,
+        "actualChangePct": -3.85
       },
       {
         "name": "Adarkar Wastes",
         "setCode": "eoc",
         "collectorNumber": "147",
-        "evaluationDate": "2026-12-31"
+        "status": "EVALUATED",
+        "correct": true,
+        "actualChangePct": 159.02
       }
     ],
-    "predictionsResolved": [],
     "recurringCatalystsToReview": [
       "spoilers",
       "precons",

@@ -7,11 +7,11 @@
   "kind": "topic-expansion",
   "dataWindow": "Most recent verified daily snapshot; compare against the prior saved observation.",
   "selectionMode": "historical-fallback",
-  "selectionNote": "No non-zero movers qualified in the 2026-12-31 snapshot. Showing the most recent non-zero comparison board from 2026-12-30; these cards are not new moves for today.",
+  "selectionNote": "No non-zero movers qualified in the 2026-12-31 snapshot. Showing the most recent non-zero comparison board from 2026-12-31; these cards are not new moves for today.",
   "generatedAt": "2026-12-31T08:00:00.000Z",
-  "summary": "Constructed Format Watch · 2026-12-31. No non-zero movers qualified in today’s snapshot, so this page preserves 25 cards from the latest non-zero comparison board (2026-12-30) without labeling them as new movement.",
+  "summary": "Constructed Format Watch · 2026-12-31. No non-zero movers qualified in today’s snapshot, so this page preserves 25 cards from the latest non-zero comparison board (2026-12-31) without labeling them as new movement.",
   "body": [
-    "Constructed Format Watch · 2026-12-31. No non-zero movers qualified in today’s snapshot, so this page preserves 25 cards from the latest non-zero comparison board (2026-12-30) without labeling them as new movement.",
+    "Constructed Format Watch · 2026-12-31. No non-zero movers qualified in today’s snapshot, so this page preserves 25 cards from the latest non-zero comparison board (2026-12-31) without labeling them as new movement.",
     "Flat-day handling: the comparison board is retained for continuity only. Check the weekly desk for cross-day context and wait for a new exact-printing change before acting.",
     "Purchase discipline: compare targeted singles or a verified sealed precon opportunity against random booster or gift-box spending. If a dip, sale volume, or catalyst cannot be verified, the correct action is to watch rather than chase."
   ],
@@ -525,69 +525,89 @@
           "negativeDays": 2
         }
       ],
-      "predictionsDue": [
+      "predictionsDue": [],
+      "predictionsResolved": [
         {
           "name": "Akoum Refuge",
           "setCode": "cma",
           "collectorNumber": "238",
-          "evaluationDate": "2026-12-31"
+          "status": "EVALUATED",
+          "correct": false,
+          "actualChangePct": 0
         },
         {
           "name": "Command Tower",
           "setCode": "ltc",
           "collectorNumber": "301",
-          "evaluationDate": "2026-12-31"
+          "status": "EVALUATED",
+          "correct": true,
+          "actualChangePct": -16.22
         },
         {
           "name": "Path of Ancestry",
           "setCode": "ltc",
           "collectorNumber": "322",
-          "evaluationDate": "2026-12-31"
+          "status": "EVALUATED",
+          "correct": false,
+          "actualChangePct": 2.7
         },
         {
           "name": "Brushland",
           "setCode": "fic",
           "collectorNumber": "377",
-          "evaluationDate": "2026-12-31"
+          "status": "EVALUATED",
+          "correct": false,
+          "actualChangePct": -20.37
         },
         {
           "name": "Exotic Orchard",
           "setCode": "fic",
           "collectorNumber": "390",
-          "evaluationDate": "2026-12-31"
+          "status": "EVALUATED",
+          "correct": true,
+          "actualChangePct": 59.38
         },
         {
           "name": "Hornet Queen",
           "setCode": "dsc",
           "collectorNumber": "184",
-          "evaluationDate": "2026-12-31"
+          "status": "EVALUATED",
+          "correct": false,
+          "actualChangePct": 5.26
         },
         {
           "name": "Sulfur Falls",
           "setCode": "msc",
           "collectorNumber": "269",
-          "evaluationDate": "2026-12-31"
+          "status": "EVALUATED",
+          "correct": true,
+          "actualChangePct": -12.82
         },
         {
           "name": "Arcane Signet",
           "setCode": "msc",
           "collectorNumber": "191",
-          "evaluationDate": "2026-12-31"
+          "status": "EVALUATED",
+          "correct": true,
+          "actualChangePct": -5.08
         },
         {
           "name": "Battlefield Forge",
           "setCode": "fic",
           "collectorNumber": "375",
-          "evaluationDate": "2026-12-31"
+          "status": "EVALUATED",
+          "correct": false,
+          "actualChangePct": -3.85
         },
         {
           "name": "Adarkar Wastes",
           "setCode": "eoc",
           "collectorNumber": "147",
-          "evaluationDate": "2026-12-31"
+          "status": "EVALUATED",
+          "correct": true,
+          "actualChangePct": 159.02
         }
       ],
-      "predictionsResolved": [],
       "recurringCatalystsToReview": [
         "spoilers",
         "precons",
