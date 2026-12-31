@@ -1,0 +1,419 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
+  <channel>
+    <title>MTG Recent Sets Tracker — Journal</title>
+    <link>https://mtg-tracker-manus-current.vercel.app/blog</link>
+    <description>Magic: The Gathering market radar, Battle Box builds, and precon swerve journal articles.</description>
+    <language>en-us</language>
+    <lastBuildDate>Thu, 31 Dec 2026 02:31:56 GMT</lastBuildDate>
+    <atom:link href="https://mtg-tracker-manus-current.vercel.app/rss.xml" rel="self" type="application/rss+xml" />
+    <item>
+      <title>The Deep End Just Got Friendly: What Nauctis Brings to Casual Tables</title>
+      <link>https://mtg-tracker-manus-current.vercel.app/blog/nauctis-casual-tables-preview</link>
+      <guid isPermaLink="true">https://mtg-tracker-manus-current.vercel.app/blog/nauctis-casual-tables-preview</guid>
+      <pubDate>Wed, 30 Dec 2026 12:00:00 GMT</pubDate>
+      <description>Nauctis offers four distinct Commander themes to watch while casual groups wait for the official decklists.</description>
+      <category>New Sets</category>
+    </item>
+    <item>
+      <title>Why Bigger Graveyards Make Better Games</title>
+      <link>https://mtg-tracker-manus-current.vercel.app/blog/why-bigger-graveyards-make-better-games</link>
+      <guid isPermaLink="true">https://mtg-tracker-manus-current.vercel.app/blog/why-bigger-graveyards-make-better-games</guid>
+      <pubDate>Wed, 30 Dec 2026 12:00:00 GMT</pubDate>
+      <description>Graveyard decks can create memorable comebacks when their plans and power level fit the table.</description>
+      <category>Commander</category>
+    </item>
+    <item>
+      <title>Three Rules Interactions That Make Sea-Monster Nights Run Smoother</title>
+      <link>https://mtg-tracker-manus-current.vercel.app/blog/sea-monster-rules-smooth-table-nights</link>
+      <guid isPermaLink="true">https://mtg-tracker-manus-current.vercel.app/blog/sea-monster-rules-smooth-table-nights</guid>
+      <pubDate>Wed, 30 Dec 2026 12:00:00 GMT</pubDate>
+      <description>Keep Whale exceptions, Slinn Voda’s kicker, and Living Death’s sequence straight at the table.</description>
+      <category>Rules &amp; Play</category>
+    </item>
+    <item>
+      <title>Full-Color Temporal Invaders: Adding Golgari Entropy to the Four-Deck Battle Box Pod</title>
+      <link>https://mtg-tracker-manus-current.vercel.app/blog/full-color-temporal-invaders-golgari-entropy</link>
+      <guid isPermaLink="true">https://mtg-tracker-manus-current.vercel.app/blog/full-color-temporal-invaders-golgari-entropy</guid>
+      <pubDate>Sat, 26 Dec 2026 12:00:00 GMT</pubDate>
+      <description>Four casual 60-card decks bring all five colors to one Battle Box pod: Izzet spells, Selesnya tokens, Azorius control, and a new Golgari graveyard plan.</description>
+      <category>Battle Box</category>
+    </item>
+    <item>
+      <title>Alesha as a Switchboard: Five Whacky Routes Through One Friend’s Brew</title>
+      <link>https://mtg-tracker-manus-current.vercel.app/blog/alesha-as-a-switchboard-five-whacky-routes-through-one-friends-brew</link>
+      <guid isPermaLink="true">https://mtg-tracker-manus-current.vercel.app/blog/alesha-as-a-switchboard-five-whacky-routes-through-one-friends-brew</guid>
+      <pubDate>Thu, 17 Dec 2026 12:00:00 GMT</pubDate>
+      <description>A lovable pile of oddball cards can look like five different decks got shuffled together.</description>
+      <category>Commander Deck Lab</category>
+    </item>
+    <item>
+      <title>Your First MTG Deck: Start With the Table, Not the Shopping Cart</title>
+      <link>https://mtg-tracker-manus-current.vercel.app/blog/your-first-mtg-deck-start-with-the-table</link>
+      <guid isPermaLink="true">https://mtg-tracker-manus-current.vercel.app/blog/your-first-mtg-deck-start-with-the-table</guid>
+      <pubDate>Thu, 17 Dec 2026 12:00:00 GMT</pubDate>
+      <description>The easiest first deck is the one that fits the people and kind of game you can actually play.</description>
+      <category>First Steps</category>
+    </item>
+    <item>
+      <title>A Simple MTG Collection System You’ll Still Like Six Months From Now</title>
+      <link>https://mtg-tracker-manus-current.vercel.app/blog/simple-mtg-collection-management-for-beginners</link>
+      <guid isPermaLink="true">https://mtg-tracker-manus-current.vercel.app/blog/simple-mtg-collection-management-for-beginners</guid>
+      <pubDate>Thu, 17 Dec 2026 12:00:00 GMT</pubDate>
+      <description>A useful card collection is not just protected; it is organized so you can find the card again.</description>
+      <category>Collection Management</category>
+    </item>
+    <item>
+      <title>Boosters or Singles? Choose What You’re Paying For</title>
+      <link>https://mtg-tracker-manus-current.vercel.app/blog/mtg-boosters-vs-singles-for-new-players</link>
+      <guid isPermaLink="true">https://mtg-tracker-manus-current.vercel.app/blog/mtg-boosters-vs-singles-for-new-players</guid>
+      <pubDate>Thu, 17 Dec 2026 12:00:00 GMT</pubDate>
+      <description>Packs and singles offer different experiences. Decide whether you are paying for surprise, a shared game, or a specific card.</description>
+      <category>Budget &amp; Buying</category>
+    </item>
+    <item>
+      <title>Find Your Playstyle, Build a Friendly Pod, and Trade Without Pressure</title>
+      <link>https://mtg-tracker-manus-current.vercel.app/blog/find-your-mtg-playstyle-and-build-a-friendly-pod</link>
+      <guid isPermaLink="true">https://mtg-tracker-manus-current.vercel.app/blog/find-your-mtg-playstyle-and-build-a-friendly-pod</guid>
+      <pubDate>Thu, 17 Dec 2026 12:00:00 GMT</pubDate>
+      <description>The best first deck is one your table is happy to play against—and you are happy to shuffle.</description>
+      <category>Playstyles &amp; Pods</category>
+    </item>
+    <item>
+      <title>So, What Is Magic: The Gathering? A New Friend’s Guide</title>
+      <link>https://mtg-tracker-manus-current.vercel.app/blog/welcome-to-magic-the-gathering</link>
+      <guid isPermaLink="true">https://mtg-tracker-manus-current.vercel.app/blog/welcome-to-magic-the-gathering</guid>
+      <pubDate>Thu, 17 Dec 2026 12:00:00 GMT</pubDate>
+      <description>A friendly, jargon-light introduction to Magic: the Gathering—how a turn works, why lands matter, what formats are, and how to start playing, with a Daft Punk analogy.</description>
+      <category>First Steps</category>
+    </item>
+    <item>
+      <title>Commander Precon Swerve Part 2: Warp Drive Superiority</title>
+      <link>https://mtg-tracker-manus-current.vercel.app/blog/commander-precon-swerve-warp-drive-superiority</link>
+      <guid isPermaLink="true">https://mtg-tracker-manus-current.vercel.app/blog/commander-precon-swerve-warp-drive-superiority</guid>
+      <pubDate>Thu, 17 Dec 2026 12:00:00 GMT</pubDate>
+      <description>Reimagining Breya as an armada fleet admiral, utilizing interstellar Spacecraft, Vehicles, and Warp ETB value engines.</description>
+      <category>Commander Precon Swerve</category>
+    </item>
+    <item>
+      <title>Groq Versus &amp; Genre-Mashup: M25, Rivals of Ixalan, TMNT &amp; Wilds of Eldraine</title>
+      <link>https://mtg-tracker-manus-current.vercel.app/blog/groq-versus-m25-rix-tmnt-woe</link>
+      <guid isPermaLink="true">https://mtg-tracker-manus-current.vercel.app/blog/groq-versus-m25-rix-tmnt-woe</guid>
+      <pubDate>Sun, 13 Dec 2026 12:00:00 GMT</pubDate>
+      <description>Four paired 60-card Versus matchups built 100% from your scanned ManaBox + Deckbox copies across Masters 25 (362), Rivals of Ixalan (491), TMNT (402), and Wilds of Eldraine (299) — tuned by our validator to lock 36 spells + 24 lands.</description>
+      <category>Battle Box</category>
+    </item>
+    <item>
+      <title>Groq Commander Precon Upgrades: 10 Tuned Star Trek &amp; Owned Precons</title>
+      <link>https://mtg-tracker-manus-current.vercel.app/blog/groq-commander-precon-upgrades-2026-12-13</link>
+      <guid isPermaLink="true">https://mtg-tracker-manus-current.vercel.app/blog/groq-commander-precon-upgrades-2026-12-13</guid>
+      <pubDate>Sun, 13 Dec 2026 12:00:00 GMT</pubDate>
+      <description>We ran Groq&apos;s openai/gpt-oss-120b against 6 Star Trek Commander decks and 4 owned precons, caught off-color and singleton hallucinations, and posted 10 tuned 4-for-4 budget upgrade paths directly into the deck pages.</description>
+      <category>Precon Upgrades</category>
+    </item>
+    <item>
+      <title>Groq Surplus Forge: 10 Automated 60-Card Decks From Our Surplus Pool</title>
+      <link>https://mtg-tracker-manus-current.vercel.app/blog/groq-surplus-forge-10-decks</link>
+      <guid isPermaLink="true">https://mtg-tracker-manus-current.vercel.app/blog/groq-surplus-forge-10-decks</guid>
+      <pubDate>Sun, 13 Dec 2026 12:00:00 GMT</pubDate>
+      <description>How Groq openai/gpt-oss-120b synthesized 10 decks from deck-gallery.json surplus, what our validator caught (Swanfoot Boots, off-color staples, 67-75 card drift), and all 10 tuned 60-card lists.</description>
+      <category>Battle Box</category>
+    </item>
+    <item>
+      <title>Story-Driven Precon Swerves: Colliding C13–C18 Classics With 2026 Tech</title>
+      <link>https://mtg-tracker-manus-current.vercel.app/blog/story-driven-precon-swerves-2026-tech</link>
+      <guid isPermaLink="true">https://mtg-tracker-manus-current.vercel.app/blog/story-driven-precon-swerves-2026-tech</guid>
+      <pubDate>Sat, 12 Dec 2026 12:00:00 GMT</pubDate>
+      <description>Three story-driven C13–C18 precon mashup swerves (Relic-Forged Vanguard, The Aether Paradox, and Trojan Horse Politics) plus 2026 tech modernizations using Tarkir: Dragonstorm, Edge of Eternities, Lorwyn Eclipsed, Reality Fracture, and Star Trek.</description>
+      <category>Precon Swerve</category>
+    </item>
+    <item>
+      <title>Daily Precon Upgrade Radar (December 12, 2026): Abzan Armor, Dance of the Elements, and Nauctis Watch</title>
+      <link>https://mtg-tracker-manus-current.vercel.app/blog/daily-precon-upgrade-radar-2026-12-12</link>
+      <guid isPermaLink="true">https://mtg-tracker-manus-current.vercel.app/blog/daily-precon-upgrade-radar-2026-12-12</guid>
+      <pubDate>Sat, 12 Dec 2026 12:00:00 GMT</pubDate>
+      <description>Daily Precon Upgrade Radar (December 12, 2026): Abzan Armor, Dance of the Elements, and Nauctis Watch</description>
+      <category>Precon Upgrade Desk</category>
+    </item>
+    <item>
+      <title>Format-Hopper Gauntlet: Five 60-Card Decks From Vintage Rituals to Maze&apos;s End</title>
+      <link>https://mtg-tracker-manus-current.vercel.app/blog/format-hopper-gauntlet-60-card</link>
+      <guid isPermaLink="true">https://mtg-tracker-manus-current.vercel.app/blog/format-hopper-gauntlet-60-card</guid>
+      <pubDate>Sat, 12 Dec 2026 12:00:00 GMT</pubDate>
+      <description>Five 60-card decks spanning Old-School Black Vise, Premodern Opposition, Modern Ensoul Scissors, 2015 Jeskai Ascendancy, and Biovisionary Maze&apos;s End—300 cards total on the Battle Box shelf.</description>
+      <category>Battle Box</category>
+    </item>
+    <item>
+      <title>C17 Brawl-ternative: Keeping Dragons &amp; Vampires Sealed While Cats &amp; Wizards Fight Closet Oddballs</title>
+      <link>https://mtg-tracker-manus-current.vercel.app/blog/c17-brawlternative-oddballs</link>
+      <guid isPermaLink="true">https://mtg-tracker-manus-current.vercel.app/blog/c17-brawlternative-oddballs</guid>
+      <pubDate>Sat, 12 Dec 2026 12:00:00 GMT</pubDate>
+      <description>Keeping Commander 2017&apos;s Draconic Domination and Vampiric Bloodlust sealed on the shelf while turning Feline Ferocity and Arcane Wizardry into 60-card Brawl-ternatives against Dauthi Shadow and Eldraine Rats.</description>
+      <category>Battle Box</category>
+    </item>
+    <item>
+      <title>The Jank Tank: Mixing Old-School Pingers With Wilds of Eldraine</title>
+      <link>https://mtg-tracker-manus-current.vercel.app/blog/jank-tank-time-warp</link>
+      <guid isPermaLink="true">https://mtg-tracker-manus-current.vercel.app/blog/jank-tank-time-warp</guid>
+      <pubDate>Sat, 12 Dec 2026 12:00:00 GMT</pubDate>
+      <description>Pairing old-school Horseshoe Crab and Quicksilver Dagger pingers with Wilds of Eldraine Wicked Roles and Unearth loops in a 60-card Battle Box.</description>
+      <category>Battle Box</category>
+    </item>
+    <item>
+      <title>The Clancey Care Package: Turning Hardly Playable Dupes Into Remote Game Nights</title>
+      <link>https://mtg-tracker-manus-current.vercel.app/blog/clancey-remote-duel-box</link>
+      <guid isPermaLink="true">https://mtg-tracker-manus-current.vercel.app/blog/clancey-remote-duel-box</guid>
+      <pubDate>Sat, 12 Dec 2026 12:00:00 GMT</pubDate>
+      <description>Mailing bulk 60-card jank decks alongside Type 4 and Pai Gow mini-games to turn hardly playable dupes into remote SpellTable game nights.</description>
+      <category>Battle Box</category>
+    </item>
+    <item>
+      <title>Khans of Tarkir: Five Banners Over the Steppe</title>
+      <link>https://mtg-tracker-manus-current.vercel.app/blog/khans-tarkir-battle-box</link>
+      <guid isPermaLink="true">https://mtg-tracker-manus-current.vercel.app/blog/khans-tarkir-battle-box</guid>
+      <pubDate>Sat, 12 Dec 2026 12:00:00 GMT</pubDate>
+      <description>Cracking Khans of Tarkir packs for fetchlands, stacks of clan charms, gain-lands, and morph bluffs—then turning the leftover piles into five 60-card wedge decks.</description>
+      <category>Battle Box</category>
+    </item>
+    <item>
+      <title>Invasion, Planeshift &amp; Apocalypse: The Split-Card War</title>
+      <link>https://mtg-tracker-manus-current.vercel.app/blog/invasion-block-battle-box</link>
+      <guid isPermaLink="true">https://mtg-tracker-manus-current.vercel.app/blog/invasion-block-battle-box</guid>
+      <pubDate>Sat, 12 Dec 2026 12:00:00 GMT</pubDate>
+      <description>Nostalgic 2000–2001 multicolor pack cracking—split cards, kicker blowouts, and enemy-color wedges rebuilt into a balanced 60-card time capsule.</description>
+      <category>Battle Box</category>
+    </item>
+    <item>
+      <title>Magic Origins: The Spark Ignites</title>
+      <link>https://mtg-tracker-manus-current.vercel.app/blog/magic-origins-battle-box</link>
+      <guid isPermaLink="true">https://mtg-tracker-manus-current.vercel.app/blog/magic-origins-battle-box</guid>
+      <pubDate>Sat, 12 Dec 2026 12:00:00 GMT</pubDate>
+      <description>Hunting Hangarback Walker and Jace in Origins boosters while stacking piles of Topan Freeblade and Thopter Engineer for fast 60-card Renown and artifact skirmishes.</description>
+      <category>Battle Box</category>
+    </item>
+    <item>
+      <title>Masters 25: The 25th Anniversary Time Capsule</title>
+      <link>https://mtg-tracker-manus-current.vercel.app/blog/masters-25-battle-box</link>
+      <guid isPermaLink="true">https://mtg-tracker-manus-current.vercel.app/blog/masters-25-battle-box</guid>
+      <pubDate>Sat, 12 Dec 2026 12:00:00 GMT</pubDate>
+      <description>Cracking A25 packs for watermark nostalgia—Squadron Hawks, Man-o&apos;-War, Unearth, and Horseshoe Crab—repackaged into an anniversary 60-card Battle Box.</description>
+      <category>Battle Box</category>
+    </item>
+    <item>
+      <title>Wilds of Eldraine: Storybook Roles &amp; Adventures</title>
+      <link>https://mtg-tracker-manus-current.vercel.app/blog/wilds-of-eldraine-battle-box</link>
+      <guid isPermaLink="true">https://mtg-tracker-manus-current.vercel.app/blog/wilds-of-eldraine-battle-box</guid>
+      <pubDate>Sat, 12 Dec 2026 12:00:00 GMT</pubDate>
+      <description>Cracking WOE boosters for Enchanting Tales, Role tokens, and stacks of Imodane&apos;s Recruiter and Hopeless Nightmare—forged into a fairy-tale 60-card Battle Box.</description>
+      <category>Battle Box</category>
+    </item>
+    <item>
+      <title>Commander Precon Swerve Part 1: Eclipsed Perfection</title>
+      <link>https://mtg-tracker-manus-current.vercel.app/blog/commander-precon-swerve-eclipsed-perfection</link>
+      <guid isPermaLink="true">https://mtg-tracker-manus-current.vercel.app/blog/commander-precon-swerve-eclipsed-perfection</guid>
+      <pubDate>Thu, 10 Dec 2026 12:00:00 GMT</pubDate>
+      <description>Shifting Atraxa away from stale +1/+1 and superfriends builds into a cruel, Shadowmoor-inspired Lorwyn blight and wither engine.</description>
+      <category>Commander Precon Swerve</category>
+    </item>
+    <item>
+      <title>Commander Precon Swerve Part 3: Scrapyard Relics &amp; Redshift</title>
+      <link>https://mtg-tracker-manus-current.vercel.app/blog/commander-precon-swerve-scrapyard-relics-redshift</link>
+      <guid isPermaLink="true">https://mtg-tracker-manus-current.vercel.app/blog/commander-precon-swerve-scrapyard-relics-redshift</guid>
+      <pubDate>Thu, 10 Dec 2026 12:00:00 GMT</pubDate>
+      <description>Synthesizing C14&apos;s Daretti scrap reanimation with Strixhaven Lorehold artifact duplication for maximum Boros industrial value.</description>
+      <category>Commander Precon Swerve</category>
+    </item>
+    <item>
+      <title>Commander Precon Swerve Part 4: Brawlternative Frontier</title>
+      <link>https://mtg-tracker-manus-current.vercel.app/blog/commander-precon-swerve-brawlternative-frontier</link>
+      <guid isPermaLink="true">https://mtg-tracker-manus-current.vercel.app/blog/commander-precon-swerve-brawlternative-frontier</guid>
+      <pubDate>Thu, 10 Dec 2026 12:00:00 GMT</pubDate>
+      <description>Swerving C13&apos;s Nature of the Beast into a 60-card 1v1 Brawlternative tempo and counter-manipulation toolbox powered by Tarkir: Dragonstorm toughness payoffs and Lorwyn Eclipsed Vivid synergies.</description>
+      <category>Commander Precon Swerve</category>
+    </item>
+    <item>
+      <title>Commander Precon Swerve Part 5: C14 Mono-Color Showdown</title>
+      <link>https://mtg-tracker-manus-current.vercel.app/blog/commander-precon-swerve-c14-mono-color-showdown</link>
+      <guid isPermaLink="true">https://mtg-tracker-manus-current.vercel.app/blog/commander-precon-swerve-c14-mono-color-showdown</guid>
+      <pubDate>Wed, 09 Dec 2026 12:00:00 GMT</pubDate>
+      <description>Pitting C14&apos;s Forged in Stone (Nahiri, the Lithomancer) against Sworn to Darkness (Ob Nixilis of the Black Oath) in a tuned dual 100-card mono-color showdown.</description>
+      <category>Commander Precon Swerve</category>
+    </item>
+    <item>
+      <title>Assimilating the Collection: How 22,489 Cards Transformed Borg Cube Without Spending a Dime</title>
+      <link>https://mtg-tracker-manus-current.vercel.app/blog/borg-cube-22489-cards-zero-dollar-commander</link>
+      <guid isPermaLink="true">https://mtg-tracker-manus-current.vercel.app/blog/borg-cube-22489-cards-zero-dollar-commander</guid>
+      <pubDate>Sat, 05 Dec 2026 12:00:00 GMT</pubDate>
+      <description>Assimilating the Collection: How 22,489 Cards Transformed Borg Cube Without Spending a Dime</description>
+      <category>Commander upgrade feature</category>
+    </item>
+    <item>
+      <title>One Box, Three Formats: How I Turned a Star Trek Card Pool Into a Zero-Cut Battle Box and Commander Deck</title>
+      <link>https://mtg-tracker-manus-current.vercel.app/blog/star-trek-mtg-zero-cut-battle-box-commander-guide</link>
+      <guid isPermaLink="true">https://mtg-tracker-manus-current.vercel.app/blog/star-trek-mtg-zero-cut-battle-box-commander-guide</guid>
+      <pubDate>Thu, 03 Dec 2026 12:00:00 GMT</pubDate>
+      <description>How a scanned Star Trek (TRK) card pool became a zero-cut modular game night—scaling from fast 40-card mono-color episodes to 60-card dual-color finales and a 100-card Captain Jean-Luc Picard Commander deck.</description>
+      <category>Battle Box journal</category>
+    </item>
+    <item>
+      <title>The Precon Swerve: build a Fallout Wasteland Battle Box</title>
+      <link>https://mtg-tracker-manus-current.vercel.app/blog/fallout-wasteland-battle-box-precon-swerve-2026-11-12</link>
+      <guid isPermaLink="true">https://mtg-tracker-manus-current.vercel.app/blog/fallout-wasteland-battle-box-precon-swerve-2026-11-12</guid>
+      <pubDate>Thu, 12 Nov 2026 12:00:00 GMT</pubDate>
+      <description>Stop asking a Fallout Commander precon to survive every four-player pod. Compress the story into a self-contained 60-card Battle Box with distinct Rad-Aggro and Brotherhood Control lanes.</description>
+      <category>Battle Box feature</category>
+    </item>
+    <item>
+      <title>Star Trek spoiler season: artifacts, energy, and the movers to verify</title>
+      <link>https://mtg-tracker-manus-current.vercel.app/blog/star-trek-spoiler-season-movers-2026-11-11</link>
+      <guid isPermaLink="true">https://mtg-tracker-manus-current.vercel.app/blog/star-trek-spoiler-season-movers-2026-11-11</guid>
+      <pubDate>Wed, 11 Nov 2026 12:00:00 GMT</pubDate>
+      <description>A concise spoiler-season desk for the Star Trek release: separate confirmed historical movers from unverified synergy theses, then map the watchlist back to the four commander decks.</description>
+      <category>Star Trek Market Watch</category>
+    </item>
+    <item>
+      <title>Precon upgrade radar: buy for Estrid, wait for Borg supply</title>
+      <link>https://mtg-tracker-manus-current.vercel.app/blog/precon-upgrade-radar-2026-11-11</link>
+      <guid isPermaLink="true">https://mtg-tracker-manus-current.vercel.app/blog/precon-upgrade-radar-2026-11-11</guid>
+      <pubDate>Wed, 11 Nov 2026 12:00:00 GMT</pubDate>
+      <description>A two-lane desk: buy the small Estrid upgrades for play, wait on Giada and Star Trek supply, and choose the Borg commander route before buying any theme package.</description>
+      <category>Precon Upgrade Desk</category>
+    </item>
+    <item>
+      <title>Star Trek adventure decks: four missions, one shared box</title>
+      <link>https://mtg-tracker-manus-current.vercel.app/blog/star-trek-adventure-deck-building-2026-11-10</link>
+      <guid isPermaLink="true">https://mtg-tracker-manus-current.vercel.app/blog/star-trek-adventure-deck-building-2026-11-10</guid>
+      <pubDate>Tue, 10 Nov 2026 12:00:00 GMT</pubDate>
+      <description>A visual adventure-deck guide for turning the Star Trek Commander release into four distinct missions instead of one pile of shared staples.</description>
+      <category>Star Trek deck lab</category>
+    </item>
+    <item>
+      <title>The Deckbox decks: six saved lists worth keeping visible</title>
+      <link>https://mtg-tracker-manus-current.vercel.app/blog/deckbox-decks-visual-archive-2026-11-10</link>
+      <guid isPermaLink="true">https://mtg-tracker-manus-current.vercel.app/blog/deckbox-decks-visual-archive-2026-11-10</guid>
+      <pubDate>Tue, 10 Nov 2026 12:00:00 GMT</pubDate>
+      <description>A visual tour of the public Deckbox archive, from Delraich sacrifice and Shadow Rack to the Eldrazi Duel Deck half and a modified Slivers list.</description>
+      <category>Deckbox archive</category>
+    </item>
+    <item>
+      <title>Precon Upgrade Radar: buy for play, wait for supply, or leave alone</title>
+      <link>https://mtg-tracker-manus-current.vercel.app/blog/precon-upgrade-market-radar-2026-11-10</link>
+      <guid isPermaLink="true">https://mtg-tracker-manus-current.vercel.app/blog/precon-upgrade-market-radar-2026-11-10</guid>
+      <pubDate>Tue, 10 Nov 2026 12:00:00 GMT</pubDate>
+      <description>The Gemini-style precon desk connects existing decks to exact add/cut upgrades, observed prices, source links, and a practical decision posture.</description>
+      <category>Precon market desk</category>
+    </item>
+    <item>
+      <title>The Star Trek resource desk: campaign box and Brawlternative builds</title>
+      <link>https://mtg-tracker-manus-current.vercel.app/blog/star-trek-campaign-and-brawlternative-resource-guide-2026-11-10</link>
+      <guid isPermaLink="true">https://mtg-tracker-manus-current.vercel.app/blog/star-trek-campaign-and-brawlternative-resource-guide-2026-11-10</guid>
+      <pubDate>Tue, 10 Nov 2026 12:00:00 GMT</pubDate>
+      <description>A single Journal entry connecting the four-deck campaign experience to the separate 60-card Brawlternative testing layer without merging their records.</description>
+      <category>Star Trek deck lab</category>
+    </item>
+    <item>
+      <title>Build the Star Trek box as four different missions</title>
+      <link>https://mtg-tracker-manus-current.vercel.app/blog/star-trek-four-missions-deck-idea-2026-11-10</link>
+      <guid isPermaLink="true">https://mtg-tracker-manus-current.vercel.app/blog/star-trek-four-missions-deck-idea-2026-11-10</guid>
+      <pubDate>Tue, 10 Nov 2026 12:00:00 GMT</pubDate>
+      <description>A concise Journal doorway into the four deck-building missions, shared upgrade packages, and direct card-by-card Star Trek deck clinic.</description>
+      <category>Star Trek deck lab</category>
+    </item>
+    <item>
+      <title>The Precon Swerve: Robert&apos;s Plague of Locusts</title>
+      <link>https://mtg-tracker-manus-current.vercel.app/blog/precon-swerve-roberts-plague-of-locusts</link>
+      <guid isPermaLink="true">https://mtg-tracker-manus-current.vercel.app/blog/precon-swerve-roberts-plague-of-locusts</guid>
+      <pubDate>Tue, 10 Nov 2026 12:00:00 GMT</pubDate>
+      <description>A visual spotlight on The Locust God build that turns card draw into a flying swarm, with the original Robogles decklist preserved beside the narrative and market lens.</description>
+      <category>Deck journal</category>
+    </item>
+    <item>
+      <title>The Precon Swerve: Robert&apos;s “Scrap to Lethal” Breya Pipeline</title>
+      <link>https://mtg-tracker-manus-current.vercel.app/blog/precon-swerve-breya-scrap-to-lethal</link>
+      <guid isPermaLink="true">https://mtg-tracker-manus-current.vercel.app/blog/precon-swerve-breya-scrap-to-lethal</guid>
+      <pubDate>Tue, 10 Nov 2026 12:00:00 GMT</pubDate>
+      <description>A visual companion to Robert&apos;s Breya Facts build: strip the thopter factory to its parts, install recursion and altar engines, then turn the scrap into a lethal pipeline.</description>
+      <category>Deck journal</category>
+    </item>
+    <item>
+      <title>Star Trek potential movers: play first, chase later</title>
+      <link>https://mtg-tracker-manus-current.vercel.app/blog/star-trek-potential-movers-play-first-2026-11-08</link>
+      <guid isPermaLink="true">https://mtg-tracker-manus-current.vercel.app/blog/star-trek-potential-movers-play-first-2026-11-08</guid>
+      <pubDate>Sun, 08 Nov 2026 12:00:00 GMT</pubDate>
+      <description>A visual upgrade radar separating documented deck fit, adjacent-card research, and unverified price narratives before the release wave.</description>
+      <category>Star Trek market watch</category>
+    </item>
+    <item>
+      <title>Star Trek before launch: early movers, wide swings</title>
+      <link>https://mtg-tracker-manus-current.vercel.app/blog/star-trek-before-launch-market-watch-2026-11-07</link>
+      <guid isPermaLink="true">https://mtg-tracker-manus-current.vercel.app/blog/star-trek-before-launch-market-watch-2026-11-07</guid>
+      <pubDate>Sat, 07 Nov 2026 12:00:00 GMT</pubDate>
+      <description>A source-aware release watch for the Star Trek Commander launch, with card imagery, product timing, and a clear wait-for-depth posture.</description>
+      <category>Star Trek market watch</category>
+    </item>
+    <item>
+      <title>How a restock alert helped me find a Reality Fracture Secret Lair bundle</title>
+      <link>https://mtg-tracker-manus-current.vercel.app/blog/typa-restock-alerts-reality-fracture</link>
+      <guid isPermaLink="true">https://mtg-tracker-manus-current.vercel.app/blog/typa-restock-alerts-reality-fracture</guid>
+      <pubDate>Mon, 02 Nov 2026 12:00:00 GMT</pubDate>
+      <description>A practical TYPA restock-alert workflow for finding hard-to-get MTG products without turning every notification into FOMO.</description>
+      <category>Collection &amp; market tools</category>
+    </item>
+    <item>
+      <title>Invisible Woman: Build the Wall, Then Break the Table</title>
+      <link>https://mtg-tracker-manus-current.vercel.app/blog/invisible-woman-build-the-wall</link>
+      <guid isPermaLink="true">https://mtg-tracker-manus-current.vercel.app/blog/invisible-woman-build-the-wall</guid>
+      <pubDate>Sat, 31 Oct 2026 12:00:00 GMT</pubDate>
+      <description>A collection-aware upgrade path for turning The Fantastic Four precon into defensive spellslinger tokens with Walls, card advantage, and a budget-conscious route to lethal combat.</description>
+      <category>Commander upgrade feature</category>
+    </item>
+    <item>
+      <title>Eight simple Commander deck blueprints: from vanilla evasion to spell punishment</title>
+      <link>https://mtg-tracker-manus-current.vercel.app/blog/eight-simple-commander-deck-blueprints</link>
+      <guid isPermaLink="true">https://mtg-tracker-manus-current.vercel.app/blog/eight-simple-commander-deck-blueprints</guid>
+      <pubDate>Wed, 28 Oct 2026 12:00:00 GMT</pubDate>
+      <description>Turn the Commander&apos;s Quarters simple-build ideas into practical deck shells with opening-hand tests, win plans, and honest failure modes.</description>
+      <category>Commander deckbuilding</category>
+    </item>
+    <item>
+      <title>Seven commanders that are 100% worth building around</title>
+      <link>https://mtg-tracker-manus-current.vercel.app/blog/commanders-100-percent-worth-building-around</link>
+      <guid isPermaLink="true">https://mtg-tracker-manus-current.vercel.app/blog/commanders-100-percent-worth-building-around</guid>
+      <pubDate>Sun, 25 Oct 2026 12:00:00 GMT</pubDate>
+      <description>A chapter-by-chapter build-around guide to Sakiko, Meria, Alaundo, Valduk, Memnarch, Denry Klin, and Nikya, with short attributed excerpts from The Commander&apos;s Quarters video.</description>
+      <category>Commander feature</category>
+    </item>
+    <item>
+      <title>Simple builds, serious pressure: eight commanders that can dominate a playgroup</title>
+      <link>https://mtg-tracker-manus-current.vercel.app/blog/simple-builds-that-dominate-your-playgroup</link>
+      <guid isPermaLink="true">https://mtg-tracker-manus-current.vercel.app/blog/simple-builds-that-dominate-your-playgroup</guid>
+      <pubDate>Sun, 25 Oct 2026 12:00:00 GMT</pubDate>
+      <description>A commander-by-commander showcase of the simple build plans in The Commander&apos;s Quarters video, from Jasmine&apos;s vanilla evasion to Ruric Thar&apos;s spell punishment.</description>
+      <category>Commander feature</category>
+    </item>
+    <item>
+      <title>Shuffle up from anywhere: remote games and first-hand tests for Brawlternatives</title>
+      <link>https://mtg-tracker-manus-current.vercel.app/blog/remote-play-shuffle-tests</link>
+      <guid isPermaLink="true">https://mtg-tracker-manus-current.vercel.app/blog/remote-play-shuffle-tests</guid>
+      <pubDate>Sun, 18 Oct 2026 12:00:00 GMT</pubDate>
+      <description>Choose a webcam table, a browser table, or a digital client—and take the right decklist with you.</description>
+      <category>Play journal</category>
+    </item>
+    <item>
+      <title>Seven Brawlternatives, three finished proposals, and a reason to shuffle each one</title>
+      <link>https://mtg-tracker-manus-current.vercel.app/blog/brawlternative-shelf-roundup</link>
+      <guid isPermaLink="true">https://mtg-tracker-manus-current.vercel.app/blog/brawlternative-shelf-roundup</guid>
+      <pubDate>Sun, 18 Oct 2026 12:00:00 GMT</pubDate>
+      <description>The full shelf in one place, with Mothman, Rakdos, and Karlov source lists preserved beside their proposed finishes.</description>
+      <category>Deck journal</category>
+    </item>
+    <item>
+      <title>Battle Box notebook: the October 17 recap and nine decks to take to the table</title>
+      <link>https://mtg-tracker-manus-current.vercel.app/blog/battle-box-october-17-recap</link>
+      <guid isPermaLink="true">https://mtg-tracker-manus-current.vercel.app/blog/battle-box-october-17-recap</guid>
+      <pubDate>Sun, 18 Oct 2026 12:00:00 GMT</pubDate>
+      <description>A visual guide to all nine 60-card lists, with today&apos;s new deck pages distinguished from the earlier build record.</description>
+      <category>Battle Box journal</category>
+    </item>
+  </channel>
+</rss>

@@ -163,8 +163,13 @@ const features = {
     takeaways: ['Compresses Mutant Menace and Science! into a proposed 60-card closed ecosystem.', 'Keeps Rad-Aggro and Brotherhood Control separate instead of inventing one blended list.', 'Treats thematic playsets as test requirements, not verified market buys.'],
     action: 'Open the Fallout set index', target: '/pip',
   }, 'star-trek-mtg-zero-cut-battle-box-commander-guide': { label: 'Battle Box · Star Trek Guide', icon: TrendingUp, card: 'Command Tower', href: '/battle-box', imageUrl: 'https://api.scryfall.com/cards/named?exact=Command%20Tower&format=image&version=normal', takeaways: ['Zero-cut commander guide for the Star Trek Battle Box.', 'Compare decklists and track live card prices in Battle Box.'], action: 'Open Battle Box', target: '/battle-box', },
+
+  'nauctis-casual-tables-preview': { label: 'Precon & Set Watch · Nauctis', icon: Layers3, card: 'Arixmethes, Slumbering Isle', href: '/card/Arixmethes%2C%20Slumbering%20Isle', imageUrl: 'https://api.scryfall.com/cards/named?exact=Arixmethes%2C%20Slumbering%20Isle&format=image&version=normal', artistCredit: 'Dimitar Marinski', takeaways: ['Four confirmed Commander deck identities offer distinct table plans.', 'Wait for official decklists before planning swaps.', 'Use the release schedule to follow the set without rushing into purchases.'], action: 'Read the Nauctis preview', target: '/blog/nauctis-casual-tables-preview' },
+  'why-bigger-graveyards-make-better-games': { label: 'Kitchen Table Mechanics · Graveyard', icon: Layers3, card: 'Living Death', href: '/card/Living%20Death', imageUrl: 'https://api.scryfall.com/cards/named?exact=Living%20Death&format=image&version=normal', artistCredit: 'Mark Winters', takeaways: ['Graveyard plans can give a table a way back after a board wipe.', 'Match the deck’s plan and power to group expectations.', 'Reanimation is a story and timing choice, not only a speed contest.'], action: 'Read the graveyard guide', target: '/blog/why-bigger-graveyards-make-better-games' },
+  'sea-monster-rules-smooth-table-nights': { label: 'Rules Made Friendly · Sea Monsters', icon: Layers3, card: 'Whelming Wave', href: '/card/Whelming%20Wave', imageUrl: 'https://api.scryfall.com/cards/named?exact=Whelming%20Wave&format=image&version=normal', artistCredit: 'Slawomir Maniak', takeaways: ['Whales are not among Whelming Wave’s protected creature types.', 'Slinn Voda’s kicker only matters when the spell is cast and kicked.', 'Living Death resolves its three instructions in sequence.'], action: 'Read the sea-monster rules guide', target: '/blog/sea-monster-rules-smooth-table-nights' },
+  'full-color-temporal-invaders-golgari-entropy': { label: 'Battle Box · Golgari Graveyard', icon: Layers3, card: 'Gurmag Angler', href: '/card/Gurmag%20Angler', imageUrl: 'https://api.scryfall.com/cards/named?exact=Gurmag%20Angler&format=image&version=normal', artistCredit: 'YW Tang', takeaways: ['Golgari brings graveyard recursion to a four-deck 60-card pod.', 'The matchups are hypotheses for testing, not completed results.', 'Play each matchup more than once before changing the lists.'], action: 'Read the Battle Box article', target: '/blog/full-color-temporal-invaders-golgari-entropy' },
 };
-export function readingFeature(slug: string) { return features[slug as keyof typeof features]; }
+export function readingFeature(slug: string) { return features[slug as keyof typeof features] as ((typeof features)[keyof typeof features] & { artistCredit?: string }) | undefined; }
 export function readingMinutes(body: string) { return Math.max(1, Math.ceil(body.split(/\s+/).length / 220)); }
 export function headingId(text: string) {
   const visibleText = text
@@ -184,20 +189,20 @@ export function ArticleCover({ slug, compact = false, article }: { slug: string;
   if (!feature) { const primaryCommander = article?.commander?.split(/\s+vs\.?\s+/i)[0]?.trim(); if (!primaryCommander) return null; const imageUrl = `https://api.scryfall.com/cards/named?exact=${encodeURIComponent(primaryCommander)}&format=image&version=normal`; const cardHref = `/card/${encodeURIComponent(primaryCommander)}`; const image = <img src={imageUrl} alt={primaryCommander} width="488" height="680" loading={compact ? 'lazy' : 'eager'} />; return <figure className={`journal-cover ${compact ? 'journal-cover--compact' : ''} journal-cover--commander`}><Link href={cardHref} aria-label={`Explore ${primaryCommander}`} className="journal-cover-link">{image}</Link><figcaption><span>Primary commander · full card</span><Link href={cardHref}>{primaryCommander} <ArrowRight size={14} aria-hidden="true" /></Link>{cardReference(primaryCommander)?.oracleText && <p className="journal-cover-oracle"><strong>Oracle text</strong><br />{cardReference(primaryCommander)!.oracleText}</p>}<small>Card art and Oracle text via Scryfall · © Wizards of the Coast</small></figcaption></figure>; }
   const ref = journalCardImage(slug);
   if (!ref?.imageUrl) return null;
-  const representativeCardArt = ['welcome-to-magic-the-gathering', 'your-first-mtg-deck-start-with-the-table', 'simple-mtg-collection-management-for-beginners', 'mtg-boosters-vs-singles-for-new-players', 'find-your-mtg-playstyle-and-build-a-friendly-pod', 'alesha-as-a-switchboard-five-whacky-routes-through-one-friends-brew'].includes(slug);
+  const representativeCardArt = ['welcome-to-magic-the-gathering', 'your-first-mtg-deck-start-with-the-table', 'simple-mtg-collection-management-for-beginners', 'mtg-boosters-vs-singles-for-new-players', 'find-your-mtg-playstyle-and-build-a-friendly-pod', 'alesha-as-a-switchboard-five-whacky-routes-through-one-friends-brew', 'nauctis-casual-tables-preview', 'why-bigger-graveyards-make-better-games', 'sea-monster-rules-smooth-table-nights', 'full-color-temporal-invaders-golgari-entropy'].includes(slug);
   const artOnly = slug === 'battle-box-october-17-recap' || slug.startsWith('star-trek-') || representativeCardArt;
   const external = feature.href.startsWith('https://');
   const coverSrc = (artOnly ? ref.artUrl : ref.imageUrl)?.trim(); if (!coverSrc) return null; const image = <img src={coverSrc} alt={artOnly ? `Representative artwork for ${article?.title ?? feature.card}` : feature.card} width={artOnly ? '626' : '488'} height={artOnly ? '457' : '680'} loading={compact ? 'lazy' : 'eager'} />;
   return <figure className={`journal-cover ${compact ? 'journal-cover--compact' : ''} ${artOnly ? 'journal-cover--art' : 'journal-cover--commander'}`}>
     {external ? <a href={feature.href} target="_blank" rel="noopener noreferrer" aria-label={`Open ${feature.card}`} className="journal-cover-link">{image}</a> : <Link href={feature.href} aria-label={`Explore ${feature.card}`} className="journal-cover-link">{image}</Link>}
-    <figcaption><span>{artOnly ? (representativeCardArt ? 'Representative card artwork' : 'Representative deck artwork') : external ? 'User-supplied app evidence' : 'Primary commander · full card'}</span>{external ? <a href={feature.href} target="_blank" rel="noopener noreferrer">{feature.card} <ArrowRight size={14} aria-hidden="true" /></a> : <Link href={feature.href}>{feature.card} <ArrowRight size={14} aria-hidden="true" /></Link>}{!artOnly && !external && cardReference(feature.card)?.oracleText && <p className="journal-cover-oracle"><strong>Oracle text</strong><br />{cardReference(feature.card)!.oracleText}</p>}<small>{external ? 'Screenshot supplied by the author · app details linked to the App Store' : `Card art${artOnly ? '' : ' and Oracle text'} via Scryfall · © Wizards of the Coast`}</small></figcaption>
+    <figcaption><span>{artOnly ? (representativeCardArt ? 'Representative card artwork' : 'Representative deck artwork') : external ? 'User-supplied app evidence' : 'Primary commander · full card'}</span>{external ? <a href={feature.href} target="_blank" rel="noopener noreferrer">{feature.card} <ArrowRight size={14} aria-hidden="true" /></a> : <Link href={feature.href}>{feature.card} <ArrowRight size={14} aria-hidden="true" /></Link>}{!artOnly && !external && cardReference(feature.card)?.oracleText && <p className="journal-cover-oracle"><strong>Oracle text</strong><br />{cardReference(feature.card)!.oracleText}</p>}<small>{external ? 'Screenshot supplied by the author · app details linked to the App Store' : `${feature.artistCredit ? `Card art by ${feature.artistCredit} · ` : ''}Card art${artOnly ? '' : ' and Oracle text'} via Scryfall · © Wizards of the Coast`}</small></figcaption>
   </figure>;
 }
 
 export function journalCardImage(slug: string) {
   const feature = readingFeature(slug);
   if (!feature) return undefined;
-  if ('imageUrl' in feature && feature.imageUrl) return { imageUrl: feature.imageUrl, artUrl: feature.imageUrl.replace(/version=normal/, 'version=art_crop') };
+  if ('imageUrl' in feature && feature.imageUrl) return { imageUrl: feature.imageUrl, artUrl: feature.imageUrl.replace(/version=normal/, 'version=art_crop'), artistCredit: 'artistCredit' in feature ? feature.artistCredit : undefined };
   const brawl = cardReference(feature.card);
   if (brawl) return { imageUrl: brawl.imageUrl ?? undefined, artUrl: brawl.artUrl ?? undefined };
   const battle = battleBoxReferences[feature.card];
@@ -497,6 +502,9 @@ const EDITORIAL_BOLD_ARTICLE_SLUGS = new Set([
   'simple-mtg-collection-management-for-beginners',
   'mtg-boosters-vs-singles-for-new-players',
   'find-your-mtg-playstyle-and-build-a-friendly-pod',
+  'nauctis-casual-tables-preview',
+  'why-bigger-graveyards-make-better-games',
+  'sea-monster-rules-smooth-table-nights',
 ]);
 
 const relatedReadingCards: Record<string, string> = {

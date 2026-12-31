@@ -11,9 +11,11 @@ import marketBacklog from '@/data/marketWatchBacklog.json';
 import { brawlDecks, brawlProposedDecks } from '@/lib/brawlDecks';
 import { retroBattleBoxDecks } from '@/lib/retroBattleBox';
 import { BuyOnlinePanel } from '@/components/BuyOnlinePanel';
+import { createBlogArticleSeo, renderBlogSeoHtml } from '../../../shared/blogSeo';
 
 function page(path: string) { return renderToStaticMarkup(<Router ssrPath={path}><Route path="/blog/:slug?" component={BlogJournal} /></Router>); }
 function prose(html: string) { return html.match(/<article\b[^>]*class="[^"]*\bjournal-prose\b[^"]*"[^>]*>[\s\S]*?<\/article>/)?.[0] ?? ''; }
+const nauctisSlugs = ['nauctis-casual-tables-preview', 'why-bigger-graveyards-make-better-games', 'sea-monster-rules-smooth-table-nights'];
 describe('published journal', () => {
   it('promotes weekly desks and collapses the daily evidence archive', () => {
     const html = page('/blog');
@@ -65,7 +67,7 @@ describe('published journal', () => {
     expect(html).toContain(desk.label);
     expect(html).toContain('Market Watch terminal');
   });
-  it.each(articles)('renders complete prose and one title for $slug', article => {
+  it.each(articles.filter(article => (!('draft' in article) || !article.draft) && !nauctisSlugs.includes(article.slug)))('renders complete prose and one title for $slug', article => {
     const html = page(`/blog/${article.slug}`);
     expect(html.match(/<h1\b/g)).toHaveLength(1);
     expect(html).toContain('Published article / journal');
@@ -74,6 +76,55 @@ describe('published journal', () => {
     expect(html).not.toContain('not published');
     expect(article.body.length).toBeGreaterThan(2000);
     expect(html).not.toMatch(/Phantasy Codex|aura0\.com|aura\.gg|room=mtg-/);
+  });
+  it.each(articles.filter(article => nauctisSlugs.includes(article.slug)))('publishes $slug with a unique crawler-readable route', article => {
+    const html = page(`/blog/${article.slug}`);
+    expect(article.draft).toBe(false);
+    expect(article.publishedAt).toBe('2026-12-30');
+    expect(article.dateLabel).toBe('December 30, 2026 · Published');
+    expect(article.body.length).toBeGreaterThan(500);
+    expect(html).toContain('Published article / journal');
+    expect(html).not.toContain('Owner-review draft');
+    const metadata = createBlogArticleSeo(article);
+    expect(metadata.canonicalUrl).toBe(`https://mtg-tracker-manus-current.vercel.app/blog/${article.slug}`);
+    expect(metadata.publishedAt).toBe('2026-12-30');
+    expect(metadata.robots).toBe('index,follow,max-image-preview:large');
+    const staticPage = renderBlogSeoHtml('<!doctype html><html><head><title>Generic</title><!-- BLOG_SEO_START --><!-- BLOG_SEO_END --></head><body></body></html>', article);
+    expect(staticPage).toContain(`<title>${article.title} | MTG Tracker</title>`);
+    expect(staticPage).toContain(`name="description" content="${article.summary}"`);
+    expect(staticPage).toContain(`rel="canonical" href="${metadata.canonicalUrl}"`);
+    expect(staticPage).toContain(`name="publish-date" content="2026-12-30"`);
+    expect(staticPage).toContain(`name="article:slug" content="${article.slug}"`);
+    expect(staticPage).toContain(`property="og:title" content="${article.title} | MTG Tracker"`);
+    expect(staticPage).toContain(`property="og:description" content="${article.summary}"`);
+    expect(article.relatedSlugs).toHaveLength(3);
+    for (const relatedSlug of article.relatedSlugs ?? []) expect(html).toContain(`/blog/${relatedSlug}`);
+  });
+  it('keeps all three approved route titles, descriptions, and canonicals distinct', () => {
+    const published = articles.filter(article => nauctisSlugs.includes(article.slug));
+    const metadata = published.map(article => createBlogArticleSeo(article));
+    expect(new Set(metadata.map(item => item.title)).size).toBe(3);
+    expect(new Set(metadata.map(item => item.description)).size).toBe(3);
+    expect(new Set(metadata.map(item => item.canonicalUrl)).size).toBe(3);
+  });
+  it.each(articles.filter(article => 'draft' in article && article.draft))('labels $slug as an owner-review draft and resolves its related reading', article => {
+    const html = page(`/blog/${article.slug}`);
+    expect(html.match(/<h1\b/g)).toHaveLength(1);
+    expect(html).toContain('Owner-review draft');
+    expect(html).not.toContain('Published article / journal');
+    expect(article.relatedSlugs?.length).toBeGreaterThanOrEqual(2);
+    expect(article.relatedSlugs?.length).toBeLessThanOrEqual(3);
+    for (const slug of article.relatedSlugs ?? []) {
+      expect(articles.some(other => other.slug === slug)).toBe(true);
+      expect(html).toContain(`/blog/${slug}`);
+    }
+  });
+  it.each([
+    'nauctis-casual-tables-preview',
+    'why-bigger-graveyards-make-better-games',
+    'sea-monster-rules-smooth-table-nights',
+  ])('does not convert editorial emphasis into card links in %s', slug => {
+    expect(prose(page(`/blog/${slug}`))).not.toMatch(/href="\/card\//);
   });
   it('publishes the four approved beginner series posts in date order with their covers and exact related links', () => {
     const series = [
@@ -178,6 +229,18 @@ describe('published journal', () => {
     expect(remote).toContain('<ul>');
     expect(battle).toContain('<ul>');
     expect(battle).not.toContain('<ol>');
+  });
+  it.each([
+    ['nauctis-casual-tables-preview', 'Dimitar Marinski'],
+    ['why-bigger-graveyards-make-better-games', 'Mark Winters'],
+    ['sea-monster-rules-smooth-table-nights', 'Slawomir Maniak'],
+    ['full-color-temporal-invaders-golgari-entropy', 'YW Tang'],
+  ])('shows the mapped cover and artist credit for %s', (slug, artist) => {
+    const hub = page('/blog');
+    const article = page(`/blog/${slug}`);
+    expect(hub).toContain(`Card art by ${artist} via Scryfall`);
+    expect(article).toContain(`Card art by ${artist}`);
+    expect(article).toContain('© Wizards of the Coast');
   });
   it('keeps the hub illustrated and each article connected to three curated related links', () => {
     const hub = page('/blog');
