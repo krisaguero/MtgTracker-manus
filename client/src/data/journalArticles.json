@@ -618,6 +618,29 @@
     ]
   },
   {
+    "slug": "reversible-swerve-packets-virtual-hub",
+    "category": "Commander Precon Swerve · Issue 06",
+    "title": "Reversible Swerve Packets & The Virtual Hub: Upgrading 4 Precons Without Cannibalizing Your Shelf",
+    "dateLabel": "December 16, 2026 · Owner-review draft",
+    "summary": "A reversible swap plan keeps stock precon lists intact, routes shared cards through one Virtual Hub, and checks proposed swaps against current Commander brackets.",
+    "draft": true,
+    "commander": "Doctor Doom, King of Latveria",
+    "tags": [
+      "Magic: The Gathering",
+      "Commander",
+      "Precons",
+      "Swerve Packets",
+      "Deck Management",
+      "Bracket Update"
+    ],
+    "relatedSlugs": [
+      "commander-precon-swerve-warp-drive-superiority",
+      "commander-precon-swerve-brawlternative-frontier",
+      "commander-precon-swerve-c14-mono-color-showdown"
+    ],
+    "body": "A precon is easier to upgrade when its stock list stays ready to play. A reversible **Swerve Packet** is a short cut/add checklist tucked into the deckbox lid. A **Virtual Hub** tracks shared staples that move between lists; when a card is away, a marked placeholder keeps its usual slot visible. Reverse the checklist to return to the stock build.\n\n## Project 1: The discard-and-graveyard triangle\n\n*Doom Prevails* (MSC), *Revival Trance* (FIC), and *Built From Scratch* (C14) can all use discard and graveyard value, though each deck takes a different route. A small shared core can support those plans without permanently moving the same cards from one sleeved list to another. Check each card page for current nonfoil pricing.\n\n- [Containment Construct](/card/Containment%20Construct) (MSC #284 / NEO #243) turns loot and connive discards into playable value.\n- [Faithless Looting](/card/Faithless%20Looting) (OTC #165 / DMU #122) sets up the graveyard and replaces itself.\n- [Oskar, Rubbish Reclaimer](/card/Oskar%2C%20Rubbish%20Reclaimer) (NCC #77) lets you cast nonland cards discarded that turn.\n- [Mysterio, Master of Illusion](/card/Mysterio%2C%20Master%20of%20Illusion) (SPM #37) rewards villain-themed plays in *Doom Prevails*.\n\n### Printable Swerve Packet: Doom Prevails\n\n**Swap out:** [Batroc the Leaper](/card/Batroc%20the%20Leaper), [Damocles Base, Sword of Kang](/card/Damocles%20Base%2C%20Sword%20of%20Kang), [Superior Foes of Spider-Man](/card/Superior%20Foes%20of%20Spider-Man), [Lady Loki, Agent of Chaos](/card/Lady%20Loki%2C%20Agent%20of%20Chaos), and [Titania, Proud Pummeler](/card/Titania%2C%20Proud%20Pummeler).\n\n**Swap in:** [Mysterio, Master of Illusion](/card/Mysterio%2C%20Master%20of%20Illusion), [Oskar, Rubbish Reclaimer](/card/Oskar%2C%20Rubbish%20Reclaimer), [Faithless Looting](/card/Faithless%20Looting), [Feed the Swarm](/card/Feed%20the%20Swarm), and [Key to the City](/card/Key%20to%20the%20City).\n\n**Rule 0 pitch:** “Bracket 2/3 Grixis villains with connive and discard synergies.” Confirm the final bracket with the table before play.\n\n## Project 2: The Fantastic Four\n\nTry three focused swaps in *The Fantastic Four* (MSC), then playtest before buying anything.\n\n- [Negative Zone Portal](/card/Negative%20Zone%20Portal) → [Fantastic Bounce](/card/Fantastic%20Bounce) (MSC #620).\n- [Dragon Man, Reformed Robot](/card/Dragon%20Man%2C%20Reformed%20Robot) → [Wall Off](/card/Wall%20Off) (MSC #614).\n- [Unstable Molecule Suit](/card/Unstable%20Molecule%20Suit) → [Thing Swing](/card/Thing%20Swing) (MSC #564).\n\n**Rule 0 pitch:** “Bracket 2, four-color Marvel hero team-up spells, with no Game Changers.”\n\n## Project 3: Recheck the Commander brackets\n\nThe Commander Format Panel’s [December 14, 2026 update](https://magic.wizards.com/en/news/announcements/commander-brackets-beta-update-december-14-2026) removed [Consecrated Sphinx](/card/Consecrated%20Sphinx) from the Game Changers list and added [Displacer Kitten](/card/Displacer%20Kitten), [Mox Opal](/card/Mox%20Opal), and [Mox Amber](/card/Mox%20Amber), among other cards. The update also reserves Game Changers in the Permanent Fast Mana category for Bracket 4 and above.\n\n- **Peer Through Time (C14):** Consecrated Sphinx no longer uses a Game Changer slot.\n- **Invent Superiority (C16) and Exquisite Invention (C18):** If a tuned list includes Mox Opal or Mox Amber, note that either card moves the deck out of Bracket 3, where Permanent Fast Mana Game Changers are not allowed.\n- **Borg / Captain Picard Cube:** Flag Displacer Kitten as a Game Changer and discuss it before including it in a Commander-legal cube.\n\n## Project 4: Keep pre-release checks provisional\n\nWizards lists *Nauctis: The Sunken Realm* for tabletop release on **February 5, 2027** ([official dates](https://wpn.wizards.com/en/news/nauctis-the-sunken-realm-dates-and-details)). Keep reprint expectations separate from confirmed product details, and do not build a packet around unconfirmed leak claims. Recheck official previews and current card pages before changing a list.\n\n## Proposed packet cards — plaintext import\n\n~~~text\n1 Containment Construct (MSC) 284\n1 Faithless Looting (OTC) 165\n1 Oskar, Rubbish Reclaimer (NCC) 77\n1 Mysterio, Master of Illusion (SPM) 37\n1 Feed the Swarm (DSK) 78\n1 Fantastic Bounce (MSC) 620\n1 Wall Off (MSC) 614\n1 Thing Swing (MSC) 564\n~~~"
+  },
+  {
     "slug": "borg-cube-22489-cards-zero-dollar-commander",
     "category": "Commander upgrade feature",
     "title": "Assimilating the Collection: How 22,489 Cards Transformed Borg Cube Without Spending a Dime",
