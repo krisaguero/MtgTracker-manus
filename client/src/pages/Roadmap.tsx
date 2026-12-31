@@ -253,6 +253,54 @@ const majorFeaturesTimeline = [
   { title: "Market Watch, Movers & Precon Studio Cleanup", links: [{ href: "/market-watch", label: "Market Watch (/market-watch)" }, { href: "/precon-studio", label: "Precon Studio (/precon-studio)" }] },
 ];
 
+type CueSkillLogEntry = {
+  title: string;
+  status: string;
+  skills: string[];
+  detail: string;
+  links?: Array<{ href: string; label: string; external?: boolean }>;
+};
+
+const cueSkillLog: CueSkillLogEntry[] = [
+  {
+    title: "My Stuff accessibility and account-sync review",
+    status: "Draft PR · review only",
+    skills: [
+      "my-stuff-a11y-privacy-qa",
+      "supabase-postgres-best-practices",
+      "supabase-rls-policies",
+    ],
+    detail:
+      "PR #50 passed 918 tests, typecheck, and build. An earlier local pgTAP result is recorded as 27/27; its exact output was not retained, and a fresh rerun could not start. The PR is not merged or deployed.",
+    links: [
+      {
+        href: "https://github.com/krisaguero/MtgTracker-manus/pull/50",
+        label: "Review PR #50",
+        external: true,
+      },
+    ],
+  },
+  {
+    title: "Daily pricing refresh audit",
+    status: "Audit only · no code change",
+    skills: ["mtg-daily-pricing-sync"],
+    detail:
+      "The audit recommends an isolated daily pricing slice and checks that can avoid redundant refresh work and catch incomplete data. No code or PR was created, so this remains a proposal rather than a shipped optimization.",
+    links: [{ href: "/market-watch", label: "Open the current Market Watch" }],
+  },
+  {
+    title: "Shareability, schema, and feature-intake audit",
+    status: "Audit in progress",
+    skills: [
+      "shareability-and-og-cards",
+      "schema-versioning-and-extensibility",
+      "repo-agents-md-and-feature-intake",
+    ],
+    detail:
+      "Review of social previews, schema evolution, and repository feature-intake guidance is still underway. No final audit result or code change is recorded yet.",
+  },
+];
+
 type VerifiedMilestone = { date: string; commit?: string; title: string; detail: string; path: string; sourceHref?: string; route?: { href: string; label: string } };
 
 const buildTimeline: VerifiedMilestone[] = [
@@ -474,6 +522,69 @@ const COMMANDER_IDENTITIES: ReadonlyArray<{ code: string; name: string; group: s
             <div className="bg-background p-4"><p className="font-mono text-[10px] font-black uppercase tracking-widest text-primary">Ecosystem queue</p><p className="mt-1 text-3xl font-black">{ecosystemBuildQueue.length}</p><p className="mt-1 text-xs text-muted-foreground">Tracked ownership-layer items</p></div>
           </div>
           <p className="mt-4 text-sm leading-6 text-muted-foreground">The footer is intentionally quiet now. This page is where progress, implementation boundaries, history, privacy notes, and future work belong.</p>
+        </section>
+
+        <section aria-labelledby="cue-skill-log-heading" className="border-2 border-primary/40 bg-primary/5 p-4 sm:p-8">
+          <div className="mb-4 flex items-center gap-3">
+            <GitBranch className="h-5 w-5 text-primary" />
+            <div>
+              <SectionLabel>Developer log · Cue skills · Dec 31, 2026</SectionLabel>
+              <h2 id="cue-skill-log-heading" className="mt-1 text-2xl font-black sm:text-3xl">
+                Seven new playbooks, tracked by result
+              </h2>
+            </div>
+          </div>
+          <p className="mb-5 max-w-4xl text-sm leading-6 text-muted-foreground">
+            This log separates verified code checks from audit work that has not changed the site. Passing tests and builds show validation, not a measured speedup.
+          </p>
+          <div className="mb-5 grid gap-3 sm:grid-cols-3">
+            <div className="border border-border bg-card p-3">
+              <p className="font-mono text-[10px] font-black uppercase tracking-widest text-primary">3 skills · My Stuff</p>
+              <p className="mt-1 text-sm font-bold">Review PR #50</p>
+            </div>
+            <div className="border border-border bg-card p-3">
+              <p className="font-mono text-[10px] font-black uppercase tracking-widest text-primary">1 skill · pricing</p>
+              <p className="mt-1 text-sm font-bold">Audit only</p>
+            </div>
+            <div className="border border-border bg-card p-3">
+              <p className="font-mono text-[10px] font-black uppercase tracking-widest text-primary">3 skills · site</p>
+              <p className="mt-1 text-sm font-bold">Audit in progress</p>
+            </div>
+          </div>
+          <div className="grid gap-3 lg:grid-cols-3">
+            {cueSkillLog.map((entry) => (
+              <article key={entry.title} className="border border-border bg-card p-4">
+                <p className="font-mono text-[10px] font-black uppercase tracking-widest text-primary">{entry.status}</p>
+                <h3 className="mt-2 text-base font-black">{entry.title}</h3>
+                <p className="mt-2 text-sm leading-6 text-muted-foreground">{entry.detail}</p>
+                <ul className="mt-3 flex flex-wrap gap-1.5" aria-label="Skills used">
+                  {entry.skills.map((skill) => (
+                    <li key={skill} className="border border-border bg-background px-2 py-1 font-mono text-[10px] font-bold text-muted-foreground">
+                      {skill}
+                    </li>
+                  ))}
+                </ul>
+                {entry.links && (
+                  <div className="mt-4 flex flex-wrap gap-2">
+                    {entry.links.map((link) =>
+                      link.external ? (
+                        <a key={link.href} href={link.href} target="_blank" rel="noreferrer" className="inline-flex min-h-10 items-center gap-2 border border-primary bg-primary/10 px-3 py-2 font-mono text-[10px] font-black uppercase text-primary hover:bg-primary hover:text-primary-foreground">
+                          {link.label} <ArrowRight className="h-3.5 w-3.5" />
+                        </a>
+                      ) : (
+                        <Link key={link.href} href={link.href} className="inline-flex min-h-10 items-center gap-2 border border-primary bg-primary/10 px-3 py-2 font-mono text-[10px] font-black uppercase text-primary hover:bg-primary hover:text-primary-foreground">
+                          {link.label} <ArrowRight className="h-3.5 w-3.5" />
+                        </Link>
+                      )
+                    )}
+                  </div>
+                )}
+              </article>
+            ))}
+          </div>
+          <p className="mt-5 border-t border-border pt-4 text-sm leading-6 text-muted-foreground">
+            <span className="font-bold text-foreground">Performance checkpoint:</span> no before/after benchmark has been collected, so runtime or refresh gains are unmeasured. The pricing improvements are proposed, not implemented.
+          </p>
         </section>
 
         <section aria-labelledby="timeline-heading" className="border-2 border-primary/40 bg-primary/5 p-4 sm:p-8">
