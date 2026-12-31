@@ -22,8 +22,23 @@ export interface CollectionImportReport {
   unresolvedPrintingEntries: number;
 }
 
-const STORAGE_KEY = 'mtg_tracker_manabox_collection_v2';
-const LEGACY_STORAGE_KEY = 'mtg_tracker_manabox_collection_v1';
+export const OWNED_COLLECTION_STORAGE_KEY = 'mtg_tracker_manabox_collection_v2';
+export const LEGACY_OWNED_COLLECTION_STORAGE_KEY = 'mtg_tracker_manabox_collection_v1';
+
+export interface CollectionStorageLike {
+  getItem(key: string): string | null;
+  setItem(key: string, value: string): void;
+  removeItem(key: string): void;
+}
+
+function browserStorage(): CollectionStorageLike | null {
+  try {
+    if (typeof window !== 'undefined') return window.localStorage;
+    return typeof globalThis.localStorage === 'undefined' ? null : globalThis.localStorage;
+  } catch {
+    return null;
+  }
+}
 
 function clean(value?: string) {
   const normalized = value?.trim();
@@ -65,11 +80,20 @@ export function possiblePrintingMatches(existing: OwnedCard[], incoming: OwnedCa
   return matches;
 }
 
-export function saveOwnedCollection(cards: OwnedCard[]): void {
+export function saveOwnedCollection(cards: OwnedCard[], storage = browserStorage()): void {
+  if (!storage) return;
   try {
-    localStorage.setItem(STORAGE_KEY, JSON.stringify(cards));
+    storage.setItem(OWNED_COLLECTION_STORAGE_KEY, JSON.stringify(cards));
   } catch (err) {
     console.warn('Failed to save collection to localStorage', err);
+  }
+}
+
+/** Strict write for explicit account hydration; callers can roll back the surrounding local snapshot on failure. */
+export function replaceOwnedCollectionStrict(cards: OwnedCard[], storage: CollectionStorageLike): void {
+  storage.setItem(OWNED_COLLECTION_STORAGE_KEY, JSON.stringify(cards));
+  if (typeof window !== 'undefined') {
+    window.dispatchEvent(new Event('mtg-tracker-local-workspace-changed'));
   }
 }
 
@@ -89,9 +113,10 @@ export function addOwnedCard(card: Omit<OwnedCard, 'quantity'>, quantity = 1): O
   return updated;
 }
 
-export function loadOwnedCollection(): OwnedCard[] {
+export function loadOwnedCollection(storage = browserStorage()): OwnedCard[] {
+  if (!storage) return [];
   try {
-    const raw = localStorage.getItem(STORAGE_KEY) || localStorage.getItem(LEGACY_STORAGE_KEY);
+    const raw = storage.getItem(OWNED_COLLECTION_STORAGE_KEY) || storage.getItem(LEGACY_OWNED_COLLECTION_STORAGE_KEY);
     if (!raw) return [];
     const parsed = JSON.parse(raw);
     if (Array.isArray(parsed)) return parsed;
@@ -101,10 +126,28 @@ export function loadOwnedCollection(): OwnedCard[] {
   return [];
 }
 
-export function clearOwnedCollection(): void {
+export function loadOwnedCollectionForSync(storage: CollectionStorageLike): OwnedCard[] {
+  let raw: string | null;
   try {
-    localStorage.removeItem(STORAGE_KEY);
-    localStorage.removeItem(LEGACY_STORAGE_KEY);
+    raw = storage.getItem(OWNED_COLLECTION_STORAGE_KEY) || storage.getItem(LEGACY_OWNED_COLLECTION_STORAGE_KEY);
+  } catch {
+    throw new Error("The browser-local collection could not be read. Nothing was synced.");
+  }
+  if (!raw) return [];
+  try {
+    const parsed: unknown = JSON.parse(raw);
+    if (Array.isArray(parsed)) return parsed as OwnedCard[];
+  } catch {
+    throw new Error("The browser-local collection could not be validated. Nothing was synced.");
+  }
+  throw new Error("The browser-local collection could not be validated. Nothing was synced.");
+}
+
+export function clearOwnedCollection(storage = browserStorage()): void {
+  if (!storage) return;
+  try {
+    storage.removeItem(OWNED_COLLECTION_STORAGE_KEY);
+    storage.removeItem(LEGACY_OWNED_COLLECTION_STORAGE_KEY);
   } catch (err) {
     console.warn('Failed to clear collection', err);
   }
