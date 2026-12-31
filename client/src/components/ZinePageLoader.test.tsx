@@ -15,6 +15,8 @@ describe("ZinePageLoader", () => {
     expect(html).toContain("Loading page…");
     expect(html).toContain('alt=""');
     expect(html).toContain('/images/zine/flare-loading-d20-die-192.webp');
+    expect(html).toContain('prefers-reduced-motion: reduce');
+    expect(html).toContain('/images/zine/flare-loading-d20-die-static-192.webp');
   });
 
   it("only applies the d20 animation when reduced motion is not requested", () => {

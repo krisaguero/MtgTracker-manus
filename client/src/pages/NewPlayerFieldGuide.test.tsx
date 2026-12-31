@@ -82,6 +82,25 @@ describe('New Player Field Guide public articles', () => {
     }
   });
 
+  it('adds a decorative, ungated Zine header to each published guide without price or affiliate links', () => {
+    const flareByPart: Record<number, string> = {
+      1: '/images/zine/flare-tabletop-coffee-mug-320.webp',
+      2: '/images/zine/flare-starburst-spark-320.webp',
+      3: '/images/zine/flare-fanned-deck-badge-320.webp',
+    };
+    for (const article of fieldGuide) {
+      const src = flareByPart[article.part ?? 0];
+      if (!src) throw new Error(`Missing flare mapping for published part ${article.part}`);
+      const html = page(`/blog/${article.slug}`);
+      expect(html).toContain('journal-hero--new-player');
+      expect(html).toContain(`src="${src}"`);
+      expect(html).toContain(`New Player Field Guide · Part ${article.part}`);
+      expect(html).toContain('alt=""');
+      expect(html).not.toMatch(/href="[^"]*(?:tcgplayer|affiliate)/i);
+      expect(existsSync(resolve(process.cwd(), 'client/public', src.slice(1)))).toBe(true);
+    }
+  });
+
   it('emits unique canonical, indexable, Open Graph, and Twitter image metadata for each public article', () => {
     const metadata = fieldGuide.map(article => createBlogArticleSeo(article));
     expect(new Set(metadata.map(item => item.title)).size).toBe(3);

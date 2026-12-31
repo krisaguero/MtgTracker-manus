@@ -153,3 +153,76 @@
   .journal-card-spotlight-copy h3 { font-size: .88rem; }
   .journal-card-spotlight-copy p:not(.journal-eyebrow) { font-size: .68rem; }
 }
+
+
+/* New Player Field Guide: a focused reading hero using the shared Zine palette. */
+.journal-hero--new-player {
+  grid-template-columns: minmax(0, 1fr) minmax(8rem, 15rem);
+  align-items: center;
+  gap: clamp(1rem, 4vw, 3rem);
+  margin: 2rem 0 3rem;
+  padding: clamp(1.25rem, 4vw, 3rem);
+  border: 2px solid var(--accent-teal);
+  background: var(--bg-plum);
+  color: var(--text-cream);
+}
+.journal-hero--new-player .journal-hero-copy { min-width: 0; }
+.journal-hero--new-player .journal-field-guide-kicker {
+  display: inline-flex;
+  margin: 0 0 1.25rem;
+  border: 1px solid color-mix(in srgb, var(--accent-gold) 68%, transparent);
+  padding: .45rem .65rem;
+  color: var(--accent-gold);
+  font: 700 .68rem/1.5 var(--zine-font-mono);
+  letter-spacing: .08em;
+  text-transform: uppercase;
+}
+.journal-hero--new-player .journal-eyebrow { color: var(--accent-teal); }
+.journal-hero--new-player h1 {
+  max-width: 18ch;
+  color: var(--text-cream);
+  font-family: var(--zine-font-display);
+  font-size: clamp(2.1rem, 4.4vw, 3.55rem);
+  font-weight: 800;
+  letter-spacing: -.035em;
+}
+.journal-hero--new-player .journal-hero-summary {
+  max-width: 42rem;
+  margin-top: 1rem;
+  color: color-mix(in srgb, var(--text-cream) 82%, transparent);
+  font-family: var(--zine-font-body);
+}
+.journal-hero--new-player .journal-field-guide-tags { margin-top: 1.25rem; }
+.journal-hero--new-player .journal-field-guide-tags span {
+  border-color: color-mix(in srgb, var(--accent-teal) 68%, transparent);
+  background: var(--surface-teal);
+  color: var(--text-cream);
+  font-family: var(--zine-font-mono);
+}
+.journal-new-player-art {
+  display: grid;
+  min-width: 0;
+  place-items: center;
+  position: relative;
+  aspect-ratio: 1;
+  border: 1px dashed color-mix(in srgb, var(--accent-gold) 72%, transparent);
+  border-radius: 50%;
+}
+.journal-new-player-art img {
+  display: block;
+  width: min(100%, 13rem);
+  height: auto;
+  object-fit: contain;
+  filter: drop-shadow(0 12px 18px rgb(0 0 0 / .28));
+}
+@media (max-width: 767px) {
+  .journal-hero--new-player {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 1rem;
+  }
+  .journal-new-player-art {
+    width: 6.25rem;
+    justify-self: end;
+  }
+  .journal-new-player-art img { width: 100%; }
+}

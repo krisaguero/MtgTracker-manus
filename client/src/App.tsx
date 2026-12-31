@@ -251,12 +251,31 @@ function Router() {
 function BlindEternitiesNotFound() {
   const triggerSearch = () => window.dispatchEvent(new KeyboardEvent('keydown', { key: 'k', metaKey: true, ctrlKey: true, bubbles: true }));
   return (
-    <main className="container flex min-h-[60vh] items-center justify-center py-16">
-      <div className="w-full max-w-xl rounded-2xl border border-border bg-card p-8 text-center shadow-sm">
-        <p className="text-xs font-semibold uppercase tracking-[0.2em] text-muted-foreground">404 · Planeswalker Alert</p>
-       <h1 className="mt-2 text-3xl font-bold tracking-tight">Lost in the Blind Eternities</h1><p className="mt-3 text-sm text-muted-foreground">The page you requested has drifted beyond this plane. Jump back to a known destination or open quick search.</p>
-        <div className="mt-6 flex flex-wrap items-center justify-center gap-3"><Link href="/" className="rounded-md bg-primary px-4 py-2 text-sm font-medium text-primary-foreground hover:opacity-90">Home</Link><Link href="/deck-gallery" className="rounded-md border border-border px-4 py-2 text-sm font-medium hover:bg-muted">Deck Archive</Link><Link href="/blog" className="rounded-md border border-border px-4 py-2 text-sm font-medium hover:bg-muted">Journal</Link><button type="button" onClick={triggerSearch} className="rounded-md border border-border px-4 py-2 text-sm font-semibold hover:bg-muted">SEARCH ⌘K</button></div></div></main>);}
-
+    <main className="container zine-not-found">
+      <section className="zine-not-found__panel" aria-labelledby="zine-not-found-title">
+        <img
+          src="/images/zine/flare-fanned-deck-badge-320.webp"
+          alt=""
+          aria-hidden="true"
+          className="zine-not-found__art"
+          width={320}
+          height={320}
+        />
+        <div className="zine-not-found__content">
+          <p className="zine-not-found__kicker">404 · Planeswalker Alert</p>
+          <h1 id="zine-not-found-title">Lost in the Blind Eternities</h1>
+          <p>This page has drifted beyond the plane. Try a familiar destination or open quick search.</p>
+          <nav className="zine-not-found__actions" aria-label="Choose another destination">
+            <Link href="/">Home</Link>
+            <Link href="/deck-gallery">Deck Archive</Link>
+            <Link href="/blog">Journal</Link>
+            <button type="button" onClick={triggerSearch} aria-label="Open quick search">Open Quick Search</button>
+          </nav>
+        </div>
+      </section>
+    </main>
+  );
+}
 function RouteScrollReset() {
   const [location] = useLocation();
 
