@@ -133,6 +133,18 @@
     <priority>0.6</priority>
   </url>
   <url>
+    <loc>https://mtg-tracker-manus-current.vercel.app/blog/nauctis-casual-tables-preview</loc>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://mtg-tracker-manus-current.vercel.app/blog/why-bigger-graveyards-make-better-games</loc>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://mtg-tracker-manus-current.vercel.app/blog/sea-monster-rules-smooth-table-nights</loc>
+    <priority>0.6</priority>
+  </url>
+  <url>
     <loc>https://mtg-tracker-manus-current.vercel.app/dupe-decks</loc>
     <priority>0.7</priority>
   </url>

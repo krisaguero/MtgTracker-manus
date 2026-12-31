@@ -6,7 +6,7 @@ const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
 const ROOT = path.resolve(__dirname, "..");
 
-const DEFAULT_ORIGIN = "https" + "://mtgtracker.app";
+const DEFAULT_ORIGIN = "https://mtg-tracker-manus-current.vercel.app";
 const SITE_URL = (process.env.SITE_URL || DEFAULT_ORIGIN).replace(/\/+$/, "");
 const SITEMAP_NS = "http" + "://www.sitemaps.org/schemas/sitemap/0.9";
 const ATOM_NS = "http" + "://www.w3.org/2005/Atom";
@@ -23,6 +23,20 @@ function escapeXml(value) {
     .replace(/>/g, "&gt;")
     .replace(/"/g, "&quot;")
     .replace(/'/g, "&apos;");
+}
+
+function articlePublishedAt(article) {
+  const explicit = String(article?.publishedAt ?? "");
+  if (/^\d{4}-\d{2}-\d{2}$/.test(explicit)) {
+    const parsed = new Date(`${explicit}T00:00:00.000Z`);
+    if (!Number.isNaN(parsed.getTime()) && parsed.toISOString().slice(0, 10) === explicit) return explicit;
+  }
+  const match = String(article?.dateLabel ?? "").match(/([A-Z][a-z]+ \d{1,2}, \d{4})/);
+  if (match) {
+    const parsed = new Date(`${match[1]} 00:00:00 UTC`);
+    if (!Number.isNaN(parsed.getTime())) return parsed.toISOString().slice(0, 10);
+  }
+  throw new Error(`Published article ${article?.slug ?? "(unknown)"} has no valid publication date`);
 }
 
 function slugify(value) {
@@ -137,20 +151,17 @@ ${urlsXml}
 }
 
 function generateRss(articles) {
-  const sorted = [...articles].sort((a, b) => {
-    const da = Date.parse(a?.publishedAt || "") || 0;
-    const db = Date.parse(b?.publishedAt || "") || 0;
-    return db - da;
-  });
+  const sorted = articles
+    .filter((article) => article?.slug && article?.title)
+    .map((article) => ({ article, publishedAt: articlePublishedAt(article) }))
+    .sort((a, b) => b.publishedAt.localeCompare(a.publishedAt));
 
   const itemsXml = sorted
-    .filter((a) => a?.slug && a?.title)
-    .map((article) => {
+    .map(({ article, publishedAt }) => {
       const link = `${SITE_URL}/blog/${article.slug}`;
-      const pubDate = article.publishedAt
-        ? new Date(`${article.publishedAt}T12:00:00Z`).toUTCString()
-        : new Date().toUTCString();
-      const description = article.summary || article.title;
+      const pubDate = new Date(`${publishedAt}T12:00:00Z`).toUTCString();
+      const summary = String(article.summary ?? "").trim();
+      const description = summary && !/[$£€¥]\s*\d/.test(summary) ? summary : article.title;
       const categoryTag = article.category
         ? `\n      <category>${escapeXml(article.category)}</category>`
         : "";
@@ -191,8 +202,12 @@ function main() {
   }
   // Held editorial drafts must never enter public discovery feeds.
   const publishedArticles = articles.filter((article) => article?.draft !== true);
-  const urlCount = generateSitemap(publishedArticles);
   const rssCount = generateRss(publishedArticles);
+  if (process.argv.includes("--rss-only")) {
+    console.log(`Generated client/public/rss.xml (${rssCount} items). Sitemap routes were left unchanged.`);
+    return;
+  }
+  const urlCount = generateSitemap(publishedArticles);
   console.log(`Generated client/public/sitemap.xml (${urlCount} URLs) and client/public/rss.xml (${rssCount} items).`);
 }
 

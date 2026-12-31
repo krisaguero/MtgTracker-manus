@@ -11,12 +11,13 @@ import marketBacklog from '@/data/marketWatchBacklog.json';
 import { brawlDecks, brawlDeckPath, cardReference } from '@/lib/brawlDecks';
 import { retroBattleBoxDecks } from '@/lib/retroBattleBox';
 import { battleBoxReferences } from '@/lib/battleBoxStrategy';
+import { createBlogArticleSeo, createBlogHubSeo } from '../../../shared/blogSeo';
 
 const reports = [
   ...chronologicalMarketEntries.filter(entry => entry.kind === 'catalyst brief'),
   ...marketReports.map(report => ({ id: `journal-${report.date}`, dateKey: report.date, title: report.title, href: `/blog/market-watch-${report.date}`, kind: 'source-dated Market Watch article', dataWindow: report.dataWindow, caveat: report.caveat })),
 ];
-type JournalArticle = { slug: string; category: string; title: string; dateLabel: string; summary: string; body: string; draft?: boolean; sourceUrl?: string; dataWindow?: string; caveat?: string; series?: string; part?: number; commander?: string; tags?: string[]; relatedSlugs?: string[]; decklists?: Array<{ label: string; downloadUrl: string; text: string; makesItHumCards?: string[] }> };
+type JournalArticle = { slug: string; category: string; title: string; dateLabel: string; publishedAt?: string; summary: string; body: string; draft?: boolean; sourceUrl?: string; dataWindow?: string; caveat?: string; series?: string; part?: number; commander?: string; tags?: string[]; relatedSlugs?: string[]; decklists?: Array<{ label: string; downloadUrl: string; text: string; makesItHumCards?: string[] }> };
 type WeeklyDesk = { week: string; label: string; posts: number; cards: Array<{ name: string; setCode: string; percentChange: number; currentUsd: number | null; category: string; thesis: string; risk: string; action: string; appearances?: number }> };
 function publishedTime(dateLabel: string) {
   const match = dateLabel.match(/([A-Z][a-z]+ \d{1,2}, \d{4})/);
@@ -103,9 +104,43 @@ export default function BlogJournal() {
   const { slug } = useParams<{ slug?: string }>();
   const article = allArticles.find(entry => entry.slug === slug);
   useEffect(() => {
-    const previous = document.title;
-    document.title = `${article?.title ?? 'Blog'} · ${article?.draft ? 'Owner-review draft' : 'Published journal'}`;
-    return () => { document.title = previous; };
+    const previousTitle = document.title;
+    const metadata = article ? createBlogArticleSeo(article) : createBlogHubSeo();
+    const restore: Array<() => void> = [];
+    document.title = metadata.title;
+    const setHeadTag = (tagName: 'meta' | 'link', identityAttribute: 'name' | 'property' | 'rel', identityValue: string, valueAttribute: 'content' | 'href', value: string) => {
+      const existing = document.head.querySelector<HTMLElement>(`${tagName}[${identityAttribute}="${identityValue}"]`);
+      const element = existing ?? document.createElement(tagName);
+      const previousValue = existing?.getAttribute(valueAttribute) ?? null;
+      if (!existing) {
+        element.setAttribute(identityAttribute, identityValue);
+        document.head.appendChild(element);
+      }
+      element.setAttribute(valueAttribute, value);
+      restore.push(() => {
+        if (!existing) element.remove();
+        else if (previousValue === null) element.removeAttribute(valueAttribute);
+        else element.setAttribute(valueAttribute, previousValue);
+      });
+    };
+    const tags: Array<[ 'meta' | 'link', 'name' | 'property' | 'rel', string, 'content' | 'href', string ]> = [
+      ['meta', 'name', 'description', 'content', metadata.description],
+      ['link', 'rel', 'canonical', 'href', metadata.canonicalUrl],
+      ['meta', 'name', 'robots', 'content', metadata.robots],
+      ['meta', 'property', 'og:type', 'content', metadata.openGraphType],
+      ['meta', 'property', 'og:title', 'content', metadata.title],
+      ['meta', 'property', 'og:description', 'content', metadata.description],
+      ['meta', 'property', 'og:url', 'content', metadata.canonicalUrl],
+      ['meta', 'property', 'og:site_name', 'content', 'MTG Tracker'],
+      ['meta', 'name', 'twitter:card', 'content', 'summary_large_image'],
+      ['meta', 'name', 'twitter:title', 'content', metadata.title],
+      ['meta', 'name', 'twitter:description', 'content', metadata.description],
+    ];
+    if (metadata.publishedAt) tags.push(['meta', 'name', 'publish-date', 'content', metadata.publishedAt], ['meta', 'property', 'article:published_time', 'content', `${metadata.publishedAt}T00:00:00Z`]);
+    if (metadata.slug) tags.push(['meta', 'name', 'article:slug', 'content', metadata.slug]);
+    if (metadata.section) tags.push(['meta', 'property', 'article:section', 'content', metadata.section]);
+    tags.forEach(([tagName, identityAttribute, identityValue, valueAttribute, value]) => setHeadTag(tagName, identityAttribute, identityValue, valueAttribute, value));
+    return () => { restore.reverse().forEach(undo => undo()); document.title = previousTitle; };
   }, [article]);
   if (!slug) return <Hub />;
   if (!article) return <Shell><Link href="/blog" className="text-primary underline">← Blog</Link><h1 className="mt-8 text-3xl font-black">Article not found</h1></Shell>;
