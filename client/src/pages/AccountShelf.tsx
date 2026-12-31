@@ -24,6 +24,7 @@ const PROXY_ENABLED_KEY = "mtgtracker-proxy-enabled";
 
 export default function AccountShelf() {
   const [activeTab, setActiveTab] = useState<"collection" | "decks" | "builds">("collection");
+  const [pendingAccountSettingsFocus, setPendingAccountSettingsFocus] = useState(false);
   const [ownedPreconMarkers, setOwnedPreconMarkers] = useState(() => loadOwnedPrecons());
   const [proxyEnabled, setProxyEnabled] = useState<boolean>(() => {
     try {
@@ -43,6 +44,14 @@ export default function AccountShelf() {
       window.removeEventListener(OWNED_PRECONS_CHANGED_EVENT, refreshOwnedPrecons);
     };
   }, []);
+  useEffect(() => {
+    if (activeTab !== "collection" || !pendingAccountSettingsFocus) return;
+    const target = document.getElementById("supabase-backup-heading");
+    if (!target) return;
+    target.scrollIntoView({ behavior: "smooth", block: "start" });
+    target.focus();
+    setPendingAccountSettingsFocus(false);
+  }, [activeTab, pendingAccountSettingsFocus]);
   const [statusMessage, setStatusMessage] = useState<string>("");
   const [copiedCarePackage, setCopiedCarePackage] = useState<boolean>(false);
   const [seedTheme, setSeedTheme] = useState<SurplusSeedTheme>("auto");
@@ -203,6 +212,11 @@ export default function AccountShelf() {
     }
   };
 
+  const openAccountSettings = () => {
+    setPendingAccountSettingsFocus(true);
+    setActiveTab("collection");
+  };
+
   return (
     <div className="mx-auto max-w-4xl px-4 py-8 space-y-6">
       <header className="border-b border-border pb-4">
@@ -221,10 +235,10 @@ export default function AccountShelf() {
       <div role="tablist" aria-label="My Shelf sections" className="grid grid-cols-1 gap-2 rounded-2xl border border-border bg-muted/50 p-2 sm:grid-cols-3">
         <button type="button" role="tab" aria-selected={activeTab === "collection"} onClick={() => setActiveTab("collection")} className={`min-h-12 rounded-xl px-4 text-sm font-bold transition-colors ${activeTab === "collection" ? "bg-card text-foreground shadow-sm" : "text-muted-foreground hover:bg-card/70"}`}>Collection &amp; precons</button>
         <button type="button" role="tab" aria-selected={activeTab === "decks"} onClick={() => setActiveTab("decks")} className={`min-h-12 rounded-xl px-4 text-sm font-bold transition-colors ${activeTab === "decks" ? "bg-card text-foreground shadow-sm" : "text-muted-foreground hover:bg-card/70"}`}>Current decks &amp; profile</button>
-        <button type="button" role="tab" aria-selected={activeTab === "builds"} onClick={() => setActiveTab("builds")} className={`min-h-12 rounded-xl px-4 text-sm font-bold transition-colors ${activeTab === "builds" ? "bg-card text-foreground shadow-sm" : "text-muted-foreground hover:bg-card/70"}`}>My Builds · local</button>
+        <button type="button" role="tab" aria-selected={activeTab === "builds"} onClick={() => setActiveTab("builds")} className={`min-h-12 rounded-xl px-4 text-sm font-bold transition-colors ${activeTab === "builds" ? "bg-card text-foreground shadow-sm" : "text-muted-foreground hover:bg-card/70"}`}>My Stuff</button>
       </div>
 
-      {activeTab === "builds" ? <ShelfMyBuilds /> : activeTab === "decks" ? <ShelfCurrentDecks collectionStats={collectionStats} preconAchievements={preconAchievements} ownedMap={privateInventory ? ownedMap : null} /> : <>
+      {activeTab === "builds" ? <ShelfMyBuilds onOpenAccountSettings={openAccountSettings} /> : activeTab === "decks" ? <ShelfCurrentDecks collectionStats={collectionStats} preconAchievements={preconAchievements} ownedMap={privateInventory ? ownedMap : null} /> : <>
       <nav aria-label="Shelf tools" className="rounded-lg border border-border bg-card p-4 space-y-3">
         <h2 className="text-base font-semibold">Plan, collect &amp; trade</h2>
         <p className="text-xs leading-5 text-muted-foreground">Your signed-in shelf stays private. Collection and Dupe-Decks use separate browser-local data; they do not automatically contain your shelf scans.</p>
