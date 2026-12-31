@@ -1,44 +1,151 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-12-31T12:05:17.465Z",
+  "generatedAt": "2026-12-31T20:51:08.856Z",
   "pricingDate": "2026-12-31",
   "dataWindow": "2026-12-16 through 2026-12-31",
   "marketStatus": [
+    "Reprint-heavy",
     "Commander-driven"
   ],
   "signalCount": 12511,
-  "positiveSignals": 0,
-  "negativeSignals": 0,
+  "positiveSignals": 2549,
+  "negativeSignals": 2166,
   "sourceCoverage": {
     "declaredSources": [
       "MTGJSON set data",
       "MTGJSON paper price data",
       "Scryfall image endpoint"
     ],
-    "singleSourceSignals": 155,
-    "multiSourceSignals": 12356,
+    "singleSourceSignals": 153,
+    "multiSourceSignals": 12358,
     "limitation": "Price snapshots are not completed-sale or broad-market volume evidence; single-source and thin-listing moves remain unverified."
   },
   "categoryStats": [
     {
-      "category": "commander-picks",
-      "cards": 12511,
-      "positiveSignals": 0,
+      "category": "penny-risers",
+      "cards": 72,
+      "positiveSignals": 72,
       "negativeSignals": 0,
-      "averagePctChange": 0
+      "averagePctChange": 28.72
+    },
+    {
+      "category": "commander-picks",
+      "cards": 12397,
+      "positiveSignals": 2477,
+      "negativeSignals": 2124,
+      "averagePctChange": 0.18
+    },
+    {
+      "category": "reprint-squashes",
+      "cards": 42,
+      "positiveSignals": 0,
+      "negativeSignals": 42,
+      "averagePctChange": -26.72
     }
   ],
   "executiveSummary": [
-    "12511 exact-printing price observations were screened for 2026-12-31; 0 rose and 0 fell in the latest snapshot.",
-    "commander-picks has the strongest latest average movement at +0% across 12511 cards.",
-    "155 signals have fewer than two price sources; treat large percentage changes as a research queue, not confirmed demand.",
-    "No reprint-floor observations were present in the latest snapshot.",
+    "12511 exact-printing price observations were screened for 2026-12-31; 2549 rose and 2166 fell in the latest snapshot.",
+    "penny-risers has the strongest latest average movement at +28.72% across 72 cards.",
+    "153 signals have fewer than two price sources; treat large percentage changes as a research queue, not confirmed demand.",
+    "42 reprint-floor observations require supply and reprint-risk review before buying.",
     "Live catalyst, policy, tournament, EDHREC, completed-sale, and retailer evidence must be reviewed separately before a signal is promoted to Confirmed."
   ],
   "whatChangedSinceYesterday": {
     "newSignals": [],
-    "topGainers": [],
-    "topDecliners": [],
+    "topGainers": [
+      {
+        "name": "Scavenger Grounds",
+        "setCode": "msc",
+        "collectorNumber": "263",
+        "currentUsd": 0.6,
+        "percentChange": 130.77,
+        "sourceCount": 2,
+        "category": "penny-risers"
+      },
+      {
+        "name": "Fortified Village",
+        "setCode": "mic",
+        "collectorNumber": "174",
+        "currentUsd": 0.62,
+        "percentChange": 100,
+        "sourceCount": 2,
+        "category": "penny-risers"
+      },
+      {
+        "name": "Nyx Weaver",
+        "setCode": "tdc",
+        "collectorNumber": "298",
+        "currentUsd": 0.62,
+        "percentChange": 100,
+        "sourceCount": 2,
+        "category": "penny-risers"
+      },
+      {
+        "name": "Bismuth Mindrender",
+        "setCode": "m3c",
+        "collectorNumber": "51",
+        "currentUsd": 0.68,
+        "percentChange": 83.78,
+        "sourceCount": 2,
+        "category": "penny-risers"
+      },
+      {
+        "name": "Ultron, Unlimited",
+        "setCode": "msc",
+        "collectorNumber": "100",
+        "currentUsd": 0.75,
+        "percentChange": 82.93,
+        "sourceCount": 2,
+        "category": "penny-risers"
+      }
+    ],
+    "topDecliners": [
+      {
+        "name": "Vile Mutilator",
+        "setCode": "dsk",
+        "collectorNumber": "122",
+        "currentUsd": 0.27,
+        "percentChange": -74.53,
+        "sourceCount": 2,
+        "category": "reprint-squashes"
+      },
+      {
+        "name": "Madame Hydra",
+        "setCode": "msh",
+        "collectorNumber": "221",
+        "currentUsd": 0.29,
+        "percentChange": -72.64,
+        "sourceCount": 2,
+        "category": "reprint-squashes"
+      },
+      {
+        "name": "Angel of Finality",
+        "setCode": "khc",
+        "collectorNumber": "17",
+        "currentUsd": 0.33,
+        "percentChange": -48.44,
+        "sourceCount": 2,
+        "category": "reprint-squashes"
+      },
+      {
+        "name": "Exotic Orchard",
+        "setCode": "fic",
+        "collectorNumber": "390",
+        "currentUsd": 0.29,
+        "percentChange": -43.14,
+        "sourceCount": 2,
+        "category": "reprint-squashes"
+      },
+      {
+        "name": "Dimir Aqueduct",
+        "setCode": "c19",
+        "collectorNumber": "239",
+        "currentUsd": 0.47,
+        "percentChange": -40.51,
+        "sourceCount": 2,
+        "category": "reprint-squashes"
+      }
+    ],
     "snapshotWarnings": []
   },
   "historicalSignalCheck": {
@@ -52,8 +159,8 @@
         "observations": 12,
         "firstDate": "2026-12-16",
         "lastDate": "2026-12-31",
-        "totalPctChange": 612.82,
-        "positiveDays": 10,
+        "totalPctChange": 774.36,
+        "positiveDays": 11,
         "negativeDays": 0
       },
       {
@@ -63,19 +170,8 @@
         "observations": 12,
         "firstDate": "2026-12-16",
         "lastDate": "2026-12-31",
-        "totalPctChange": 472.97,
+        "totalPctChange": 378.38,
         "positiveDays": 8,
-        "negativeDays": 2
-      },
-      {
-        "name": "Madame Hydra",
-        "setCode": "msh",
-        "collectorNumber": "221",
-        "observations": 12,
-        "firstDate": "2026-12-16",
-        "lastDate": "2026-12-31",
-        "totalPctChange": 430,
-        "positiveDays": 6,
         "negativeDays": 3
       },
       {
@@ -85,20 +181,31 @@
         "observations": 12,
         "firstDate": "2026-12-16",
         "lastDate": "2026-12-31",
-        "totalPctChange": 297.3,
+        "totalPctChange": 245.95,
         "positiveDays": 9,
-        "negativeDays": 2
+        "negativeDays": 3
       },
       {
-        "name": "Vile Mutilator",
-        "setCode": "dsk",
-        "collectorNumber": "122",
+        "name": "Choked Estuary",
+        "setCode": "mic",
+        "collectorNumber": "169",
         "observations": 12,
         "firstDate": "2026-12-16",
         "lastDate": "2026-12-31",
-        "totalPctChange": 278.57,
-        "positiveDays": 3,
-        "negativeDays": 2
+        "totalPctChange": 218.42,
+        "positiveDays": 4,
+        "negativeDays": 1
+      },
+      {
+        "name": "Dune Chanter",
+        "setCode": "otc",
+        "collectorNumber": "31",
+        "observations": 12,
+        "firstDate": "2026-12-16",
+        "lastDate": "2026-12-31",
+        "totalPctChange": 169.71,
+        "positiveDays": 11,
+        "negativeDays": 1
       }
     ],
     "predictionsDue": [],
