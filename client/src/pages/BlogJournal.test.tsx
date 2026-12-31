@@ -244,7 +244,7 @@ describe('published journal', () => {
   });
   it('keeps the hub illustrated and each article connected to three curated related links', () => {
     const hub = page('/blog');
-    expect(hub.match(/<img\b/g)).toHaveLength(articles.length);
+    expect(hub.match(/<img\b/g)).toHaveLength(articles.filter(article => !article.draft).length);
     for (const article of articles) {
       const html = page('/blog/' + article.slug);
       expect(html).toContain('aria-label="Keep reading"');

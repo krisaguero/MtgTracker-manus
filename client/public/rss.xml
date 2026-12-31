@@ -5,8 +5,32 @@
     <link>https://mtg-tracker-manus-current.vercel.app/blog</link>
     <description>Magic: The Gathering market radar, Battle Box builds, and precon swerve journal articles.</description>
     <language>en-us</language>
-    <lastBuildDate>Thu, 31 Dec 2026 02:31:56 GMT</lastBuildDate>
+    <lastBuildDate>Thu, 31 Dec 2026 19:16:20 GMT</lastBuildDate>
     <atom:link href="https://mtg-tracker-manus-current.vercel.app/rss.xml" rel="self" type="application/rss+xml" />
+    <item>
+      <title>Learn Magic for Free on MTG Arena Before You Buy a Single Card</title>
+      <link>https://mtg-tracker-manus-current.vercel.app/blog/learn-magic-free-on-mtg-arena-before-buying-cards</link>
+      <guid isPermaLink="true">https://mtg-tracker-manus-current.vercel.app/blog/learn-magic-free-on-mtg-arena-before-buying-cards</guid>
+      <pubDate>Thu, 31 Dec 2026 12:00:00 GMT</pubDate>
+      <description>A zero-cost starter path on mobile or PC using Color Challenges, Starter Deck Duels, and a relaxed daily-reward loop.</description>
+      <category>Getting Started</category>
+    </item>
+    <item>
+      <title>The Five Magic Playstyles Explained: On Arena and Across the Kitchen Table</title>
+      <link>https://mtg-tracker-manus-current.vercel.app/blog/five-magic-playstyles-explained-arena-and-in-person</link>
+      <guid isPermaLink="true">https://mtg-tracker-manus-current.vercel.app/blog/five-magic-playstyles-explained-arena-and-in-person</guid>
+      <pubDate>Thu, 31 Dec 2026 12:00:00 GMT</pubDate>
+      <description>What Aggro, Midrange, Control, Tempo, and Combo actually feel like—how to test each on MTG Arena for free, and how they shift in paper.</description>
+      <category>Playstyles</category>
+    </item>
+    <item>
+      <title>From Screen to Kitchen Table: Turning MTG Arena Habits Into In-Person Confidence</title>
+      <link>https://mtg-tracker-manus-current.vercel.app/blog/from-screen-to-kitchen-table-digital-habits-vs-paper-magic</link>
+      <guid isPermaLink="true">https://mtg-tracker-manus-current.vercel.app/blog/from-screen-to-kitchen-table-digital-habits-vs-paper-magic</guid>
+      <pubDate>Thu, 31 Dec 2026 12:00:00 GMT</pubDate>
+      <description>What Arena handles automatically, what to practice out loud before your first paper game, and how to play in person on a tight budget.</description>
+      <category>Kitchen Table</category>
+    </item>
     <item>
       <title>The Deep End Just Got Friendly: What Nauctis Brings to Casual Tables</title>
       <link>https://mtg-tracker-manus-current.vercel.app/blog/nauctis-casual-tables-preview</link>
