@@ -18,10 +18,10 @@ function page(path: string) {
   return renderToStaticMarkup(<Router ssrPath={path}><Route path="/blog/:slug?" component={BlogJournal} /></Router>);
 }
 
-describe('New Player Field Guide drafts', () => {
+describe('New Player Field Guide public articles', () => {
   const fieldGuide = articles.filter(article => slugs.includes(article.slug));
 
-  it('has three standalone Lane A records with matching YAML-frontmatter source files', () => {
+  it('has three standalone Lane A public records with matching YAML-frontmatter source files', () => {
     expect(fieldGuide.map(article => article.slug)).toEqual(slugs);
     expect(fieldGuide.map(article => article.part)).toEqual([1, 2, 3]);
     for (const article of fieldGuide) {
@@ -30,8 +30,9 @@ describe('New Player Field Guide drafts', () => {
       expect(article.date).toBe('2026-12-31');
       expect(article.publishedAt).toBe(article.date);
       expect(article.lane).toBe('A');
-      expect(article.draft).toBe(true);
-      expect(article.status).toBe('owner-review-draft');
+      expect(article.draft).toBe(false);
+      expect(article.status).toBe('published');
+      expect(article.dateLabel).toContain('Published');
       expect(article.canonical).toBe(`/blog/${article.slug}`);
       expect(article.tags).toBeDefined();
       expect(article.tags?.length ?? 0).toBeGreaterThan(0);
@@ -42,12 +43,13 @@ describe('New Player Field Guide drafts', () => {
       expect(match).not.toBeNull();
       const frontmatter = match![1];
       const body = match![2].trim();
-      for (const key of ['title', 'dek', 'slug', 'series', 'part', 'date', 'canonical', 'tags', 'og_image']) {
+      for (const key of ['title', 'dek', 'slug', 'series', 'part', 'date', 'canonical', 'tags', 'og_image', 'status']) {
         expect(frontmatter).toMatch(new RegExp(`^${key}:`, 'm'));
       }
       expect(frontmatter).toContain(`slug: "${article.slug}"`);
       expect(frontmatter).toContain(`canonical: "${article.canonical}"`);
       expect(frontmatter).toContain(`og_image: "${article.ogImage}"`);
+      expect(frontmatter).toContain('status: "published"');
       expect(body).toBe(article.body.trim());
       const ogImage = article.ogImage;
       expect(ogImage).toBeDefined();
@@ -55,20 +57,23 @@ describe('New Player Field Guide drafts', () => {
     }
   });
 
-  it('keeps drafts out of public discovery while preserving direct noindex owner-review pages', () => {
+  it('lists the articles publicly and includes each canonical URL in sitemap and RSS', () => {
     const hub = page('/blog');
     const sitemap = readFileSync(resolve(process.cwd(), 'client/public/sitemap.xml'), 'utf8');
     const rss = readFileSync(resolve(process.cwd(), 'client/public/rss.xml'), 'utf8');
     for (const article of fieldGuide) {
-      expect(hub).not.toContain(article.title);
-      expect(hub).not.toContain(`/blog/${article.slug}`);
-      expect(sitemap).not.toContain(`/blog/${article.slug}`);
-      expect(rss).not.toContain(article.title);
+      expect(hub).toContain(article.title);
+      expect(hub).toContain(`/blog/${article.slug}`);
+      expect(hub).toContain(`src="${article.ogImage}"`);
+      expect(sitemap).toContain(`/blog/${article.slug}`);
+      expect(rss).toContain(article.title);
+      expect(rss).toContain(`/blog/${article.slug}`);
 
       const html = page(`/blog/${article.slug}`);
       expect(html).toContain(article.title);
-      expect(html).toContain('Owner-review draft');
-      expect(html).not.toContain('Published article / journal');
+      expect(html).toContain('Published article / journal');
+      expect(html).toContain('Field Notes · No Login Required');
+      expect(html).not.toContain('Owner-review draft');
       expect(html).toContain('Fan Content Policy Notice');
       expect(html).not.toContain('journal-cover');
       expect(html).not.toContain('google.com/search?q=%2Fbattle-box');
@@ -77,7 +82,7 @@ describe('New Player Field Guide drafts', () => {
     }
   });
 
-  it('emits unique canonical, noindex, Open Graph, and Twitter image metadata for each draft', () => {
+  it('emits unique canonical, indexable, Open Graph, and Twitter image metadata for each public article', () => {
     const metadata = fieldGuide.map(article => createBlogArticleSeo(article));
     expect(new Set(metadata.map(item => item.title)).size).toBe(3);
     expect(new Set(metadata.map(item => item.description)).size).toBe(3);
@@ -88,18 +93,19 @@ describe('New Player Field Guide drafts', () => {
       const item = metadata[i];
       expect(item.canonicalUrl).toBe(`${siteOrigin}${article.canonical}`);
       expect(item.publishedAt).toBe(article.date);
-      expect(item.robots).toBe('noindex,nofollow');
+      expect(item.robots).toBe('index,follow,max-image-preview:large');
       expect(item.imageUrl).toBe(`${siteOrigin}${article.ogImage}`);
       const tags = renderBlogSeoTags(item);
-      expect(tags).toContain(`property="og:title" content="${article.title} | Owner-review draft | MTG Tracker"`);
+      expect(tags).toContain(`property="og:title" content="${article.title} | MTG Tracker"`);
       expect(tags).toContain(`property="og:description" content="${article.dek}"`);
       expect(tags).toContain(`property="og:image" content="${siteOrigin}${article.ogImage}"`);
       expect(tags).toContain(`name="twitter:image" content="${siteOrigin}${article.ogImage}"`);
       expect(tags).toContain('name="twitter:card" content="summary_large_image"');
+      expect(tags).not.toContain('Owner-review draft');
     }
   });
 
-  it('uses the verified internal Battle Box route and never links the private Parts 9–10', () => {
+  it('uses the verified internal Battle Box route and never links private Parts 9–10', () => {
     for (const slug of [slugs[0], slugs[2]]) {
       const html = page(`/blog/${slug}`);
       expect(html).toContain('href="/battle-box"');

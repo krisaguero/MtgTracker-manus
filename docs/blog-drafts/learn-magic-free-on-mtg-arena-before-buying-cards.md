@@ -8,7 +8,7 @@ date: "2026-12-31"
 canonical: "/blog/learn-magic-free-on-mtg-arena-before-buying-cards"
 tags: ["mtg-arena", "new-players", "free-to-play", "basics"]
 lane: "A"
-status: "owner-review-draft"
+status: "published"
 category: "Getting Started"
 og_image: "/og/new-player-field-guide-learn-magic-free-on-mtg-arena-before-buying-cards.svg"
 ---

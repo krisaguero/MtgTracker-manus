@@ -8,7 +8,7 @@ date: "2026-12-31"
 canonical: "/blog/from-screen-to-kitchen-table-digital-habits-vs-paper-magic"
 tags: ["paper-magic", "mtg-arena", "battle-box", "new-players", "etiquette"]
 lane: "A"
-status: "owner-review-draft"
+status: "published"
 category: "Kitchen Table"
 og_image: "/og/new-player-field-guide-from-screen-to-kitchen-table-digital-habits-vs-paper-magic.svg"
 ---

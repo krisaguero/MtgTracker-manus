@@ -8,7 +8,7 @@ date: "2026-12-31"
 canonical: "/blog/five-magic-playstyles-explained-arena-and-in-person"
 tags: ["playstyles", "archetypes", "mtg-arena", "commander", "battle-box"]
 lane: "A"
-status: "owner-review-draft"
+status: "published"
 category: "Playstyles"
 og_image: "/og/new-player-field-guide-five-magic-playstyles-explained-arena-and-in-person.svg"
 ---
