@@ -45,13 +45,13 @@ const entry = (title: string) =>
 
 describe("public Deck Brewery review catalog", () => {
   it("contains one anonymous page per approved public title and keeps v2 branches separate", () => {
-    expect(payload.entries).toHaveLength(166);
+    expect(payload.entries).toHaveLength(163);
     expect(new Set(payload.entries.map(candidate => candidate.slug)).size).toBe(
-      166
+      163
     );
     expect(
       payload.entries.filter(candidate => candidate.alternateV2)
-    ).toHaveLength(3);
+    ).toHaveLength(2);
     expect(
       payload.entries.every(candidate =>
         candidate.sourceGalleryHref.startsWith("/deck-gallery/")
@@ -133,16 +133,16 @@ describe("public Deck Brewery review catalog", () => {
     const galleryById = new Map(
       gallery.entries.map(candidate => [candidate.id, candidate])
     );
-    expect(payload.entries).toHaveLength(166);
+    expect(payload.entries).toHaveLength(163);
     for (const review of payload.entries) {
       const id = review.sourceGalleryHref.split("/").at(-1)!;
       expect(review.helm, review.title).toEqual(galleryById.get(id)?.helm);
     }
   });
 
-  it("keeps all three count-focused v2 branches separate and count-caveated", () => {
+  it("keeps both count-focused v2 branches separate and count-caveated", () => {
     const revised = payload.entries.filter(candidate => candidate.alternateV2);
-    expect(revised).toHaveLength(3);
+    expect(revised).toHaveLength(2);
     for (const candidate of revised) {
       expect(candidate.alternateV2?.version).toBe(2);
       expect(candidate.alternateV2?.status).toBe("count-balanced");

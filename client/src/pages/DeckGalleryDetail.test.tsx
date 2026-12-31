@@ -121,7 +121,7 @@ describe("individual public Deck Gallery pages", () => {
   });
 
   it("reconciles every approved source count without duplicate category names or category/remainder overlap", () => {
-    expect(payload.entries).toHaveLength(175);
+    expect(payload.entries).toHaveLength(172);
     const entriesWithoutRoleReadings = new Set([
       "star-trek-zero-cut-starfleet-command",
       "star-trek-zero-cut-science-temporal",
@@ -361,7 +361,7 @@ describe("individual public Deck Gallery pages", () => {
     expect(catalog).toContain("detailHref={buildPublicBrowseHref(");
     expect(catalog).toContain("`/deck-gallery/${entry.id}`");
     expect(catalog).toContain("Visual deck page");
-    expect(payload.entries).toHaveLength(175);
+    expect(payload.entries).toHaveLength(172);
     expect(payload.entries.every(deck => deck.helm)).toBe(true);
     expect(
       payload.entries.every(deck =>
