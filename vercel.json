@@ -3,6 +3,11 @@
   "buildCommand": "pnpm build",
   "outputDirectory": "dist/public",
   "framework": "vite",
+  "git": {
+    "deploymentEnabled": {
+      "feat/zine-flare-kit-2026-12-31": false
+    }
+  },
   "rewrites": [
     {
       "source": "/((?!api(?:/|$)).*)",
