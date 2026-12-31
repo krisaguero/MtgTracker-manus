@@ -227,7 +227,7 @@ export function TabletopScoreboard({
   return (
     <section
       aria-label="Tabletop Scoreboard and Game Night Logger"
-      className="mt-4 border-2 border-border bg-card"
+      className="mt-4 border border-border bg-card"
     >
       <div className="flex flex-wrap items-center justify-between gap-2 px-4 py-3">
         <button
@@ -318,7 +318,7 @@ export function TabletopScoreboard({
             {activePlayers.map((player) => (
               <div
                 key={player.id}
-                className="flex flex-col justify-between border-2 border-border bg-background p-3"
+                className="flex flex-col justify-between border border-border bg-background p-3"
               >
                 <div className="space-y-2">
                   <div className="flex items-center justify-between gap-2">
@@ -503,7 +503,7 @@ export function TabletopScoreboard({
             <div className="flex items-end">
               <button
                 type="submit"
-                className="inline-flex min-h-9 w-full items-center justify-center gap-1.5 border-2 border-primary bg-primary px-3 py-1.5 font-mono text-[10px] font-black uppercase text-primary-foreground hover:opacity-90"
+                className="inline-flex min-h-9 w-full items-center justify-center gap-1.5 border border-primary bg-primary px-3 py-1.5 font-mono text-[10px] font-black uppercase text-primary-foreground hover:opacity-90"
               >
                 <Trophy className="h-3.5 w-3.5" /> Log Game Night Win
               </button>

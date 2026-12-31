@@ -52,7 +52,7 @@ export default function BattleBoxPublicRelease() {
               href={wildsOfEldraineProduct.freeSampleDeviceUrl}
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex min-h-11 items-center gap-2 border-2 border-primary bg-primary px-4 py-2.5 font-mono text-[11px] font-black uppercase tracking-wide text-primary-foreground hover:opacity-90"
+              className="inline-flex min-h-11 items-center gap-2 border border-primary bg-primary px-4 py-2.5 font-mono text-xs font-black uppercase tracking-wide text-primary-foreground hover:opacity-90"
             >
               <Download className="h-4 w-4" aria-hidden="true" />
               Download Dark Device Edition (PDF)
@@ -61,7 +61,7 @@ export default function BattleBoxPublicRelease() {
               href={wildsOfEldraineProduct.freeSamplePrintableUrl}
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex min-h-11 items-center gap-2 border-2 border-border bg-background px-4 py-2.5 font-mono text-[11px] font-black uppercase tracking-wide hover:border-primary"
+              className="inline-flex min-h-11 items-center gap-2 border border-border bg-background px-4 py-2.5 font-mono text-xs font-black uppercase tracking-wide hover:border-primary"
             >
               <Download className="h-4 w-4" aria-hidden="true" />
               Download Ink-Saving Printable (PDF)

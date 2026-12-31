@@ -2,7 +2,7 @@
 .market-post-visual { min-width: 0; margin: 0; align-self: start; }
 .market-post-visual > div { width: 100%; aspect-ratio: 488/680; border: 0; }
 .market-post-visual img { width: 100%; height: 100%; object-fit: contain !important; margin: 0; }
-.market-post-visual figcaption { margin: 0; padding: .75rem 1rem; font-size: .65rem; line-height: 1.65; color: var(--muted-foreground); background: var(--muted); }
+.market-post-visual figcaption { margin: 0; padding: .75rem 1rem; font-size: .75rem; line-height: 1.65; color: var(--muted-foreground); background: var(--muted); }
 .market-post-details { min-width: 0; padding: 0 1.25rem 1.25rem; }
 .market-post-kicker { display: flex; align-items: center; gap: .5rem; margin: 0 0 .7rem !important; font: 750 .65rem/1.6 ui-monospace, monospace; letter-spacing: .08em; text-transform: uppercase; color: var(--primary); }
 .market-post-card .market-post-name { margin: 0 !important; font-size: clamp(1.35rem, 3vw, 1.75rem); font-weight: 850; line-height: 1.3; letter-spacing: -.025em; }
@@ -17,8 +17,8 @@
 .market-post-retailers { display: grid; gap: .65rem; margin-top: .75rem; }
 .market-post-buy-button { display: flex !important; align-items: center; justify-content: center; gap: .5rem; min-height: 48px; padding: .8rem 1rem; border: 1px solid var(--primary); background: var(--primary); color: var(--primary-foreground) !important; font-size: .85rem !important; line-height: 1.5; font-weight: 800 !important; text-decoration: none !important; text-align: center; }
 .market-post-buy-button:hover { opacity: .9; }
-.market-post-purchase-note { margin: .8rem 0 0 !important; font-size: .7rem !important; line-height: 1.75 !important; color: var(--muted-foreground); }
-.market-post-verify { display: inline-flex; align-items: center; gap: .4rem; min-height: 44px; margin-top: .6rem; font-size: .7rem; font-weight: 650; color: var(--muted-foreground) !important; text-decoration: underline; }
+.market-post-purchase-note { margin: .8rem 0 0 !important; font-size: .75rem !important; line-height: 1.75 !important; color: var(--muted-foreground); }
+.market-post-verify { display: inline-flex; align-items: center; gap: .4rem; min-height: 44px; margin-top: .6rem; font-size: .75rem; font-weight: 650; color: var(--muted-foreground) !important; text-decoration: underline; }
 .market-post-card a:focus-visible, .market-post-buy a:focus-visible { outline: 3px solid var(--primary); outline-offset: 4px; }
 .market-post-markdown { max-width: 100%; min-width: 0; font-size: 1rem; line-height: 1.9; overflow-wrap: anywhere; }
 .market-post-markdown > p { margin: 1.2rem 0; }
@@ -33,7 +33,7 @@
 .market-mentioned-cards { margin: 1.5rem 0 2.5rem; border: 1px solid var(--border); background: var(--card); padding: 1rem; }
 .market-mentioned-cards-heading { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: .5rem 1rem; border-bottom: 1px solid var(--border); padding-bottom: .75rem; }
 .market-mentioned-cards-heading .market-post-kicker { margin: 0 !important; }
-.market-mentioned-cards-heading > p:last-child { max-width: 34rem; margin: 0; font-size: .72rem; line-height: 1.6; color: var(--muted-foreground); }
+.market-mentioned-cards-heading > p:last-child { max-width: 34rem; margin: 0; font-size: .75rem; line-height: 1.6; color: var(--muted-foreground); }
 .market-mentioned-cards-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1rem; padding-top: 1rem; }
 .market-mentioned-card { min-width: 0; }
 .market-mentioned-card > div { width: 100%; height: auto; aspect-ratio: 488/680; }
@@ -46,7 +46,7 @@
 @media (min-width: 640px) {
   .market-post-card { grid-template-columns: minmax(170px, 220px) minmax(0,1fr); gap: 1.5rem; padding: 1.25rem; }
   .market-post-details { padding: 0; }
-  .market-post-visual figcaption { padding: .65rem .75rem; font-size: .6rem; }
+  .market-post-visual figcaption { padding: .65rem .75rem; font-size: .75rem; }
 }
 @media (min-width: 900px) {
   .market-post-retailers { grid-template-columns: repeat(2,minmax(0,1fr)); }

@@ -1,6 +1,14 @@
 @import "tailwindcss";
 @import "tw-animate-css";
 
+/* Phase 1 accessibility: 12px floor for tiny text (timestamps included). */
+.text-\[8px\],
+.text-\[9px\],
+.text-\[10px\],
+.text-\[11px\] {
+  font-size: 12px;
+}
+
 @custom-variant dark (&:where(.dark, .dark *, [data-theme="v1.2-dark"], [data-theme="v1.2-dark"] *));
 
 @theme inline {
@@ -132,6 +140,9 @@
   --muted-foreground: oklch(0.82 0.01 280);
   --border: oklch(0.85 0.01 280 / 28%);
   --primary: oklch(0.66 0.18 280);
+  /* WCAG AA: dark text on the light purple fill gives >9:1 contrast */
+  --primary-foreground: #050509;
+  --sidebar-primary-foreground: #050509;
   --ring: oklch(0.66 0.18 280);
 }
 

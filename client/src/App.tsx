@@ -4,6 +4,7 @@ import { Link, Route, Switch, useLocation } from 'wouter';
 import ErrorBoundary from './components/ErrorBoundary';
 import { InternalPageNav } from './components/InternalPageNav';
 import { CommandPalette } from './components/CommandPalette';
+import { RouteLoadingSkeleton } from './components/PageSkeletons';
 import { SiteFooter } from './components/SiteFooter';
 import { ThemeProvider } from './contexts/ThemeContext';
 import { PwaInstallBanner } from '@/components/PwaInstallBanner';
@@ -143,7 +144,7 @@ const AffiliateDisclosure = lazyWithRetry(() => import('@/pages/AffiliateDisclos
 
 function Router() {
   return (
-    <Suspense fallback={<div className="container flex min-h-[40vh] items-center justify-center py-12" role="status" aria-live="polite">Loading page…</div>}>
+    <Suspense fallback={<RouteLoadingSkeleton />}>
       <Switch>
         <Route path={'/'} component={Home} />
         <Route path={'/commander'} component={CommanderLibrary} />
