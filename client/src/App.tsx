@@ -9,6 +9,7 @@ import { ThemeProvider } from './contexts/ThemeContext';
 import { PwaInstallBanner } from '@/components/PwaInstallBanner';
 import { Toaster } from '@/components/ui/sonner';
 import { PrivateInventoryProvider } from '@/contexts/PrivateInventoryContext';
+import { ZinePageLoader } from '@/components/ZinePageLoader';
 
 const CHUNK_RELOAD_FLAG = 'mtgtracker-chunk-reload';
 
@@ -143,7 +144,7 @@ const AffiliateDisclosure = lazyWithRetry(() => import('@/pages/AffiliateDisclos
 
 function Router() {
   return (
-    <Suspense fallback={<div className="container flex min-h-[40vh] items-center justify-center py-12" role="status" aria-live="polite">Loading page…</div>}>
+    <Suspense fallback={<ZinePageLoader />}>
       <Switch>
         <Route path={'/'} component={Home} />
         <Route path={'/commander'} component={CommanderLibrary} />
