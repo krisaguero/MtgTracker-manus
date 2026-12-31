@@ -457,3 +457,79 @@ display: none !important;
     text-decoration: none !important;
   }
 }
+
+
+/* Active catch-all 404: a calm, responsive route back into the tracker. */
+.zine-not-found {
+  display: grid;
+  min-height: min(72vh, 780px);
+  place-items: center;
+  padding-block: clamp(2rem, 7vw, 5rem);
+}
+.zine-not-found__panel {
+  display: grid;
+  grid-template-columns: minmax(8rem, 12rem) minmax(0, 1fr);
+  align-items: center;
+  gap: clamp(1.5rem, 5vw, 3rem);
+  width: min(100%, 56rem);
+  border: 2px solid var(--accent-teal);
+  padding: clamp(1.25rem, 4vw, 3rem);
+  background: var(--bg-plum);
+  color: var(--text-cream);
+}
+.zine-not-found__art {
+  display: block;
+  width: 100%;
+  height: auto;
+  object-fit: contain;
+}
+.zine-not-found__content { min-width: 0; }
+.zine-not-found__kicker {
+  margin: 0;
+  color: var(--accent-gold);
+  font: 700 .7rem/1.6 var(--zine-font-mono);
+  letter-spacing: .12em;
+  text-transform: uppercase;
+}
+.zine-not-found__panel h1 {
+  margin: .75rem 0 0;
+  color: var(--text-cream);
+  font: 800 clamp(2rem, 4vw, 3.25rem)/1.1 var(--zine-font-display);
+  letter-spacing: -.035em;
+}
+.zine-not-found__panel p:not(.zine-not-found__kicker) {
+  max-width: 44ch;
+  margin: 1rem 0 0;
+  color: color-mix(in srgb, var(--text-cream) 82%, transparent);
+  font-family: var(--zine-font-body);
+  line-height: 1.7;
+}
+.zine-not-found__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .6rem;
+  margin-top: 1.5rem;
+}
+.zine-not-found__actions a,
+.zine-not-found__actions button {
+  display: inline-flex;
+  min-height: 44px;
+  align-items: center;
+  justify-content: center;
+  border: 1px solid var(--accent-teal);
+  padding: .65rem .9rem;
+  background: var(--surface-teal);
+  color: var(--text-cream);
+  font: 700 .72rem/1.4 var(--zine-font-mono);
+  text-decoration: none;
+  text-transform: uppercase;
+}
+.zine-not-found__actions a:hover,
+.zine-not-found__actions button:hover { background: color-mix(in srgb, var(--surface-teal) 76%, var(--accent-teal)); }
+.zine-not-found__actions :is(a, button):focus-visible { outline: 3px solid var(--accent-gold); outline-offset: 3px; }
+@media (max-width: 600px) {
+  .zine-not-found { min-height: auto; }
+  .zine-not-found__panel { grid-template-columns: minmax(0, 1fr); gap: 1.25rem; }
+  .zine-not-found__art { order: 2; width: min(35%, 7rem); justify-self: end; margin-top: -2.5rem; }
+  .zine-not-found__content { position: relative; z-index: 1; }
+}

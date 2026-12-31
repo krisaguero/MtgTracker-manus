@@ -15,7 +15,7 @@ og_image: "/og/new-player-field-guide-five-magic-playstyles-explained-arena-and-
 
 When you first start Magic, most deck names sound like insider jargon. Once you strip away the buzzwords, almost every deck falls into one of **five broad playstyles**. Knowing which one matches your brain saves time, Gold, and cardboard.
 
-Even better: you can feel the difference between these styles for free on MTG Arena's **Starter Deck Duel** before you ever sleeve a paper deck.
+The free **Starter Deck Duel** on MTG Arena lets you try these styles before you sleeve a paper deck.
 
 ### Quick Comparison: Screen vs. Table
 

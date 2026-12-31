@@ -146,6 +146,17 @@ export function NavigationSearch() {
           </div>
         </div>
       )}
+      {isOpen && searchTerm.trim() && !isLoadingCards && searchResults.length === 0 && (
+        <div role="status" aria-live="polite" className="absolute left-0 right-0 top-full z-50 mt-1 border-2 border-border bg-card p-4 shadow-xl">
+          <div className="flex items-start gap-3">
+            <Search aria-hidden="true" className="mt-0.5 h-4 w-4 shrink-0 text-muted-foreground" />
+            <div>
+              <p className="font-bold text-sm">No matches yet</p>
+              <p className="mt-1 text-xs leading-relaxed text-muted-foreground">Try a card name, set code, or theme.</p>
+            </div>
+          </div>
+        </div>
+      )}
 
       {/* Selected Card Stats Modal */}
       {selectedCard && (

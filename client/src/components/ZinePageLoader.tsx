@@ -7,13 +7,16 @@ export function ZinePageLoader() {
       role="status"
       aria-live="polite"
     >
-      <img
-        src="/images/zine/flare-loading-d20-die-192.webp"
-        alt=""
-        width="96"
-        height="96"
-        className="zine-d20-loader h-24 w-24"
-      />
+      <picture>
+        <source media="(prefers-reduced-motion: reduce)" srcSet="/images/zine/flare-loading-d20-die-static-192.webp" />
+        <img
+          src="/images/zine/flare-loading-d20-die-192.webp"
+          alt=""
+          width="96"
+          height="96"
+          className="zine-d20-loader h-24 w-24"
+        />
+      </picture>
       <span>Loading page…</span>
     </div>
   );
