@@ -23,6 +23,7 @@ export type RetroBattleBoxDeck = {
   summary: string;
   engines: Array<{ card: string; reason: string }>;
   warnings: string[];
+  rareSeasoning?: string;
   sourceTitle: string;
   featuredArtwork?: Array<{ name: string; imageUrl: string }>;
   groups: RetroBattleBoxGroup[];

@@ -1,8 +1,10 @@
 import React from "react";
 import { Link } from "wouter";
-import { ArrowRight, Download } from "lucide-react";
+import { ArrowRight, Download, ExternalLink } from "lucide-react";
 import type { UnifiedBattleBoxDeck } from "@/lib/unifiedBattleBox";
 import { battleBoxDeckPath } from "@/lib/battleBoxPaths";
+import { cardIndexHref } from "@/components/CardIndexLink";
+import { buildTcgplayerCardSearchUrl } from "@/lib/affiliateLinks";
 import {
   computeOwnedDeckCount,
 } from "@/lib/shelfInventoryMatcher";
@@ -31,9 +33,6 @@ function colorGradient(colors: string[]): string {
   if (hex.length === 1) return `linear-gradient(140deg, ${hex[0]} 0%, #191c24 85%)`;
   return `linear-gradient(135deg, ${hex[0]} 0%, ${hex[1] || "#20242e"} 80%)`;
 }
-
-const cardSearchUrl = (name: string) =>
-  `https://scryfall.com/search?q=${encodeURIComponent(`!"${name}"`)}`;
 
 export interface BattleBoxDeckCardProps {
   deck: UnifiedBattleBoxDeck;
@@ -69,10 +68,11 @@ export function BattleBoxDeckCard({
           : "border-border"
       }`}
     >
-      {/* Scryfall art_crop banner (min-h-[220px]) with dark gradient overlay */}
-      <div
-        className="relative min-h-[220px] overflow-hidden p-4 text-white"
-        aria-label="Featured card artwork"
+      {/* Deck artwork opens the full, readable deck guide. */}
+      <Link
+        href={battleBoxDeckPath(deck.id)}
+        aria-label={`Open ${deck.title} deck guide`}
+        className="relative block min-h-[220px] overflow-hidden p-4 text-white"
         style={{ background: colorGradient(deck.colors) }}
       >
         {deck.artCropUrl && (
@@ -128,20 +128,14 @@ export function BattleBoxDeckCard({
               {deck.eraLabel}
             </p>
             <h3 className="mt-1 max-w-[90%] text-xl font-black leading-tight">
-              <button
-                type="button"
-                onClick={() => onSelectDeck(deck)}
-                className="text-left underline-offset-4 hover:underline"
-              >
-                {deck.title}
-              </button>
+              {deck.title}
             </h3>
             <p className="mt-1 text-xs font-semibold text-white/80">
               {deck.subtitle}
             </p>
           </div>
         </div>
-      </div>
+      </Link>
 
       {/* Card body */}
       <div className="flex flex-1 flex-col p-4">
@@ -202,23 +196,46 @@ export function BattleBoxDeckCard({
             Makes it hum · engine cards
           </p>
           <ul className="mt-2 space-y-1.5">
-            {deck.engines.slice(0, 3).map((engine) => (
-              <li key={engine.card} className="text-xs leading-5">
-                <a
-                  href={cardSearchUrl(engine.card)}
-                  target="_blank"
-                  rel="noreferrer"
-                  className="font-bold hover:text-primary hover:underline"
-                >
-                  {engine.card}
-                </a>
-                <span className="text-muted-foreground">
-                  {" "}
-                  — {engine.reason}
-                </span>
-              </li>
-            ))}
+            {deck.engines.slice(0, 3).map((engine) => {
+              const buyLink = buildTcgplayerCardSearchUrl(
+                engine.card,
+                "battle-box-engine"
+              );
+              return (
+                <li key={engine.card} className="text-xs leading-5">
+                  <div className="flex flex-wrap items-center gap-x-2 gap-y-1">
+                    <Link
+                      href={cardIndexHref(engine.card)}
+                      className="font-bold hover:text-primary hover:underline"
+                    >
+                      {engine.card}
+                    </Link>
+                    <a
+                      href={buyLink.href}
+                      target="_blank"
+                      rel={
+                        buyLink.isTracked
+                          ? "sponsored noopener noreferrer"
+                          : "noopener noreferrer"
+                      }
+                      aria-label={`Buy ${engine.card} on TCGplayer`}
+                      className="inline-flex items-center gap-0.5 font-mono text-[9px] font-bold uppercase text-muted-foreground hover:text-primary hover:underline"
+                    >
+                      Buy <ExternalLink className="h-3 w-3" aria-hidden="true" />
+                    </a>
+                  </div>
+                  <span className="text-muted-foreground">
+                    {" "}
+                    — {engine.reason}
+                  </span>
+                </li>
+              );
+            })}
           </ul>
+          <p className="mt-2 text-[9px] leading-4 text-muted-foreground">
+            Card names open MTG Tracker profiles; TCGplayer searches may earn a
+            commission when tracking is enabled.
+          </p>
         </div>
 
         {/* Card-lines badge + optional bridge/proxy/owned badge */}
@@ -247,12 +264,19 @@ export function BattleBoxDeckCard({
         {/* "Explore deck & strategy ->" link & "Download this list" button */}
         <Link
           href={battleBoxDeckPath(deck.id)}
-          onClick={() => onSelectDeck(deck)}
           className="mt-4 inline-flex min-h-11 items-center justify-between gap-2 border-2 border-primary bg-primary px-3 py-3 font-mono text-[10px] font-black uppercase tracking-wide text-primary-foreground hover:opacity-90"
         >
-          <span>Explore deck &amp; strategy</span>
+          <span>Open full deck guide</span>
           <ArrowRight className="h-4 w-4 shrink-0" />
         </Link>
+
+        <button
+          type="button"
+          onClick={() => onSelectDeck(deck)}
+          className="mt-2 inline-flex min-h-10 items-center justify-center border border-border px-3 py-2 font-mono text-[9px] font-black uppercase hover:border-primary"
+        >
+          Open optional workbench
+        </button>
 
         <div className="mt-2 flex flex-wrap gap-2">
           <button

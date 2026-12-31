@@ -1,7 +1,8 @@
 import React, { useEffect, useState } from "react";
-import { ArrowLeft, ArrowRight, Check, Copy, Download } from "lucide-react";
+import { ArrowLeft, ArrowRight, Check, Copy, Download, ExternalLink } from "lucide-react";
 import { Link } from "wouter";
 import { CardImageZoom } from "@/components/CardImageZoom";
+import { cardIndexHref } from "@/components/CardIndexLink";
 import { DeckExportPanel } from "@/components/DeckExportPanel";
 import { BuyOnlinePanel } from "@/components/BuyOnlinePanel";
 import { MakesItHumSection } from "@/components/MakesItHumSection";
@@ -15,6 +16,7 @@ import {
 } from "@/lib/shelfInventoryMatcher";
 import { privateInventoryOwnedMap } from "@/lib/privateInventory";
 import { usePrivateInventory } from "@/contexts/PrivateInventoryContext";
+import { buildTcgplayerCardSearchUrl } from "@/lib/affiliateLinks";
 import {
   buildUnifiedBattleBox,
   toRetroBattleBoxDeck,
@@ -293,6 +295,14 @@ export default function BattleBoxDeckDetail({
               >
                 Original List ↓
               </a>
+              {deck.rareSeasoning && (
+                <a
+                  href="#rare-upgrade-ideas"
+                  className="inline-flex min-h-9 items-center border border-primary/50 bg-primary/5 px-3 py-1.5 font-mono text-[10px] font-black uppercase tracking-wider text-primary hover:border-primary"
+                >
+                  Optional rare upgrade ideas ↓
+                </a>
+              )}
             </nav>
           </header>
           <div className="border-b border-border p-4 sm:p-6">
@@ -328,7 +338,10 @@ export default function BattleBoxDeckDetail({
               Every source row appears once; repeated rows retain their
               quantities and proxy labels. Representative Scryfall editions are
               not a claim about the submitted printing or ownership. Select art
-              to enlarge it; open rules evidence for exact card text.
+              to enlarge it; card names open internal MTG Tracker profiles.
+              Separate TCGplayer searches may earn a commission when affiliate
+              tracking is enabled; Scryfall remains a secondary printing and
+              rules reference.
             </p>
             <nav
               aria-label="Strategy packages"
@@ -405,6 +418,7 @@ export default function BattleBoxDeckDetail({
                             ref?.image_uris?.normal ??
                             ref?.card_faces?.[0]?.image_uris?.normal ?? getDeckGalleryCardImageUri(card.name, "normal") ?? liveImages[card.name];
                           const humPick = makesItHumMap.get(card.name.trim().toLowerCase());
+                          const buyLink = buildTcgplayerCardSearchUrl(card.name, "battle-box-card");
                           return (
                             <article
                               key={card.sourceKey}
@@ -437,24 +451,36 @@ export default function BattleBoxDeckDetail({
                                   {humPick && (<span title={humPick.reason} className="inline-block bg-primary px-1.5 py-0.5 font-mono text-[9px] font-black uppercase tracking-wider text-primary-foreground">Makes it hum</span>)}
                                 </div>
                                 <h3 className="mt-2 break-words text-sm font-black leading-5">
-                                  {card.name}
+                                  <Link
+                                    href={cardIndexHref(card.name)}
+                                    aria-label={`Open ${card.name} in MTG Tracker`}
+                                    className="hover:text-primary hover:underline"
+                                  >
+                                    {card.name}
+                                  </Link>
                                 </h3>
                                 <p className="mt-2 text-xs leading-6 text-muted-foreground">
                                   {card.role}
                                 </p>
-                                <a
-                                  href={
-                                    ref?.scryfall_uri ??
-                                    `https://scryfall.com/search?q=${encodeURIComponent(`!"${card.name}"`)}`
-                                  }
-                                  target="_blank"
-                                  rel="noopener noreferrer"
-                                  className="mt-2 inline-flex min-h-9 items-center text-[10px] font-semibold text-primary underline"
-                                >
-                                  {ref
-                                    ? `${ref.set.toUpperCase()} #${ref.collector_number} · Scryfall`
-                                    : "Card reference unavailable · search Scryfall"}
-                                </a>
+                                <div className="mt-2 flex flex-wrap items-center gap-x-3 gap-y-1 text-[10px] font-semibold">
+                                  <a
+                                    href={buyLink.href}
+                                    target="_blank"
+                                    rel={buyLink.isTracked ? "sponsored noopener noreferrer" : "noopener noreferrer"}
+                                    aria-label={`Buy ${card.name} on TCGplayer`}
+                                    className="inline-flex min-h-9 items-center gap-1 text-primary underline"
+                                  >
+                                    Buy on TCGplayer <ExternalLink className="h-3 w-3" aria-hidden="true" />
+                                  </a>
+                                  <a
+                                    href={ref?.scryfall_uri ?? `https://scryfall.com/search?q=${encodeURIComponent(`!"${card.name}"`)}`}
+                                    target="_blank"
+                                    rel="noopener noreferrer"
+                                    className="inline-flex min-h-9 items-center text-muted-foreground underline"
+                                  >
+                                    {ref ? "Scryfall printing reference" : "Scryfall search"}
+                                  </a>
+                                </div>
                                 <details className="mt-1 text-xs leading-6">
                                   <summary className="min-h-9 cursor-pointer content-center font-bold text-primary">
                                     Rules evidence
@@ -507,6 +533,7 @@ export default function BattleBoxDeckDetail({
                           ref?.image_uris?.normal ??
                           ref?.card_faces?.[0]?.image_uris?.normal ?? getDeckGalleryCardImageUri(card.name, "normal") ?? liveImages[card.name];
                         const humPick = makesItHumMap.get(card.name.trim().toLowerCase());
+                        const buyLink = buildTcgplayerCardSearchUrl(card.name, "battle-box-card");
                         return (
                           <article
                             key={`${group.label}-${card.name}-${cardIdx}`}
@@ -538,26 +565,38 @@ export default function BattleBoxDeckDetail({
                                 {humPick && (<span title={humPick.reason} className="inline-block bg-primary px-1.5 py-0.5 font-mono text-[9px] font-black uppercase tracking-wider text-primary-foreground">Makes it hum</span>)}
                               </div>
                               <h3 className="mt-2 break-words text-sm font-black leading-5">
-                                {card.name}
+                                <Link
+                                  href={cardIndexHref(card.name)}
+                                  aria-label={`Open ${card.name} in MTG Tracker`}
+                                  className="hover:text-primary hover:underline"
+                                >
+                                  {card.name}
+                                </Link>
                               </h3>
                               {humPick && (
                                 <p className="mt-2 text-xs leading-6 text-muted-foreground">
                                   {humPick.reason}
                                 </p>
                               )}
-                              <a
-                                href={
-                                  ref?.scryfall_uri ??
-                                  `https://scryfall.com/search?q=${encodeURIComponent(`!"${card.name}"`)}`
-                                }
-                                target="_blank"
-                                rel="noopener noreferrer"
-                                className="mt-2 inline-flex min-h-9 items-center text-[10px] font-semibold text-primary underline"
-                              >
-                                {ref
-                                  ? `${ref.set.toUpperCase()} #${ref.collector_number} · Scryfall`
-                                  : "Card reference unavailable · search Scryfall"}
-                              </a>
+                              <div className="mt-2 flex flex-wrap items-center gap-x-3 gap-y-1 text-[10px] font-semibold">
+                                <a
+                                  href={buyLink.href}
+                                  target="_blank"
+                                  rel={buyLink.isTracked ? "sponsored noopener noreferrer" : "noopener noreferrer"}
+                                  aria-label={`Buy ${card.name} on TCGplayer`}
+                                  className="inline-flex min-h-9 items-center gap-1 text-primary underline"
+                                >
+                                  Buy on TCGplayer <ExternalLink className="h-3 w-3" aria-hidden="true" />
+                                </a>
+                                <a
+                                  href={ref?.scryfall_uri ?? `https://scryfall.com/search?q=${encodeURIComponent(`!"${card.name}"`)}`}
+                                  target="_blank"
+                                  rel="noopener noreferrer"
+                                  className="inline-flex min-h-9 items-center text-muted-foreground underline"
+                                >
+                                  {ref ? "Scryfall printing reference" : "Scryfall search"}
+                                </a>
+                              </div>
                             </div>
                           </article>
                         );
@@ -648,11 +687,21 @@ export default function BattleBoxDeckDetail({
                       <div className="mt-3 grid grid-cols-2 gap-2 sm:grid-cols-3">
                         {group.cards.map(card => {
                           const ref = battleBoxReferences[card.name];
+                          const buyLink = buildTcgplayerCardSearchUrl(card.name, "battle-box-card");
                           const image = ref?.image_uris?.normal ?? ref?.card_faces?.[0]?.image_uris?.normal ?? getDeckGalleryCardImageUri(card.name, "normal") ?? liveImages[card.name];
-                          return <article key={`${group.label}-${card.name}`} className="min-w-0 border border-border bg-card">
-                            <div className="aspect-[488/680] bg-muted"><CardImageZoom src={image} fallbackSrc={[scryfallNormalUrl(card.name)]} alt={card.name} /></div>
-                            <div className="p-2"><p className="text-xs font-black leading-4">{card.name}</p><p className="mt-1 font-mono text-[10px] text-muted-foreground">{card.quantity}× · proposed companion</p><a href={ref?.scryfall_uri ?? `https://scryfall.com/search?q=${encodeURIComponent(`!"${card.name}"`)}`} target="_blank" rel="noopener noreferrer" className="mt-1 inline-flex text-[10px] font-semibold text-primary underline">Scryfall reference</a></div>
-                          </article>;
+                          return (
+                            <article key={`${group.label}-${card.name}`} className="min-w-0 border border-border bg-card">
+                              <div className="aspect-[488/680] bg-muted"><CardImageZoom src={image} fallbackSrc={[scryfallNormalUrl(card.name)]} alt={card.name} /></div>
+                              <div className="p-2">
+                                <Link href={cardIndexHref(card.name)} aria-label={`Open ${card.name} in MTG Tracker`} className="text-xs font-black leading-4 hover:text-primary hover:underline">{card.name}</Link>
+                                <p className="mt-1 font-mono text-[10px] text-muted-foreground">{card.quantity}× · proposed companion</p>
+                                <div className="mt-1 flex flex-wrap gap-x-3 gap-y-1 text-[10px] font-semibold">
+                                  <a href={buyLink.href} target="_blank" rel={buyLink.isTracked ? "sponsored noopener noreferrer" : "noopener noreferrer"} aria-label={`Buy ${card.name} on TCGplayer`} className="inline-flex items-center gap-1 text-primary underline">Buy on TCGplayer <ExternalLink className="h-3 w-3" aria-hidden="true" /></a>
+                                  <a href={ref?.scryfall_uri ?? `https://scryfall.com/search?q=${encodeURIComponent(`!"${card.name}"`)}`} target="_blank" rel="noopener noreferrer" className="text-muted-foreground underline">Scryfall reference</a>
+                                </div>
+                              </div>
+                            </article>
+                          );
                         })}
                       </div>
                     </section>
@@ -745,6 +794,31 @@ export default function BattleBoxDeckDetail({
               </pre>
             </details>
           </section>
+          {deck.rareSeasoning && (
+            <section
+              id="rare-upgrade-ideas"
+              className="border-t-2 border-primary/40 bg-primary/5 p-4 sm:p-6"
+              aria-labelledby="rare-upgrade-ideas-heading"
+            >
+              <p className="font-mono text-[10px] font-black uppercase tracking-widest text-primary">
+                Optional · separate from the supplied 60-card list
+              </p>
+              <h2
+                id="rare-upgrade-ideas-heading"
+                className="mt-2 text-2xl font-black"
+              >
+                Optional rare upgrade ideas
+              </h2>
+              <p className="mt-3 max-w-4xl text-sm leading-7">
+                {deck.rareSeasoning}
+              </p>
+              <p className="mt-3 text-xs leading-6 text-muted-foreground">
+                These are optional ideas to try with cards you already own; the
+                supplied decklist above stays unchanged unless you choose to
+                make a swap.
+              </p>
+            </section>
+          )}
         </article>
         <section
           className="border-2 border-border bg-card p-5 text-sm leading-7"
@@ -752,10 +826,10 @@ export default function BattleBoxDeckDetail({
         >
           <h2 className="text-xl font-black">About this shared deck</h2>
           <p className="mt-3">
-            Strategy notes are editorial explanations of the supplied list based
-            on the linked Scryfall Oracle text, not playtest claims, upgrades,
-            or official format endorsements. Optional house rules are separate
-            from card abilities.
+            Strategy notes explain the supplied list using linked Scryfall Oracle
+            text. Optional rare-upgrade ideas are kept separate and do not
+            change the decklist above; optional house rules are separate from
+            card abilities.
           </p>
           <p className="mt-3">
             Kris Aguero created and curates the shared Battle Box feature.

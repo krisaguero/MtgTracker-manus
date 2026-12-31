@@ -114,9 +114,8 @@ const [viewMode, setViewMode] = useState<"grid" | "table">("grid");
 const [copiedPodLink, setCopiedPodLink] = useState(false);
 const [clanceyLog, setClanceyLog] = useState<ClanceyLogState>(() => loadClanceyLog());
 
-  const [selectedDeckId, setSelectedDeckId] = useState<string>(
-    retroBattleBoxDecks[0]?.id ?? ""
-  );
+  const [selectedDeckId, setSelectedDeckId] = useState<string>("");
+  const [workbenchFocusRequest, setWorkbenchFocusRequest] = useState(0);
   const [showPullSheet, setShowPullSheet] = useState(false);
   const [showRareSeasoning, setShowRareSeasoning] = useState(false);
   const [showRpgSupercharge, setShowRpgSupercharge] = useState(false);
@@ -284,18 +283,20 @@ if (ids.length > 0) { setDealtPodIds(ids); setSelectedDeckId(ids[0]); }
 
   const selectedDeck = useMemo(
     () =>
-      activeCatalog.find((d) => d.id === selectedDeckId) ??
-      visibleDecks[0] ??
-      activeCatalog[0] ??
-      null,
-    [activeCatalog, selectedDeckId, visibleDecks]
+      activeCatalog.find((d) => d.id === selectedDeckId) ?? null,
+    [activeCatalog, selectedDeckId]
   );
 
   useEffect(() => {
     if (selectedDeck?.id) {
       setCheckedCards(loadPullState(selectedDeck.id));
+      if (typeof document !== "undefined") {
+        document
+          .getElementById("zone-2-workbench")
+          ?.scrollIntoView({ behavior: "smooth", block: "start" });
+      }
     }
-  }, [selectedDeck?.id]);
+  }, [selectedDeck?.id, workbenchFocusRequest]);
 
   const retroPullDecks = useMemo(
     () => activeCatalog.map(toRetroBattleBoxDeck),
@@ -344,11 +345,7 @@ if (ids.length > 0) { setDealtPodIds(ids); setSelectedDeckId(ids[0]); }
 
   function handleSelectDeck(deck: UnifiedBattleBoxDeck) {
     setSelectedDeckId(deck.id);
-    if (typeof document !== "undefined") {
-      document
-        .getElementById("zone-2-workbench")
-        ?.scrollIntoView({ behavior: "smooth", block: "start" });
-    }
+    setWorkbenchFocusRequest((request) => request + 1);
   }
 
   function toggleCard(cardName: string) {
@@ -530,12 +527,6 @@ if (ids.length > 0) { setDealtPodIds(ids); setSelectedDeckId(ids[0]); }
                 >
                   Browse {totalHeroDecks} decks{" "}
                   <ArrowRight className="h-4 w-4" />
-                </a>
-                <a
-                  href="#zone-2-workbench"
-                  className="inline-flex min-h-11 items-center gap-2 border-2 border-border bg-background px-4 py-2 font-mono text-xs font-black uppercase hover:border-primary"
-                >
-                  Goldfish &amp; Pull-Sheet <ArrowRight className="h-4 w-4" />
                 </a>
                 <a
                   href="#inventory-queue"

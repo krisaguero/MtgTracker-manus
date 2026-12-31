@@ -4,6 +4,7 @@ import { resolve } from "node:path";
 import { renderToStaticMarkup } from "react-dom/server";
 import { Route, Router, Switch } from "wouter";
 import { afterAll, beforeAll, describe, expect, it, vi } from "vitest";
+import { cardIndexHref } from "@/components/CardIndexLink";
 import BattleBoxDeckDetail from "./BattleBoxDeckDetail";
 import RetroBattleBox from "./RetroBattleBox";
 import { retroBattleBoxDecks, deckListText } from "@/lib/retroBattleBox";
@@ -43,14 +44,47 @@ describe("shared Battle Box visual detail pages", () => {
     );
     for (const deck of retroBattleBoxDecks) {
       expect(html).toContain(`href="${battleBoxDeckPath(deck.id)}"`);
+      const articleStart = html.indexOf(`<article id="${deck.id}"`);
+      const imageIndex = html.indexOf("representative deck artwork\"", articleStart);
+      const artworkLinkIndex = html.lastIndexOf("<a ", imageIndex);
+      expect(articleStart).toBeGreaterThanOrEqual(0);
+      expect(imageIndex).toBeGreaterThan(articleStart);
+      expect(artworkLinkIndex).toBeGreaterThan(articleStart);
+      const artworkLinkEnd = html.indexOf(">", artworkLinkIndex);
+      const artworkLinkTag = html.slice(artworkLinkIndex, artworkLinkEnd);
+      expect(artworkLinkTag).toContain(`href="${battleBoxDeckPath(deck.id)}"`);
+      expect(artworkLinkIndex).toBeLessThan(imageIndex);
+      expect(html.indexOf("</a>", imageIndex)).toBeGreaterThan(imageIndex);
       expect(html).toContain(`id="${deck.id}"`); // preserve old inbound hash links
       expect(html).toContain(escaped(deck.summary));
       for (const engine of deck.engines)
         expect(html).toContain(escaped(engine.reason));
     }
-    expect(html).toContain("Featured card artwork");
+    expect(html).toContain("Open optional workbench");
+    expect(html).not.toContain("Zone 2 · Active Deck Workbench");
     expect(html).toContain("Inventory stays local");
     expect(html).not.toContain("View / print full 60-card list");
+  });
+  it("keeps card browsing internal and separates TCGplayer buying from Scryfall evidence", () => {
+    const deck = retroBattleBoxDecks[0];
+    const card = deck.groups.flatMap(group => group.cards)[0];
+    const guide = routeMarkup(battleBoxDeckPath(deck.id));
+    const index = renderToStaticMarkup(
+      <Router ssrPath="/battle-box">
+        <RetroBattleBox />
+      </Router>
+    );
+    expect(guide).toContain(`href="${cardIndexHref(card.name)}"`);
+    expect(guide).toContain(`aria-label="Buy ${card.name} on TCGplayer"`);
+    expect(guide).toContain("https://www.tcgplayer.com/search/magic/product?");
+    expect(guide).toContain(
+      battleBoxReferences[card.name]
+        ? "Scryfall printing reference"
+        : "Scryfall search"
+    );
+    const engine = deck.engines[0];
+    expect(index).toContain(`href="${cardIndexHref(engine.card)}"`);
+    expect(index).toContain(`aria-label="Buy ${engine.card} on TCGplayer"`);
   });
   it.each(retroBattleBoxDecks)(
     "renders $id directly with visual default and accurate totals",
@@ -111,6 +145,15 @@ describe("shared Battle Box visual detail pages", () => {
     expect(routeMarkup("/battle-box/not-published")).toContain(
       "Battle Box deck not found"
     );
+  });
+  it("shows the Izzet guide's rare swap separately from the supplied decklist", () => {
+    const html = routeMarkup(
+      "/battle-box/email550-izzet-pirate-wizard-monarch"
+    );
+    expect(html).toContain("Optional rare upgrade ideas");
+    expect(html).toContain("1 Ral, Storm Conduit");
+    expect(html).toContain("1 Temporal Eddy");
+    expect(html).toContain("supplied 60-card list stays unchanged");
   });
   it("preserves duplicate source rows and keeps the house rule separate", () => {
     const goblins = routeMarkup("/battle-box/goblin-cavalcade");

@@ -42,6 +42,11 @@ export const PLAYSTYLE_FILTERS: PlaystyleFilter[] = [
 
 export const COLOR_FILTERS: MtgColor[] = ["W", "U", "B", "R", "G"];
 
+const RARE_SEASONING_OVERRIDES: Record<string, string> = {
+  "email550-izzet-pirate-wizard-monarch":
+    "Optional one-for-one swap: try 1 Ral, Storm Conduit in place of 1 Temporal Eddy. Ral pings an opponent or planeswalker whenever you cast or copy an instant or sorcery, and its -2 can copy a key spell. The supplied 60-card list stays unchanged unless you choose to make the swap.",
+};
+
 export interface UnifiedDeckCard {
   name: string;
   quantity: number;
@@ -602,6 +607,8 @@ export function toRetroBattleBoxDeck(
     summary: deck.summary,
     engines: deck.engines,
     warnings: deck.warnings ?? [],
+    rareSeasoning:
+      RARE_SEASONING_OVERRIDES[deck.id] ?? deck.rareSeasoning,
     sourceTitle: deck.title,
     groups: [
       {
