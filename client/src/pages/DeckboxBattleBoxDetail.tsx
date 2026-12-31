@@ -1,6 +1,7 @@
 import React, { useEffect, useMemo, useState } from "react";
 import { ArrowLeft, Download } from "lucide-react";
 import { Link } from "wouter";
+import { DeckGalleryAttribution } from "@/components/DeckGalleryAttribution";
 import { DeckGalleryRoleReading } from "@/components/DeckGalleryRoleReading";
 import { getDeckboxBattleBoxEntries, type DeckboxBattleBoxEntry } from "@/lib/deckboxBattleBox";
 import { loadDeckGallery } from "@/lib/deckGallery";
@@ -108,10 +109,7 @@ export function DeckboxBattleBoxDetailView({ entry }: { entry: DeckboxBattleBoxE
         </section>
 
         <DeckGalleryRoleReading entry={entry} />
-
-        <footer className="mt-8 border-t-2 border-border pt-4 text-xs leading-5 text-muted-foreground">
-          Card images are served by Scryfall; card imagery © Wizards of the Coast. Image art does not identify a specific printing. Categories are editorial theme/package groupings based on card types and Oracle text, not on source-author intent.
-        </footer>
+        <DeckGalleryAttribution />
       </div>
     </main>
   );

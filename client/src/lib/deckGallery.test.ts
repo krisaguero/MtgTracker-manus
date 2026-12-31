@@ -3,10 +3,13 @@ import { resolve } from "node:path";
 import { describe, expect, it } from "vitest";
 import {
   getDeckGalleryDisplayMeta,
+  getDeckGallerySimilarDecks,
   isDeckGalleryWip,
+  loadDeckGallery,
   type DeckGalleryEntry,
   type DeckGalleryPayload,
 } from "./deckGallery";
+import { commanderDecklists } from "@/data/commanderDecklists";
 
 const payload = JSON.parse(
   readFileSync(
@@ -227,3 +230,164 @@ describe("approved public Deck Gallery payload", () => {
     }
   });
 });
+
+describe("Deck Gallery metadata and Similar Decks logic", () => {
+  it("preserves authoritative MTGJSON type_line metadata on generated precon rows", async () => {
+    const sourceDeck = commanderDecklists.find(deck =>
+      deck.cards.some(card => Boolean(card.type_line))
+    );
+    if (!sourceDeck) throw new Error("Expected MTGJSON precon rows with type_line metadata");
+    const sourceCard = sourceDeck.cards.find(card => Boolean(card.type_line));
+    if (!sourceCard?.type_line) throw new Error("Expected source type_line metadata");
+    const gallery = await loadDeckGallery(async () => ({
+      ok: true,
+      json: async () => ({ schemaVersion: 1, entries: [] }),
+    }) as Response);
+    const generatedDeck = gallery.entries.find(
+      candidate => candidate.source === "commanderDecklists" && candidate.title === sourceDeck.name
+    );
+    if (!generatedDeck) throw new Error(`Missing generated precon: ${sourceDeck.name}`);
+    expect(generatedDeck.main.find(card => card.name === sourceCard.name)).toMatchObject({
+      name: sourceCard.name,
+      typeLine: sourceCard.type_line,
+    });
+  });
+
+  it("ranks Similar Decks only on known color overlap or shared relevant tags", () => {
+    const base = similarEntry("base", { colors: ["W", "U"], tags: ["ninja", "commander"] });
+    const colorMatch = similarEntry("color-match", { colors: ["U", "B"] });
+    const tagMatch = similarEntry("tag-match", { colors: [], tags: ["ninja"] });
+    const formatOnly = similarEntry("format-only", { colors: [], tags: ["commander"] });
+    const unknown = similarEntry("unknown", { colors: [], tags: [] });
+    expect(
+      getDeckGallerySimilarDecks(base, [base, colorMatch, tagMatch, formatOnly, unknown])
+        .map(item => item.candidate.id)
+    ).toEqual(["color-match", "tag-match"]);
+  });
+
+  it("uses same-format decks as a fallback only when there is no color/tag evidence", () => {
+    const base = similarEntry("base", { tags: [] });
+    const sameFormat = similarEntry("same-format", {
+      colors: ["R"],
+      tags: [],
+      category: "precon",
+      releaseYear: 2023,
+    });
+    const otherFormat = similarEntry("other-format", {
+      colors: [],
+      tags: [],
+      savedFormat: "Vintage",
+      category: "precon",
+    });
+    const archiveDeck = similarEntry("archive-deck", {
+      tags: [],
+      releaseYear: 2024,
+    });
+    expect(getDeckGallerySimilarDecks(base, [base, sameFormat, otherFormat]).map(
+      item => item.candidate.id
+    )).toEqual(["same-format"]);
+    expect(getDeckGallerySimilarDecks(base, [base, sameFormat, archiveDeck]).map(
+      item => item.candidate.id
+    )).toEqual(["same-format"]);
+
+    const baseWithColors = similarEntry("base-colors", { colors: ["W"], tags: [] });
+    const evidenced = similarEntry("evidenced", { colors: ["W"], tags: [], category: "precon" });
+    expect(getDeckGallerySimilarDecks(baseWithColors, [baseWithColors, evidenced]).map(
+      item => item.candidate.id
+    )).toEqual(["evidenced"]);
+  });
+
+  it("resolves Turtle Power by title to its Scryfall WUBRG identity", () => {
+    const base = similarEntry("turtle-power", {
+      title: "Turtle Power!",
+      tags: [],
+      category: "precon",
+    });
+    const colors = ["W", "U", "B", "R", "G"];
+    const candidates = colors.map(color => similarEntry(`color-${color}`, {
+      colors: [color],
+      tags: [],
+    }));
+    expect(getDeckGallerySimilarDecks(base, [base, ...candidates], 5).map(
+      item => item.candidate.id
+    )).toEqual(["color-B", "color-G", "color-R", "color-U", "color-W"]);
+  });
+
+  it("resolves a known commander identity and does not match unrelated known colors", () => {
+    const base = similarEntry("goblin-storm", {
+      title: "Imported title that does not match the deck name",
+      commander: "Zada, Hedron Grinder",
+      tags: [],
+      category: "precon",
+    });
+    const blueBlack = similarEntry("miracle-worker", {
+      title: "Miracle Worker",
+      commander: "Aminatou, Veil Piercer",
+      tags: [],
+      category: "precon",
+    });
+    expect(getDeckGallerySimilarDecks(base, [base, blueBlack])).toEqual([]);
+  });
+
+  it("returns no fallback when explicit colorless or conflicting color metadata has no match", () => {
+    const colorless = similarEntry("colorless", { colors: [], tags: [] });
+    const redPrecon = similarEntry("red-precon", {
+      colors: ["R"],
+      tags: [],
+      category: "precon",
+    });
+    const whiteBase = similarEntry("white-base", { colors: ["W"], tags: [] });
+    const blueGreenPrecon = similarEntry("blue-green-precon", {
+      colors: ["U", "G"],
+      tags: [],
+      category: "precon",
+    });
+    expect(getDeckGallerySimilarDecks(colorless, [colorless, redPrecon])).toEqual([]);
+    expect(getDeckGallerySimilarDecks(whiteBase, [whiteBase, blueGreenPrecon])).toEqual([]);
+  });
+
+  it("orders metadata-absent precon fallbacks by nearest release year", () => {
+    const base = similarEntry("undated-base", {
+      tags: [],
+      releaseYear: 2024,
+    });
+    const olderNear = similarEntry("older-near", {
+      tags: [],
+      category: "precon",
+      releaseYear: 2023,
+    });
+    const newerNear = similarEntry("newer-near", {
+      tags: [],
+      category: "precon",
+      releaseYear: 2024,
+    });
+    const far = similarEntry("far", {
+      tags: [],
+      category: "precon",
+      releaseYear: 2018,
+    });
+    expect(getDeckGallerySimilarDecks(base, [base, far, newerNear, olderNear]).map(
+      item => item.candidate.id
+    )).toEqual(["newer-near", "older-near", "far"]);
+  });
+
+  it("does not use an unspecified-format label as a fallback similarity signal", () => {
+    const base = similarEntry("base", { savedFormat: null, colors: [], tags: [] });
+    const candidate = similarEntry("candidate", { savedFormat: null, colors: [], tags: [] });
+    expect(getDeckGallerySimilarDecks(base, [base, candidate])).toEqual([]);
+  });
+});
+
+function similarEntry(
+  id: string,
+  overrides: Partial<DeckGalleryEntry> & { tags?: string[]; format?: string } = {}
+): DeckGalleryEntry & { tags?: string[]; format?: string } {
+  return {
+    ...payload.entries[0],
+    id,
+    slug: id,
+    title: id,
+    savedFormat: "Commander",
+    ...overrides,
+  };
+}

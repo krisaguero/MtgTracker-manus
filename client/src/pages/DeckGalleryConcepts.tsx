@@ -2,10 +2,8 @@ import React, { useEffect } from "react";
 import { ArrowLeft } from "lucide-react";
 import { Link } from "wouter";
 import { SharedConceptCards } from "@/components/SharedConceptShelf";
-import {
-  SHARED_CONCEPT_SHELF_DESCRIPTION,
-  SHARED_CONCEPT_SHELF_TITLE,
-} from "@/data/sharedConceptShelf";
+import { DeckGalleryAttribution } from "@/components/DeckGalleryAttribution";
+import { SHARED_CONCEPT_SHELF_TITLE } from "@/data/sharedConceptShelf";
 
 export default function DeckGalleryConcepts() {
   useEffect(() => {
@@ -22,7 +20,7 @@ export default function DeckGalleryConcepts() {
           {SHARED_CONCEPT_SHELF_TITLE}
         </h1>
         <p className="mt-4 max-w-3xl text-sm leading-7 text-muted-foreground">
-          {SHARED_CONCEPT_SHELF_DESCRIPTION}
+          Works in progress — kept separate from your main roster.
         </p>
         <nav
           aria-label="Deck Gallery sections"
@@ -50,9 +48,7 @@ export default function DeckGalleryConcepts() {
         aria-labelledby="concept-lineup-heading"
       >
         <div className="mb-4 border-l-4 border-primary bg-muted/50 p-4 text-sm leading-6">
-          <strong>Eight separate concepts.</strong> This lineup is not mixed
-          into the archive list or archive counts. Linked builds and possible
-          matches let you explore related lists without changing the concepts.
+          Eight concepts, separate from the archive. Linked builds and possible matches are for browsing only.
         </div>
         <h2
           id="concept-lineup-heading"
@@ -60,15 +56,14 @@ export default function DeckGalleryConcepts() {
         >
           Current lineup
         </h2>
-        <SharedConceptCards />
+        <div className="[&>div>article>p.border-l-2]:hidden">
+          <SharedConceptCards />
+        </div>
         <p className="mt-5 border-t-2 border-border pt-4 text-xs leading-5 text-muted-foreground">
-          Automatic matches use commander names, not confirmed ownership,
-          progress, or legality. Some commander assignments are inferred from
-          their source lists, and related energy builds may use a different commander.
-          Shredder&apos;s CONCEPT label is an inferred safe default from the
-          prior build, not a user-verified status.
+          Matches are suggestions based on commander names; they do not confirm ownership or legality. Some linked builds use a different commander.
         </p>
       </section>
+      <DeckGalleryAttribution />
     </main>
   );
 }
