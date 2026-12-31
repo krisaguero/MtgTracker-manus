@@ -8,6 +8,7 @@ import {
   MY_STUFF_SYNC_META_KEY,
   projectMyStuffPayload,
   readMyStuffPayloadFromStorage,
+  summarizeMyStuffCollectionMerge,
   syncMyStuffToAccount,
 } from "./myStuffAccountSync";
 import {
@@ -22,6 +23,7 @@ import {
   type SupabaseSyncDependencies,
   type SupabaseWorkspaceSession,
 } from "./supabaseWorkspaceSync";
+import { OWNED_COLLECTION_STORAGE_KEY, type OwnedCard } from "./manaboxParser";
 
 const config = { url: "https://sample-project.supabase.co", anonKey: "public-anon-key" };
 
@@ -103,7 +105,7 @@ function samplePayload() {
 
 function sampleRow(payload = samplePayload()) {
   return {
-    schema_version: 1 as const,
+    schema_version: 2 as const,
     payload,
     revision: 4,
     updated_at: "2026-12-31T17:00:00.000Z",
@@ -114,6 +116,7 @@ describe("My Stuff account sync", () => {
   it("projects only manual build planning fields and commander names", () => {
     const payload = samplePayload();
     expect(payload.commanderNames).toEqual(["Other Commander", "Example Commander"]);
+    expect(payload.collection).toEqual([]);
     expect(payload.builds[0]).toEqual({
       id: "build-a",
       title: "Example build",
@@ -131,10 +134,43 @@ describe("My Stuff account sync", () => {
     expect(isMyStuffSyncPayload({ ...payload, builds: [{ ...payload.builds[0], notes: [{ label: "Description", value: "local-only" }] }] })).toBe(false);
   });
 
+  it("projects normalized card identity, quantity, finish, and language without local-only fields", () => {
+    const localCards = [
+      {
+        name: " Sol Ring ", quantity: 2, setCode: "cmm", collectorNumber: "389", finish: "Foil", language: "English",
+        scryfallId: "A1234567-1234-4234-8234-1234567890ab", condition: "Near Mint", proxy: true, tradeQuantity: 1,
+        purchaseCost: 4.5, scanPath: "private/scan.png", acquiredAt: "private-date",
+      },
+    ] as unknown as OwnedCard[];
+    const payload = projectMyStuffPayload(null, [], localCards);
+
+    expect(payload.collection).toEqual([{
+      name: "Sol Ring", quantity: 2, finish: "foil", language: "en",
+      scryfallId: "a1234567-1234-4234-8234-1234567890ab", setCode: "CMM", collectorNumber: "389",
+    }]);
+    expect(JSON.stringify(payload)).not.toMatch(/condition|proxy|tradeQuantity|purchaseCost|scanPath|acquiredAt/);
+    expect(isMyStuffSyncPayload(payload)).toBe(true);
+  });
+
+  it("keeps finish and language as separate collection identity fields and rejects extra DTO keys", () => {
+    const base = {
+      name: "Sol Ring", quantity: 1, scryfallId: "a1234567-1234-4234-8234-1234567890ab",
+      setCode: "CMM", collectorNumber: "389", finish: "normal", language: "en",
+    };
+    const payload = projectMyStuffPayload(null, [], [
+      base,
+      { ...base, finish: "foil" },
+      { ...base, language: "ja" },
+    ] as OwnedCard[]);
+
+    expect(payload.collection).toHaveLength(3);
+    expect(isMyStuffSyncPayload({ ...payload, collection: [{ ...payload.collection[0], price: 3.25 }] })).toBe(false);
+  });
+
   it("does not project builds imported from private local bundles", () => {
     const imported = structuredClone(sampleBundle());
     delete (imported.entries[0] as { syncScope?: "manual" }).syncScope;
-    expect(projectMyStuffPayload(imported, [])).toEqual({ commanderNames: [], builds: [] });
+    expect(projectMyStuffPayload(imported, [])).toEqual({ commanderNames: [], builds: [], collection: [] });
   });
 
   it("rejects malformed card rows in a manual build instead of silently dropping them", () => {
@@ -157,6 +193,50 @@ describe("My Stuff account sync", () => {
     expect(merged.builds.map((build) => build.id)).toEqual(["build-a", "build-b"]);
     expect(left.builds[0].id).toBe("build-a");
     expect(right.builds[0].id).toBe("build-b");
+  });
+
+  it("merges matching collection identities using the larger quantity and keeps finish/language variants distinct", () => {
+    const left = samplePayload();
+    const right = structuredClone(left);
+    const card = {
+      name: "Sol Ring", quantity: 2, scryfallId: "a1234567-1234-4234-8234-1234567890ab",
+      setCode: "CMM", collectorNumber: "389", finish: "foil", language: "en",
+    };
+    left.collection = [card];
+    right.collection = [
+      { ...card, quantity: 3 },
+      { ...card, finish: "normal" },
+      { ...card, language: "ja" },
+    ];
+
+    const merged = mergeMyStuffSyncPayloads(left, right);
+
+    expect(merged.collection).toHaveLength(3);
+    expect(merged.collection.find((row) => row.finish === "foil" && row.language === "en")?.quantity).toBe(3);
+    expect(left.collection[0]?.quantity).toBe(2);
+  });
+
+  it("summarizes collection merge decisions and account/local replacement removals", () => {
+    const local = projectMyStuffPayload(null, [], [
+      { name: "Sol Ring", quantity: 4, setCode: "SET", collectorNumber: "1", finish: "normal", language: "en" },
+      { name: "Equal row", quantity: 2, setCode: "SET", collectorNumber: "2", finish: "foil", language: "ja" },
+      { name: "Local-only", quantity: 3, setCode: "SET", collectorNumber: "3", finish: "normal", language: "en" },
+    ] as OwnedCard[]).collection;
+    const account = projectMyStuffPayload(null, [], [
+      { name: "Sol Ring", quantity: 2, setCode: "SET", collectorNumber: "1", finish: "normal", language: "en" },
+      { name: "Equal row", quantity: 2, setCode: "SET", collectorNumber: "2", finish: "foil", language: "ja" },
+      { name: "Account-only", quantity: 1, setCode: "SET", collectorNumber: "4", finish: "etched", language: "fr" },
+    ] as OwnedCard[]).collection;
+
+    expect(summarizeMyStuffCollectionMerge(local, account)).toEqual({
+      add: 1,
+      update: 1,
+      keep: 1,
+      newCopies: 3,
+      copiesIncreased: 2,
+      localOnlyRowsOnReplace: 1,
+      accountOnlyRowsOnReplace: 1,
+    });
   });
 
   it("rejects divergent content under the same build ID without mutating either copy", () => {
@@ -183,7 +263,13 @@ describe("My Stuff account sync", () => {
 
     const payload = readMyStuffPayloadFromStorage(wrapped);
     expect(payload.builds).toHaveLength(1);
-    expect(readKeys).toEqual([PRIVATE_MY_STUFF_LOCAL_STATE_KEY, PRIVATE_MY_BUILDS_STORAGE_KEY, PRIVATE_COMMANDER_LINKS_STORAGE_KEY]);
+    expect(readKeys).toEqual([
+      PRIVATE_MY_STUFF_LOCAL_STATE_KEY,
+      PRIVATE_MY_BUILDS_STORAGE_KEY,
+      PRIVATE_COMMANDER_LINKS_STORAGE_KEY,
+      OWNED_COLLECTION_STORAGE_KEY,
+      "mtg_tracker_manabox_collection_v1",
+    ]);
     expect(storage.getItem("unrelated-private-inventory")).toBe("leave untouched");
   });
 
@@ -206,7 +292,7 @@ describe("My Stuff account sync", () => {
 
     const result = await syncMyStuffToAccount(payload, null, config, dependencies);
 
-    expect(requestBody).toEqual({ owner_id: "user-uuid-1", schema_version: 1, payload });
+    expect(requestBody).toEqual({ owner_id: "user-uuid-1", schema_version: 2, payload });
     expect(fetcher).toHaveBeenCalledTimes(2);
     expect(result.row).toEqual(row);
     expect(result.metadataSaved).toBe(true);
@@ -300,6 +386,33 @@ describe("My Stuff account sync", () => {
     expect(result.metadataSaved).toBe(true);
   });
 
+  it("merges account collection rows without losing local-only details and replaces only on explicit choice", () => {
+    const storage = new MemoryStorage();
+    const localCollection: OwnedCard[] = [
+      { name: "Sol Ring", quantity: 1, scryfallId: "a1234567-1234-4234-8234-1234567890ab", setCode: "CMM", collectorNumber: "389", finish: "foil", language: "ja", condition: "Near Mint", tradeQuantity: 1 },
+      { name: "Local-only printing", quantity: 2, setCode: "SET", collectorNumber: "1", finish: "normal", language: "en" },
+    ];
+    storage.setItem(OWNED_COLLECTION_STORAGE_KEY, JSON.stringify(localCollection));
+    const row = sampleRow({
+      ...samplePayload(),
+      collection: [
+        { name: "Sol Ring", quantity: 3, scryfallId: "a1234567-1234-4234-8234-1234567890ab", setCode: "CMM", collectorNumber: "389", finish: "foil", language: "ja" },
+        { name: "Account-only printing", quantity: 1, setCode: "SET", collectorNumber: "2", finish: "etched", language: "fr" },
+      ],
+    });
+
+    const merged = applyMyStuffAccountCopyToLocal(row, "user-uuid-1", storage, "merge");
+    const mergedRows = JSON.parse(storage.getItem(OWNED_COLLECTION_STORAGE_KEY) || "[]") as OwnedCard[];
+    expect(merged.collection).toHaveLength(3);
+    expect(mergedRows.find((card) => card.name === "Sol Ring")).toMatchObject({ quantity: 3, condition: "Near Mint", tradeQuantity: 1 });
+    expect(mergedRows.some((card) => card.name === "Local-only printing")).toBe(true);
+
+    applyMyStuffAccountCopyToLocal(row, "user-uuid-1", storage, "replace");
+    const replacedRows = JSON.parse(storage.getItem(OWNED_COLLECTION_STORAGE_KEY) || "[]") as OwnedCard[];
+    expect(replacedRows.map((card) => card.name)).toEqual(["Sol Ring", "Account-only printing"]);
+    expect(replacedRows[0]).toMatchObject({ quantity: 3, condition: "Near Mint" });
+  });
+
   it("preserves imported builds and local notes/source links when applying the account sync set", () => {
     const storage = new MemoryStorage();
     const localBundle = structuredClone(sampleBundle());
@@ -357,6 +470,20 @@ describe("My Stuff account sync", () => {
     expect(storage.getItem(PRIVATE_MY_STUFF_LOCAL_STATE_KEY)).toBe(previousSnapshot);
     expect(storage.getItem(PRIVATE_MY_BUILDS_STORAGE_KEY)).toBe(oldBuilds);
     expect(storage.getItem(PRIVATE_COMMANDER_LINKS_STORAGE_KEY)).toBe(oldCommanders);
+    expect(storage.getItem(MY_STUFF_SYNC_META_KEY)).toBeNull();
+  });
+
+  it("rolls back the My Stuff snapshot if the collection write fails", () => {
+    const storage = new MemoryStorage();
+    const previousSnapshot = JSON.stringify({ schemaVersion: 1, privacy: "private-local-only", builds: sampleBundle(), commanders: ["Local commander"] });
+    const previousCollection = JSON.stringify([{ name: "Local card", quantity: 2, setCode: "SET", collectorNumber: "1", finish: "foil", language: "ja", condition: "Near Mint" }]);
+    storage.setItem(PRIVATE_MY_STUFF_LOCAL_STATE_KEY, previousSnapshot);
+    storage.setItem(OWNED_COLLECTION_STORAGE_KEY, previousCollection);
+    storage.failKeyOnce = OWNED_COLLECTION_STORAGE_KEY;
+
+    expect(() => applyMyStuffAccountCopyToLocal(sampleRow(), "user-uuid-1", storage)).toThrow("Existing My Stuff records are unchanged");
+    expect(storage.getItem(PRIVATE_MY_STUFF_LOCAL_STATE_KEY)).toBe(previousSnapshot);
+    expect(storage.getItem(OWNED_COLLECTION_STORAGE_KEY)).toBe(previousCollection);
     expect(storage.getItem(MY_STUFF_SYNC_META_KEY)).toBeNull();
   });
 

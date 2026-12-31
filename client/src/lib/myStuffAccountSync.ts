@@ -3,10 +3,18 @@ import {
   loadPrivateMyStuffLocalState,
   myBuildStatusLabel,
   savePrivateMyStuffLocalState,
+  PRIVATE_MY_STUFF_LOCAL_STATE_KEY,
   type MyBuildBundle,
   type MyBuildEntry,
   type StorageLike,
 } from "@/lib/myBuildsStorage";
+import {
+  loadOwnedCollectionForSync,
+  OWNED_COLLECTION_STORAGE_KEY,
+  replaceOwnedCollectionStrict,
+  type CollectionStorageLike,
+  type OwnedCard,
+} from "@/lib/manaboxParser";
 import {
   getAuthorizedSupabaseSession,
   type SupabasePublicConfig,
@@ -14,7 +22,7 @@ import {
 } from "@/lib/supabaseWorkspaceSync";
 
 export const MY_STUFF_SYNC_META_KEY = "mtg_tracker_private_my_stuff_sync_meta_v1";
-export const MY_STUFF_SYNC_SCHEMA_VERSION = 1 as const;
+export const MY_STUFF_SYNC_SCHEMA_VERSION = 2 as const;
 
 export type MyStuffCardZone = "main" | "sideboard" | "commander" | "maybeboard";
 
@@ -27,10 +35,21 @@ export type MyStuffSyncPayload = {
     status: "complete" | "in_brewery";
     cards: Array<{ zone: MyStuffCardZone; name: string; quantity: number }>;
   }>;
+  collection: MyStuffCollectionCard[];
+};
+
+export type MyStuffCollectionCard = {
+  name: string;
+  quantity: number;
+  finish: string;
+  language: string;
+  scryfallId?: string;
+  setCode?: string;
+  collectorNumber?: string;
 };
 
 export type MyStuffSyncRow = {
-  schema_version: 1;
+  schema_version: 2;
   payload: MyStuffSyncPayload;
   revision: number;
   updated_at: string;
@@ -47,6 +66,8 @@ export type MyStuffSyncDependencies = SupabaseSyncDependencies;
 const MAX_COMMANDERS = 200;
 const MAX_BUILDS = 200;
 const MAX_CARDS_PER_BUILD = 1000;
+const MAX_COLLECTION_ROWS = 50_000;
+const MAX_SYNC_PAYLOAD_BYTES = 5_000_000;
 const ALLOWED_ZONES = new Set<MyStuffCardZone>(["main", "sideboard", "commander", "maybeboard"]);
 const defaultDependencies = (): MyStuffSyncDependencies => ({
   localStorage: window.localStorage,
@@ -87,8 +108,60 @@ function uniqueNames(values: readonly string[]): string[] {
   return Array.from(result.values());
 }
 
+function normalizeCollectionFinish(value: unknown): string {
+  if (value !== undefined && typeof value !== "string") throw new Error("A local collection finish failed validation. Your browser copy is unchanged.");
+  const normalized = typeof value === "string" ? value.trim().toLowerCase() : "";
+  if (["no", "false", "n", "normal", "nonfoil", "non-foil", "regular"].includes(normalized)) return "normal";
+  if (["yes", "true", "y", "foil"].includes(normalized)) return "foil";
+  return normalized || "normal";
+}
+
+function normalizeCollectionLanguage(value: unknown): string {
+  if (value !== undefined && typeof value !== "string") throw new Error("A local collection language failed validation. Your browser copy is unchanged.");
+  const normalized = typeof value === "string" ? value.trim().toLowerCase() : "";
+  const aliases: Record<string, string> = {
+    english: "en", eng: "en", french: "fr", "français": "fr", german: "de", deutsch: "de",
+    japanese: "ja", spanish: "es", italian: "it", portuguese: "pt", korean: "ko", russian: "ru",
+  };
+  return aliases[normalized] || normalized || "en";
+}
+
+function normalizeOptionalIdentity(value: unknown, label: string, transform: (text: string) => string = (text) => text): string | undefined {
+  if (value === undefined) return undefined;
+  if (typeof value !== "string") throw new Error(`A local collection ${label} failed validation. Your browser copy is unchanged.`);
+  const normalized = value.trim();
+  return normalized ? transform(normalized) : undefined;
+}
+
+function collectionCardKey(card: MyStuffCollectionCard): string {
+  const printing = card.scryfallId
+    ? `scryfall:${card.scryfallId}`
+    : `printing:${card.name.toLocaleLowerCase("en-US")}::${card.setCode ?? ""}::${card.collectorNumber ?? ""}`;
+  return `${printing}::${card.finish}::${card.language}`;
+}
+
+function isMyStuffCollectionCard(value: unknown): value is MyStuffCollectionCard {
+  if (!isRecord(value)) return false;
+  const allowed = new Set(["name", "quantity", "finish", "language", "scryfallId", "setCode", "collectorNumber"]);
+  const keys = Object.keys(value);
+  if (keys.some((key) => !allowed.has(key))) return false;
+  if (!["name", "quantity", "finish", "language"].every((key) => Object.hasOwn(value, key))) return false;
+  if (typeof value.name !== "string" || !value.name.trim() || value.name !== value.name.trim() || value.name.length > 300
+    || typeof value.quantity !== "number" || !Number.isSafeInteger(value.quantity) || value.quantity < 1 || value.quantity > 100_000
+    || typeof value.finish !== "string" || !value.finish.trim() || value.finish !== value.finish.trim().toLowerCase() || value.finish.length > 40
+    || typeof value.language !== "string" || !value.language.trim() || value.language !== value.language.trim().toLowerCase() || value.language.length > 12) return false;
+  if (Object.hasOwn(value, "scryfallId") && (typeof value.scryfallId !== "string"
+    || value.scryfallId !== value.scryfallId.toLowerCase()
+    || !/^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/.test(value.scryfallId))) return false;
+  if (Object.hasOwn(value, "setCode") && (typeof value.setCode !== "string"
+    || value.setCode !== value.setCode.toUpperCase() || !/^[A-Z0-9]{1,20}$/.test(value.setCode))) return false;
+  if (Object.hasOwn(value, "collectorNumber") && (typeof value.collectorNumber !== "string"
+    || !value.collectorNumber.trim() || value.collectorNumber !== value.collectorNumber.trim() || value.collectorNumber.length > 40)) return false;
+  return true;
+}
+
 export function isMyStuffSyncPayload(value: unknown): value is MyStuffSyncPayload {
-  if (!isRecord(value) || !hasExactKeys(value, ["commanderNames", "builds"])) return false;
+  if (!isRecord(value) || !hasExactKeys(value, ["commanderNames", "builds", "collection"])) return false;
   if (!Array.isArray(value.commanderNames) || value.commanderNames.length > MAX_COMMANDERS) return false;
   const commanderNames = value.commanderNames;
   if (!commanderNames.every((name) => typeof name === "string" && name.trim().length > 0 && name.length <= 300)) return false;
@@ -114,8 +187,13 @@ export function isMyStuffSyncPayload(value: unknown): value is MyStuffSyncPayloa
 
   }
 
+  if (!Array.isArray(value.collection) || value.collection.length > MAX_COLLECTION_ROWS
+    || !value.collection.every(isMyStuffCollectionCard)) return false;
+  const collectionKeys = value.collection.map((card) => collectionCardKey(card as MyStuffCollectionCard));
+  if (new Set(collectionKeys).size !== collectionKeys.length) return false;
+
   try {
-    return new TextEncoder().encode(JSON.stringify(value)).byteLength <= 1_000_000;
+    return new TextEncoder().encode(JSON.stringify(value)).byteLength <= MAX_SYNC_PAYLOAD_BYTES;
   } catch {
     return false;
   }
@@ -124,6 +202,7 @@ export function isMyStuffSyncPayload(value: unknown): value is MyStuffSyncPayloa
 export function projectMyStuffPayload(
   bundle: MyBuildBundle | null,
   commanderNames: readonly string[],
+  collection: readonly OwnedCard[] = [],
 ): MyStuffSyncPayload {
   if (bundle && bundle.entries.length > MAX_BUILDS) throw new Error("My Stuff has too many builds for account sync.");
   const manualEntries = (bundle?.entries ?? []).filter((entry) => entry.syncScope === "manual");
@@ -169,9 +248,79 @@ export function projectMyStuffPayload(
     };
   });
 
-  const payload: MyStuffSyncPayload = { commanderNames: names, builds };
+  const projectedCollection = projectMyStuffCollection(collection);
+  const payload: MyStuffSyncPayload = { commanderNames: names, builds, collection: projectedCollection };
   if (!isMyStuffSyncPayload(payload)) throw new Error("My Stuff did not pass account-sync validation. Your browser copy is unchanged.");
   return payload;
+}
+
+export function projectMyStuffCollection(cards: readonly OwnedCard[]): MyStuffCollectionCard[] {
+  if (cards.length > MAX_COLLECTION_ROWS) throw new Error("The local collection has too many entries for account sync.");
+  const result = cards.map((raw) => {
+    if (!isRecord(raw) || typeof raw.name !== "string" || !raw.name.trim() || raw.name.trim().length > 300
+      || !Number.isSafeInteger(raw.quantity) || Number(raw.quantity) < 1 || Number(raw.quantity) > 100_000) {
+      throw new Error("A local collection row failed validation. Your browser copy is unchanged.");
+    }
+    const finish = normalizeCollectionFinish(raw.finish);
+    const language = normalizeCollectionLanguage(raw.language);
+    if (finish.length > 40 || language.length > 12) throw new Error("A local collection finish or language value is too long. Your browser copy is unchanged.");
+    const scryfallId = normalizeOptionalIdentity(raw.scryfallId, "Scryfall ID", (value) => value.toLowerCase());
+    const setCode = normalizeOptionalIdentity(raw.setCode, "set code", (value) => value.toUpperCase());
+    const collectorNumber = normalizeOptionalIdentity(raw.collectorNumber, "collector number");
+    const projected: MyStuffCollectionCard = {
+      name: raw.name.trim(),
+      quantity: Number(raw.quantity),
+      finish,
+      language,
+      ...(scryfallId ? { scryfallId } : {}),
+      ...(setCode ? { setCode } : {}),
+      ...(collectorNumber ? { collectorNumber } : {}),
+    };
+    if (!isMyStuffCollectionCard(projected)) throw new Error("A local collection identity failed validation. Your browser copy is unchanged.");
+    return projected;
+  });
+  const keys = result.map(collectionCardKey);
+  if (new Set(keys).size !== keys.length) throw new Error("The local collection has repeated normalized printings. Review it before syncing; your browser copy is unchanged.");
+  return result;
+}
+
+function mergeCollectionRows(left: readonly MyStuffCollectionCard[], right: readonly MyStuffCollectionCard[]): MyStuffCollectionCard[] {
+  const merged = new Map(left.map((card) => [collectionCardKey(card), card]));
+  for (const incoming of right) {
+    const key = collectionCardKey(incoming);
+    const existing = merged.get(key);
+    if (!existing) merged.set(key, incoming);
+    else if (incoming.quantity > existing.quantity) merged.set(key, { ...existing, quantity: incoming.quantity });
+  }
+  return Array.from(merged.values());
+}
+
+export function summarizeMyStuffCollectionMerge(
+  local: readonly MyStuffCollectionCard[],
+  account: readonly MyStuffCollectionCard[],
+): { add: number; update: number; keep: number; newCopies: number; copiesIncreased: number; localOnlyRowsOnReplace: number; accountOnlyRowsOnReplace: number } {
+  const accountByKey = new Map(account.map((card) => [collectionCardKey(card), card]));
+  let add = 0;
+  let update = 0;
+  let keep = 0;
+  let newCopies = 0;
+  let copiesIncreased = 0;
+  for (const localCard of local) {
+    const existing = accountByKey.get(collectionCardKey(localCard));
+    if (!existing) {
+      add += 1;
+      newCopies += localCard.quantity;
+    } else if (localCard.quantity > existing.quantity) {
+      update += 1;
+      copiesIncreased += localCard.quantity - existing.quantity;
+    } else {
+      keep += 1;
+    }
+  }
+  const localOnlyRowsOnReplace = local.filter((card) => !accountByKey.has(collectionCardKey(card))).length;
+  const localKeys = new Set(local.map(collectionCardKey));
+  const accountOnlyRowsOnReplace = account.filter((card) => !localKeys.has(collectionCardKey(card))).length;
+  return { add, update, keep, newCopies, copiesIncreased, localOnlyRowsOnReplace, accountOnlyRowsOnReplace };
 }
 
 export function mergeMyStuffSyncPayloads(
@@ -192,6 +341,7 @@ export function mergeMyStuffSyncPayloads(
   const merged: MyStuffSyncPayload = {
     commanderNames: uniqueNames([...left.commanderNames, ...right.commanderNames]),
     builds: Array.from(builds.values()),
+    collection: mergeCollectionRows(left.collection, right.collection),
   };
   if (!isMyStuffSyncPayload(merged)) {
     throw new Error("The merged My Stuff copy exceeds a supported limit. Neither copy was changed.");
@@ -201,7 +351,7 @@ export function mergeMyStuffSyncPayloads(
 
 export function readMyStuffPayloadFromStorage(storage: StorageLike): MyStuffSyncPayload {
   const local = loadPrivateMyStuffLocalState(storage);
-  return projectMyStuffPayload(local.builds, local.commanders);
+  return projectMyStuffPayload(local.builds, local.commanders, loadOwnedCollectionForSync(storage as CollectionStorageLike));
 }
 
 function canonical(value: unknown): string {
@@ -259,7 +409,7 @@ function parseRemoteRow(value: unknown): MyStuffSyncRow {
     throw new Error("The My Stuff account copy failed validation. Your browser copy is unchanged.");
   }
   return {
-    schema_version: 1,
+    schema_version: 2,
     payload: value.payload,
     revision: Number(value.revision),
     updated_at: value.updated_at,
@@ -344,7 +494,7 @@ export async function syncMyStuffToAccount(
     headers: authHeaders(config, session.accessToken, "return=representation"),
     body: JSON.stringify(expectedRevision === null
       ? { owner_id: session.user.id, schema_version: MY_STUFF_SYNC_SCHEMA_VERSION, payload }
-      : { payload }),
+      : { schema_version: MY_STUFF_SYNC_SCHEMA_VERSION, payload }),
   });
   if (!response.ok) {
     throw new Error(response.status === 409
@@ -434,20 +584,48 @@ function mergeAccountBuildsIntoLocal(localBundle: MyBuildBundle | null, accountB
   };
 }
 
+function accountCollectionToLocal(
+  localCards: OwnedCard[],
+  remoteCards: readonly MyStuffCollectionCard[],
+  mode: "merge" | "replace",
+): OwnedCard[] {
+  const localSync = projectMyStuffCollection(localCards);
+  const localByKey = new Map(localSync.map((card, index) => [collectionCardKey(card), localCards[index]! ]));
+  const target = mode === "merge" ? mergeCollectionRows(localSync, remoteCards) : [...remoteCards];
+  return target.map((card) => ({ ...(localByKey.get(collectionCardKey(card)) ?? {}), ...card }));
+}
+
+function restoreStorageValue(storage: StorageLike, key: string, value: string | null) {
+  if (value === null) storage.removeItem(key);
+  else storage.setItem(key, value);
+}
+
 export function applyMyStuffAccountCopyToLocal(
   row: MyStuffSyncRow,
   ownerId: string,
   storage: StorageLike,
-): { bundle: MyBuildBundle; commanders: string[]; metadataSaved: boolean } {
+  collectionMode: "merge" | "replace" = "merge",
+): { bundle: MyBuildBundle; commanders: string[]; collection: OwnedCard[]; metadataSaved: boolean } {
   const parsedRow = parseRemoteRow(row);
   if (!ownerId.trim()) throw new Error("The signed-in account could not be verified. Nothing was loaded here.");
   const accountBundle = localBundleFromPayload(parsedRow.payload);
+  const previousStateRaw = storage.getItem(PRIVATE_MY_STUFF_LOCAL_STATE_KEY);
+  const previousCollectionRaw = storage.getItem(OWNED_COLLECTION_STORAGE_KEY);
   let local: ReturnType<typeof savePrivateMyStuffLocalState>;
+  let collection: OwnedCard[];
   try {
     const previous = loadPrivateMyStuffLocalState(storage);
     const bundle = mergeAccountBuildsIntoLocal(previous.builds, accountBundle);
+    collection = accountCollectionToLocal(loadOwnedCollectionForSync(storage as CollectionStorageLike), parsedRow.payload.collection, collectionMode);
     local = savePrivateMyStuffLocalState({ builds: bundle, commanders: parsedRow.payload.commanderNames }, storage);
+    replaceOwnedCollectionStrict(collection, storage as CollectionStorageLike);
   } catch {
+    try {
+      restoreStorageValue(storage, PRIVATE_MY_STUFF_LOCAL_STATE_KEY, previousStateRaw);
+      restoreStorageValue(storage, OWNED_COLLECTION_STORAGE_KEY, previousCollectionRaw);
+    } catch {
+      // The primary error remains the local save failure; callers are told to re-check local copies.
+    }
     throw new Error("The account copy could not be saved locally. Existing My Stuff records are unchanged.");
   }
   const metadataSaved = saveMetadata(storage, {
@@ -455,5 +633,5 @@ export function applyMyStuffAccountCopyToLocal(
     revision: parsedRow.revision,
     payloadHash: hashPayload(parsedRow.payload),
   });
-  return { bundle: local.builds ?? accountBundle, commanders: local.commanders, metadataSaved };
+  return { bundle: local.builds ?? accountBundle, commanders: local.commanders, collection, metadataSaved };
 }
