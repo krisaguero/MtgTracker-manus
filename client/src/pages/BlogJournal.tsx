@@ -17,7 +17,7 @@ const reports = [
   ...chronologicalMarketEntries.filter(entry => entry.kind === 'catalyst brief'),
   ...marketReports.map(report => ({ id: `journal-${report.date}`, dateKey: report.date, title: report.title, href: `/blog/market-watch-${report.date}`, kind: 'source-dated Market Watch article', dataWindow: report.dataWindow, caveat: report.caveat })),
 ];
-type JournalArticle = { slug: string; category: string; title: string; dateLabel: string; publishedAt?: string; summary: string; body: string; draft?: boolean; sourceUrl?: string; dataWindow?: string; caveat?: string; series?: string; part?: number; commander?: string; tags?: string[]; relatedSlugs?: string[]; decklists?: Array<{ label: string; downloadUrl: string; text: string; makesItHumCards?: string[] }> };
+type JournalArticle = { slug: string; category: string; title: string; dateLabel: string; publishedAt?: string; date?: string; canonical?: string; ogImage?: string; summary: string; dek?: string; body: string; draft?: boolean; sourceUrl?: string; dataWindow?: string; caveat?: string; series?: string; part?: number; commander?: string; tags?: string[]; relatedSlugs?: string[]; decklists?: Array<{ label: string; downloadUrl: string; text: string; makesItHumCards?: string[] }> };
 type WeeklyDesk = { week: string; label: string; posts: number; cards: Array<{ name: string; setCode: string; percentChange: number; currentUsd: number | null; category: string; thesis: string; risk: string; action: string; appearances?: number }> };
 function publishedTime(dateLabel: string) {
   const match = dateLabel.match(/([A-Z][a-z]+ \d{1,2}, \d{4})/);
@@ -51,8 +51,8 @@ const weeklyDesks: JournalArticle[] = (marketBacklog.weekly as WeeklyDesk[]).map
   };
 });
 const marketArchiveArticles: JournalArticle[] = marketReports.map(report => ({ slug: `market-watch-${report.date}`, category: 'Historical Market Watch', title: report.title, dateLabel: `${report.date} original report · published journal copy`, summary: report.summary, body: report.body, sourceUrl: report.sourceUrl, dataWindow: report.dataWindow, caveat: report.caveat }));
-const editorialArticles: JournalArticle[] = newestFirst([...articles]);
-const allArticles: JournalArticle[] = newestFirst([...editorialArticles, ...automatedArticles, ...weeklyDesks, ...marketArchiveArticles]);
+const editorialArticles: JournalArticle[] = newestFirst([...articles].filter(article => !article.draft));
+const allArticles: JournalArticle[] = newestFirst([...articles, ...automatedArticles, ...weeklyDesks, ...marketArchiveArticles]);
 const dashboards = [
   { title: 'Market Movers dashboards', href: '/movers', description: 'Price charts, categories, and signal exploration. Start here for the numbers, not the daily prose.' },
   { title: 'Market research feed', href: '/market-watch', description: 'Source-aware watchlists with exact-printing notes and uncertainty labels.' },
@@ -136,6 +136,7 @@ export default function BlogJournal() {
       ['meta', 'name', 'twitter:title', 'content', metadata.title],
       ['meta', 'name', 'twitter:description', 'content', metadata.description],
     ];
+    if (metadata.imageUrl) tags.push(['meta', 'property', 'og:image', 'content', metadata.imageUrl], ['meta', 'name', 'twitter:image', 'content', metadata.imageUrl]);
     if (metadata.publishedAt) tags.push(['meta', 'name', 'publish-date', 'content', metadata.publishedAt], ['meta', 'property', 'article:published_time', 'content', `${metadata.publishedAt}T00:00:00Z`]);
     if (metadata.slug) tags.push(['meta', 'name', 'article:slug', 'content', metadata.slug]);
     if (metadata.section) tags.push(['meta', 'property', 'article:section', 'content', metadata.section]);
