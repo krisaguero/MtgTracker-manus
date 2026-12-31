@@ -1,15 +1,14 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-12-30T20:40:51.440Z",
-  "pricingDate": "2026-12-30",
-  "dataWindow": "2026-12-16 through 2026-12-30",
+  "generatedAt": "2026-12-31T02:22:50.971Z",
+  "pricingDate": "2026-12-31",
+  "dataWindow": "2026-12-16 through 2026-12-31",
   "marketStatus": [
-    "Reprint-heavy",
     "Commander-driven"
   ],
   "signalCount": 12511,
-  "positiveSignals": 2244,
-  "negativeSignals": 2479,
+  "positiveSignals": 0,
+  "negativeSignals": 0,
   "sourceCoverage": {
     "declaredSources": [
       "MTGJSON set data",
@@ -22,143 +21,37 @@
   },
   "categoryStats": [
     {
-      "category": "penny-risers",
-      "cards": 59,
-      "positiveSignals": 59,
-      "negativeSignals": 0,
-      "averagePctChange": 24.84
-    },
-    {
       "category": "commander-picks",
-      "cards": 12411,
-      "positiveSignals": 2185,
-      "negativeSignals": 2438,
-      "averagePctChange": -0.05
-    },
-    {
-      "category": "reprint-squashes",
-      "cards": 41,
+      "cards": 12511,
       "positiveSignals": 0,
-      "negativeSignals": 41,
-      "averagePctChange": -21.86
+      "negativeSignals": 0,
+      "averagePctChange": 0
     }
   ],
   "executiveSummary": [
-    "12511 exact-printing price observations were screened for 2026-12-30; 2244 rose and 2479 fell in the latest snapshot.",
-    "penny-risers has the strongest latest average movement at +24.84% across 59 cards.",
+    "12511 exact-printing price observations were screened for 2026-12-31; 0 rose and 0 fell in the latest snapshot.",
+    "commander-picks has the strongest latest average movement at +0% across 12511 cards.",
     "155 signals have fewer than two price sources; treat large percentage changes as a research queue, not confirmed demand.",
-    "41 reprint-floor observations require supply and reprint-risk review before buying.",
+    "No reprint-floor observations were present in the latest snapshot.",
     "Live catalyst, policy, tournament, EDHREC, completed-sale, and retailer evidence must be reviewed separately before a signal is promoted to Confirmed."
   ],
   "whatChangedSinceYesterday": {
     "newSignals": [],
-    "topGainers": [
-      {
-        "name": "Mind Stone",
-        "setCode": "dsc",
-        "collectorNumber": "248",
-        "currentUsd": 0.64,
-        "percentChange": 88.24,
-        "sourceCount": 2,
-        "category": "penny-risers"
-      },
-      {
-        "name": "Tomik, Wielder of Law",
-        "setCode": "soc",
-        "collectorNumber": "333",
-        "currentUsd": 0.65,
-        "percentChange": 85.71,
-        "sourceCount": 2,
-        "category": "penny-risers"
-      },
-      {
-        "name": "Talisman of Progress",
-        "setCode": "pip",
-        "collectorNumber": "249",
-        "currentUsd": 0.7,
-        "percentChange": 84.21,
-        "sourceCount": 2,
-        "category": "penny-risers"
-      },
-      {
-        "name": "Exotic Orchard",
-        "setCode": "ncc",
-        "collectorNumber": "400",
-        "currentUsd": 0.35,
-        "percentChange": 40,
-        "sourceCount": 2,
-        "category": "penny-risers"
-      },
-      {
-        "name": "Command Tower",
-        "setCode": "soc",
-        "collectorNumber": "129",
-        "currentUsd": 0.21,
-        "percentChange": 40,
-        "sourceCount": 2,
-        "category": "penny-risers"
-      }
-    ],
-    "topDecliners": [
-      {
-        "name": "Evolving Wilds",
-        "setCode": "cma",
-        "collectorNumber": "247",
-        "currentUsd": 0.11,
-        "percentChange": -54.17,
-        "sourceCount": 2,
-        "category": "reprint-squashes"
-      },
-      {
-        "name": "Return to Nature",
-        "setCode": "moc",
-        "collectorNumber": "309",
-        "currentUsd": 0.4,
-        "percentChange": -42.03,
-        "sourceCount": 2,
-        "category": "reprint-squashes"
-      },
-      {
-        "name": "Triskelion",
-        "setCode": "moc",
-        "collectorNumber": "387",
-        "currentUsd": 0.49,
-        "percentChange": -37.97,
-        "sourceCount": 2,
-        "category": "reprint-squashes"
-      },
-      {
-        "name": "Glaring Fleshraker",
-        "setCode": "mh3",
-        "collectorNumber": "7",
-        "currentUsd": 1.53,
-        "percentChange": -32.89,
-        "sourceCount": 2,
-        "category": "reprint-squashes"
-      },
-      {
-        "name": "Falcon and Redwing",
-        "setCode": "msc",
-        "collectorNumber": "14",
-        "currentUsd": 0.55,
-        "percentChange": -28.57,
-        "sourceCount": 2,
-        "category": "reprint-squashes"
-      }
-    ],
+    "topGainers": [],
+    "topDecliners": [],
     "snapshotWarnings": []
   },
   "historicalSignalCheck": {
     "windowDays": 21,
-    "snapshotsReviewed": 11,
+    "snapshotsReviewed": 12,
     "repeatedMovers": [
       {
         "name": "Reality Scramble",
         "setCode": "c18",
         "collectorNumber": "25",
-        "observations": 11,
+        "observations": 12,
         "firstDate": "2026-12-16",
-        "lastDate": "2026-12-30",
+        "lastDate": "2026-12-31",
         "totalPctChange": 612.82,
         "positiveDays": 10,
         "negativeDays": 0
@@ -167,9 +60,9 @@
         "name": "Roiling Regrowth",
         "setCode": "eoc",
         "collectorNumber": "105",
-        "observations": 11,
+        "observations": 12,
         "firstDate": "2026-12-16",
-        "lastDate": "2026-12-30",
+        "lastDate": "2026-12-31",
         "totalPctChange": 472.97,
         "positiveDays": 8,
         "negativeDays": 2
@@ -178,9 +71,9 @@
         "name": "Madame Hydra",
         "setCode": "msh",
         "collectorNumber": "221",
-        "observations": 11,
+        "observations": 12,
         "firstDate": "2026-12-16",
-        "lastDate": "2026-12-30",
+        "lastDate": "2026-12-31",
         "totalPctChange": 430,
         "positiveDays": 6,
         "negativeDays": 3
@@ -189,9 +82,9 @@
         "name": "Ogre Slumlord",
         "setCode": "blc",
         "collectorNumber": "186",
-        "observations": 11,
+        "observations": 12,
         "firstDate": "2026-12-16",
-        "lastDate": "2026-12-30",
+        "lastDate": "2026-12-31",
         "totalPctChange": 297.3,
         "positiveDays": 9,
         "negativeDays": 2
@@ -200,97 +93,77 @@
         "name": "Vile Mutilator",
         "setCode": "dsk",
         "collectorNumber": "122",
-        "observations": 11,
+        "observations": 12,
         "firstDate": "2026-12-16",
-        "lastDate": "2026-12-30",
+        "lastDate": "2026-12-31",
         "totalPctChange": 278.57,
         "positiveDays": 3,
         "negativeDays": 2
       }
     ],
-    "predictionsDue": [],
-    "predictionsResolved": [
+    "predictionsDue": [
       {
-        "name": "Stoneshock Giant",
-        "setCode": "c15",
-        "collectorNumber": "165",
-        "status": "EVALUATED",
-        "correct": false,
-        "actualChangePct": -28
-      },
-      {
-        "name": "Boros Guildmage",
+        "name": "Akoum Refuge",
         "setCode": "cma",
-        "collectorNumber": "199",
-        "status": "EVALUATED",
-        "correct": false,
-        "actualChangePct": 0
-      },
-      {
-        "name": "Dune Chanter",
-        "setCode": "otc",
-        "collectorNumber": "31",
-        "status": "EVALUATED",
-        "correct": true,
-        "actualChangePct": 150.4
-      },
-      {
-        "name": "Viscera Seer",
-        "setCode": "lcc",
-        "collectorNumber": "213",
-        "status": "EVALUATED",
-        "correct": false,
-        "actualChangePct": -39.37
-      },
-      {
-        "name": "Harold and Bob, First Numens",
-        "setCode": "pip",
-        "collectorNumber": "78",
-        "status": "EVALUATED",
-        "correct": false,
-        "actualChangePct": -71.77
-      },
-      {
-        "name": "Elder Arthur Maxson",
-        "setCode": "pip",
-        "collectorNumber": "102",
-        "status": "EVALUATED",
-        "correct": false,
-        "actualChangePct": -57.14
-      },
-      {
-        "name": "ED-E, Lonesome Eyebot",
-        "setCode": "pip",
-        "collectorNumber": "131",
-        "status": "EVALUATED",
-        "correct": false,
-        "actualChangePct": -65.83
-      },
-      {
-        "name": "Explosion of Riches",
-        "setCode": "scd",
-        "collectorNumber": "140",
-        "status": "EVALUATED",
-        "correct": true,
-        "actualChangePct": 47.22
+        "collectorNumber": "238",
+        "evaluationDate": "2026-12-31"
       },
       {
         "name": "Command Tower",
         "setCode": "ltc",
         "collectorNumber": "301",
-        "status": "EVALUATED",
-        "correct": false,
-        "actualChangePct": -65.06
+        "evaluationDate": "2026-12-31"
       },
       {
-        "name": "Access Tunnel",
+        "name": "Path of Ancestry",
         "setCode": "ltc",
-        "collectorNumber": "294",
-        "status": "EVALUATED",
-        "correct": false,
-        "actualChangePct": -4.79
+        "collectorNumber": "322",
+        "evaluationDate": "2026-12-31"
+      },
+      {
+        "name": "Brushland",
+        "setCode": "fic",
+        "collectorNumber": "377",
+        "evaluationDate": "2026-12-31"
+      },
+      {
+        "name": "Exotic Orchard",
+        "setCode": "fic",
+        "collectorNumber": "390",
+        "evaluationDate": "2026-12-31"
+      },
+      {
+        "name": "Hornet Queen",
+        "setCode": "dsc",
+        "collectorNumber": "184",
+        "evaluationDate": "2026-12-31"
+      },
+      {
+        "name": "Sulfur Falls",
+        "setCode": "msc",
+        "collectorNumber": "269",
+        "evaluationDate": "2026-12-31"
+      },
+      {
+        "name": "Arcane Signet",
+        "setCode": "msc",
+        "collectorNumber": "191",
+        "evaluationDate": "2026-12-31"
+      },
+      {
+        "name": "Battlefield Forge",
+        "setCode": "fic",
+        "collectorNumber": "375",
+        "evaluationDate": "2026-12-31"
+      },
+      {
+        "name": "Adarkar Wastes",
+        "setCode": "eoc",
+        "collectorNumber": "147",
+        "evaluationDate": "2026-12-31"
       }
     ],
+    "predictionsResolved": [],
     "recurringCatalystsToReview": [
       "spoilers",
       "precons",

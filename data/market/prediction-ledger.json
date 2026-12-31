@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "updatedAt": "2026-12-30T20:40:51.920Z",
+  "updatedAt": "2026-12-31T02:22:51.384Z",
   "records": [
     {
       "id": "2026-12-30-commander-demand:1:dsc:248",
@@ -5850,7 +5850,13 @@
         "openedAt": "2026-12-17",
         "evaluationDate": "2026-12-31"
       },
-      "outcome": null
+      "outcome": {
+        "status": "EVALUATED",
+        "correct": false,
+        "evaluatedAt": "2026-12-31",
+        "actualChangePct": 0,
+        "actualDirection": "FLAT"
+      }
     },
     {
       "id": "2026-12-17-constructed-format-watch:2:ltc:301",
@@ -5876,7 +5882,13 @@
         "openedAt": "2026-12-17",
         "evaluationDate": "2026-12-31"
       },
-      "outcome": null
+      "outcome": {
+        "status": "EVALUATED",
+        "correct": true,
+        "evaluatedAt": "2026-12-31",
+        "actualChangePct": -16.22,
+        "actualDirection": "DOWN"
+      }
     },
     {
       "id": "2026-12-17-constructed-format-watch:3:ltc:322",
@@ -5902,7 +5914,13 @@
         "openedAt": "2026-12-17",
         "evaluationDate": "2026-12-31"
       },
-      "outcome": null
+      "outcome": {
+        "status": "EVALUATED",
+        "correct": false,
+        "evaluatedAt": "2026-12-31",
+        "actualChangePct": 2.7,
+        "actualDirection": "UP"
+      }
     },
     {
       "id": "2026-12-17-constructed-format-watch:4:fic:377",
@@ -5928,7 +5946,13 @@
         "openedAt": "2026-12-17",
         "evaluationDate": "2026-12-31"
       },
-      "outcome": null
+      "outcome": {
+        "status": "EVALUATED",
+        "correct": false,
+        "evaluatedAt": "2026-12-31",
+        "actualChangePct": -20.37,
+        "actualDirection": "DOWN"
+      }
     },
     {
       "id": "2026-12-17-constructed-format-watch:5:fic:390",
@@ -5954,7 +5978,13 @@
         "openedAt": "2026-12-17",
         "evaluationDate": "2026-12-31"
       },
-      "outcome": null
+      "outcome": {
+        "status": "EVALUATED",
+        "correct": true,
+        "evaluatedAt": "2026-12-31",
+        "actualChangePct": 59.38,
+        "actualDirection": "UP"
+      }
     },
     {
       "id": "2026-12-17-constructed-format-watch:6:dsc:184",
@@ -5980,7 +6010,13 @@
         "openedAt": "2026-12-17",
         "evaluationDate": "2026-12-31"
       },
-      "outcome": null
+      "outcome": {
+        "status": "EVALUATED",
+        "correct": false,
+        "evaluatedAt": "2026-12-31",
+        "actualChangePct": 5.26,
+        "actualDirection": "UP"
+      }
     },
     {
       "id": "2026-12-17-constructed-format-watch:7:msc:269",
@@ -6006,7 +6042,13 @@
         "openedAt": "2026-12-17",
         "evaluationDate": "2026-12-31"
       },
-      "outcome": null
+      "outcome": {
+        "status": "EVALUATED",
+        "correct": true,
+        "evaluatedAt": "2026-12-31",
+        "actualChangePct": -12.82,
+        "actualDirection": "DOWN"
+      }
     },
     {
       "id": "2026-12-17-constructed-format-watch:8:msc:191",
@@ -6032,7 +6074,13 @@
         "openedAt": "2026-12-17",
         "evaluationDate": "2026-12-31"
       },
-      "outcome": null
+      "outcome": {
+        "status": "EVALUATED",
+        "correct": true,
+        "evaluatedAt": "2026-12-31",
+        "actualChangePct": -5.08,
+        "actualDirection": "DOWN"
+      }
     },
     {
       "id": "2026-12-17-constructed-format-watch:9:fic:375",
@@ -6058,7 +6106,13 @@
         "openedAt": "2026-12-17",
         "evaluationDate": "2026-12-31"
       },
-      "outcome": null
+      "outcome": {
+        "status": "EVALUATED",
+        "correct": false,
+        "evaluatedAt": "2026-12-31",
+        "actualChangePct": -3.85,
+        "actualDirection": "DOWN"
+      }
     },
     {
       "id": "2026-12-17-constructed-format-watch:10:eoc:147",
@@ -6084,7 +6138,13 @@
         "openedAt": "2026-12-17",
         "evaluationDate": "2026-12-31"
       },
-      "outcome": null
+      "outcome": {
+        "status": "EVALUATED",
+        "correct": true,
+        "evaluatedAt": "2026-12-31",
+        "actualChangePct": 159.02,
+        "actualDirection": "UP"
+      }
     },
     {
       "id": "2026-12-17-constructed-format-watch:11:ltc:335",
@@ -6110,7 +6170,13 @@
         "openedAt": "2026-12-17",
         "evaluationDate": "2026-12-31"
       },
-      "outcome": null
+      "outcome": {
+        "status": "EVALUATED",
+        "correct": true,
+        "evaluatedAt": "2026-12-31",
+        "actualChangePct": 3.64,
+        "actualDirection": "UP"
+      }
     },
     {
       "id": "2026-12-17-constructed-format-watch:12:c19:34",
@@ -6136,7 +6202,13 @@
         "openedAt": "2026-12-17",
         "evaluationDate": "2026-12-31"
       },
-      "outcome": null
+      "outcome": {
+        "status": "EVALUATED",
+        "correct": true,
+        "evaluatedAt": "2026-12-31",
+        "actualChangePct": -3.45,
+        "actualDirection": "DOWN"
+      }
     },
     {
       "id": "2026-12-17-constructed-format-watch:13:who:168",
@@ -6162,7 +6234,13 @@
         "openedAt": "2026-12-17",
         "evaluationDate": "2026-12-31"
       },
-      "outcome": null
+      "outcome": {
+        "status": "EVALUATED",
+        "correct": true,
+        "evaluatedAt": "2026-12-31",
+        "actualChangePct": 35.42,
+        "actualDirection": "UP"
+      }
     },
     {
       "id": "2026-12-17-constructed-format-watch:14:drc:184",
@@ -6188,7 +6266,13 @@
         "openedAt": "2026-12-17",
         "evaluationDate": "2026-12-31"
       },
-      "outcome": null
+      "outcome": {
+        "status": "EVALUATED",
+        "correct": true,
+        "evaluatedAt": "2026-12-31",
+        "actualChangePct": 30.43,
+        "actualDirection": "UP"
+      }
     },
     {
       "id": "2026-12-17-constructed-format-watch:15:fic:406",
@@ -6214,7 +6298,13 @@
         "openedAt": "2026-12-17",
         "evaluationDate": "2026-12-31"
       },
-      "outcome": null
+      "outcome": {
+        "status": "EVALUATED",
+        "correct": true,
+        "evaluatedAt": "2026-12-31",
+        "actualChangePct": -18.52,
+        "actualDirection": "DOWN"
+      }
     },
     {
       "id": "2026-12-17-constructed-format-watch:16:pip:116",
@@ -6240,7 +6330,13 @@
         "openedAt": "2026-12-17",
         "evaluationDate": "2026-12-31"
       },
-      "outcome": null
+      "outcome": {
+        "status": "EVALUATED",
+        "correct": false,
+        "evaluatedAt": "2026-12-31",
+        "actualChangePct": -17.07,
+        "actualDirection": "DOWN"
+      }
     },
     {
       "id": "2026-12-17-constructed-format-watch:17:cma:201",
@@ -6266,7 +6362,13 @@
         "openedAt": "2026-12-17",
         "evaluationDate": "2026-12-31"
       },
-      "outcome": null
+      "outcome": {
+        "status": "EVALUATED",
+        "correct": false,
+        "evaluatedAt": "2026-12-31",
+        "actualChangePct": 0,
+        "actualDirection": "FLAT"
+      }
     },
     {
       "id": "2026-12-17-constructed-format-watch:18:moc:348",
@@ -6292,7 +6394,13 @@
         "openedAt": "2026-12-17",
         "evaluationDate": "2026-12-31"
       },
-      "outcome": null
+      "outcome": {
+        "status": "EVALUATED",
+        "correct": false,
+        "evaluatedAt": "2026-12-31",
+        "actualChangePct": 7.58,
+        "actualDirection": "UP"
+      }
     },
     {
       "id": "2026-12-17-constructed-format-watch:19:znr:236",
@@ -6318,7 +6426,13 @@
         "openedAt": "2026-12-17",
         "evaluationDate": "2026-12-31"
       },
-      "outcome": null
+      "outcome": {
+        "status": "EVALUATED",
+        "correct": true,
+        "evaluatedAt": "2026-12-31",
+        "actualChangePct": 61.54,
+        "actualDirection": "UP"
+      }
     },
     {
       "id": "2026-12-17-constructed-format-watch:20:eoc:114",
@@ -6344,7 +6458,13 @@
         "openedAt": "2026-12-17",
         "evaluationDate": "2026-12-31"
       },
-      "outcome": null
+      "outcome": {
+        "status": "EVALUATED",
+        "correct": true,
+        "evaluatedAt": "2026-12-31",
+        "actualChangePct": 128.89,
+        "actualDirection": "UP"
+      }
     },
     {
       "id": "2026-12-17-constructed-format-watch:21:c20:179",
@@ -6370,7 +6490,13 @@
         "openedAt": "2026-12-17",
         "evaluationDate": "2026-12-31"
       },
-      "outcome": null
+      "outcome": {
+        "status": "EVALUATED",
+        "correct": false,
+        "evaluatedAt": "2026-12-31",
+        "actualChangePct": 12.5,
+        "actualDirection": "UP"
+      }
     },
     {
       "id": "2026-12-17-constructed-format-watch:22:cm2:141",
@@ -6396,7 +6522,13 @@
         "openedAt": "2026-12-17",
         "evaluationDate": "2026-12-31"
       },
-      "outcome": null
+      "outcome": {
+        "status": "EVALUATED",
+        "correct": false,
+        "evaluatedAt": "2026-12-31",
+        "actualChangePct": -6.25,
+        "actualDirection": "DOWN"
+      }
     },
     {
       "id": "2026-12-17-constructed-format-watch:23:fic:373",
@@ -6422,7 +6554,13 @@
         "openedAt": "2026-12-17",
         "evaluationDate": "2026-12-31"
       },
-      "outcome": null
+      "outcome": {
+        "status": "EVALUATED",
+        "correct": false,
+        "evaluatedAt": "2026-12-31",
+        "actualChangePct": -43.4,
+        "actualDirection": "DOWN"
+      }
     },
     {
       "id": "2026-12-17-constructed-format-watch:24:pip:178",
@@ -6448,7 +6586,13 @@
         "openedAt": "2026-12-17",
         "evaluationDate": "2026-12-31"
       },
-      "outcome": null
+      "outcome": {
+        "status": "EVALUATED",
+        "correct": false,
+        "evaluatedAt": "2026-12-31",
+        "actualChangePct": 25.93,
+        "actualDirection": "UP"
+      }
     },
     {
       "id": "2026-12-17-constructed-format-watch:25:ltc:213",
@@ -6474,7 +6618,13 @@
         "openedAt": "2026-12-17",
         "evaluationDate": "2026-12-31"
       },
-      "outcome": null
+      "outcome": {
+        "status": "EVALUATED",
+        "correct": false,
+        "evaluatedAt": "2026-12-31",
+        "actualChangePct": -7.94,
+        "actualDirection": "DOWN"
+      }
     },
     {
       "id": "2026-12-16-commander-demand:1:c15:165",
