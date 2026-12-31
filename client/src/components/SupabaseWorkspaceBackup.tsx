@@ -251,7 +251,7 @@ export function SupabaseWorkspaceBackup({ onWorkspaceChanged, mode = 'backup', o
       <div className="flex items-start gap-3">
         <Cloud className="mt-0.5 h-5 w-5 shrink-0 text-primary" />
         <div className="min-w-0 flex-1">
-      <h3 id="supabase-backup-heading" className="text-sm font-semibold">{shelfMode ? 'Private inventory account & import' : 'Optional Supabase backup'}</h3>
+      <h3 id="supabase-backup-heading" tabIndex={-1} className="scroll-mt-4 text-sm font-semibold">{shelfMode ? 'Private inventory account & import' : 'Optional Supabase backup'}</h3>
           <p className="mt-1 max-w-3xl text-xs leading-relaxed text-muted-foreground">
             {shelfMode
               ? 'Sign in to the matching private Supabase account with a password or an emailed one-time code/link. You can set a password after signing in; CSV source files and holdings remain private to this account.'

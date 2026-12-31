@@ -1,0 +1,4 @@
+project_id = "my-stuff-sync-local-only"
+
+[experimental.stack]
+enabled = true
