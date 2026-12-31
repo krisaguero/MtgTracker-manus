@@ -18,6 +18,7 @@ import {
   makesItHumForCard,
   parseMakesItHumFilters,
   serializeMakesItHumFilters,
+  type MakesItHumFilters,
   type MakesItHumRecord,
 } from "@/lib/makesItHumGallery";
 import MakesItHumGallery from "@/pages/MakesItHumGallery";
@@ -176,6 +177,9 @@ describe("Makes It Hum public card-to-deck index", () => {
     expect(html).toContain('href="/card/Up%20the%20Beanstalk"');
     expect(html).toContain('href="/deck-gallery/green-beanstalk"');
     expect(html).toContain('aria-label="Makes It Hum engine-card gallery"');
+    expect(html).toContain('for="makes-it-hum-sort"');
+    expect(html).toContain("Sort cards by");
+    expect(html).toContain("Effect / role (A–Z)");
     expect(html).not.toContain("<img");
     expect(html).toContain("Artwork hidden until artist credit is available");
     expect(html).toContain("Artist credit via");
@@ -355,14 +359,68 @@ describe("Makes It Hum public card-to-deck index", () => {
     ).toEqual(["Mirkwood Bats"]);
   });
 
+  it("sorts cards by usage, card name, and functional effect with stable tie-breaks", () => {
+    const records = [
+      record({ card: "Bolas's Citadel", role: "Payoff Engine" }),
+      record({
+        card: "Bolas's Citadel",
+        deckId: "citadel-two",
+        deckTitle: "Second Citadel Deck",
+        role: "Payoff Engine",
+      }),
+      record({ card: "Arcane Signet", role: "Utility Staple" }),
+      record({ card: "Aether Vial", role: "Tribal/Type Lord" }),
+      record({
+        card: "Aether Vial",
+        deckId: "vial-two",
+        deckTitle: "Second Vial Deck",
+        role: "Tribal/Type Lord",
+      }),
+      record({
+        card: "Aether Vial",
+        deckId: "vial-three",
+        deckTitle: "Third Vial Deck",
+        role: "Tribal/Type Lord",
+      }),
+    ];
+    const sorted = (sort: MakesItHumFilters["sort"]) =>
+      filterMakesItHumRecords(records, {
+        ...DEFAULT_MAKES_IT_HUM_FILTERS,
+        excludeGenericStaples: false,
+        sort,
+      }).map(group => group.card);
+
+    expect(sorted("most-used")).toEqual([
+      "Aether Vial",
+      "Bolas's Citadel",
+      "Arcane Signet",
+    ]);
+    expect(sorted("least-used")).toEqual([
+      "Arcane Signet",
+      "Bolas's Citadel",
+      "Aether Vial",
+    ]);
+    expect(sorted("card-name")).toEqual([
+      "Aether Vial",
+      "Arcane Signet",
+      "Bolas's Citadel",
+    ]);
+    expect(sorted("effect")).toEqual([
+      "Bolas's Citadel",
+      "Aether Vial",
+      "Arcane Signet",
+    ]);
+  });
+
   it("parses and serializes filters in the URL, retaining unrelated query state", () => {
     expect(
       parseMakesItHumFilters(
-        "?role=Payoff%20Engine&format=Commander&staples=0&q=treasure"
+        "?role=Payoff%20Engine&format=Commander&staples=0&q=treasure&sort=effect"
       )
     ).toEqual({
       role: "Payoff Engine",
       format: "Commander",
+      sort: "effect",
       excludeGenericStaples: true,
       query: "treasure",
     });
@@ -372,6 +430,7 @@ describe("Makes It Hum public card-to-deck index", () => {
     const query = serializeMakesItHumFilters("?campaign=summer&card=old", {
       role: "Recursion Loop",
       format: "Archive",
+      sort: "effect",
       excludeGenericStaples: false,
       query: "graveyard",
     });
@@ -380,6 +439,7 @@ describe("Makes It Hum public card-to-deck index", () => {
     expect(params.get("card")).toBeNull();
     expect(params.get("role")).toBe("Recursion Loop");
     expect(params.get("format")).toBe("Archive");
+    expect(params.get("sort")).toBe("effect");
     expect(params.get("staples")).toBe("1");
     expect(params.get("q")).toBe("graveyard");
   });

@@ -38,6 +38,7 @@ function readFiltersFromLocation(): MakesItHumFilters {
     return {
       role: "all",
       format: "all",
+      sort: "most-used",
       excludeGenericStaples: true,
       query: "",
     };
@@ -238,7 +239,7 @@ export default function MakesItHumGallery({
       </header>
 
       <section className="mt-7" aria-label="Makes It Hum engine-card gallery">
-        <div className="grid gap-4 border-2 border-border bg-card p-4 sm:grid-cols-2 xl:grid-cols-4">
+        <div className="grid gap-4 border-2 border-border bg-card p-4 sm:grid-cols-2 xl:grid-cols-5">
           <div>
             <label
               htmlFor="makes-it-hum-role"
@@ -322,7 +323,31 @@ export default function MakesItHumGallery({
               )}
             </div>
           </div>
-          <label className="flex min-h-11 items-center gap-3 font-mono text-xs font-bold sm:col-span-2 xl:col-span-4">
+          <div>
+            <label
+              htmlFor="makes-it-hum-sort"
+              className="mb-2 block font-mono text-[10px] font-black uppercase tracking-widest text-muted-foreground"
+            >
+              Sort cards by
+            </label>
+            <select
+              id="makes-it-hum-sort"
+              value={filters.sort}
+              onChange={event =>
+                updateFilter(
+                  "sort",
+                  event.target.value as MakesItHumFilters["sort"]
+                )
+              }
+              className="min-h-11 w-full border border-border bg-background px-3 text-sm"
+            >
+              <option value="most-used">Most used</option>
+              <option value="least-used">Least used</option>
+              <option value="card-name">Card name (A–Z)</option>
+              <option value="effect">Effect / role (A–Z)</option>
+            </select>
+          </div>
+          <label className="flex min-h-11 items-center gap-3 font-mono text-xs font-bold sm:col-span-2 xl:col-span-5">
             <input
               type="checkbox"
               checked={filters.excludeGenericStaples}

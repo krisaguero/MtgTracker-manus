@@ -29,9 +29,12 @@ export const MAKES_IT_HUM_FORMATS = [
 ] as const;
 export type MakesItHumFormat = (typeof MAKES_IT_HUM_FORMATS)[number];
 
+export type MakesItHumSort = "most-used" | "least-used" | "card-name" | "effect";
+
 export type MakesItHumFilters = {
   role: MakesItHumRole | "all";
   format: MakesItHumFormat | "all";
+  sort: MakesItHumSort;
   excludeGenericStaples: boolean;
   query: string;
 };
@@ -39,6 +42,7 @@ export type MakesItHumFilters = {
 export const DEFAULT_MAKES_IT_HUM_FILTERS: MakesItHumFilters = {
   role: "all",
   format: "all",
+  sort: "most-used",
   excludeGenericStaples: true,
   query: "",
 };
@@ -502,7 +506,9 @@ export function filterMakesItHumRecords(
       .toLocaleLowerCase()
       .includes(needle);
   });
-  return groupMakesItHumByCard(filtered);
+  return groupMakesItHumByCard(filtered).sort((a, b) =>
+    compareMakesItHumGroups(a, b, filters.sort)
+  );
 }
 
 export function groupMakesItHumByCard(
@@ -528,6 +534,23 @@ export function groupMakesItHumByCard(
     );
 }
 
+function compareMakesItHumGroups(
+  left: MakesItHumCardGroup,
+  right: MakesItHumCardGroup,
+  sort: MakesItHumSort
+): number {
+  if (sort === "card-name") return left.card.localeCompare(right.card);
+  if (sort === "effect") {
+    const leftRole = makesItHumRoleForRecord(left.records[0]?.role);
+    const rightRole = makesItHumRoleForRecord(right.records[0]?.role);
+    return leftRole.localeCompare(rightRole) || left.card.localeCompare(right.card);
+  }
+  const usageDifference = left.records.length - right.records.length;
+  if (sort === "least-used")
+    return usageDifference || left.card.localeCompare(right.card);
+  return -usageDifference || left.card.localeCompare(right.card);
+}
+
 export function makesItHumForCard(
   records: MakesItHumRecord[],
   cardName: string
@@ -547,15 +570,21 @@ function isValidFormat(value: string): value is MakesItHumFormat {
   return (MAKES_IT_HUM_FORMATS as readonly string[]).includes(value);
 }
 
+function isValidSort(value: string): value is MakesItHumSort {
+  return ["most-used", "least-used", "card-name", "effect"].includes(value);
+}
+
 export function parseMakesItHumFilters(search: string): MakesItHumFilters {
   const params = new URLSearchParams(
     search.startsWith("?") ? search.slice(1) : search
   );
   const roleValue = params.get("role") || "";
   const formatValue = params.get("format") || "";
+  const sortValue = params.get("sort") || "";
   return {
     role: isValidRole(roleValue) ? roleValue : "all",
     format: isValidFormat(formatValue) ? formatValue : "all",
+    sort: isValidSort(sortValue) ? sortValue : "most-used",
     // `staples=0` means zero generic staples shown; `1` includes them.
     excludeGenericStaples: params.get("staples") !== "1",
     query: (params.get("q") ?? params.get("card") ?? "").trim(),
@@ -574,6 +603,8 @@ export function serializeMakesItHumFilters(
   else params.set("role", filters.role);
   if (filters.format === "all") params.delete("format");
   else params.set("format", filters.format);
+  if (filters.sort === "most-used") params.delete("sort");
+  else params.set("sort", filters.sort);
   params.set("staples", filters.excludeGenericStaples ? "0" : "1");
   if (filters.query.trim()) params.set("q", filters.query.trim());
   else params.delete("q");
