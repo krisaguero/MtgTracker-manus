@@ -1,6 +1,7 @@
 import { useCallback, useEffect, useState } from 'react';
 import { PodTradeBalancePanel } from '@/components/PodTradeBalancePanel';
 import { PageHeroBanner } from '@/components/PageHeroBanner';
+import { awardAchievement } from '@/lib/achievementEngine';
 import { PodTradeMatcher } from '@/components/PodTradeMatcher';
 import {
   createPodTrade,
@@ -88,6 +89,7 @@ export default function PodTradingHub() {
     try {
       const { config, session } = await loadPodSharingSettings();
       await performPodTradeAction(config, session, action, trade.id);
+      awardAchievement('trade-pod-broker');
       await reload();
     } catch {
       setError(action === 'complete'

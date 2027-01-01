@@ -1,3 +1,4 @@
+import { useEffect } from 'react';
 import { CalendarDays, ExternalLink, Eye, Package, ShieldCheck, Sparkles } from 'lucide-react';
 import { Link } from 'wouter';
 import { InternalPageNav } from '@/components/InternalPageNav';
@@ -79,6 +80,9 @@ function formatScanTimestamp(value: string) {
 }
 
 export default function SpoilerCalendar() {
+  useEffect(() => {
+    import('@/lib/achievementEngine').then(({ awardAchievement }) => awardAchievement('radar-watcher')).catch(() => {});
+  }, []);
   const today = new Date().toISOString().slice(0, 10);
   const scanDate = mtgjsonPreconCatalog.scanTimestamp.slice(0, 10);
   const upcomingSets = mtgjsonPreconCatalog.setReleases

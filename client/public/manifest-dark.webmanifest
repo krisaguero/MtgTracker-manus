@@ -1,0 +1,23 @@
+{
+  "name": "DeckTune",
+  "short_name": "DeckTune",
+  "description": "DeckTune is a Magic: The Gathering deck, card, and open play journal with a Zine and Obsidian theme.",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#0B0B0D",
+  "theme_color": "#0B0B0D",
+  "icons": [
+    {
+      "src": "/icons/icon-192-obsidian.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/icons/icon-512-obsidian.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ]
+}

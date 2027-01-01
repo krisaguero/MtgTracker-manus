@@ -2,6 +2,7 @@ import { ArrowRight } from 'lucide-react';
 import { Link } from 'wouter';
 import { buildTcgplayerMassEntryUrl } from '@/lib/affiliateLinks';
 import { DECKTUNE_THEMES, useDeckTuneTheme } from '@/contexts/DeckTuneThemeContext';
+import { ShareSiteButton } from '@/components/ShareSiteButton';
 
 export function SiteFooter() {
   const affiliateTracking = buildTcgplayerMassEntryUrl('footer').isTracked;
@@ -21,7 +22,10 @@ export function SiteFooter() {
           <Link href="/deck-brewery/matchups" className="inline-flex min-h-11 items-center hover:text-primary hover:underline">Brewery Showdowns</Link>
           <Link href="/privacy" className="inline-flex min-h-11 items-center text-foreground hover:text-primary hover:underline">Privacy</Link>
           <Link href="/affiliate-disclosure" className="inline-flex min-h-11 items-center text-foreground hover:text-primary hover:underline">Affiliate disclosure</Link>
+          <Link href="/brews" className="inline-flex min-h-11 items-center hover:text-primary hover:underline">Public Brews</Link>
+          <Link href="/contribute" className="inline-flex min-h-11 items-center hover:text-primary hover:underline">Contribute</Link>
           <Link href="/roadmap" className="inline-flex min-h-11 items-center gap-1 text-primary hover:underline">Roadmap <ArrowRight className="h-3 w-3" /></Link>
+          <ShareSiteButton />
         </nav>
       </div>
     </footer>

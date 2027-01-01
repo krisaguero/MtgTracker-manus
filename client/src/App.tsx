@@ -138,6 +138,8 @@ const MarketHub = lazyWithRetry(() => import('@/pages/MarketHub'));
 const MarketDesk = lazyWithRetry(() => import('@/pages/MarketDesk'));
 const TabletopPaperSpotlight = lazyWithRetry(() => import('@/pages/TabletopPaperSpotlight'));
 const BlogJournal = lazyWithRetry(() => import('@/pages/BlogJournal'));
+const Contribute = lazyWithRetry(() => import('@/pages/Contribute'));
+const PublicBrews = lazyWithRetry(() => import('@/pages/PublicBrews'));
 const AccountShelf = lazyWithRetry(() => import('@/pages/AccountShelf'));
 const PublicDeckProfile = lazyWithRetry(() => import('@/pages/PublicDeckProfile'));
 const Privacy = lazyWithRetry(() => import('@/pages/Privacy'));
@@ -186,6 +188,8 @@ function Router() {
         <Route path="/market-report" component={MarketReport} />
         <Route path="/blog/:slug" component={BlogJournal} />
         <Route path="/blog" component={BlogJournal} />
+        <Route path="/contribute" component={Contribute} />
+        <Route path="/brews" component={PublicBrews} />
         <Route path="/privacy" component={Privacy} />
         <Route path="/affiliate-disclosure" component={AffiliateDisclosure} />
         <Route path="/shelf" component={AccountShelf} />
@@ -250,6 +254,9 @@ function Router() {
   );
 }
 function BlindEternitiesNotFound() {
+  useEffect(() => {
+    import('@/lib/achievementEngine').then(({ record404Visit }) => record404Visit()).catch(() => {});
+  }, []);
   const triggerSearch = () => window.dispatchEvent(new KeyboardEvent('keydown', { key: 'k', metaKey: true, ctrlKey: true, bubbles: true }));
   return (
     <main className="container flex min-h-[60vh] items-center justify-center py-16">

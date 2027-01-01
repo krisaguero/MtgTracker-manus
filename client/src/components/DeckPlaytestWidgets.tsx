@@ -17,6 +17,7 @@ import {
 import { CardImageZoom } from "@/components/CardImageZoom";
 import { getDeckGalleryCardImageUri } from "@/lib/deckGalleryImageUris";
 import { getMarketCardImageUrls } from "@/lib/marketCardArtLookup";
+import { awardAchievement, appendRefParam } from "@/lib/achievementEngine";
 
 type PlaytestCardInput = {
   name: string;
@@ -528,6 +529,7 @@ return { src: gallerySrc || lookupSrc || fallbackSrc, fallbackSrc };
     setTurn(0);
     setMulligans(0);
     writeStorage("mtgtracker-ach-hand", "1");
+    awardAchievement("deal-7-run", { uniqueKey: deckTitle });
   };
 
   const handleMulligan = () => {
@@ -537,6 +539,7 @@ return { src: gallerySrc || lookupSrc || fallbackSrc, fallbackSrc };
     setDrawnCards([]);
     setTurn(0);
     setMulligans((prev) => prev + 1);
+    awardAchievement("mulligan-maniac", { uniqueKey: deckTitle });
   };
 
   const handleDrawTurn = () => {
@@ -587,7 +590,22 @@ return { src: gallerySrc || lookupSrc || fallbackSrc, fallbackSrc };
       // ignore clipboard errors
     }
     window.open(url, "_blank", "noopener,noreferrer");
+    awardAchievement("roadie-tested", { uniqueKey: label });
+    if (label.includes("MTG Print")) awardAchievement("proxy-shop-regular");
     toast.success(`Copied decklist — opening ${label}`);
+  };
+
+  const handleShareDecklist = async () => {
+    const base = typeof window === "undefined" ? "/deck-gallery" : `${window.location.origin}${window.location.pathname}`;
+    const url = appendRefParam(base);
+    try {
+      await navigator.clipboard.writeText(url);
+      awardAchievement("share-decklist");
+      awardAchievement("friend-share-link");
+      toast.success("Decklist link copied with your ref code");
+    } catch {
+      // ignore clipboard errors
+    }
   };
 
   const handleLentChange = (value: string) => {
@@ -598,6 +616,7 @@ return { src: gallerySrc || lookupSrc || fallbackSrc, fallbackSrc };
   const handleNotesChange = (value: string) => {
     setSandboxNotes(value);
     writeStorage(notesKey, value);
+    if (value.trim().length > 0) awardAchievement("play-notes", { uniqueKey: deckTitle });
   };
 
   return (
@@ -678,6 +697,13 @@ return { src: gallerySrc || lookupSrc || fallbackSrc, fallbackSrc };
               Clear
             </button>
           )}
+          <button
+            type="button"
+            onClick={() => void handleShareDecklist()}
+            className="inline-flex min-h-9 items-center gap-1.5 border border-border bg-background px-3 text-xs font-semibold hover:border-primary hover:text-primary"
+          >
+            Share Decklist
+          </button>
           <button
             type="button"
             onClick={handleCopyPlaintext}

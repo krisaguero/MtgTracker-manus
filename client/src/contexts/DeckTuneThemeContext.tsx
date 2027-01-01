@@ -1,4 +1,5 @@
 import React, { createContext, useContext, useEffect, useState } from 'react';
+import { recordThemeSeen } from '@/lib/achievementEngine';
 
 export type DeckTuneTheme = 'zine' | 'obsidian';
 
@@ -50,6 +51,10 @@ export function applyDeckTuneTheme(theme: DeckTuneTheme) {
   document
     .querySelectorAll<HTMLLinkElement>('link[data-decktune-favicon]')
     .forEach((link) => link.setAttribute('href', DECKTUNE_THEMES[theme].favicon));
+  document
+    .querySelectorAll<HTMLLinkElement>('link[data-decktune-manifest]')
+    .forEach((link) => link.setAttribute('href', theme === 'obsidian' ? '/manifest-dark.webmanifest' : '/manifest.webmanifest'));
+  recordThemeSeen(theme);
 }
 
 type DeckTuneThemeContextValue = {
