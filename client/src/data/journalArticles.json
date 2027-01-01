@@ -1106,10 +1106,10 @@
   {
     "slug": "print-cut-sleeve-playtest-before-you-buy-mtg-print",
     "category": "Playtesting",
-    "title": "Print, Cut, Sleeve: Playtest Before You Buy with MTG Print",
+    "title": "Print, Cut, Sleeve: Playtest Before You Buy with Prox.cc, MTG Print, and MTG Print Proxy",
     "dateLabel": "January 1, 2027 · Draft",
-    "summary": "A dedicated guide to mtgprint.net for printing playtest proxies from an Arena-format list.",
-    "dek": "Print a test set before you spend on cardboard.",
+    "summary": "Compare Prox.cc, MTG Print, and MTG Print Proxy for testing and printing playtest proxies.",
+    "dek": "Three free tools for testing a list online and printing a test set before you spend on cardboard.",
     "draft": true,
     "publishedAt": "2027-01-01",
     "date": "2027-01-01",
@@ -1118,10 +1118,12 @@
     "tags": [
       "playtesting",
       "proxies",
+      "prox.cc",
       "mtgprint",
+      "mtgprintproxy",
       "print"
     ],
-    "body": "Before you buy a list, print it, cut it, and sleeve it over basic lands. [MTG Print](https://mtgprint.net/) is a CardTrader-powered tool that turns an Arena-format list into a printable PDF.\n\n## How to use it\n\n1. Copy your list (the Print Playtest PDF button does this for you).\n2. Open [mtgprint.net](https://mtgprint.net/).\n3. Paste the Arena-format list and generate the PDF.\n4. Print, cut, and sleeve the cards over basic lands.\n\n## A friendly reminder\n\nProxy cards are for kitchen-table testing and Rule Zero agreement. They are not a substitute for real cards in sanctioned play, and they are not a claim about what you own.",
+    "body": "Before you buy a list, print it, cut it, and sleeve it over basic lands. A printed proxy set lets you test mana, curves, and matchups with real cards in your hands. These three free tools cover different parts of that job: live online testing, fast PDF output, and print-ready precision.\n\n## Three free playtest-proxy tools\n\n### Prox.cc\n[Prox.cc](https://prox.cc/) is a free, ad-free playtest table with live preview sync. You can drag and drop a `.txt` or `.dec` list, and it also includes built-in directories for precons, cubes, Secret Lair drops, and tokens. Card data comes from Scryfall. Use it when you want to test a list online before you print anything.\n\n### MTG Print\n[MTG Print](https://mtgprint.net/) is a CardTrader-powered tool that turns an Arena-format list into a printable PDF. It is fast and simple: paste the list, generate the PDF, then print and cut. Use it when you have an Arena-format list and want a quick paper proxy set.\n\n### MTG Print Proxy\n[MTG Print Proxy](https://www.mtgprintproxy.com/) runs 100% in your browser. It produces true 63×88 mm cards at 300 DPI, includes a calibration sheet, supports mirrored double-sided and double-faced card (DFC) backs, and adds crop marks for clean cutting. Use it when print size and alignment matter, or when your deck has transforming cards.\n\n## Compare at a glance\n\n| Tool | Best for | Input | Key feature | Printer details |\n| --- | --- | --- | --- | --- |\n| [Prox.cc](https://prox.cc/) | Testing a list online first | Drag-and-drop `.txt` or `.dec`; precon, cube, Secret Lair, and token directories | Free, ad-free, live preview sync, Scryfall data | No printing; shared preview table |\n| [MTG Print](https://mtgprint.net/) | Quick Arena-format PDFs | Arena-format text list | CardTrader-powered PDF generator | Standard PDF output |\n| [MTG Print Proxy](https://www.mtgprintproxy.com/) | Accurate paper proxies | Browser-side list input | Runs 100% in the browser | 63×88 mm, 300 DPI, calibration sheet, mirrored double-sided/DFC backs, crop marks |\n\n## A simple workflow\n\n1. Test the list online with [Prox.cc](https://prox.cc/). Drag in the `.txt` or `.dec` file and check the opening hands and curve.\n2. When the list feels close, copy your Arena-format list. The Print Playtest PDF button on DeckTune copies it for you.\n3. Open [mtgprint.net](https://mtgprint.net/) and generate the PDF. Print, cut, and sleeve the cards over basic lands.\n4. For transforming cards, double-sided layouts, or exact card size, use [MTG Print Proxy](https://www.mtgprintproxy.com/). Run the calibration sheet first, then print with mirrored backs and crop marks.\n\n## Pick the right tool\n\n- Use **Prox.cc** to test fast and change cards without wasting paper.\n- Use **MTG Print** for a quick Arena-format PDF when the list is stable.\n- Use **MTG Print Proxy** when size, DPI, double-faced cards, or crop marks matter.\n\n## The friendly Rule-Zero note\n\nProxy cards are for casual playtesting and cubes only. Talk to your table first and get clear Rule Zero agreement before you play. Never use proxies in sanctioned events or as counterfeits of real cards. A proxy is a test tool, not a claim about what you own and not a way to pass a fake card as an official printing.\n",
     "relatedSlugs": [
       "remote-play-shuffle-tests",
       "battle-box-october-17-recap",
