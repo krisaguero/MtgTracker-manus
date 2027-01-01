@@ -11,6 +11,7 @@ import { LOCAL_WORKSPACE_CHANGED_EVENT } from '@/lib/localWorkspace';
 import { detectInventoryDeckCompletions } from '@/lib/inventoryDeckCompletion';
 import { productAssetFor } from '@/data/preconProductAssets';
 import { InternalPageNav } from '@/components/InternalPageNav';
+import { PageHeroBanner } from '@/components/PageHeroBanner';
 import { CommanderCardFrame } from '@/components/CommanderCardFrame';
 import { resolveDeckMarketValue } from '@/lib/marketPriceIndex';
 import { useMarketPriceIndex } from '@/lib/marketPriceIndex';
@@ -309,26 +310,21 @@ export default function CommanderPreconLibrary() {
       <main className="w-full px-2 py-6 sm:px-4 sm:py-8 lg:px-6 2xl:px-8 space-y-8">
         {archiveLoading && <div className="border-2 border-primary/40 bg-primary/5 px-4 py-3 font-mono text-[10px] font-black uppercase tracking-wider text-primary" role="status">Loading Commander deck archive…</div>}
         {/* Hero Banner with Creative Art Styling */}
-        <div className="relative border-2 border-border bg-card overflow-hidden p-6 sm:p-10">
-          <div className="absolute inset-0 opacity-15 pointer-events-none bg-[radial-gradient(#3b82f6_1px,transparent_1px)] [background-size:16px_16px]" />
-          <div className="absolute right-0 top-0 bottom-0 w-1/3 opacity-20 hidden lg:block bg-gradient-to-l from-primary to-transparent pointer-events-none" />
-          
-          <div className="relative z-10 max-w-3xl space-y-4">
-            <div className="inline-flex items-center gap-2 border-2 border-primary bg-primary/10 px-3 py-1 font-mono text-xs font-bold uppercase tracking-wider text-primary">
-              <Sparkles className="h-4 w-4" /> Creative Deck Archive &amp; Inventory Suite
-            </div>
-            <h1 className="text-3xl sm:text-5xl font-extrabold tracking-tight">Commander Precon Library</h1>
-            <p className="text-muted-foreground text-sm sm:text-base leading-relaxed">
-              Explore chronologically sequenced Commander preconfigured decks with boxed product artwork, primary commanders, indexed card values, and automatic baseline inventory matching. Sealed MSRP is shown only where a dated source is available.
-            </p>
-            <Link href="/commander-market" className="inline-flex items-center gap-2 border-2 border-amber-500 bg-amber-500 px-4 py-2 font-mono text-xs font-black uppercase tracking-wider text-black transition-transform hover:-translate-y-0.5">
+        <PageHeroBanner
+          image="/images/decktune/hero-precons-obsidian-16x9.jpg"
+          eyebrow={<span className="inline-flex items-center gap-2"><Sparkles className="h-4 w-4" /> Creative Deck Archive &amp; Inventory Suite</span>}
+          title="Commander Precon Library"
+          subtitle="Explore chronologically sequenced Commander preconfigured decks with boxed product artwork, primary commanders, indexed card values, and automatic baseline inventory matching. Sealed MSRP is shown only where a dated source is available."
+        >
+          <div className="mt-5 flex flex-wrap gap-3">
+            <Link href="/commander-market" className="inline-flex min-h-11 items-center gap-2 border-2 border-amber-500 bg-amber-500 px-4 py-2 font-mono text-xs font-black uppercase tracking-wider text-black transition-transform hover:-translate-y-0.5">
               <Sparkles className="h-4 w-4" /> Open Commander demand index →
             </Link>
-            <Link href="/precon-command-center" className="inline-flex items-center gap-2 border-2 border-primary bg-background px-4 py-2 font-mono text-xs font-black uppercase tracking-wider text-primary transition-colors hover:bg-primary/10">
+            <Link href="/precon-command-center" className="inline-flex min-h-11 items-center gap-2 border-2 border-primary bg-background px-4 py-2 font-mono text-xs font-black uppercase tracking-wider text-primary transition-colors hover:bg-primary/10">
               Open precon command center →
             </Link>
           </div>
-        </div>
+        </PageHeroBanner>
 
         <details className="border-2 border-amber-500/60 bg-amber-500/5 p-5 sm:p-6 group">
           <summary className="flex cursor-pointer list-none items-center justify-between gap-4 font-mono text-xs font-black uppercase tracking-wider text-amber-700 dark:text-amber-400" aria-labelledby="precon-release-radar">

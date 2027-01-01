@@ -47,7 +47,7 @@
 .journal-prose table { display: block; max-width: 100%; overflow-x: auto; border-collapse: collapse; font-size: .875rem; }
 .journal-prose th, .journal-prose td { padding: .75rem; border: 1px solid var(--border); text-align: left; }
 .journal-inline-deck { display: grid; grid-template-columns: 76px minmax(0, 1fr); align-items: start; gap: 1.15rem; border: 1px solid var(--border); padding: 1.25rem; background: var(--card); }
-.journal-inline-deck img { width: 76px; height: auto; border-radius: .3rem; }
+.journal-inline-deck img { width: 76px; height: auto; aspect-ratio: 63 / 88; object-fit: contain; border-radius: .3rem; }
 .journal-prose .journal-inline-deck p { font-size: .85rem; line-height: 1.7; margin: .5rem 0; }
 .journal-prose .journal-inline-deck .journal-eyebrow { font-size: .75rem; margin-top: 0; }
 .journal-prose .journal-inline-deck .journal-inline-title { font-size: 1rem; font-weight: 800; }
@@ -69,8 +69,8 @@
 .journal-related strong { display: flex; align-items: center; gap: .5rem; font-size: .8rem; color: var(--primary); margin-top: 1.25rem; }
 .journal-hub-card { display: flex; flex-direction: column; overflow: hidden; border: 1px solid var(--border); background: var(--card); }
 .journal-hub-card:hover { border-color: var(--primary); }
-.journal-hub-image { height: 11rem; overflow: hidden; background: var(--muted); }
-.journal-hub-image img { width: 100%; height: 100%; object-fit: cover; }
+.journal-hub-image { width: 100%; aspect-ratio: 4 / 3; overflow: hidden; background: var(--muted); }
+.journal-hub-image img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 20%; }
 .journal-hub-card-content { display: flex; flex: 1; flex-direction: column; padding: 1.5rem; }
 .journal-hub-card h3 { font-size: 1.3rem; line-height: 1.4; font-weight: 900; margin-top: .75rem; }
 .journal-hub-card p { font-size: .875rem; line-height: 1.8; color: var(--muted-foreground); margin-top: 1rem; }
@@ -102,11 +102,11 @@
 }
 
 /* Representative deck artwork and readable commander profiles have separate framing. */
-.journal-cover--art .journal-cover-link { padding: 0; aspect-ratio: 16/9; }
-.journal-cover--art .journal-cover-link img { width: 100%; height: 100%; object-fit: cover; border-radius: 0; }
+.journal-cover--art .journal-cover-link { padding: 0; aspect-ratio: 4 / 3; }
+.journal-cover--art .journal-cover-link img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 20%; border-radius: 0; }
 .journal-cover-oracle { font-size: .875rem; line-height: 1.75; white-space: pre-line; }
 .journal-prose .journal-inline-oracle { font-size: .875rem !important; line-height: 1.75 !important; }
-.journal-hub-card .journal-hub-image--commander { height: auto; aspect-ratio: 488/680; padding: 1rem; background: var(--muted); }
+.journal-hub-card .journal-hub-image--commander { height: auto; aspect-ratio: 63 / 88; padding: 1rem; background: var(--muted); }
 .journal-hub-card .journal-hub-image--commander img { width: 100%; height: 100%; object-fit: contain; }
 .journal-hub-commander { margin-top: 1.25rem; border-top: 1px solid var(--border); padding-top: 1rem; }
 .journal-hub-commander strong { font-size: .8rem; }
@@ -128,8 +128,8 @@
 .journal-card-gallery-heading > p { max-width: 24rem; margin: 0; font-size: .75rem; line-height: 1.6; color: var(--muted-foreground); }
 .journal-card-gallery-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 1rem; padding-top: 1.25rem; }
 .journal-card-spotlight { display: flex; min-width: 0; flex-direction: column; border: 1px solid var(--border); background: var(--card); }
-.journal-card-spotlight-image { display: flex; aspect-ratio: 488 / 680; align-items: center; justify-content: center; overflow: hidden; background: var(--muted); }
-.journal-card-spotlight-image img { display: block; width: 100%; height: 100%; object-fit: cover; }
+.journal-card-spotlight-image { display: flex; aspect-ratio: 63 / 88; align-items: center; justify-content: center; overflow: hidden; background: var(--muted); }
+.journal-card-spotlight-image img { display: block; width: 100%; height: 100%; object-fit: contain; }
 .journal-card-spotlight-image span { padding: 1rem; text-align: center; font-weight: 800; }
 .journal-card-spotlight-copy { display: flex; flex: 1; flex-direction: column; padding: .85rem; }
 .journal-card-spotlight-copy .journal-eyebrow { font-size: .75rem; }

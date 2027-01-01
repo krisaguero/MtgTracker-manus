@@ -34,7 +34,8 @@ export function ThemeProvider({
     const syncDarkClass = () => {
       const dataTheme = root.getAttribute("data-theme");
       const deckTuneTheme = root.getAttribute("data-decktune-theme");
-      const isDark = theme === "dark" || dataTheme === "v1.2-dark" || deckTuneTheme === "obsidian";
+      const isZine = deckTuneTheme === "zine" || dataTheme === "zine";
+      const isDark = !isZine && (theme === "dark" || dataTheme === "v1.2-dark" || deckTuneTheme === "obsidian");
       if (isDark) {
         root.classList.add("dark");
       } else {

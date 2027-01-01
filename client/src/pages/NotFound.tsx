@@ -1,52 +1,38 @@
-import { Button } from "@/components/ui/button";
-import { Card, CardContent } from "@/components/ui/card";
-import { AlertCircle, Home } from "lucide-react";
-import { useLocation } from "wouter";
+import { Home } from "lucide-react";
+import { Link } from "wouter";
+import { useDeckTuneTheme } from "@/contexts/DeckTuneThemeContext";
+
+const SPRITES = {
+  obsidian: "/images/decktune/sprite-404-empty-hand-obsidian-dark.jpg",
+  zine: "/images/decktune/sprite-404-empty-hand-zine-light.jpg",
+} as const;
 
 export default function NotFound() {
-  const [, setLocation] = useLocation();
-
-  const handleGoHome = () => {
-    setLocation("/");
-  };
+  const { theme } = useDeckTuneTheme();
 
   return (
-    <div className="min-h-screen w-full flex items-center justify-center bg-gradient-to-br from-slate-50 to-slate-100">
-      <Card className="w-full max-w-lg mx-4 shadow-lg border-0 bg-white/80 backdrop-blur-sm">
-        <CardContent className="pt-8 pb-8 text-center">
-          <div className="flex justify-center mb-6">
-            <div className="relative">
-              <div className="absolute inset-0 bg-red-100 rounded-full animate-pulse" />
-              <AlertCircle className="relative h-16 w-16 text-red-500" />
-            </div>
-          </div>
-
-          <h1 className="text-4xl font-bold text-slate-900 mb-2">404</h1>
-
-          <h2 className="text-xl font-semibold text-slate-700 mb-4">
-            Page Not Found
-          </h2>
-
-          <p className="text-slate-600 mb-8 leading-relaxed">
-            Sorry, the page you are looking for doesn't exist.
-            <br />
-            It may have been moved or deleted.
-          </p>
-
-          <div
-            id="not-found-button-group"
-            className="flex flex-col sm:flex-row gap-3 justify-center"
-          >
-            <Button
-              onClick={handleGoHome}
-              className="bg-blue-600 hover:bg-blue-700 text-white px-6 py-2.5 rounded-lg transition-all duration-200 shadow-md hover:shadow-lg"
-            >
-              <Home className="w-4 h-4 mr-2" />
-              Go Home
-            </Button>
-          </div>
-        </CardContent>
-      </Card>
-    </div>
+    <main className="flex min-h-[70vh] w-full items-center justify-center px-4 py-12">
+      <div className="w-full max-w-3xl border-2 border-border bg-card p-6 text-center sm:p-10">
+        <img
+          src={SPRITES[theme]}
+          alt="An empty hand of cards"
+          className="mx-auto mb-6 aspect-[4/3] w-full max-w-md border border-border object-cover"
+          width="800"
+          height="600"
+        />
+        <p className="font-mono text-xs font-black uppercase tracking-[0.22em] text-primary">404 · Empty hand</p>
+        <h1 className="mt-3 text-3xl font-black tracking-tight sm:text-5xl">That page slipped out of the deck.</h1>
+        <p className="mx-auto mt-4 max-w-lg text-sm leading-7 text-muted-foreground sm:text-base">
+          The link may have moved or been renamed. Shuffle back to the table and pick another route.
+        </p>
+        <Link
+          href="/"
+          className="mt-7 inline-flex min-h-11 items-center gap-2 border-2 border-primary bg-primary px-5 py-2 font-mono text-xs font-black uppercase tracking-wider text-primary-foreground hover:opacity-90"
+        >
+          <Home className="h-4 w-4" aria-hidden="true" />
+          Go Home
+        </Link>
+      </div>
+    </main>
   );
 }

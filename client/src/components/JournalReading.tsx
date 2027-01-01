@@ -164,6 +164,7 @@ const features = {
     action: 'Open the Fallout set index', target: '/pip',
   }, 'star-trek-mtg-zero-cut-battle-box-commander-guide': { label: 'Battle Box · Star Trek Guide', icon: TrendingUp, card: 'Command Tower', href: '/battle-box', imageUrl: 'https://api.scryfall.com/cards/named?exact=Command%20Tower&format=image&version=normal', takeaways: ['Zero-cut commander guide for the Star Trek Battle Box.', 'Compare decklists and track live card prices in Battle Box.'], action: 'Open Battle Box', target: '/battle-box', },
 
+  'from-manus-to-cue-to-gemini-freebuff-how-decktune-was-built': { label: 'Build Story · DeckTune workflow', icon: Layers3, card: 'Sol Ring', href: '/roadmap', imageUrl: 'https://api.scryfall.com/cards/named?exact=Sol%20Ring&format=image&version=normal', takeaways: ['The build moved from Manus to Cue, then Gemini plus Cue, then Gemini plus Freebuff with GitHub and Vercel.', 'Draft pull requests and preview builds keep every change reviewable before merge.', 'Privacy rules and source dates stayed the same across every tool change.'], action: 'Open the roadmap', target: '/roadmap' },
   'nauctis-casual-tables-preview': { label: 'Precon & Set Watch · Nauctis', icon: Layers3, card: 'Arixmethes, Slumbering Isle', href: '/card/Arixmethes%2C%20Slumbering%20Isle', imageUrl: 'https://api.scryfall.com/cards/named?exact=Arixmethes%2C%20Slumbering%20Isle&format=image&version=normal', artistCredit: 'Dimitar Marinski', takeaways: ['Four confirmed Commander deck identities offer distinct table plans.', 'Wait for official decklists before planning swaps.', 'Use the release schedule to follow the set without rushing into purchases.'], action: 'Read the Nauctis preview', target: '/blog/nauctis-casual-tables-preview' },
   'why-bigger-graveyards-make-better-games': { label: 'Kitchen Table Mechanics · Graveyard', icon: Layers3, card: 'Living Death', href: '/card/Living%20Death', imageUrl: 'https://api.scryfall.com/cards/named?exact=Living%20Death&format=image&version=normal', artistCredit: 'Mark Winters', takeaways: ['Graveyard plans can give a table a way back after a board wipe.', 'Match the deck’s plan and power to group expectations.', 'Reanimation is a story and timing choice, not only a speed contest.'], action: 'Read the graveyard guide', target: '/blog/why-bigger-graveyards-make-better-games' },
   'sea-monster-rules-smooth-table-nights': { label: 'Rules Made Friendly · Sea Monsters', icon: Layers3, card: 'Whelming Wave', href: '/card/Whelming%20Wave', imageUrl: 'https://api.scryfall.com/cards/named?exact=Whelming%20Wave&format=image&version=normal', artistCredit: 'Slawomir Maniak', takeaways: ['Whales are not among Whelming Wave’s protected creature types.', 'Slinn Voda’s kicker only matters when the spell is cast and kicked.', 'Living Death resolves its three instructions in sequence.'], action: 'Read the sea-monster rules guide', target: '/blog/sea-monster-rules-smooth-table-nights' },
@@ -197,6 +198,22 @@ export const DECKTUNE_WOODCUT_COVERS: Record<string, { src: string; alt: string 
     src: '/og/blog-part03-screen-to-kitchen-table-woodcut.jpg',
     alt: 'DeckTune woodcut cover for Part 3: from screen to kitchen table, digital habits versus paper Magic',
   },
+  'deal-7-to-game-night-test-any-deck-online-30-seconds': {
+    src: '/og/blog-tool01-deal7-secretlair-4x3.jpg',
+    alt: 'DeckTune Secret Lair style cover for the Deal 7 test tool guide',
+  },
+  'track-real-value-move-spares-echomtg-trademagic': {
+    src: '/og/blog-tool02-value-trade-secretlair-4x3.jpg',
+    alt: 'DeckTune Secret Lair style cover for value tracking and trading spare cards',
+  },
+  'print-cut-sleeve-playtest-before-you-buy-mtg-print': {
+    src: '/og/blog-tool03-proxies-secretlair-4x3.jpg',
+    alt: 'DeckTune Secret Lair style cover for printing and sleeving playtest proxies',
+  },
+  'from-manus-to-cue-to-gemini-freebuff-how-decktune-was-built': {
+    src: '/og/blog-build01-decktune-secretlair-4x3.jpg',
+    alt: 'DeckTune Secret Lair style cover for the DeckTune build story',
+  },
 };
 
 export function woodcutCover(slug: string) {
@@ -212,8 +229,8 @@ export function ArticleCover({ slug, compact = false, article }: { slug: string;
           <img
             src={woodcut.src}
             alt={woodcut.alt}
-            width="1344"
-            height="756"
+            width="1200"
+            height="900"
             loading={compact ? 'lazy' : 'eager'}
             className="object-cover"
           />

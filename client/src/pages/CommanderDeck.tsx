@@ -742,7 +742,7 @@ function CardImage({
     <img
       src={imageUrl}
       alt={card.name}
-      className="aspect-[2.5/3.5] w-full border border-border object-cover shadow-sm"
+      className="aspect-[63/88] w-full border border-border object-contain shadow-sm"
       loading={priority ? "eager" : "lazy"}
     />
   ) : (

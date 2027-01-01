@@ -19,6 +19,7 @@ Upload,
 } from "lucide-react";
 import { useEffect, useState, type ChangeEvent } from "react";
 import { Link } from "wouter";
+import { PageHeroBanner } from "@/components/PageHeroBanner";
 import { isDeckGalleryWip, loadDeckGallery, type DeckGalleryEntry } from "@/lib/deckGallery";
 
 declare const __PRODUCTION_GIT_COMMIT_SHA__: string;
@@ -130,7 +131,7 @@ const shippedItems = [
   {
     title: "My Shelf: private inventory and safe pod access",
     detail:
-      "Authenticated private-inventory snapshots and CSV imports; inventory counts, set coverage, and changed-CSV replacement confirmation; local owned-precon markers kept separate from scanned holdings; account-backed current decks with explicit public-profile and per-deck feature gates; and mover matches calculated in-browser from a dated public snapshot. Pod sharing exposes duplicate names/counts only, and trades require both participants' approval and completion. Raw scans and scan-derived holdings stay private. Kris is active; Clancey and Robert's invitations are pending acceptance, identity linking is incomplete, and no private CSV snapshots are loaded.",
+      "Authenticated private-inventory snapshots and CSV imports; inventory counts, set coverage, and changed-CSV replacement confirmation; local owned-precon markers kept separate from scanned holdings; account-backed current decks with explicit public-profile and per-deck feature gates; and mover matches calculated in-browser from a dated public snapshot. Pod sharing exposes duplicate names/counts only, and trades require both participants' approval and completion. Raw scans and scan-derived holdings stay private. Pod membership and invitations are managed separately; identity linking is incomplete, and no private CSV snapshots are loaded in public bundles.",
     href: "/shelf",
     label: "Open My Shelf",
   },
@@ -138,6 +139,33 @@ const shippedItems = [
     title: "Collection and Commander workspace",
     detail:
       "Set goals, exact-variant wishlists, duplicate/trade piles, Commander Passport records, saved precon lists, duel inventories, valuation history, and deck workshop tools are available locally. Continuous account sync is not enabled.",
+  },
+  {
+    title: "Multi-agent build workflow",
+    detail:
+      "DeckTune is built through a multi-agent workflow: planning, editing, and verification run in separate passes, and each batch arrives as a Draft pull request with a GitHub diff and a Vercel preview. The workflow keeps context, privacy rules, and checks in one loop.",
+    href: "/blog/from-manus-to-cue-to-gemini-freebuff-how-decktune-was-built",
+    label: "Read the build story",
+  },
+  {
+    title: "Dual themes: Obsidian and Zine (PR #58)",
+    detail:
+      "Two theme states share one structure: Obsidian for dark gig-poster reading and Zine for light record-shop reading. WCAG AA tokens, theme-aware favicons, and a theme toggle tooltip pair keep both modes readable.",
+  },
+  {
+    title: "Trade Pod (PR #59)",
+    detail:
+      "A private pod trade desk that exposes duplicate card names and counts only. Every trade starts as a proposal, requires both parties to approve it, and asks each person to confirm handoff before completion.",
+  },
+  {
+    title: "Live Discord webhooks confirmed (HTTP 204)",
+    detail:
+      "Manual webhook tests reached the configured Discord channels and returned HTTP 204. Secrets stay in repository settings and are never printed in logs.",
+  },
+  {
+    title: "Automatic blog-post Discord alerts",
+    detail:
+      "A GitHub Actions workflow posts a concise title, summary, and link to the #decktune-updates channel when a blog post file changes on main. It also supports manual workflow_dispatch runs.",
   },
   {
     title: "Public Deck Matrix",
@@ -239,8 +267,10 @@ const ecosystemBuildQueue = [
   { title: "Import interoperability test harness", detail: "Show parsed, resolved, ambiguous, rejected, duplicate, and metadata-lost records for every supported source before the user commits an import." },
 ];
 const majorFeaturesTimeline = [
+  { title: "Dual Themes (Obsidian + Zine, PR #58) & Trade Pod (PR #59)", links: [{ href: "/", label: "See the theme toggle" }, { href: "/trade-pod", label: "Open Trade Pod" }] },
+  { title: "Multi-Agent Workflow, Blog Hero Art, and Auto Discord Blog Alerts", links: [{ href: "/blog/from-manus-to-cue-to-gemini-freebuff-how-decktune-was-built", label: "Read the build story" }, { href: "/blog", label: "Blog (/blog)" }] },
   { title: "My Shelf · Private inventory snapshots, ownership coverage & safe pod trades", links: [{ href: "/shelf", label: "Open My Shelf" }] },
-{ title: "v1.3 Period Battle Boxes (5+2), Clancey Remote Care Package, 32-Identity Color Pie Map, Deck Builder Persona, Skip-the-Box Tracker & Nightly Spoiler Sync", links: [{ href: "/battle-box", label: "Battle Box (/battle-box)" }, { href: "/roadmap", label: "Roadmap (/roadmap)" }] },
+{ title: "v1.3 Period Battle Boxes (5+2), Pod Remote Care Package, 32-Identity Color Pie Map, Deck Builder Persona, Skip-the-Box Tracker & Nightly Spoiler Sync", links: [{ href: "/battle-box", label: "Battle Box (/battle-box)" }, { href: "/roadmap", label: "Roadmap (/roadmap)" }] },
   { title: "Homepage Catalog-First Redesign", links: [{ href: "/", label: "Homepage (/)" }] },
   { title: "v1.2 Ink & Grit + Midnight Playmat + Cross-Site Intelligence & Tabletop Workbench", links: [{ href: "/", label: "Explore v1.2 (/)" }] },
   { title: "Site-Wide SEARCH ⌘K (Sets, Blog, Commanders, Cards & Recent History)", links: [{ href: "/deck-gallery", label: "Deck Gallery (/deck-gallery)" }] },
@@ -272,13 +302,7 @@ const cueSkillLog: CueSkillLogEntry[] = [
     ],
     detail:
       "PR #50 passed 918 tests, typecheck, and build. An earlier local pgTAP result is recorded as 27/27; its exact output was not retained, and a fresh rerun could not start. The PR is not merged or deployed.",
-    links: [
-      {
-        href: "https://github.com/krisaguero/MtgTracker-manus/pull/50",
-        label: "Review PR #50",
-        external: true,
-      },
-    ],
+
   },
   {
     title: "Daily pricing refresh audit",
@@ -304,10 +328,10 @@ const cueSkillLog: CueSkillLogEntry[] = [
 type VerifiedMilestone = { date: string; commit?: string; title: string; detail: string; path: string; sourceHref?: string; route?: { href: string; label: string } };
 
 const buildTimeline: VerifiedMilestone[] = [
-  { date: "Jul 28, 2026 · release note", title: "v1.1.0 · Commander Passport, active builds & purchase planning", detail: "The dated changelog records active-deck win/tuning notes, Next Best Purchases, and the dual-inventory Dupe-Decks/Arena-Morph toolset. This is a release-note date, not a deployment timestamp.", path: "CHANGELOG.md · [1.1.0] — 2026-07-28", sourceHref: "https://github.com/krisaguero/MtgTracker-manus/blob/main/CHANGELOG.md" },
-  { date: "Aug 20, 2026 · release note", title: "v1.2.0 · daily market pipeline & collection-aware precon views", detail: "The dated changelog records the MTGJSON daily movers collector, generated snapshots, collection-aware hide-owned filtering, Commander precon decklists, and reliability fixes. This is a release-note date, not a deployment timestamp.", path: "CHANGELOG.md · [1.2.0] — 2026-08-20", sourceHref: "https://github.com/krisaguero/MtgTracker-manus/blob/main/CHANGELOG.md" },
-  { date: "Aug 22, 2026 · release notes", title: "v1.2.1–v1.2.3 · artwork, pricing coverage & archive reliability", detail: "Three dated changelog entries record improved card artwork, market/index coverage, deduplicated Commander printings, and regression-tested collection and image loading. These are release-note dates, not deployment timestamps.", path: "CHANGELOG.md · [1.2.1–1.2.3] — 2026-08-22", sourceHref: "https://github.com/krisaguero/MtgTracker-manus/blob/main/CHANGELOG.md" },
-  { date: "Oct 16, 2026 · release note", title: "v1.2.4 · source-dated market intelligence & production roadmap", detail: "The dated changelog records separated market-data windows, read-only historical research with source dates, privacy safeguards, and roadmap status boundaries. This is a release-note date, not a deployment timestamp.", path: "CHANGELOG.md · [1.2.4] — 2026-10-16", sourceHref: "https://github.com/krisaguero/MtgTracker-manus/blob/main/CHANGELOG.md" },
+  { date: "Jul 28, 2026 · release note", title: "v1.1.0 · Commander Passport, active builds & purchase planning", detail: "The dated changelog records active-deck win/tuning notes, Next Best Purchases, and the dual-inventory Dupe-Decks/Arena-Morph toolset. This is a release-note date, not a deployment timestamp.", path: "CHANGELOG.md · [1.1.0] — 2026-07-28" },
+  { date: "Aug 20, 2026 · release note", title: "v1.2.0 · daily market pipeline & collection-aware precon views", detail: "The dated changelog records the MTGJSON daily movers collector, generated snapshots, collection-aware hide-owned filtering, Commander precon decklists, and reliability fixes. This is a release-note date, not a deployment timestamp.", path: "CHANGELOG.md · [1.2.0] — 2026-08-20" },
+  { date: "Aug 22, 2026 · release notes", title: "v1.2.1–v1.2.3 · artwork, pricing coverage & archive reliability", detail: "Three dated changelog entries record improved card artwork, market/index coverage, deduplicated Commander printings, and regression-tested collection and image loading. These are release-note dates, not deployment timestamps.", path: "CHANGELOG.md · [1.2.1–1.2.3] — 2026-08-22" },
+  { date: "Oct 16, 2026 · release note", title: "v1.2.4 · source-dated market intelligence & production roadmap", detail: "The dated changelog records separated market-data windows, read-only historical research with source dates, privacy safeguards, and roadmap status boundaries. This is a release-note date, not a deployment timestamp.", path: "CHANGELOG.md · [1.2.4] — 2026-10-16" },
   { date: "Oct 15, 2026 · 19:55:34 -0700", commit: "8169a09cca54fcd21a455a5e503c49fd8aa239b3", title: "Private workspace backup and market updates", detail: "Added private workspace authentication/backup surfaces, local data controls, and market-data updates. The timestamp is the verified commit time; source history does not prove a production deployment.", path: "client/src/components/SupabaseWorkspaceBackup.tsx · client/src/lib/supabaseWorkspaceSync.ts · client/src/lib/dailyPostEngine.ts" },
   { date: "Oct 16, 2026 · 06:53:55 -0700", commit: "4ff5326184b905e3c6c2f74788ad483a2f613c05", title: "Privacy-safe precon upgrade guides", detail: "Added privacy-safe precon upgrade-guide data and UI with research provenance, tests, and Commander Deck integration. Implementation/source evidence only; deployment is not evidenced.", path: "client/src/data/commanderPreconUpgradeGuides.ts · client/src/components/PreconUpgradePaths.tsx" },
   { date: "Oct 16, 2026 · 16:55:58 -0700", commit: "c397ea02c461f353c79d7e28e902777063228367", title: "Privacy-first collection and duplicate tooling foundation", detail: "Added ManaBox parser code/tests, local collection integration, the Dupe-Decks page, and duplicate-engine tests. Implementation/source evidence only; deployment is not evidenced.", path: "client/src/lib/manaboxParser.ts · client/src/lib/dupeDecksEngine.ts · client/src/pages/Collection.tsx", route: { href: "/collection", label: "Collection tools" } },
@@ -332,6 +356,7 @@ const buildTimeline: VerifiedMilestone[] = [
   { date: "Dec 16, 2026 · 09:17:12 -0700", commit: "64133e31a0f81c5a0135749ade61c4c80165bddd", title: "Living precon radar ledger wired into market pages", detail: "Added the public precon radar ledger, parser/UI, and integrations into Commander Market Index, Daily Movers, and Market Desk. No successful production deployment is claimed.", path: "client/public/data/precon-radar-ledger.json · client/src/lib/preconRadarLedger.ts · client/src/components/PreconUpgradeLedger.tsx", route: { href: "/movers", label: "Daily Movers" } },
   { date: "Dec 16, 2026 · 11:36:09 -0700", commit: "ecfca46ad6c3372da22addfb0d8830de10ddb744", title: "Private inventory snapshots and safe pod access/trades", detail: "Added private snapshots, owner-scoped inventory handling, duplicate name/count-only sharing, preference controls, row-level security, and two-party trade procedures. Repository history contains no deployment record proving rollout.", path: "supabase/migrations/20261216000000_private_inventory_snapshots.sql · client/src/pages/PodTradingHub.tsx", route: { href: "/shelf", label: "My Shelf" } },
   { date: "Dec 16, 2026 · 12:42:00 -0700", commit: "268966ad0e370f6285f753fc3b1ab29090d92159", title: "Password and email-code authentication for My Shelf", detail: "Extended workspace sync/auth with password sign-in, account creation, email-code/link sign-in, password setting, and session-backed private inventory access. Credentials and account data are not included; deployment is not evidenced.", path: "client/src/lib/supabaseWorkspaceSync.ts · client/src/components/SupabaseWorkspaceBackup.tsx", route: { href: "/shelf", label: "My Shelf" } },
+  { date: "Jan 1, 2027 · shipped review", title: "Multi-agent workflow, dual themes, and Discord blog alerts", detail: "The build loop now runs through a multi-agent workflow with Draft PRs and Vercel previews. Dual Obsidian/Zine themes ship with WCAG AA tokens, Trade Pod adds a private two-party trade desk, live Discord webhooks return HTTP 204, and a GitHub Actions workflow posts automatic blog-post alerts to #decktune-updates.", path: "client/src/contexts/DeckTuneThemeContext.tsx · client/src/pages/PodTradingHub.tsx · .github/workflows/notify-blog-discord.yml", route: { href: "/blog", label: "Blog" } },
 ];
 
 function SectionLabel({ children }: { children: React.ReactNode }) {
@@ -460,22 +485,17 @@ const COMMANDER_IDENTITIES: ReadonlyArray<{ code: string; name: string; group: s
 
   return (
     <div className="min-h-screen bg-background text-foreground">
-      <header className="border-b-2 border-border bg-card">
-        <div className="mx-auto max-w-7xl px-4 py-6 sm:px-8 sm:py-12">
-          <SectionLabel>
-            Product roadmap · build history through December 16, 2026
-          </SectionLabel>
-          <div className="mt-4 grid gap-6 lg:grid-cols-[minmax(0,1fr)_310px] lg:items-end">
-            <div>
-              <h1 className="max-w-4xl text-3xl font-black leading-tight tracking-tight sm:text-6xl">
-                Your collection, your choice to sync.
-              </h1>
-              <p className="mt-4 max-w-3xl text-base leading-7 text-muted-foreground sm:mt-5 sm:text-lg">
-                A transparent snapshot of what is live, how private data is
-                handled, what has only been tested in staging, and what could
-                come next.
-              </p>
-            </div>
+      <div className="border-b-2 border-border bg-card">
+        <PageHeroBanner
+          image="/images/decktune/hero-roadmap-obsidian-16x9.jpg"
+          eyebrow="Product roadmap · build history through January 1, 2027"
+          title="Your collection, your choice to sync."
+          subtitle="A transparent snapshot of what is live, how private data is handled, what has only been tested in staging, and what could come next."
+          className="border-b-0"
+        />
+        <div className="mx-auto max-w-7xl px-4 pb-6 sm:px-8 sm:pb-10">
+          <div className="mt-0 grid gap-6 lg:grid-cols-[minmax(0,1fr)_310px] lg:items-end">
+            <div />
             <div className="border-2 border-amber-500/70 bg-amber-500/5 p-3 sm:p-4">
               <p className="font-mono text-xs font-black uppercase tracking-widest text-amber-700 dark:text-amber-400">
                 Status boundary
@@ -505,7 +525,7 @@ const COMMANDER_IDENTITIES: ReadonlyArray<{ code: string; name: string; group: s
             </span>
           </div>
         </div>
-      </header>
+      </div>
 
       <main className="mx-auto max-w-7xl space-y-8 px-4 py-6 sm:space-y-10 sm:px-8 sm:py-10">
         <section aria-labelledby="progress-heading" className="border-2 border-border bg-card p-4 sm:p-6">
@@ -597,7 +617,7 @@ const COMMANDER_IDENTITIES: ReadonlyArray<{ code: string; name: string; group: s
           </div>
           <p className="mb-6 max-w-4xl text-sm leading-6 text-muted-foreground">Verified origin/main commits and dated changelog releases, ordered chronologically. Commit timestamps and release-note dates are not necessarily deployment dates. GitHub links point to exact commits when available; changelog links support release-note milestones. Route links are source-registered product surfaces, not live-route claims.</p>
           <div className="relative space-y-4 border-l-2 border-primary/25 pl-5 sm:pl-7">
-            {buildTimeline.map((item, index) => <article key={`${item.commit ?? item.sourceHref ?? item.title}-${item.title}`} className="group relative border border-border/80 bg-card/90 p-4 shadow-sm transition-all hover:-translate-y-0.5 hover:border-primary/60 hover:shadow-lg sm:p-5"><span className="absolute -left-[29px] top-6 h-3 w-3 rounded-full border-2 border-primary bg-background shadow-[0_0_0_4px_hsl(var(--background))] sm:-left-[37px]" aria-hidden="true" /><div className="flex flex-wrap items-center gap-2 font-mono text-[10px] font-black uppercase tracking-widest"><span className="text-primary">{item.date}</span><span className="border border-border bg-background px-2 py-1 text-muted-foreground">#{String(index + 1).padStart(2, "0")}</span><span className="border border-sky-600/40 bg-sky-600/5 px-2 py-1 text-sky-700 dark:text-sky-400">{item.commit ? "Commit" : "Release note"}</span></div><h3 className="mt-3 text-lg font-black sm:text-xl">{item.title}</h3><p className="mt-2 text-sm leading-6 text-muted-foreground">{item.detail}</p><p className="mt-3 text-xs leading-5 text-muted-foreground"><span className="font-mono font-bold uppercase tracking-wider text-foreground">Evidence:</span> {item.path}</p><div className="mt-4 flex flex-wrap gap-2">{item.commit && <a href={`https://github.com/krisaguero/MtgTracker-manus/commit/${item.commit}`} target="_blank" rel="noreferrer" className="inline-flex min-h-10 items-center gap-2 border border-primary bg-primary/10 px-3 py-2 font-mono text-[10px] font-black uppercase text-primary hover:bg-primary hover:text-primary-foreground">GitHub commit <GitBranch className="h-3.5 w-3.5" /></a>}{item.sourceHref && <a href={item.sourceHref} target="_blank" rel="noreferrer" className="inline-flex min-h-10 items-center gap-2 border border-border px-3 py-2 font-mono text-[10px] font-black uppercase text-foreground hover:border-primary hover:text-primary">Changelog source <ArrowRight className="h-3.5 w-3.5" /></a>}{item.route && <Link href={item.route.href} className="inline-flex min-h-10 items-center gap-2 border border-border px-3 py-2 font-mono text-[10px] font-black uppercase text-foreground hover:border-primary hover:text-primary">{item.route.label} <ArrowRight className="h-3.5 w-3.5" /></Link>}</div></article>)}
+            {buildTimeline.map((item, index) => <article key={`${item.commit ?? item.sourceHref ?? item.title}-${item.title}`} className="group relative border border-border/80 bg-card/90 p-4 shadow-sm transition-all hover:-translate-y-0.5 hover:border-primary/60 hover:shadow-lg sm:p-5"><span className="absolute -left-[29px] top-6 h-3 w-3 rounded-full border-2 border-primary bg-background shadow-[0_0_0_4px_hsl(var(--background))] sm:-left-[37px]" aria-hidden="true" /><div className="flex flex-wrap items-center gap-2 font-mono text-[10px] font-black uppercase tracking-widest"><span className="text-primary">{item.date}</span><span className="border border-border bg-background px-2 py-1 text-muted-foreground">#{String(index + 1).padStart(2, "0")}</span><span className="border border-sky-600/40 bg-sky-600/5 px-2 py-1 text-sky-700 dark:text-sky-400">{item.commit ? "Commit" : "Release note"}</span></div><h3 className="mt-3 text-lg font-black sm:text-xl">{item.title}</h3><p className="mt-2 text-sm leading-6 text-muted-foreground">{item.detail}</p><p className="mt-3 text-xs leading-5 text-muted-foreground"><span className="font-mono font-bold uppercase tracking-wider text-foreground">Evidence:</span> {item.path}</p><div className="mt-4 flex flex-wrap gap-2">{item.commit && <span className="inline-flex min-h-10 items-center gap-2 border border-primary bg-primary/10 px-3 py-2 font-mono text-[10px] font-black uppercase text-primary">Commit {item.commit.slice(0, 7)} <GitBranch className="h-3.5 w-3.5" /></span>}{item.sourceHref && <a href={item.sourceHref} target="_blank" rel="noreferrer" className="inline-flex min-h-10 items-center gap-2 border border-border px-3 py-2 font-mono text-[10px] font-black uppercase text-foreground hover:border-primary hover:text-primary">Changelog source <ArrowRight className="h-3.5 w-3.5" /></a>}{item.route && <Link href={item.route.href} className="inline-flex min-h-10 items-center gap-2 border border-border px-3 py-2 font-mono text-[10px] font-black uppercase text-foreground hover:border-primary hover:text-primary">{item.route.label} <ArrowRight className="h-3.5 w-3.5" /></Link>}</div></article>)}
           </div>
         </section>
 
@@ -1059,6 +1079,19 @@ const COMMANDER_IDENTITIES: ReadonlyArray<{ code: string; name: string; group: s
               {backupStatus}
             </p>
           )}
+        </section>
+        <section aria-labelledby="visual-attribution-heading" className="border-2 border-border bg-card p-4 sm:p-6">
+          <SectionLabel>Visual direction &amp; print inspiration</SectionLabel>
+          <h2 id="visual-attribution-heading" className="mt-1 text-2xl font-black">Theme art attribution</h2>
+          <div className="mt-3 space-y-3 text-sm leading-6 text-muted-foreground">
+            <p>All custom illustrations and icons on DeckTune are original fan-made artwork inspired by the color palettes, screenprint textures, and poster-art traditions of two iconic Magic: The Gathering Secret Lair worlds (unofficial; not affiliated with or endorsed by Wizards of the Coast or any listed artist):</p>
+            <ul className="list-disc space-y-2 pl-5">
+              <li><strong className="text-foreground">Obsidian Mode (Dark / Doom &amp; Heavy-Metal Gig Poster):</strong> Palette and raw inked gig-poster energy inspired by Secret Lair: Party Hard, Shred Harder — concert-poster artists Rafal Wechterowicz (Too Many Skulls), Scott Buoncristiano, Illustranesia, and Vance Kelly — and Secret Lair x Iron Maiden: Album Art.</li>
+              <li><strong className="text-foreground">Zine Mode (Light / Airy Indie Record-Shop Poster):</strong> Flat risograph spot colors and playful “group-hug” screenprint direction inspired by Secret Lair x KEXP: You Are Not Alone — artists Bráulio Amado, Jesse LeDoux, Max Loeffler, Bene Rohlmann, and Jay Ryan.</li>
+              <li><strong className="text-foreground">Dual-Theme Flip Concept:</strong> Inspired by the reversible, two-sides-of-one-card spirit of From Cute to Brute and Raining Cats and Dogs.</li>
+            </ul>
+            <p>All Magic: The Gathering card scans and original card art remain the property of Wizards of the Coast and their respective Scryfall-credited artists.</p>
+          </div>
         </section>
         <footer className="border-t border-border pt-5 text-xs leading-5 text-muted-foreground">
           Roadmap status is a snapshot, not a delivery promise. Current

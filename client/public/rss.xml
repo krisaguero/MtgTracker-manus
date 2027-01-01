@@ -5,8 +5,16 @@
     <link>https://mtg-tracker-manus-current.vercel.app/blog</link>
     <description>Magic: The Gathering market radar, Battle Box builds, and precon swerve journal articles.</description>
     <language>en-us</language>
-    <lastBuildDate>Fri, 01 Jan 2027 07:01:06 GMT</lastBuildDate>
+    <lastBuildDate>Fri, 01 Jan 2027 07:47:33 GMT</lastBuildDate>
     <atom:link href="https://mtg-tracker-manus-current.vercel.app/rss.xml" rel="self" type="application/rss+xml" />
+    <item>
+      <title>From Manus to Cue to Gemini + Freebuff: How DeckTune Was Built</title>
+      <link>https://mtg-tracker-manus-current.vercel.app/blog/from-manus-to-cue-to-gemini-freebuff-how-decktune-was-built</link>
+      <guid isPermaLink="true">https://mtg-tracker-manus-current.vercel.app/blog/from-manus-to-cue-to-gemini-freebuff-how-decktune-was-built</guid>
+      <pubDate>Fri, 01 Jan 2027 12:00:00 GMT</pubDate>
+      <description>How DeckTune moved from a Manus prototype to a Cue and Gemini workflow, then to Gemini plus Freebuff with GitHub and Vercel.</description>
+      <category>Build Story</category>
+    </item>
     <item>
       <title>Learn Magic for Free on MTG Arena Before You Buy a Single Card</title>
       <link>https://mtg-tracker-manus-current.vercel.app/blog/learn-magic-free-on-mtg-arena-before-buying-cards</link>
