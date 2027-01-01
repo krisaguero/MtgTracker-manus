@@ -10,6 +10,7 @@ import { MarketPostMarkdown } from './MarketPostMarkdown';
 import { marketJournalWithEmbeds } from '@/lib/marketJournalEmbeds';
 import './journal-reading.css';
 import { JournalDecklistBlock } from '@/components/JournalDecklistBlock';
+import { ReferralChip } from '@/components/ReferralChip';
 import { PreconSwerveSeriesNav } from '@/components/PreconSwerveSeriesNav'; import { PERIOD_BATTLE_BOXES } from '@/data/periodBattleBoxes';
 
 export type ReadingArticle = { slug: string; title: string; body: string; summary: string; category?: string; tags?: string[]; relatedSlugs?: string[]; series?: string; part?: number; commander?: string; decklists?: Array<{ label: string; downloadUrl: string; text: string; makesItHumCards?: string[] }> };
@@ -545,11 +546,16 @@ function CardHoverLink({ href, children }: { href: string; children: React.React
     const title = section.match(/^## (.+)/)?.[1];
     return <section className={title ? 'journal-section' : 'journal-intro'} key={index} aria-label={title}>
       {section.split(/(?=^### )/m).map((subsection, subIndex) => <React.Fragment key={subIndex}>
-      <ReactMarkdown remarkPlugins={[remarkGfm]} components={{
-        h2: ({ children }) => <h2 id={headingId(title ?? String(children))}><span className="journal-section-number" aria-hidden="true">{String(index).padStart(2, '0')}</span>{children}</h2>,
-        h3: ({ children }) => <h3>{children}</h3>,
-        a: ({ href, children }) => href?.startsWith('/card/') ? <CardHoverLink href={href}>{children}</CardHoverLink> : href?.startsWith('/') ? <Link href={href}>{children}</Link> : <a href={href} {...(href?.startsWith('https://') ? { target: '_blank', rel: 'noopener noreferrer' } : {})}>{children}</a>,
-      }}>{EDITORIAL_BOLD_ARTICLE_SLUGS.has(article.slug) ? subsection : autoLinkLegacyCardMentions(subsection)}</ReactMarkdown>
+      {subsection.split(/(\[\[referral:(?:cue|trademagic)\]\]\s*)/g).map((part, partIndex) => {
+        const referralMatch = part.match(/^\[\[referral:(cue|trademagic)\]\]/);
+        if (referralMatch) return <ReferralChip key={`referral-${partIndex}`} id={referralMatch[1] as 'cue' | 'trademagic'} />;
+        if (!part.trim()) return null;
+        return <ReactMarkdown key={`md-${partIndex}`} remarkPlugins={[remarkGfm]} components={{
+          h2: ({ children }) => <h2 id={headingId(title ?? String(children))}><span className="journal-section-number" aria-hidden="true">{String(index).padStart(2, '0')}</span>{children}</h2>,
+          h3: ({ children }) => <h3>{children}</h3>,
+          a: ({ href, children }) => href?.startsWith('/card/') ? <CardHoverLink href={href}>{children}</CardHoverLink> : href?.startsWith('/') ? <Link href={href}>{children}</Link> : <a href={href} {...(href?.startsWith('https://') ? { target: '_blank', rel: 'noopener noreferrer' } : {})}>{children}</a>,
+        }}>{EDITORIAL_BOLD_ARTICLE_SLUGS.has(article.slug) ? part : autoLinkLegacyCardMentions(part)}</ReactMarkdown>;
+      })}
       {article.slug === 'brawlternative-shelf-roundup' && subsection.startsWith('### ') && spotlights.filter(item => subsection.split('\n')[0].includes(item.href)).map(item => <InlineDeck key={item.href} {...item} />)}
       </React.Fragment>)}
     </section>;
@@ -561,6 +567,7 @@ export function ReadingMeta({ body }: { body: string }) {
 }
 
 const EDITORIAL_BOLD_ARTICLE_SLUGS = new Set([
+  'from-manus-to-cue-to-gemini-freebuff-how-decktune-was-built',
   'welcome-to-magic-the-gathering',
   'your-first-mtg-deck-start-with-the-table',
   'simple-mtg-collection-management-for-beginners',
