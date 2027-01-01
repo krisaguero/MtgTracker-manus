@@ -2,6 +2,7 @@ import { useEffect, useMemo, useState } from 'react';
 import { Copy, ExternalLink, Pencil, Plus, Trash2 } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { ShelfLegendaryArtPicker, type ShelfLegendaryArtSelection } from '@/components/ShelfLegendaryArtPicker';
+import { ProfileAvatarPicker } from '@/components/ProfileAvatarPicker';
 import {
   createCurrentDeck,
   deleteCurrentDeck,
@@ -99,6 +100,7 @@ export function ShelfCurrentDecks({ dependencies, collectionStats, preconAchieve
       <label className="flex min-h-11 items-center gap-2 text-sm"><input type="checkbox" checked={isPublic} onChange={(event) => setIsPublic(event.target.checked)} /> Make my profile public</label>
       <div className="grid gap-2 text-sm sm:col-span-2 sm:grid-cols-2"><label className="flex items-start gap-2 rounded-lg border border-border p-3"><input type="checkbox" checked={shareCollectionStats} onChange={(event) => setShareCollectionStats(event.target.checked)} /><span><strong>Share broad collection stats</strong><span className="block text-xs text-muted-foreground">Publishes only total copies and unique-name count. Never card names, scans, or deck ownership matches.</span></span></label><label className="flex items-start gap-2 rounded-lg border border-border p-3"><input type="checkbox" checked={sharePreconAchievements} onChange={(event) => setSharePreconAchievements(event.target.checked)} /><span><strong>Share precon achievements</strong><span className="block text-xs text-muted-foreground">Publishes total, Mardu, and Abzan precon-unit counts from this browser’s checklist. Never the precon list.</span></span></label></div>
       <div className="sm:col-span-2"><ShelfLegendaryArtPicker selection={profileArt} onChange={setProfileArt} /></div>
+      <div className="sm:col-span-2"><ProfileAvatarPicker value={profileArt ? { kind: profileArt.imageUrl.includes('/avatars/') ? 'secret-lair' : 'card-art', id: profileArt.name, label: profileArt.name, src: profileArt.imageUrl } : null} onChange={(choice) => setProfileArt(choice ? { name: choice.label, imageUrl: choice.src } : null)} /></div>
       <div className="sm:col-span-2 flex flex-wrap items-center gap-3"><Button type="button" onClick={() => void saveProfile()} disabled={busy}>Save profile privacy</Button>{publicLink && <><a href={publicLink} target="_blank" rel="noreferrer" className="inline-flex items-center gap-1 text-sm font-medium text-primary underline"><ExternalLink size={15} /> View public profile</a><button type="button" className="inline-flex items-center gap-1 text-sm text-muted-foreground" onClick={() => void navigator.clipboard?.writeText(publicLink)}><Copy size={15} /> Copy link</button></>}</div>
     </div>
     {decks.length > 0 && <ShelfDeckPlanner ownedMap={ownedMap} catalog={plannerCatalog} />}
