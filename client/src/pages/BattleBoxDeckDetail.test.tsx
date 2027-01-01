@@ -65,7 +65,6 @@ describe("shared Battle Box visual detail pages", () => {
     expect(html).toContain(encodeURIComponent(`https://mtg-tracker-manus-current.vercel.app/battle-box/${id}`));
     expect(html).toContain("View Card");
     expect(html).toContain("Buy on TCGplayer");
-    expect(html).toContain("Rules evidence");
     for (const card of deck!.cards) {
       expect(html).toContain(`href="${escaped(`/card/${encodeURIComponent(card.name)}`)}"`);
     }
@@ -83,7 +82,7 @@ describe("shared Battle Box visual detail pages", () => {
       expect(html).toMatch(/aria-pressed="true"[^>]*>Visual spoiler/);
       expect(html).toMatch(/aria-pressed="false"[^>]*>Readable decklist/);
       expect(html).toContain('data-view="visual"');
-      expect(html).toContain("Kris Aguero");
+      expect(html).toContain("DeckTune");
       expect(html).toContain(escaped(deck.sourceTitle));
       expect(html).toContain(escaped(deckListText(deck)));
       expect(html).not.toContain("Brawlternative");

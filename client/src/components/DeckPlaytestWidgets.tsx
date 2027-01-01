@@ -610,7 +610,7 @@ return { src: gallerySrc || lookupSrc || fallbackSrc, fallbackSrc };
             <span className="font-bold">{cards.length}</span>
           </div>
           <div>
-            <span className="text-muted-foreground">Makes it hum Engine Picks: </span>
+            <span className="text-muted-foreground">Key Cards: </span>
             <span className="font-bold">{makesItHumCount ?? 0}</span>
           </div>
           {hand.length > 0 && (

@@ -233,6 +233,9 @@ export default function BattleBoxDeckDetail({
               <span className="border border-border bg-background px-3 py-2">
                 {deck.archetype}
               </span>
+              <span className="border border-primary/40 bg-primary/10 px-3 py-2 font-mono text-xs font-black uppercase tracking-wider text-primary">
+                Makes it hum · {deck.engines.length} key cards
+              </span>
               {ownedMatch ? (
                 <span className="border border-emerald-700/40 bg-emerald-600/10 px-3 py-2">
                   <strong>{Math.round((ownedMatch.owned / ownedMatch.total) * 100)}%</strong> confirmed owned · {ownedMatch.owned}/{ownedMatch.total} copies · {unmatchedCopyCount} unmatched (unknown)
@@ -268,7 +271,7 @@ export default function BattleBoxDeckDetail({
             </div>
             <p className="mt-4 text-xs leading-6 text-muted-foreground">
               <strong className="text-foreground">
-                Site creator &amp; curator: Kris Aguero.
+                Site creator &amp; curator: DeckTune.
               </strong>{" "}
               Shared source: {deck.sourceTitle}. This is the same static list
               for every visitor; it does not describe anyone’s collection or
@@ -636,7 +639,7 @@ export default function BattleBoxDeckDetail({
             from card abilities.
           </p>
           <p className="mt-3">
-            Kris Aguero created and curates the shared Battle Box feature.
+            DeckTune created and curates the shared Battle Box feature.
             Community submissions and remixes must retain their original author
             and source credit. No personal scans or private ownership records
             are used on this page.

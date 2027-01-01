@@ -453,7 +453,7 @@ html[data-decktune-theme="zine"] {
   --secondary: #e26a45;
   --secondary-foreground: #1a1423;
   --muted: #e8dcc2;
-  --muted-foreground: #524a5c;
+  --muted-foreground: #464052;
   --accent: #eab537;
   --accent-foreground: #1a1423;
   --destructive: #c9342b;
@@ -479,7 +479,7 @@ html[data-decktune-theme="obsidian"] {
   --secondary: #1b1d24;
   --secondary-foreground: #f4ecd9;
   --muted: #1a1c22;
-  --muted-foreground: #c9c1ae;
+  --muted-foreground: #d4cdbd;
   --accent: #c9342b;
   --accent-foreground: #f4ecd9;
   --destructive: #c9342b;

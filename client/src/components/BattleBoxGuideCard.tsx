@@ -1,10 +1,9 @@
 import React from "react";
 import { Link } from "wouter";
-import { ExternalLink } from "lucide-react";
+
 import { CardImageZoom } from "@/components/CardImageZoom";
 import { cardIndexHref } from "@/components/CardIndexLink";
-import { buildTcgplayerCardSearchUrl } from "@/lib/affiliateLinks";
-import { battleBoxOracleText, battleBoxReferences } from "@/lib/battleBoxStrategy";
+
 import type { MakeItHumPick } from "@/lib/makesItHum";
 
 type GuideCard = {
@@ -26,10 +25,7 @@ export function BattleBoxGuideCard({
   image?: string;
   humPick?: MakeItHumPick;
 }) {
-  const ref = battleBoxReferences[card.name];
   const cardHref = cardIndexHref(card.name);
-  const buyLink = buildTcgplayerCardSearchUrl(card.name, "battle-box-card");
-  const scryfallHref = ref?.scryfall_uri ?? `https://scryfall.com/search?q=${encodeURIComponent(`!"${card.name}"`)}`;
   const fallbackImage = `https://api.scryfall.com/cards/named?exact=${encodeURIComponent(card.name)}&format=image&version=normal`;
   const frame = view === "visual" ? "border" : "border-t py-4";
   const emphasis = humPick ? "border-primary ring-2 ring-primary/60 bg-primary/5" : "border-border bg-background";
@@ -57,20 +53,9 @@ export function BattleBoxGuideCard({
         <Link href={cardHref} aria-label={`View ${card.name} in MTG Tracker`} className="mt-2 inline-flex min-h-10 items-center border border-primary px-2 py-1 font-mono text-[10px] font-black uppercase tracking-wide text-primary hover:bg-primary hover:text-primary-foreground focus-visible:outline focus-visible:outline-2 focus-visible:outline-primary">
           View Card
         </Link>
-        <div className="mt-1 flex flex-wrap items-center gap-x-3 text-[10px] font-semibold">
-          <a href={buyLink.href} target="_blank" rel={buyLink.isTracked ? "sponsored noopener noreferrer" : "noopener noreferrer"} aria-label={`Buy ${card.name} on TCGplayer`} className="inline-flex min-h-11 items-center gap-1 text-primary underline">
-            Buy on TCGplayer <ExternalLink className="h-3 w-3" aria-hidden="true" />
-          </a>
-          <a href={scryfallHref} target="_blank" rel="noopener noreferrer" className="inline-flex min-h-10 items-center text-muted-foreground underline">
-            {ref ? "Scryfall printing reference" : "Scryfall search"}
-          </a>
-        </div>
-        <details className="mt-1 text-xs leading-6">
-          <summary className="min-h-10 cursor-pointer content-center font-bold text-primary">Rules evidence</summary>
-          <p className="mt-2 whitespace-pre-line break-words text-muted-foreground">
-            {battleBoxOracleText(ref) || (ref?.type_line.includes("Basic Land") ? "Basic land · intrinsic mana ability follows its land subtype." : "Rules text unavailable. No ability inferred.")}
-          </p>
-        </details>
+        <p className="mt-1 text-[10px] font-semibold text-muted-foreground">
+          Purchase links are in the deck detail below.
+        </p>
       </div>
     </article>
   );

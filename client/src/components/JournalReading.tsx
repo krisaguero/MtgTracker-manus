@@ -156,7 +156,7 @@ const features = {
     takeaways: ['Estrid gets a strict sub-$50 upgrade path with a $3.08 observed two-card package.', 'Calling All Angels stays on a wait-for-supply posture until Foundations is open.', 'Exact printing, shipping, and completed-sale checks remain required.'],
     action: 'Open the precon upgrade desk', target: '/precon-upgrades?deck=adaptive-enchantment',
   },
-  'borg-cube-22489-cards-zero-dollar-commander': { label: 'Commander upgrade · $0 inventory build', icon: Layers3, card: 'Portal to Phyrexia', href: '/deck-gallery/borg-cube-zero-dollar-collective', imageUrl: 'https://api.scryfall.com/cards/named?exact=Portal%20to%20Phyrexia&format=image&version=normal', takeaways: ['Assembles a 100-card Borg Cube Commander list for $0 out-of-pocket directly from a 22,489-card personal inventory.', 'Combines Unwinding Clock and Clock of Omens to untap key artifacts every turn and fuel a relentless assimilation loop.', 'Uses an 8-card swap rule to pivot cleanly between Bracket 2.0 casual pods and Bracket 4.0 high-power tables.'], action: 'Open 100-Card Borg Cube Deck', target: '/deck-gallery/borg-cube-zero-dollar-collective' }, 
+  'borg-cube-22489-cards-zero-dollar-commander': { label: 'Commander upgrade · $0 inventory build', icon: Layers3, card: 'Portal to Phyrexia', href: '/deck-gallery/borg-cube-zero-dollar-collective', imageUrl: 'https://api.scryfall.com/cards/named?exact=Portal%20to%20Phyrexia&format=image&version=normal', takeaways: ['Assembles a 100-card Borg Cube Commander list for $0 out-of-pocket from an indexed collection.', 'Combines Unwinding Clock and Clock of Omens to untap key artifacts every turn and fuel a relentless assimilation loop.', 'Uses an 8-card swap rule to pivot cleanly between Bracket 2.0 casual pods and Bracket 4.0 high-power tables.'], action: 'Open 100-Card Borg Cube Deck', target: '/deck-gallery/borg-cube-zero-dollar-collective' },
   'fallout-wasteland-battle-box-precon-swerve-2026-11-12': {
     label: 'Fallout Battle Box swerve', icon: Layers3, card: 'The Master, Transcendent',
     href: '/pip', imageUrl: 'https://api.scryfall.com/cards/named?exact=The%20Master%2C%20Transcendent&format=image&version=normal',
@@ -418,7 +418,7 @@ const editorialSpotlights: Record<string, { heading: string; description: string
   },
   'fallout-wasteland-battle-box-precon-swerve-2026-11-12': {
     heading: 'Fallout Wasteland Battle Box · visual anchors',
-    description: 'The proposed 60-card ecosystem keeps the source Commander decks, Battle Box concepts, and personal inventory separate.',
+    description: 'The proposed 60-card ecosystem keeps the source Commander decks, Battle Box concepts, and collection layers separate.',
     cards: [
       { name: 'The Master, Transcendent', label: 'Rad-Aggro engine', reason: 'The proposed Mutant Menace route’s repeatable mill and reanimation anchor.' },
       { name: 'Liberty Prime, Recharged', label: 'Brotherhood Control finisher', reason: 'The Science! route’s singular end-game threat after the energy package is compressed.' },

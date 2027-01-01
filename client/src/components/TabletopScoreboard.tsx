@@ -80,7 +80,7 @@ interface TabletopScoreboardProps {
 function createInitialPlayers(decks: UnifiedBattleBoxDeck[]): PlayerTracker[] {
   return [1, 2, 3, 4].map((num, idx) => ({
     id: num,
-    name: num === 1 ? "Clancey" : `Player ${num}`,
+    name: num === 1 ? "Pod Member" : `Player ${num}`,
     deckId: decks[idx]?.id ?? "",
     life: 20,
     poison: 0,
@@ -104,7 +104,7 @@ export function TabletopScoreboard({
 
   const defaultWinDeckId = selectedDeck?.id ?? decks[0]?.id ?? allDecks[0]?.id ?? "";
   const [winDeckId, setWinDeckId] = useState<string>(defaultWinDeckId);
-  const [winPilot, setWinPilot] = useState("Clancey");
+  const [winPilot, setWinPilot] = useState("Pod Member");
   const [cardOfTheNight, setCardOfTheNight] = useState("");
   const [winNotes, setWinNotes] = useState("");
 
@@ -200,7 +200,7 @@ export function TabletopScoreboard({
       dateIso: new Date().toISOString().slice(0, 10),
       deckId: chosenDeck.id,
       deckTitle: chosenDeck.title,
-      pilot: winPilot.trim() || "Clancey",
+      pilot: winPilot.trim() || "Pod Member",
       cardOfTheNight: cardOfTheNight.trim() || chosenDeck.leadCardName,
       notes: winNotes.trim() || undefined,
     };
@@ -473,7 +473,7 @@ export function TabletopScoreboard({
                 type="text"
                 value={winPilot}
                 onChange={(e) => setWinPilot(e.target.value)}
-                placeholder="Clancey"
+                placeholder="Pod Member"
                 className="min-h-9 border border-border bg-card px-2 text-xs font-normal text-foreground outline-none focus:border-primary"
               />
             </label>

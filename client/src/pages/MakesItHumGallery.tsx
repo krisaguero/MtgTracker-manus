@@ -10,6 +10,7 @@ import {
 } from "@/lib/makesItHumGallery";
 
 const CARD_PAGE_SIZE = 18;
+const BASE_COLOR_CHIPS = ["W", "U", "B", "R", "G", "WU", "WB", "WR", "WG", "UB", "UR", "UG", "BR", "BG", "RG"];
 type MakesItHumGalleryProps = RouteComponentProps<{
   [param: number]: string | undefined;
 }> & { initialRecords?: MakesItHumRecord[] };
@@ -30,6 +31,15 @@ export default function MakesItHumGallery({ initialRecords }: MakesItHumGalleryP
   const [loading, setLoading] = useState(!initialRecords);
   const [query, setQuery] = useState(initialCardQuery);
   const [visibleCount, setVisibleCount] = useState(CARD_PAGE_SIZE);
+  const [category, setCategory] = useState<string>(() => {
+    if (typeof window === "undefined") return "";
+    return new URLSearchParams(window.location.search).get("category") ?? "";
+  });
+  const [colors, setColors] = useState<string[]>(() => {
+    if (typeof window === "undefined") return [];
+    const raw = new URLSearchParams(window.location.search).get("colors");
+    return raw ? raw.split(",").map((value) => value.trim()).filter(Boolean) : [];
+  });
 
   useEffect(() => {
     if (initialRecords) return;
@@ -51,19 +61,69 @@ export default function MakesItHumGallery({ initialRecords }: MakesItHumGalleryP
 
   useEffect(() => setVisibleCount(CARD_PAGE_SIZE), [query]);
 
+  useEffect(() => {
+    if (typeof window === "undefined") return;
+    const params = new URLSearchParams(window.location.search);
+    if (category) params.set("category", category);
+    else params.delete("category");
+    if (colors.length > 0) params.set("colors", colors.join(","));
+    else params.delete("colors");
+    const queryString = params.toString();
+    const nextUrl = queryString
+      ? `${window.location.pathname}?${queryString}`
+      : window.location.pathname;
+    window.history.replaceState(null, "", nextUrl);
+  }, [category, colors]);
+
+  const categories = useMemo(
+    () =>
+      Array.from(
+        new Set(records.map((record) => record.role).filter(Boolean))
+      ).sort((a, b) => String(a).localeCompare(String(b))) as string[],
+    [records]
+  );
+
+  const colorKey = (value?: string[]) =>
+    (value ?? []).map((color) => color.toUpperCase()).sort().join("");
+
+  const populatedThreeColorCombos = useMemo(() => {
+    const combos = new Set<string>();
+    for (const record of records) {
+      const key = colorKey(record.colors);
+      if (key.length === 3) combos.add(key);
+    }
+    return Array.from(combos).sort();
+  }, [records]);
+
+  const colorChips = useMemo(
+    () => Array.from(new Set([...BASE_COLOR_CHIPS, ...populatedThreeColorCombos])).sort(),
+    [populatedThreeColorCombos]
+  );
+
+  const chipFilteredRecords = useMemo(() => {
+    return records.filter((record) => {
+      if (category && record.role !== category) return false;
+      if (colors.length > 0) {
+        const key = colorKey(record.colors);
+        if (!colors.includes(key)) return false;
+      }
+      return true;
+    });
+  }, [records, category, colors]);
+
   const filteredGroups = useMemo(() => {
     const needle = query.trim().toLocaleLowerCase();
     const filtered = needle
-      ? records.filter((record) =>
+      ? chipFilteredRecords.filter((record) =>
           [record.card, record.deckTitle, record.deckFormat, record.role, record.reason]
             .filter(Boolean)
             .join(" ")
             .toLocaleLowerCase()
             .includes(needle)
         )
-      : records;
+      : chipFilteredRecords;
     return groupMakesItHumByCard(filtered);
-  }, [records, query]);
+  }, [chipFilteredRecords, query]);
 
   const visibleGroups = filteredGroups.slice(0, visibleCount);
   const engineCardCount = groupMakesItHumByCard(records).length;
@@ -108,6 +168,57 @@ export default function MakesItHumGallery({ initialRecords }: MakesItHumGalleryP
             className="min-h-10 w-full bg-transparent text-sm outline-none placeholder:text-muted-foreground"
           />
           {query && <button type="button" onClick={() => setQuery("")} className="min-h-10 px-2 font-mono text-[10px] font-bold uppercase text-primary hover:underline">Clear</button>}
+        </div>
+        <div className="mt-4 space-y-3" aria-label="Quick filters">
+          <div>
+            <p className="mb-2 font-mono text-[10px] font-black uppercase tracking-widest text-muted-foreground">Engine / playstyle</p>
+            <div className="flex flex-wrap gap-2">
+              <button
+                type="button"
+                onClick={() => setCategory("")}
+                aria-pressed={category === ""}
+                className={`min-h-11 border px-3 py-2 font-mono text-[10px] font-black uppercase tracking-wider transition-colors ${category === "" ? "border-primary bg-primary text-primary-foreground" : "border-border bg-background text-foreground hover:border-primary hover:text-primary"}`}
+              >
+                All engines
+              </button>
+              {categories.map((item) => (
+                <button
+                  key={item}
+                  type="button"
+                  onClick={() => setCategory((current) => (current === item ? "" : (item ?? "")))}
+                  aria-pressed={category === item}
+                  className={`min-h-11 border px-3 py-2 font-mono text-[10px] font-black uppercase tracking-wider transition-colors ${category === item ? "border-primary bg-primary text-primary-foreground" : "border-border bg-background text-foreground hover:border-primary hover:text-primary"}`}
+                >
+                  {item}
+                </button>
+              ))}
+            </div>
+          </div>
+          <div>
+            <p className="mb-2 font-mono text-[10px] font-black uppercase tracking-widest text-muted-foreground">Colors</p>
+            <div className="flex flex-wrap gap-2">
+              {colorChips.map((chip) => {
+                const selected = colors.includes(chip);
+                return (
+                  <button
+                    key={chip}
+                    type="button"
+                    onClick={() =>
+                      setColors((current) =>
+                        current.includes(chip)
+                          ? current.filter((value) => value !== chip)
+                          : [...current, chip]
+                      )
+                    }
+                    aria-pressed={selected}
+                    className={`min-h-11 border px-3 py-2 font-mono text-[10px] font-black uppercase tracking-wider transition-colors ${selected ? "border-primary bg-primary text-primary-foreground" : "border-border bg-background text-foreground hover:border-primary hover:text-primary"}`}
+                  >
+                    {chip}
+                  </button>
+                );
+              })}
+            </div>
+          </div>
         </div>
         <div className="mt-3 flex flex-wrap items-center justify-between gap-2 font-mono text-[10px] uppercase tracking-wider text-muted-foreground">
           <span>{filteredGroups.length} engine {filteredGroups.length === 1 ? "card" : "cards"} · {records.length} card-to-deck pairings</span>

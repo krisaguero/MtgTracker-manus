@@ -20,10 +20,10 @@ describe("BattleBoxGuideCard", () => {
     expect(html).toContain('aria-label="View Ghalta, Primal Hunger in MTG Tracker"');
     expect(html).toContain("View Card");
     expect(html).toContain("A deck-specific reason.");
-    expect(html).toContain('aria-label="Buy Ghalta, Primal Hunger on TCGplayer"');
-    expect(html).toContain("https://www.tcgplayer.com/search/magic/product?");
-    expect(html).toContain("Scryfall search");
-    expect(html).toContain("Rules evidence");
+    expect(html).toContain("Purchase links are in the deck detail below.");
+    expect(html).not.toContain("Scryfall search");
+    expect(html).not.toContain("Rules evidence");
+    expect(html).not.toContain('aria-label="Buy Ghalta, Primal Hunger on TCGplayer"');
     expect(html.includes("Zoom image of Ghalta, Primal Hunger")).toBe(view === "visual");
   });
 });

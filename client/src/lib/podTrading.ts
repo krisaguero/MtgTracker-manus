@@ -105,12 +105,12 @@ export function isSupabaseConfigured(): boolean {
 export function createSeededPodWorkspace(): PodWorkspaceState {
   return {
     podName: "Chandler Commander Pod",
-    inviteCode: "POD-KRIS-CLANCEY-ROB",
+    inviteCode: "POD-DECKTUNE",
     activeMemberId: "kris",
     members: [
-      { id: "kris", displayName: "Kris (You)", role: "owner" },
-      { id: "clancey", displayName: "Clancey", role: "member" },
-      { id: "robert", displayName: "Robert", role: "member" },
+      { id: "kris", displayName: "You", role: "owner" },
+      { id: "clancey", displayName: "Pod Member", role: "member" },
+      { id: "robert", displayName: "Pod Member", role: "member" },
     ],
     inventory: [
       {

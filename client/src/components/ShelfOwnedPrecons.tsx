@@ -91,7 +91,7 @@ function ContentsLane({
   return (
     <details className="border border-cyan-500/50 bg-cyan-500/5 p-4">
       <summary className="cursor-pointer text-sm font-semibold text-cyan-800 dark:text-cyan-200">
-        SELF-DECLARED precon contents · {deck.name} · {total} indexed cards per
+        PRECONS ON YOUR SHELF · {deck.name} · {total} indexed cards per
         unit
       </summary>
       <div className="mt-3 space-y-3 border-t border-cyan-500/30 pt-3">
@@ -213,8 +213,11 @@ export function ShelfOwnedPrecons({
       {projection.matchedContentsCount > 0 && (
         <div className="space-y-2">
           <h3 className="text-xs font-bold uppercase tracking-wider text-cyan-800 dark:text-cyan-200">
-            SELF-DECLARED precon contents
+            PRECONS ON YOUR SHELF
           </h3>
+          <p className="mt-1 text-[11px] leading-5 text-muted-foreground">
+            Checked off by you—edit or swap cards anytime.
+          </p>
           {projection.entries.map(entry => (
             <ContentsLane
               key={`contents-${entry.entry.deckSlug}-${entry.entry.setCode}`}

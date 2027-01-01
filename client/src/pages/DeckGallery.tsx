@@ -144,7 +144,7 @@ function RouteTabs({ mode }: { mode: GalleryMode }) {
     {
       mode: "robogles" as const,
       href: "/deck-gallery/robogles",
-      label: "Robert “Robogles”",
+      label: "Guest Contributor",
     },
   ];
   return (
@@ -220,7 +220,7 @@ function PageIntro({
           Public title-credit showcase · source cards kept intact
         </p>
         <h1 className="mt-3 text-4xl font-black tracking-tight sm:text-5xl">
-          Robert “Robogles” · Deckcraft
+          Guest Contributor · Deckcraft
         </h1>
         <p className="mt-4 max-w-3xl text-sm leading-7 text-muted-foreground">
           A spotlight on distinctive, theme-led source lists whose original
@@ -261,7 +261,7 @@ function PageIntro({
             value={oversizedCount}
             label="Vintage-tagged lists reclassified for display"
           />
-          <Stat value={ownerCount} label="Kris archive entries overall" />
+          <Stat value={ownerCount} label="DeckTune archive entries overall" />
         </div>
         
       </header>
@@ -281,7 +281,7 @@ function PageIntro({
       </p>
       <div className="mt-5 grid gap-3 sm:grid-cols-2 xl:grid-cols-4">
         <Stat value={entries.length} label="proposed list entries" />
-        <Stat value={ownerCount} label="from Kris’s Deckbox archive" />
+        <Stat value={ownerCount} label="from Your Deckbox archive" />
         <Stat value={robertCount} label="Robogles title-credit showcase" />
         <Stat
           value={oversizedCount}
@@ -382,7 +382,7 @@ function getDeckStatusSignal(entry: DeckGalleryEntry): "THEORYCRAFT" | "PRECON S
             <span
               className={`border px-2 py-1 ${isRobert ? "border-violet-400 bg-violet-50 text-violet-900 dark:bg-violet-950/40 dark:text-violet-100" : "border-emerald-400 bg-emerald-50 text-emerald-900 dark:bg-emerald-950/30 dark:text-emerald-100"}`}
             >
-              {isRobert ? "Robogles title credit" : "Kris archive"}
+              {isRobert ? "Guest title credit" : "DeckTune archive"}
             </span>
             <span className="border border-border bg-background px-2 py-1">
               {meta.displayStatus}</span><span className={`border px-2 py-1 font-mono uppercase tracking-wider ${statusSignal === "THEORYCRAFT" ? "border-amber-500/60 bg-amber-500/10 text-amber-800 dark:text-amber-200" : statusSignal === "PRECON STOCK" ? "border-sky-500/60 bg-sky-500/10 text-sky-800 dark:text-sky-200" : "border-emerald-500/60 bg-emerald-500/10 text-emerald-800 dark:text-emerald-200"}`}>{statusSignal}
@@ -720,7 +720,7 @@ function DeckGalleryPage({ mode }: { mode: GalleryMode }) {
   useEffect(() => {
     const title =
       mode === "robogles"
-        ? "Robert “Robogles” Deckcraft Showcase | MTG Tracker"
+        ? "Guest Contributor Deckcraft Showcase | MTG Tracker"
         : mode === "wip"
           ? "WIP & Offbeat Decks | MTG Tracker"
           : "Deck Gallery | MTG Tracker";
