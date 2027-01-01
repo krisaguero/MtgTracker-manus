@@ -5,7 +5,7 @@
     <link>https://mtg-tracker-manus-current.vercel.app/blog</link>
     <description>Magic: The Gathering market radar, Battle Box builds, and precon swerve journal articles.</description>
     <language>en-us</language>
-    <lastBuildDate>Fri, 01 Jan 2027 07:47:33 GMT</lastBuildDate>
+    <lastBuildDate>Fri, 01 Jan 2027 07:55:13 GMT</lastBuildDate>
     <atom:link href="https://mtg-tracker-manus-current.vercel.app/rss.xml" rel="self" type="application/rss+xml" />
     <item>
       <title>From Manus to Cue to Gemini + Freebuff: How DeckTune Was Built</title>

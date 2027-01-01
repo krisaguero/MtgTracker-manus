@@ -29,7 +29,7 @@ export function DeckTuneThemeToggle({ className = '' }: { className?: string }) 
           <Sun className="h-4 w-4 text-[#EAB537]" />
         </span>
         <span
-          className={`absolute top-0.5 flex h-6 w-6 items-center justify-center overflow-hidden rounded-full border-2 bg-[#F4ECD9] shadow-sm transition-transform duration-200 ${
+          className={`absolute top-0.5 flex h-6 w-6 items-center justify-center overflow-hidden rounded-full border-2 bg-[var(--dt-ink,#F1EBDD)] shadow-sm transition-transform duration-200 ${
             isObsidian ? 'translate-x-[2.1rem] border-[#F06A60]' : 'translate-x-0.5 border-[#0E4F8C]'
           }`}
         >

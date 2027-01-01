@@ -4,6 +4,7 @@ import ReactMarkdown from 'react-markdown';
 import remarkGfm from 'remark-gfm';
 import { ArrowRight, BookOpen, Check, ChevronLeft, ChevronRight,  Clock3, Layers3, List, MonitorPlay, ShoppingBag, TrendingUp } from 'lucide-react';
 import { cardReference } from '@/lib/brawlDecks';
+import { useDeckTuneTheme } from '@/contexts/DeckTuneThemeContext';
 import { battleBoxReferences } from '@/lib/battleBoxStrategy';
 import { MarketPostMarkdown } from './MarketPostMarkdown';
 import { marketJournalWithEmbeds } from '@/lib/marketJournalEmbeds';
@@ -185,7 +186,7 @@ export function articleSections(body: string) {
   return Array.from(body.matchAll(/^## (.+)$/gm)).map(match => ({ title: match[1], id: headingId(match[1]) }));
 }
 
-export const DECKTUNE_WOODCUT_COVERS: Record<string, { src: string; alt: string }> = {
+export const DECKTUNE_WOODCUT_COVERS: Record<string, { src: string; obsidianSrc?: string; alt: string }> = {
   'learn-magic-free-on-mtg-arena-before-buying-cards': {
     src: '/og/blog-part01-learn-magic-free-arena-woodcut.jpg',
     alt: 'DeckTune woodcut cover for Part 1: learning Magic for free on MTG Arena before buying cards',
@@ -200,19 +201,23 @@ export const DECKTUNE_WOODCUT_COVERS: Record<string, { src: string; alt: string 
   },
   'deal-7-to-game-night-test-any-deck-online-30-seconds': {
     src: '/og/blog-tool01-deal7-secretlair-4x3.jpg',
-    alt: 'DeckTune Secret Lair style cover for the Deal 7 test tool guide',
+    obsidianSrc: '/og/blog-tool01-deal7-obsidian-dark-4x3.jpg',
+    alt: 'DeckTune cover for the Deal 7 test tool guide',
   },
   'track-real-value-move-spares-echomtg-trademagic': {
-    src: '/og/blog-tool02-value-trade-secretlair-4x3.jpg',
-    alt: 'DeckTune Secret Lair style cover for value tracking and trading spare cards',
+    src: '/og/blog-tool02-value-trade-zine-light-4x3.jpg',
+    obsidianSrc: '/og/blog-tool02-value-trade-secretlair-4x3.jpg',
+    alt: 'DeckTune cover for value tracking and trading spare cards',
   },
   'print-cut-sleeve-playtest-before-you-buy-mtg-print': {
     src: '/og/blog-tool03-proxies-secretlair-4x3.jpg',
-    alt: 'DeckTune Secret Lair style cover for printing and sleeving playtest proxies',
+    obsidianSrc: '/og/blog-tool03-proxies-obsidian-dark-4x3.jpg',
+    alt: 'DeckTune cover for printing and sleeving playtest proxies',
   },
   'from-manus-to-cue-to-gemini-freebuff-how-decktune-was-built': {
-    src: '/og/blog-build01-decktune-secretlair-4x3.jpg',
-    alt: 'DeckTune Secret Lair style cover for the DeckTune build story',
+    src: '/og/blog-build01-decktune-zine-light-4x3.jpg',
+    obsidianSrc: '/og/blog-build01-decktune-secretlair-4x3.jpg',
+    alt: 'DeckTune cover for the DeckTune build story',
   },
 };
 
@@ -221,16 +226,18 @@ export function woodcutCover(slug: string) {
 }
 
 export function ArticleCover({ slug, compact = false, article }: { slug: string; compact?: boolean; article?: ReadingArticle }) {
+  const { theme } = useDeckTuneTheme();
   const woodcut = woodcutCover(slug);
   if (woodcut) {
+    const coverSrc = theme === 'obsidian' && woodcut.obsidianSrc ? woodcut.obsidianSrc : woodcut.src;
     return (
       <figure className={`journal-cover journal-cover--art journal-cover--woodcut ${compact ? 'journal-cover--compact' : ''}`}>
         <div className="journal-cover-link">
           <img
-            src={woodcut.src}
+            src={coverSrc}
             alt={woodcut.alt}
-            width="1200"
-            height="900"
+            width="1152"
+            height="864"
             loading={compact ? 'lazy' : 'eager'}
             className="object-cover"
           />
