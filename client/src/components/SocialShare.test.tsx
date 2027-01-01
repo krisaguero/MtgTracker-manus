@@ -21,7 +21,7 @@ describe("SocialShare", () => {
     );
     expect(html).not.toContain("printing=private");
     expect(html).not.toContain("#price");
-    expect(html).toContain("View%20this%20page%20on%20MTG%20Tracker");
+    expect(html).toContain("View%20this%20page%20on%20DeckTune");
   });
 
   it("renders nothing when the route is private or outside the public allowlist", () => {

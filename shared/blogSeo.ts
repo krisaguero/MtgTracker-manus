@@ -56,7 +56,7 @@ export function createBlogArticleSeo(article: BlogSeoArticle, siteOrigin = BLOG_
   const ogImagePath = article.ogImage?.trim();
   if (ogImagePath && (!ogImagePath.startsWith('/') || ogImagePath.startsWith('//'))) throw new Error(`Invalid blog OG image path: ${ogImagePath}`);
   return {
-    title: `${title}${article.draft ? ' | Owner-review draft' : ''} | MTG Tracker`,
+    title: `${title}${article.draft ? ' | Owner-review draft' : ''} | DeckTune`,
     description,
     canonicalUrl: `${origin}${canonicalPath}`,
     openGraphType: 'article',
@@ -70,7 +70,7 @@ export function createBlogArticleSeo(article: BlogSeoArticle, siteOrigin = BLOG_
 
 export function createBlogHubSeo(siteOrigin = BLOG_SITE_ORIGIN): BlogSeoMetadata {
   return {
-    title: 'MTG Tracker Blog | Decks, Games, and Play Ideas',
+    title: 'DeckTune Blog | Decks, Games, and Play Ideas',
     description: 'Open Magic: The Gathering articles about Commander, 60-card play, Battle Box decks, and game-night ideas.',
     canonicalUrl: `${siteOrigin.replace(/\/+$/, '')}/blog`,
     openGraphType: 'website',
@@ -98,7 +98,7 @@ export function renderBlogSeoTags(metadata: BlogSeoMetadata): string {
     tag({ property: 'og:title', content: metadata.title }),
     tag({ property: 'og:description', content: metadata.description }),
     tag({ property: 'og:url', content: metadata.canonicalUrl }),
-    tag({ property: 'og:site_name', content: 'MTG Tracker' }),
+    tag({ property: 'og:site_name', content: 'DeckTune' }),
     tag({ name: 'twitter:card', content: 'summary_large_image' }),
     tag({ name: 'twitter:title', content: metadata.title }),
     tag({ name: 'twitter:description', content: metadata.description }),

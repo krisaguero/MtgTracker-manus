@@ -7,6 +7,7 @@ import { CommandPalette } from './components/CommandPalette';
 import { RouteLoadingSkeleton } from './components/PageSkeletons';
 import { SiteFooter } from './components/SiteFooter';
 import { ThemeProvider } from './contexts/ThemeContext';
+import { DeckTuneThemeProvider } from './contexts/DeckTuneThemeContext';
 import { PwaInstallBanner } from '@/components/PwaInstallBanner';
 import { Toaster } from '@/components/ui/sonner';
 import { PrivateInventoryProvider } from '@/contexts/PrivateInventoryContext';
@@ -303,6 +304,7 @@ function App() {
 
   return (
     <ErrorBoundary>
+      <DeckTuneThemeProvider>
       <ThemeProvider defaultTheme="light">
         <PrivateInventoryProvider>
         <TooltipProvider>
@@ -316,6 +318,7 @@ function App() {
         </TooltipProvider>
         </PrivateInventoryProvider>
       </ThemeProvider>
+      </DeckTuneThemeProvider>
     </ErrorBoundary>
   );
 }

@@ -90,12 +90,12 @@ describe('published journal', () => {
     expect(metadata.publishedAt).toBe('2026-12-30');
     expect(metadata.robots).toBe('index,follow,max-image-preview:large');
     const staticPage = renderBlogSeoHtml('<!doctype html><html><head><title>Generic</title><!-- BLOG_SEO_START --><!-- BLOG_SEO_END --></head><body></body></html>', article);
-    expect(staticPage).toContain(`<title>${article.title} | MTG Tracker</title>`);
+    expect(staticPage).toContain(`<title>${article.title} | DeckTune</title>`);
     expect(staticPage).toContain(`name="description" content="${article.summary}"`);
     expect(staticPage).toContain(`rel="canonical" href="${metadata.canonicalUrl}"`);
     expect(staticPage).toContain(`name="publish-date" content="2026-12-30"`);
     expect(staticPage).toContain(`name="article:slug" content="${article.slug}"`);
-    expect(staticPage).toContain(`property="og:title" content="${article.title} | MTG Tracker"`);
+    expect(staticPage).toContain(`property="og:title" content="${article.title} | DeckTune"`);
     expect(staticPage).toContain(`property="og:description" content="${article.summary}"`);
     expect(article.relatedSlugs).toHaveLength(3);
     for (const relatedSlug of article.relatedSlugs ?? []) expect(html).toContain(`/blog/${relatedSlug}`);
