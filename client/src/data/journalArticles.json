@@ -1048,5 +1048,82 @@
       "format-hopper-gauntlet-60-card",
       "story-driven-precon-swerves-2026-tech"
     ]
+  },
+  {
+    "slug": "deal-7-to-game-night-test-any-deck-online-30-seconds",
+    "category": "Playtesting",
+    "title": "From Deal 7 to Game Night: Test Any Deck Online in 30 Seconds",
+    "dateLabel": "January 1, 2027 · Draft",
+    "summary": "Use the new Deal 7 action strip to copy a list and open Convoke, Aura, or DeckCheck in one click.",
+    "dek": "A quick, zero-backend handoff from a dealt opening hand to a remote test table or bracket check.",
+    "draft": true,
+    "publishedAt": "2027-01-01",
+    "date": "2027-01-01",
+    "series": "Deal 7 Field Notes",
+    "canonical": "/blog/deal-7-to-game-night-test-any-deck-online-30-seconds",
+    "tags": [
+      "playtesting",
+      "remote-play",
+      "convoke",
+      "aura0",
+      "deckcheck"
+    ],
+    "body": "A dealt opening hand is only useful if it leads to a real test. The Deal 7 strip copies your current list to the clipboard and opens a testing tool in a new tab, so you can move from goldfish to game night without retyping anything.\n\n## Test in Convoke\n\n[Convoke](https://convoke.games/) is a free webcam Magic platform. It supports free 1080p webcam play, digital seats for up to 8 players, and Horde co-op. Use it when you and your friends want to play with physical cards while seeing each other's boards.\n\nHandoff:\n\n1. Click **Test in Convoke** to copy the list.\n2. Create or update the deck in Moxfield using its own import controls.\n3. Follow Convoke's documented Moxfield import flow.\n4. Review the imported names and quantities before starting.\n\n## Sandbox in Aura\n\n[Aura0](https://aura0.app/) is an instant browser tabletop canvas. It offers a shareable room link and a command palette (⌘K). Use it when you want a quick digital table without installing a client.\n\nOpen the homepage, inspect the deck controls, and create or join a room yourself. This site does not publish a private room link or claim a one-click import contract.\n\n## Check Bracket with DeckCheck\n\n[DeckCheck](https://deckcheck.co/) offers Bracket Check, Threat Index, RuleCheck, and Smart Search. Use it to sanity-check a Commander list before you sit down with a pod.\n\nPaste the copied list, review the bracket and threat signals, and treat the result as a second opinion rather than a ruling.",
+    "relatedSlugs": [
+      "remote-play-shuffle-tests",
+      "brawlternative-shelf-roundup",
+      "battle-box-october-17-recap"
+    ]
+  },
+  {
+    "slug": "track-real-value-move-spares-echomtg-trademagic",
+    "category": "Market & Trading",
+    "title": "Track Real Value & Move Spares Without Haggling: EchoMTG & TradeMagic",
+    "dateLabel": "January 1, 2027 · Draft",
+    "summary": "Lane B market and trading tools for collection value and asynchronous card trading.",
+    "dek": "A clearly labeled market and trading article with FTC disclosure.",
+    "draft": true,
+    "publishedAt": "2027-01-01",
+    "date": "2027-01-01",
+    "series": "Market Desk",
+    "canonical": "/blog/track-real-value-move-spares-echomtg-trademagic",
+    "tags": [
+      "market",
+      "trading",
+      "echomtg",
+      "trademagic",
+      "lane-b"
+    ],
+    "body": "This is a market and trading article. DeckTune may benefit from some links in this post. Scryfall and MTGJSON remain the free primary baseline for price data.\n\n## EchoMTG\n\n[EchoMTG](https://echomtg.com/) is a financial collection tracker. It offers daily prices, 7-day gain and loss, weekly emails, and a public API. Use it to watch what your collection is worth over time.\n\n## TradeMagic\n\n[TradeMagic](https://trademagic.gg/) supports asynchronous point trading, a 100% Trade Guarantee, bulk CSV import, and a $15 new-user signup credit. No affiliate URL is invented here; use the vendor's own signup flow.\n\n### FTC disclosure\n\nThis post discusses paid services and trading platforms. Any future affiliate or sponsored relationship will be stated clearly at the top of the article.",
+    "relatedSlugs": [
+      "learn-magic-free-on-mtg-arena-before-buying-cards",
+      "remote-play-shuffle-tests",
+      "brawlternative-shelf-roundup"
+    ]
+  },
+  {
+    "slug": "print-cut-sleeve-playtest-before-you-buy-mtg-print",
+    "category": "Playtesting",
+    "title": "Print, Cut, Sleeve: Playtest Before You Buy with MTG Print",
+    "dateLabel": "January 1, 2027 · Draft",
+    "summary": "A dedicated guide to mtgprint.net for printing playtest proxies from an Arena-format list.",
+    "dek": "Print a test set before you spend on cardboard.",
+    "draft": true,
+    "publishedAt": "2027-01-01",
+    "date": "2027-01-01",
+    "series": "Playtest Tools",
+    "canonical": "/blog/print-cut-sleeve-playtest-before-you-buy-mtg-print",
+    "tags": [
+      "playtesting",
+      "proxies",
+      "mtgprint",
+      "print"
+    ],
+    "body": "Before you buy a list, print it, cut it, and sleeve it over basic lands. [MTG Print](https://mtgprint.net/) is a CardTrader-powered tool that turns an Arena-format list into a printable PDF.\n\n## How to use it\n\n1. Copy your list (the Print Playtest PDF button does this for you).\n2. Open [mtgprint.net](https://mtgprint.net/).\n3. Paste the Arena-format list and generate the PDF.\n4. Print, cut, and sleeve the cards over basic lands.\n\n## A friendly reminder\n\nProxy cards are for kitchen-table testing and Rule Zero agreement. They are not a substitute for real cards in sanctioned play, and they are not a claim about what you own.",
+    "relatedSlugs": [
+      "remote-play-shuffle-tests",
+      "battle-box-october-17-recap",
+      "brawlternative-shelf-roundup"
+    ]
   }
 ]
