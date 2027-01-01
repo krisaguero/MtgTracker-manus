@@ -497,16 +497,18 @@ if (ids.length > 0) { setDealtPodIds(ids); setSelectedDeckId(ids[0]); }
   return (
     <div className="min-h-screen bg-background text-foreground">
       {/* HERO */}
-      <header className="relative overflow-hidden border-b-2 border-border bg-card">
-        <div
-          className="pointer-events-none absolute inset-0 opacity-40"
+      <header className="relative isolate overflow-hidden border-b-2 border-border bg-card">
+        <img
+          src="/images/decktune/hero-battle-box-obsidian-16x9.jpg"
+          alt=""
           aria-hidden="true"
-          style={{
-            background:
-              "radial-gradient(circle at 15% 15%, rgba(185,85,66,.25), transparent 35%), radial-gradient(circle at 88% 82%, rgba(78,129,182,.22), transparent 36%)",
-          }}
+          className="absolute inset-0 h-full w-full object-cover object-right"
         />
-        <div className="relative mx-auto max-w-7xl px-4 py-8 sm:px-8 sm:py-12">
+        <div
+          className="pointer-events-none absolute inset-0 bg-gradient-to-r from-background via-background/90 to-background/10 sm:via-background/80 sm:to-transparent"
+          aria-hidden="true"
+        />
+        <div className="relative z-10 mx-auto max-w-7xl px-4 py-8 sm:px-8 sm:py-12">
           <div className="grid gap-8 lg:grid-cols-[minmax(0,1fr)_320px] lg:items-end">
             <div>
               <p className="font-mono text-xs font-black uppercase tracking-[0.22em] text-primary">

@@ -307,7 +307,7 @@ setShortcutsOpen((prev) => !prev);
               />
             ) : (
               <span className="flex items-center gap-2.5">
-                <img src={deckTuneBrand.emblem} alt="DeckTune emblem" width="40" height="40" className="h-10 w-10 rounded-sm border-2 border-[#C9342B] object-cover" />
+                <img src={deckTuneBrand.emblem} alt="DeckTune emblem" width="40" height="40" className="h-10 w-10 rounded-sm border-2 object-cover" style={{ borderColor: deckTuneBrand.accent }} />
                 <span className="whitespace-nowrap font-serif text-xl font-black tracking-tight text-foreground group-hover:text-primary">DeckTune</span>
               </span>
             )}

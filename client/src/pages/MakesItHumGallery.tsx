@@ -1,6 +1,8 @@
 import React, { useEffect, useMemo, useState } from "react";
 import { Link, type RouteComponentProps } from "wouter";
 import { ArrowRight, Search, Sparkles } from "lucide-react";
+import { PageHeroBanner } from "@/components/PageHeroBanner";
+import { useDeckTuneTheme } from "@/contexts/DeckTuneThemeContext";
 import { getDeckGalleryCardImageUri } from "@/lib/deckGalleryImageUris";
 import { loadDeckGallery } from "@/lib/deckGallery";
 import {
@@ -25,6 +27,7 @@ function initialCardQuery(): string {
 }
 
 export default function MakesItHumGallery({ initialRecords }: MakesItHumGalleryProps) {
+  const { theme } = useDeckTuneTheme();
   const [records, setRecords] = useState<MakesItHumRecord[]>(() =>
     initialRecords ?? buildMakesItHumRecords()
   );
@@ -130,28 +133,23 @@ export default function MakesItHumGallery({ initialRecords }: MakesItHumGalleryP
 
   return (
     <main className="mx-auto w-full max-w-7xl flex-1 px-4 py-8 sm:px-8">
-      <header className="border-2 border-primary/40 bg-gradient-to-br from-primary/10 via-card to-card p-6 sm:p-9">
-        <div className="flex flex-wrap items-start justify-between gap-4">
-          <div className="max-w-3xl">
-            <p className="inline-flex items-center gap-2 font-mono text-[10px] font-black uppercase tracking-[0.22em] text-primary">
-              <Sparkles className="h-4 w-4" /> Deck engines · card to strategy
-            </p>
-            <h1 className="mt-3 text-3xl font-black tracking-tight sm:text-5xl">Makes It Hum</h1>
-            <p className="mt-4 max-w-3xl text-sm leading-6 text-muted-foreground sm:text-base sm:leading-7">
-              A card can be more than a strong standalone pick: it can make a deck’s plan click. Browse the engine cards named in public decklists, see the job each one does, then follow the links to the card profile or the full deck.
-            </p>
-          </div>
-          <div className="min-w-32 border border-primary/30 bg-background/80 p-4 text-center">
-            <span className="block font-mono text-2xl font-black text-primary">{engineCardCount}</span>
-            <span className="mt-1 block font-mono text-[9px] font-bold uppercase tracking-wider text-muted-foreground">engine cards indexed</span>
-          </div>
+      <PageHeroBanner
+        image="/images/decktune/hero-makes-it-hum-obsidian-16x9.jpg"
+        imageZine="/images/decktune/hero-makes-it-hum-zine-16x9.jpg"
+        eyebrow={<span className="inline-flex items-center gap-2"><Sparkles className="h-4 w-4" /> Deck engines · card to strategy</span>}
+        title="Makes It Hum"
+        subtitle="A card can be more than a strong standalone pick: it can make a deck’s plan click. Browse the engine cards named in public decklists, see the job each one does, then follow the links to the card profile or the full deck."
+      >
+        <div className="mt-5 flex flex-wrap items-center gap-4 border-t border-border/80 pt-4">
+          <span className="font-mono text-2xl font-black text-primary">{engineCardCount}</span>
+          <span className="font-mono text-[10px] font-bold uppercase tracking-wider text-muted-foreground">engine cards indexed</span>
         </div>
-        <div className="mt-5 grid gap-3 border-t border-border/80 pt-4 sm:grid-cols-3">
+        <div className="mt-4 grid gap-3 sm:grid-cols-3">
           <p className="text-xs leading-5 text-muted-foreground"><strong className="text-foreground">Card → role:</strong> Each card is linked to an explained engine role or payoff.</p>
           <p className="text-xs leading-5 text-muted-foreground"><strong className="text-foreground">Role → deck:</strong> Open the deck to see the rest of the plan around that card.</p>
           <p className="text-xs leading-5 text-muted-foreground"><strong className="text-foreground">Public lists only:</strong> Pairings come from public decklists and their published strategy notes.</p>
         </div>
-      </header>
+      </PageHeroBanner>
 
       <section className="mt-7" aria-label="Makes It Hum engine-card gallery">
         <label htmlFor="makes-it-hum-search" className="mb-2 block font-mono text-[10px] font-black uppercase tracking-widest text-muted-foreground">
@@ -278,6 +276,12 @@ export default function MakesItHumGallery({ initialRecords }: MakesItHumGalleryP
           </div>
         ) : (
           <div className="mt-4 border-2 border-dashed border-border bg-card p-8 text-center">
+            <img
+              src={theme === "obsidian" ? "/images/decktune/sprite-404-empty-hand-obsidian-dark.jpg" : "/images/decktune/sprite-404-empty-hand-zine-light.jpg"}
+              alt="An empty hand of cards"
+              className="mx-auto mb-4 aspect-[4/3] w-full max-w-xs border border-border object-cover"
+              loading="lazy"
+            />
             <h2 className="text-lg font-bold">No engine cards match that search</h2>
             <p className="mt-2 text-sm text-muted-foreground">Try a shorter card name, deck name, or strategy term.</p>
           </div>

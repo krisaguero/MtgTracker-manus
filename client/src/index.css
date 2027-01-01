@@ -441,61 +441,93 @@ display: none !important;
 
 
 /* DeckTune two-state branding themes: Zine Palette and Obsidian Dark. */
-html[data-decktune-theme="zine"] {
-  --background: #f4ecd9;
-  --foreground: #1a1423;
-  --card: #fbf5e7;
-  --card-foreground: #1a1423;
-  --popover: #fbf5e7;
-  --popover-foreground: #1a1423;
-  --primary: #2ea6a6;
-  --primary-foreground: #0b1f1f;
-  --secondary: #e26a45;
-  --secondary-foreground: #1a1423;
-  --muted: #e8dcc2;
-  --muted-foreground: #464052;
-  --accent: #eab537;
-  --accent-foreground: #1a1423;
-  --destructive: #c9342b;
-  --destructive-foreground: #f4ecd9;
-  --border: #1a1423;
-  --input: #e0d3b8;
-  --ring: #2ea6a6;
-  --sidebar: #fbf5e7;
-  --sidebar-foreground: #1a1423;
-  --sidebar-border: #1a1423;
-  --sidebar-ring: #2ea6a6;
+/* WCAG AA token set. See THEME_TOKENS summary in docs/theme-tokens-attribution.md. */
+html[data-decktune-theme="zine"],
+html[data-theme="zine"] {
+  --dt-bg: #F2ECE0;
+  --dt-surface: #FAF6EC;
+  --dt-ink: #111111;
+  --dt-ink-muted: #3D3933;
+  --dt-accent-cobalt: #0E4F8C;
+  --dt-accent-teal-text: #0E6B60;
+  --dt-accent-coral-cta: #B5331E;
+  --dt-stamp-gold: #F4C542;
+  --dt-shadow-hard: 4px 4px 0 #111111;
+  --background: var(--dt-bg);
+  --foreground: var(--dt-ink);
+  --card: var(--dt-surface);
+  --card-foreground: var(--dt-ink);
+  --popover: var(--dt-surface);
+  --popover-foreground: var(--dt-ink);
+  --primary: var(--dt-accent-cobalt);
+  --primary-foreground: #FAF6EC;
+  --secondary: var(--dt-accent-coral-cta);
+  --secondary-foreground: #F2ECE0;
+  --muted: #E8DCC2;
+  --muted-foreground: var(--dt-ink-muted);
+  --accent: var(--dt-stamp-gold);
+  --accent-foreground: #111111;
+  --destructive: var(--dt-accent-coral-cta);
+  --destructive-foreground: #F2ECE0;
+  --border: #111111;
+  --input: #E0D3B8;
+  --ring: var(--dt-accent-cobalt);
+  --sidebar: var(--dt-surface);
+  --sidebar-foreground: var(--dt-ink);
+  --sidebar-border: #111111;
+  --sidebar-ring: var(--dt-accent-cobalt);
 }
 
-html[data-decktune-theme="obsidian"] {
-  --background: #090a0d;
-  --foreground: #f4ecd9;
-  --card: #12141a;
-  --card-foreground: #f4ecd9;
-  --popover: #12141a;
-  --popover-foreground: #f4ecd9;
-  --primary: #c9342b;
-  --primary-foreground: #f4ecd9;
-  --secondary: #1b1d24;
-  --secondary-foreground: #f4ecd9;
-  --muted: #1a1c22;
-  --muted-foreground: #d4cdbd;
-  --accent: #c9342b;
-  --accent-foreground: #f4ecd9;
-  --destructive: #c9342b;
-  --destructive-foreground: #f4ecd9;
-  --border: rgb(244 236 217 / 24%);
-  --input: rgb(244 236 217 / 16%);
-  --ring: #c9342b;
-  --sidebar: #12141a;
-  --sidebar-foreground: #f4ecd9;
-  --sidebar-border: rgb(244 236 217 / 24%);
-  --sidebar-ring: #c9342b;
+html[data-decktune-theme="obsidian"],
+html[data-theme="obsidian"] {
+  --dt-bg: #0B0B0D;
+  --dt-surface: #141418;
+  --dt-ink: #F1EBDD;
+  --dt-ink-muted: #BDB4A3;
+  --dt-accent-red-text: #F06A60;
+  --dt-accent-red-cta: #A8241C;
+  --dt-accent-teal: #38C9BC;
+  --dt-stamp-gold: #EAB537;
+  --dt-shadow-hard: 4px 4px 0 #D9352B;
+  --background: var(--dt-bg);
+  --foreground: var(--dt-ink);
+  --card: var(--dt-surface);
+  --card-foreground: var(--dt-ink);
+  --popover: var(--dt-surface);
+  --popover-foreground: var(--dt-ink);
+  /* Text-safe red on dark surfaces meets AA; pair with dark ink for CTAs. */
+  --primary: var(--dt-accent-red-text);
+  --primary-foreground: var(--dt-ink);
+  --secondary: var(--dt-surface);
+  --secondary-foreground: var(--dt-ink);
+  --muted: #1A1C22;
+  --muted-foreground: var(--dt-ink-muted);
+  --accent: var(--dt-stamp-gold);
+  --accent-foreground: #0B0B0D;
+  --destructive: var(--dt-accent-red-cta);
+  --destructive-foreground: var(--dt-ink);
+  --border: rgb(241 235 221 / 24%);
+  --input: rgb(241 235 221 / 16%);
+  --ring: var(--dt-accent-red-text);
+  --sidebar: var(--dt-surface);
+  --sidebar-foreground: var(--dt-ink);
+  --sidebar-border: rgb(241 235 221 / 24%);
+  --sidebar-ring: var(--dt-accent-red-text);
+}
+
+html[data-decktune-theme] .bg-card.border-2 {
+  box-shadow: var(--dt-shadow-hard);
+}
+
+/* Obsidian CTAs use the verified CTA red (#A8241C) with ink text (6.02:1 AA). */
+html[data-decktune-theme="obsidian"] :is(.bg-primary, .hover\:bg-primary:hover) {
+  background-color: var(--dt-accent-red-cta);
+  color: var(--dt-ink);
 }
 
 html[data-decktune-theme] .journal-cover--woodcut .journal-cover-link {
   padding: 0;
-  aspect-ratio: 16 / 9;
+  aspect-ratio: 4 / 3;
   background: var(--muted);
 }
 

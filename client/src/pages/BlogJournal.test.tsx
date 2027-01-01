@@ -54,7 +54,7 @@ describe('published journal', () => {
     expect(html).toContain('What does this deck want to do?');
     expect(html).toContain('Start with one idea, see how it plays, then make a small change and try again.');
     expect(articles.find(article => article.slug === 'welcome-to-magic-the-gathering')?.summary).toContain('with a Daft Punk analogy');
-    expect(html).toContain('Message Kris to arrange a match');
+    expect(html).toContain('Message the host to arrange a match');
     expect(html).toContain('Explore Sol Ring');
     expect(html).toContain('journal-cover--art');
     expect(html).toContain('version=art_crop');
@@ -244,7 +244,8 @@ describe('published journal', () => {
   });
   it('keeps the hub illustrated and each article connected to three curated related links', () => {
     const hub = page('/blog');
-    expect(hub.match(/<img\b/g)).toHaveLength(articles.filter(article => !article.draft).length);
+    // One extra image is the SEO-safe page hero banner; each published article card keeps one cover image.
+    expect(hub.match(/<img\b/g)).toHaveLength(articles.filter(article => !article.draft).length + 1);
     for (const article of articles) {
       const html = page('/blog/' + article.slug);
       expect(html).toContain('aria-label="Keep reading"');

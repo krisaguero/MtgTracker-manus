@@ -1,5 +1,6 @@
 import { useCallback, useEffect, useState } from 'react';
 import { PodTradeBalancePanel } from '@/components/PodTradeBalancePanel';
+import { PageHeroBanner } from '@/components/PageHeroBanner';
 import { PodTradeMatcher } from '@/components/PodTradeMatcher';
 import {
   createPodTrade,
@@ -104,11 +105,13 @@ export default function PodTradingHub() {
 
   return <div className="min-h-screen bg-background text-foreground">
     <main id="main-content" className="mx-auto flex max-w-5xl flex-col gap-6 px-4 py-6 sm:px-6">
-      <header className="border-b border-border pb-4">
-        <p className="font-mono text-[10px] font-black uppercase tracking-[0.2em] text-primary">PRIVATE POD TRADE DESK</p>
-        <h1 className="mt-1 font-serif text-2xl font-bold sm:text-3xl">Trade proposals &amp; approvals</h1>
-        <p className="mt-2 max-w-3xl text-sm text-muted-foreground">This desk does not load or show full collection rows. Every trade starts as a proposal; both parties approve it, and each separately confirms completion.</p>
-      </header>
+      <PageHeroBanner
+        image="/images/decktune/hero-trade-pod-obsidian-16x9.jpg"
+        eyebrow="PRIVATE POD TRADE DESK"
+        title="Trade proposals & approvals"
+        titleClassName="mt-1 font-serif text-2xl font-bold sm:text-4xl"
+        subtitle="This desk does not load or show full collection rows. Every trade starts as a proposal; both parties approve it, and each separately confirms completion."
+      />
 
       <PodTradeMatcher />
 

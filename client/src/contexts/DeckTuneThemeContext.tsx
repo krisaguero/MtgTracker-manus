@@ -4,18 +4,25 @@ export type DeckTuneTheme = 'zine' | 'obsidian';
 
 export const DECKTUNE_THEME_STORAGE_KEY = 'decktune-theme';
 
-export const DECKTUNE_THEMES: Record<DeckTuneTheme, { label: string; emblem: string; accent: string; themeColor: string }> = {
+export const DECKTUNE_THEMES: Record<
+  DeckTuneTheme,
+  { label: string; emblem: string; accent: string; themeColor: string; favicon: string; toggleTooltip: string }
+> = {
   zine: {
     label: 'Zine',
     emblem: '/brand/logo-decktune-emblem-zine-palette.jpg',
-    accent: '#2EA6A6',
-    themeColor: '#1A1423',
+    accent: '#0E4F8C',
+    themeColor: '#F2ECE0',
+    favicon: '/brand/favicon-decktune-zine-light-easter-egg.jpg',
+    toggleTooltip: 'Matinee Mix',
   },
   obsidian: {
     label: 'Obsidian',
     emblem: '/brand/logo-decktune-emblem-obsidian-dark.jpg',
-    accent: '#C9342B',
-    themeColor: '#090A0D',
+    accent: '#F06A60',
+    themeColor: '#0B0B0D',
+    favicon: '/brand/favicon-decktune-obsidian-dark-easter-egg.jpg',
+    toggleTooltip: 'Crank to 11',
   },
 };
 
@@ -31,8 +38,18 @@ export function readStoredDeckTuneTheme(): DeckTuneTheme {
 export function applyDeckTuneTheme(theme: DeckTuneTheme) {
   if (typeof document === 'undefined') return;
   document.documentElement.dataset.decktuneTheme = theme;
+  // Zine is a light theme. Never keep the dark class or white icon filter when it is active.
+  if (theme === 'zine') {
+    document.documentElement.classList.remove('dark');
+    if (document.documentElement.getAttribute('data-theme') === 'v1.2-dark') {
+      document.documentElement.setAttribute('data-theme', 'zine');
+    }
+  }
   const meta = document.querySelector<HTMLMetaElement>('meta[name="theme-color"]');
   if (meta) meta.setAttribute('content', DECKTUNE_THEMES[theme].themeColor);
+  document
+    .querySelectorAll<HTMLLinkElement>('link[data-decktune-favicon]')
+    .forEach((link) => link.setAttribute('href', DECKTUNE_THEMES[theme].favicon));
 }
 
 type DeckTuneThemeContextValue = {

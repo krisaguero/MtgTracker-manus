@@ -4,8 +4,8 @@
   "description": "DeckTune is a Magic: The Gathering deck, card, and open play journal with a Zine and Obsidian theme.",
   "start_url": "/",
   "display": "standalone",
-  "background_color": "#F4ECD9",
-  "theme_color": "#1A1423",
+  "background_color": "#F2ECE0",
+  "theme_color": "#0E4F8C",
   "icons": [
     {
       "src": "/brand/logo-decktune-emblem-zine-palette.jpg",
