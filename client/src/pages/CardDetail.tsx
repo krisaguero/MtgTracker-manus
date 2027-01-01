@@ -13,6 +13,8 @@ import { SocialShare } from '@/components/SocialShare';
 import journalArticles from '@/data/journalArticles.json';
 import { loadDeckGallery, type DeckGalleryEntry } from '@/lib/deckGallery';
 import { buildMakesItHumRecords, makesItHumForCard } from '@/lib/makesItHumGallery';
+import { addPrivateCommanderLinks, loadPrivateCommanderLinks } from '@/lib/myBuildsStorage';
+import { sameCommanderBuilds } from '@/lib/sameCommanderBuilds';
 import { isLookupForRequestedRoute, matchesRequestedCardIdentity, requestedCardFaceIndex } from './cardIdentity';
 
 type JournalCardArticle = { slug: string; title: string; category: string; dateLabel: string; summary: string; body: string };
@@ -141,12 +143,19 @@ export default function CardDetail() {
   const [targetPriceInput, setTargetPriceInput] = useState<string>(() =>
     currentWatchEntry?.targetUsd !== undefined ? String(currentWatchEntry.targetUsd) : ''
   );
+  const [savedCommanderNames, setSavedCommanderNames] = useState(() => loadPrivateCommanderLinks().commanders);
+  const [commanderLinkMessage, setCommanderLinkMessage] = useState('');
+  const isCommanderCandidate = /\blegendary\b/i.test(cardData.typeLine)
+    && /\b(creature|planeswalker)\b/i.test(cardData.typeLine);
+  const isSavedInMyStuff = savedCommanderNames.some((name) => name.toLocaleLowerCase() === cardNameParam.toLocaleLowerCase());
 
   useEffect(() => {
     const fresh = loadWatchlist();
     setWatchlist(fresh);
     const key = Object.keys(fresh).find((k) => k.toLowerCase() === cardNameParam.toLowerCase());
     setTargetPriceInput(key && fresh[key]?.targetUsd !== undefined ? String(fresh[key].targetUsd) : '');
+    setSavedCommanderNames(loadPrivateCommanderLinks().commanders);
+    setCommanderLinkMessage('');
   }, [cardNameParam]);
 
   // Fetch alternate printings from Scryfall search API and analyze mechanics
@@ -415,6 +424,7 @@ export default function CardDetail() {
   const decodedCardName = cardNameParam;
   const [deckGalleryEntries, setDeckGalleryEntries] = useState<DeckGalleryEntry[]>([]);
   useEffect(() => { let cancelled = false; loadDeckGallery().then((res) => { if (!cancelled) setDeckGalleryEntries(Array.isArray(res) ? res : (res?.entries ?? [])); }).catch(() => { if (!cancelled) setDeckGalleryEntries([]); }); return () => { cancelled = true; }; }, []);
+  const sameCommanderMatches = useMemo(() => sameCommanderBuilds(deckGalleryEntries, decodedCardName), [deckGalleryEntries, decodedCardName]);
   const makesItHumRecords = useMemo(() => buildMakesItHumRecords(deckGalleryEntries), [deckGalleryEntries]);
   const makesItHumAppearances = useMemo(() => makesItHumForCard(makesItHumRecords, decodedCardName), [makesItHumRecords, decodedCardName]);
   const appearsInDecks = useMemo(() => { const needle = decodedCardName.trim().toLowerCase(); if (!needle) return []; return (Array.isArray(deckGalleryEntries) ? deckGalleryEntries : []).filter((entry) => [...(entry.main ?? []), ...(entry.sideboard ?? [])].some((card) => card.name.trim().toLowerCase() === needle)).slice(0, 12); }, [deckGalleryEntries, decodedCardName]);
@@ -585,6 +595,28 @@ export default function CardDetail() {
                   </a>
                 )}
               </div>
+              {isCommanderCandidate && <div className="flex flex-wrap items-center gap-2">
+                <button
+                  type="button"
+                  onClick={() => {
+                    try {
+                      const result = addPrivateCommanderLinks([cardNameParam]);
+                      setSavedCommanderNames(result.bundle.commanders);
+                      setCommanderLinkMessage(result.addedCount ? 'Added to this browser’s My Stuff commander stable.' : 'Already in this browser’s My Stuff commander stable.');
+                    } catch {
+                      setCommanderLinkMessage('This browser could not save the commander link.');
+                    }
+                  }}
+                  disabled={isSavedInMyStuff}
+                  aria-pressed={isSavedInMyStuff}
+                  className="inline-flex min-h-10 items-center gap-2 border-2 border-primary bg-primary/10 px-3 py-2 font-mono text-xs font-bold uppercase tracking-wide text-primary hover:bg-primary hover:text-primary-foreground disabled:cursor-default disabled:opacity-70"
+                >
+                  {isSavedInMyStuff ? <Check className="h-4 w-4" aria-hidden="true" /> : <Plus className="h-4 w-4" aria-hidden="true" />}
+                  {isSavedInMyStuff ? 'In My Stuff' : 'Add commander to My Stuff'}
+                </button>
+                <Link href="/shelf" className="inline-flex min-h-10 items-center border border-border bg-background px-3 py-2 text-xs font-bold text-primary underline underline-offset-2 hover:border-primary">Open My Stuff</Link>
+                {commanderLinkMessage && <span role="status" className="text-xs text-muted-foreground">{commanderLinkMessage}</span>}
+              </div>}
 
               <SocialShare path={`/card/${encodeURIComponent(cardNameParam)}`} title={cardNameParam} />
 
@@ -732,7 +764,45 @@ export default function CardDetail() {
               <p className="border-t border-border pt-3 text-[11px] leading-5 text-muted-foreground">Deck inclusion is calculated from the public Commander archive and is separate from private inventory ownership.</p>
             </div>
             <MakesItHumCardSection cardName={decodedCardName} records={makesItHumAppearances} />
-<section aria-label="Appears In Cross-Site Radar" className="bg-card border-2 border-border p-4 sm:p-5 space-y-4"><div className="flex items-center justify-between gap-2 border-b border-border pb-2"><h2 className="text-lg font-bold tracking-tight">Appears In</h2><span className="font-mono text-[10px] uppercase tracking-wider text-muted-foreground">Cross-Site Radar</span></div>{appearsInDecks.length === 0 && appearsInArticles.length === 0 ? (<p className="text-sm text-muted-foreground">No Deck Gallery lists or Journal articles currently feature {decodedCardName}.</p>) : (<div className="space-y-4">{appearsInDecks.length > 0 && (<div className="space-y-2"><p className="font-mono text-[11px] font-bold uppercase tracking-wider text-muted-foreground">Deck Gallery ({appearsInDecks.length})</p><div className="flex flex-wrap gap-2">{appearsInDecks.map((d) => (<Link key={d.id} href={`/deck-gallery/${d.id}`} className="inline-flex items-center gap-1.5 border-2 border-border bg-background px-2.5 py-1 text-xs font-bold hover:border-primary hover:text-primary transition-colors">{d.title}</Link>))}</div></div>)}{appearsInArticles.length > 0 && (<div className="space-y-2"><p className="font-mono text-[11px] font-bold uppercase tracking-wider text-muted-foreground">Blog &amp; Journal ({appearsInArticles.length})</p><div className="flex flex-wrap gap-2">{appearsInArticles.map((a) => (<Link key={a.slug} href={`/blog/${a.slug}`} className="inline-flex items-center gap-1.5 border-2 border-border bg-background px-2.5 py-1 text-xs font-bold hover:border-primary hover:text-primary transition-colors">{a.title}</Link>))}</div></div>)}</div>)}</section>
+            <section aria-label="Appears In Cross-Site Radar" className="space-y-4 border-2 border-border bg-card p-4 sm:p-5">
+              <div className="flex items-center justify-between gap-2 border-b border-border pb-2">
+                <h2 className="text-lg font-bold tracking-tight">Appears In</h2>
+                <span className="font-mono text-[10px] uppercase tracking-wider text-muted-foreground">Cross-Site Radar</span>
+              </div>
+              {appearsInDecks.length === 0 && appearsInArticles.length === 0 ? (
+                <p className="text-sm text-muted-foreground">No Deck Gallery lists or Journal articles currently feature {decodedCardName}.</p>
+              ) : (
+                <div className="space-y-4">
+                  {appearsInDecks.length > 0 && <div className="space-y-2">
+                    <p className="font-mono text-[11px] font-bold uppercase tracking-wider text-muted-foreground">Deck Gallery ({appearsInDecks.length})</p>
+                    <div className="flex flex-wrap gap-2">{appearsInDecks.map((deck) => (
+                      <Link key={deck.id} href={`/deck-gallery/${deck.id}`} className="inline-flex items-center gap-1.5 border-2 border-border bg-background px-2.5 py-1 text-xs font-bold transition-colors hover:border-primary hover:text-primary">{deck.title}</Link>
+                    ))}</div>
+                  </div>}
+                  {appearsInArticles.length > 0 && <div className="space-y-2">
+                    <p className="font-mono text-[11px] font-bold uppercase tracking-wider text-muted-foreground">Blog &amp; Journal ({appearsInArticles.length})</p>
+                    <div className="flex flex-wrap gap-2">{appearsInArticles.map((article) => (
+                      <Link key={article.slug} href={`/blog/${article.slug}`} className="inline-flex items-center gap-1.5 border-2 border-border bg-background px-2.5 py-1 text-xs font-bold transition-colors hover:border-primary hover:text-primary">{article.title}</Link>
+                    ))}</div>
+                  </div>}
+                </div>
+              )}
+            </section>
+
+            <section aria-label="Possible archive matches · same commander" className="bg-card border-2 border-primary/35 p-4 sm:p-5 space-y-3">
+              <div className="flex flex-wrap items-center justify-between gap-2 border-b border-border pb-2">
+                <h2 className="text-lg font-bold tracking-tight">Possible archive matches · same commander</h2>
+                <span className="font-mono text-[10px] uppercase tracking-wider text-muted-foreground">Public Deck Gallery</span>
+              </div>
+              {sameCommanderMatches.length ? <ul className="grid gap-2 sm:grid-cols-2">
+                {sameCommanderMatches.map(({ entry, href }) => <li key={entry.id}>
+                  <Link href={href} className="flex min-h-14 items-center justify-between gap-3 border border-border bg-background px-3 py-2 hover:border-primary">
+                    <span className="min-w-0"><span className="block break-words text-sm font-bold text-primary">{entry.title}</span><span className="mt-1 block text-[10px] text-muted-foreground">{entry.displayStatus} · {entry.mainCopies} main copies</span></span>
+                    <span className="shrink-0 font-mono text-[10px] font-bold text-primary">Open build →</span>
+                  </Link>
+                </li>)}
+              </ul> : <p className="text-sm text-muted-foreground">No assigned public Deck Gallery builds currently list this card as their commander.</p>}
+            </section>
 
             <section aria-label="Card Synergy Neighbors" className="bg-card border-2 border-border p-4 sm:p-5 space-y-3">
               <div className="flex items-center justify-between gap-2 border-b border-border pb-2">
