@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2027-01-01T02:35:14.489Z",
+  "generatedAt": "2027-01-01T12:29:20.945Z",
   "pricingDate": "2027-01-01",
   "dataWindow": "2026-12-16 through 2027-01-01",
   "marketStatus": [
@@ -101,69 +101,89 @@
         "negativeDays": 1
       }
     ],
-    "predictionsDue": [
+    "predictionsDue": [],
+    "predictionsResolved": [
       {
         "name": "Revive the Shire",
         "setCode": "ltr",
         "collectorNumber": "185",
-        "evaluationDate": "2027-01-01"
+        "status": "EVALUATED",
+        "correct": false,
+        "actualChangePct": 20
       },
       {
         "name": "Chief of the Foundry",
         "setCode": "c18",
         "collectorNumber": "199",
-        "evaluationDate": "2027-01-01"
+        "status": "EVALUATED",
+        "correct": false,
+        "actualChangePct": -3.45
       },
       {
         "name": "Explosive Vegetation",
         "setCode": "drc",
         "collectorNumber": "112",
-        "evaluationDate": "2027-01-01"
+        "status": "EVALUATED",
+        "correct": true,
+        "actualChangePct": 27.78
       },
       {
         "name": "Ob Nixilis Reignited",
         "setCode": "dsc",
         "collectorNumber": "152",
-        "evaluationDate": "2027-01-01"
+        "status": "EVALUATED",
+        "correct": true,
+        "actualChangePct": -16.33
       },
       {
         "name": "Exotic Orchard",
         "setCode": "dsc",
         "collectorNumber": "275",
-        "evaluationDate": "2027-01-01"
+        "status": "EVALUATED",
+        "correct": true,
+        "actualChangePct": -2.5
       },
       {
         "name": "Loki, the Deceiver",
         "setCode": "msc",
         "collectorNumber": "86",
-        "evaluationDate": "2027-01-01"
+        "status": "EVALUATED",
+        "correct": false,
+        "actualChangePct": 58.14
       },
       {
         "name": "Mire in Misery",
         "setCode": "c19",
         "collectorNumber": "19",
-        "evaluationDate": "2027-01-01"
+        "status": "EVALUATED",
+        "correct": false,
+        "actualChangePct": 1.79
       },
       {
         "name": "Hashep Oasis",
         "setCode": "m3c",
         "collectorNumber": "347",
-        "evaluationDate": "2027-01-01"
+        "status": "EVALUATED",
+        "correct": false,
+        "actualChangePct": -51.92
       },
       {
         "name": "Glaring Fleshraker",
         "setCode": "mh3",
         "collectorNumber": "7",
-        "evaluationDate": "2027-01-01"
+        "status": "EVALUATED",
+        "correct": false,
+        "actualChangePct": -31.28
       },
       {
         "name": "Aquastrand Spider",
         "setCode": "cmd",
         "collectorNumber": "141",
-        "evaluationDate": "2027-01-01"
+        "status": "EVALUATED",
+        "correct": false,
+        "actualChangePct": 0
       }
     ],
-    "predictionsResolved": [],
     "recurringCatalystsToReview": [
       "spoilers",
       "precons",
