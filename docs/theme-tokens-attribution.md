@@ -11,10 +11,10 @@ Source: DeckTune Unified Theme Tokens, WCAG Verification & Artist Attribution.
 | `--dt-ink` | `#F1EBDD` | 16.54:1 on `--dt-bg` (AAA) |
 | `--dt-ink-muted` | `#BDB4A3` | 8.94:1 on `--dt-surface` (AAA) |
 | `--dt-accent-red-text` | `#F06A60` | 6.49:1 on dark (AA) |
-| `--dt-accent-red-cta` | `#A8241C` | 6.02:1 with `#F1EBDD` text (AA) |
+| `--dt-accent-red-cta` | `#A8241C` | Primary CTA fill. 6.02:1 with `#F1EBDD` text (AA) |
 | `--dt-accent-teal` | `#38C9BC` | 9.60:1 on `--dt-bg` (AAA) |
 | `--dt-stamp-gold` | `#EAB537` | 10.45:1 with `#0B0B0D` ink (AAA) |
-| `--dt-shadow-hard` | `4px 4px 0 #D9352B` | Hard offset shadow |
+| `--dt-shadow-hard` | `4px 4px 0 #D9352B` | Hard offset shadow on `.bg-card.border-2` panels |
 
 ## Zine (light / airy indie record-shop risograph)
 
@@ -26,16 +26,26 @@ Source: DeckTune Unified Theme Tokens, WCAG Verification & Artist Attribution.
 | `--dt-ink-muted` | `#3D3933` | 9.75:1 on `--dt-bg` (AAA) |
 | `--dt-accent-cobalt` | `#0E4F8C` | 7.10:1 (AAA) |
 | `--dt-accent-teal-text` | `#0E6B60` | 5.42:1 (AA) |
-| `--dt-accent-coral-cta` | `#B5331E` | 5.16:1 with `#F2ECE0` text (AA) |
+| `--dt-accent-coral-cta` | `#B5331E` | Secondary and destructive fill. 5.16:1 with `#F2ECE0` text (AA) |
 | `--dt-stamp-gold` | `#F4C542` | 11.61:1 with `#111111` ink (AAA) |
-| `--dt-shadow-hard` | `4px 4px 0 #111111` | Hard offset shadow |
+| `--dt-shadow-hard` | `4px 4px 0 #111111` | Hard offset shadow on `.bg-card.border-2` panels |
 
-## Theme toggle & easter eggs
+## CTA and shadow usage
 
-- Toggle tooltips: "Crank to 11" (obsidian) and "Matinee Mix" (zine).
-- `html.dark` is removed whenever `data-decktune-theme="zine"` is active.
-- Favicons swap per theme: `/brand/favicon-decktune-obsidian-dark-easter-egg.jpg` and `/brand/favicon-decktune-zine-light-easter-egg.jpg`.
-- 404 / empty-state sprites swap per theme: `/images/decktune/sprite-404-empty-hand-obsidian-dark.jpg` and `/images/decktune/sprite-404-empty-hand-zine-light.jpg`.
+- Zine primary CTAs use `--dt-accent-cobalt` (`#0E4F8C`) with `#FAF6EC` text. Secondary and destructive actions use `--dt-accent-coral-cta` (`#B5331E`).
+- Obsidian `.bg-primary` CTAs are overridden to `--dt-accent-red-cta` (`#A8241C`) with `--dt-ink` text. `--dt-accent-red-text` (`#F06A60`) stays for text, borders, and focus rings.
+- Both themes draw a hard offset shadow from `--dt-shadow-hard` on two-pixel bordered card panels (`.bg-card.border-2`).
+
+## Theme toggle, icons, manifest, and easter eggs
+
+- Toggle tooltips: "Crank to 11" (obsidian) and "Matinee Mix" (zine). The toggle shows the active theme emblem and swaps its accent border.
+- `html.dark` is removed whenever `data-decktune-theme="zine"` is active. `data-decktune-theme` drives the token set and the `.bg-primary` CTA override.
+- Theme-color meta content: `#F2ECE0` (zine) and `#0B0B0D` (obsidian).
+- Favicons swap per theme with `data-decktune-favicon`: `/brand/favicon-decktune-obsidian-dark-easter-egg.jpg` and `/brand/favicon-decktune-zine-light-easter-egg.jpg`.
+- PNG icons: `/icons/favicon-32x32.png` (light media), `/icons/favicon-32x32-obsidian.png` (dark media), `/icons/apple-touch-icon.png` (180×180), `/icons/icon-192.png`, `/icons/icon-512.png`, `/icons/icon-192-obsidian.png`, and `/icons/icon-512-obsidian.png`. Root copies live at `/apple-touch-icon.png` and `/favicon-32x32.png`.
+- Manifest: `client/index.html` has no static manifest link. `DeckTuneThemeContext` adds one `data-decktune-manifest` link and points it at `/manifest.webmanifest` (zine, `#F2ECE0`) or `/manifest-dark.webmanifest` (obsidian, `#0B0B0D`). Both list 192 and 512 PNG icons with `any` and `any maskable` purposes.
+- Default social image: `/og/og-default-1200x630.jpg` (1200×630), used for the default `og:image` and `twitter:image`.
+- 404 sprite swaps per theme: `/images/decktune/sprite-404-empty-hand-obsidian-dark.jpg` and `/images/decktune/sprite-404-empty-hand-zine-light.jpg`. The `/404` route and unknown routes render the same `NotFound` page with this sprite.
 
 ## Aspect ratio and framing rules
 
