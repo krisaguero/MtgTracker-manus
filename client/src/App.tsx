@@ -116,6 +116,7 @@ const MarketMoverDashboards = lazyWithRetry(() => import('@/pages/MarketMoverDas
 const MarketResearchFeed = lazyWithRetry(() => import('@/pages/MarketResearchFeed'));
 const QuarterlyMarketTrendArticle = lazyWithRetry(() => import('@/pages/QuarterlyMarketTrendArticle').then((module) => ({ default: module.QuarterlyMarketTrendArticle })));
 const Roadmap = lazyWithRetry(() => import('@/pages/Roadmap'));
+const Changelog = lazyWithRetry(() => import('@/pages/Changelog'));
 const DeckWorkshop = lazyWithRetry(() => import('@/pages/DeckWorkshop'));
 const DeckBrewery = lazyWithRetry(() => import('@/pages/DeckBrewery'));
 const DeckBreweryReviews = lazyWithRetry(() => import('@/pages/DeckBreweryReviews'));
@@ -182,6 +183,7 @@ function Router() {
         <Route path={'/markets'} component={MarketHub} />
         <Route path={'/market-desk'} component={MarketDesk} />
         <Route path={'/roadmap'} component={Roadmap} />
+        <Route path={'/changelog'} component={Changelog} />
         <Route path="/market-report" component={MarketReport} />
         <Route path="/blog/:slug" component={BlogJournal} />
         <Route path="/blog" component={BlogJournal} />
@@ -253,6 +255,7 @@ function BlindEternitiesNotFound() {
   return (
     <main className="container flex min-h-[60vh] items-center justify-center py-16">
       <div className="w-full max-w-xl rounded-2xl border border-border bg-card p-8 text-center shadow-sm">
+        <img src="/images/zine/hero-404-spilled-card-box.svg" alt="A spilled card box drifting through the Blind Eternities" width={1200} height={675} className="mx-auto mb-5 h-auto w-full max-w-md border-2 border-border object-cover" />
         <p className="text-xs font-semibold uppercase tracking-[0.2em] text-muted-foreground">404 · Planeswalker Alert</p>
        <h1 className="mt-2 text-3xl font-bold tracking-tight">Lost in the Blind Eternities</h1><p className="mt-3 text-sm text-muted-foreground">The page you requested has drifted beyond this plane. Jump back to a known destination or open quick search.</p>
         <div className="mt-6 flex flex-wrap items-center justify-center gap-3"><Link href="/" className="rounded-md bg-primary px-4 py-2 text-sm font-medium text-primary-foreground hover:opacity-90">Home</Link><Link href="/deck-gallery" className="rounded-md border border-border px-4 py-2 text-sm font-medium hover:bg-muted">Deck Archive</Link><Link href="/blog" className="rounded-md border border-border px-4 py-2 text-sm font-medium hover:bg-muted">Journal</Link><button type="button" onClick={triggerSearch} className="rounded-md border border-border px-4 py-2 text-sm font-semibold hover:bg-muted">SEARCH ⌘K</button></div></div></main>);}

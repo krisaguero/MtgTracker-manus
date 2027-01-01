@@ -1,4 +1,5 @@
 import { useMemo } from 'react';
+import { Breadcrumbs } from '@/components/Breadcrumbs';
 import { ArrowLeft, ExternalLink, Flame, Sparkles, TrendingUp } from 'lucide-react';
 import { Link } from 'wouter';
 import type { RawCommanderDeck } from '@/data/commanderDecklists';
@@ -44,9 +45,9 @@ export default function CommanderMarketIndex() {
   const { decks, loading: archiveLoading } = useCommanderArchive();
   const rows = useMemo(() => decks ? preconRows(decks, resolveDeckMarketValue) : [], [decks, marketPriceLoading]);
   return <div className="min-h-screen bg-background text-foreground">
-    <InternalPageNav active="/commander-market" />
-    <header className="border-b-2 border-border bg-card">
+    <section aria-label="Commander market header" className="border-b border-border bg-card">
       <div className="mx-auto max-w-7xl px-4 py-7 sm:px-8">
+        <Breadcrumbs items={[{ label: 'Market', href: '/movers' }, { label: 'Commander Market' }]} />
         <Link href="/precons" className="inline-flex items-center gap-2 font-mono text-xs uppercase tracking-widest text-primary hover:underline"><ArrowLeft className="h-4 w-4" /> Precon library</Link>
         <div className="mt-8 flex flex-col gap-5 lg:flex-row lg:items-end lg:justify-between">
           <div>
@@ -60,7 +61,7 @@ export default function CommanderMarketIndex() {
           </div>
         </div>
       </div>
-    </header>
+    </section>
     <main className="mx-auto max-w-7xl space-y-8 px-4 py-8 sm:px-8">
       <section className="grid gap-4 md:grid-cols-3" aria-label="Source dates and market coverage">
         <div className="border-2 border-primary bg-primary/10 p-5">

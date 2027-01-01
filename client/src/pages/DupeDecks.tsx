@@ -1,6 +1,7 @@
 /* Design reminder: hard-edged Dupe-Decks workspace; 60-card 1v1 duel deck builder powered by duplicate inventory matching and Groq-assisted theming. */
 import { useState, useMemo, useRef } from "react";
 import { Link } from "wouter";
+import { Breadcrumbs } from "@/components/Breadcrumbs";
 import {
   ArrowLeft,
   CheckCircle2,
@@ -294,13 +295,15 @@ export function DupeDecks() {
 
   return (
     <div className="min-h-screen bg-background text-foreground">
-      <header className="border-b border-border bg-background/90 backdrop-blur-md">
-        <div className="mx-auto flex max-w-7xl items-center justify-between px-4 py-3 sm:px-6">
+      <section aria-label="Dupe-Decks header" className="border-b border-border bg-background/90">
+        <div className="mx-auto max-w-7xl px-4 py-3 sm:px-6">
+          <Breadcrumbs items={[{ label: 'My Shelf', href: '/shelf' }, { label: 'Dupe-Decks' }]} />
+          <div className="flex items-center justify-between">
           <Link
-            href="/"
+            href="/shelf"
             className="flex items-center gap-2 font-mono text-xs font-bold uppercase tracking-widest text-primary hover:underline"
           >
-            <ArrowLeft className="h-4 w-4" /> Back to Recent Sets
+            <ArrowLeft className="h-4 w-4" /> Back to My Shelf
           </Link>
           <div className="flex items-center gap-3">
                       <Link
@@ -310,10 +313,11 @@ export function DupeDecks() {
               Four-Deck Battle Box
             </Link>
           </div>
+          </div>
         </div>
-      </header>
+      </section>
 
-      <main className="mx-auto max-w-7xl px-4 py-8 sm:px-6 sm:py-12">
+      <main id="main-content" className="mx-auto max-w-7xl px-4 py-8 sm:px-6 sm:py-12">
         <div className="border-b-2 border-primary pb-6 sm:pb-8">
           <div className="flex flex-wrap items-center gap-2 font-mono text-xs font-bold uppercase tracking-[0.2em] text-primary">
             <Layers className="h-4 w-4" /> 60-Card 1v1 Duel Builder + Groq AI

@@ -64,7 +64,7 @@ describe('New Player Field Guide public articles', () => {
     for (const article of fieldGuide) {
       expect(hub).toContain(article.title);
       expect(hub).toContain(`/blog/${article.slug}`);
-      expect(hub).toContain(`src="${article.ogImage}"`);
+      expect(hub).toContain(`src="/images/zine/hero-0${article.part}.svg"`);
       expect(sitemap).toContain(`/blog/${article.slug}`);
       expect(rss).toContain(article.title);
       expect(rss).toContain(`/blog/${article.slug}`);
@@ -75,7 +75,7 @@ describe('New Player Field Guide public articles', () => {
       expect(html).toContain('Field Notes · No Login Required');
       expect(html).not.toContain('Owner-review draft');
       expect(html).toContain('Fan Content Policy Notice');
-      expect(html).not.toContain('journal-cover');
+      expect(html).toContain(`src="/images/zine/hero-0${article.part}.svg"`);
       expect(html).not.toContain('google.com/search?q=%2Fbattle-box');
       expect(article.body.trim()).toMatch(/© Wizards of the Coast LLC\.$/);
       expect(article.body).not.toMatch(/\$\s*\d/);

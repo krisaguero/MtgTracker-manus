@@ -169,6 +169,12 @@ const features = {
   'sea-monster-rules-smooth-table-nights': { label: 'Rules Made Friendly · Sea Monsters', icon: Layers3, card: 'Whelming Wave', href: '/card/Whelming%20Wave', imageUrl: 'https://api.scryfall.com/cards/named?exact=Whelming%20Wave&format=image&version=normal', artistCredit: 'Slawomir Maniak', takeaways: ['Whales are not among Whelming Wave’s protected creature types.', 'Slinn Voda’s kicker only matters when the spell is cast and kicked.', 'Living Death resolves its three instructions in sequence.'], action: 'Read the sea-monster rules guide', target: '/blog/sea-monster-rules-smooth-table-nights' },
   'full-color-temporal-invaders-golgari-entropy': { label: 'Battle Box · Golgari Graveyard', icon: Layers3, card: 'Gurmag Angler', href: '/card/Gurmag%20Angler', imageUrl: 'https://api.scryfall.com/cards/named?exact=Gurmag%20Angler&format=image&version=normal', artistCredit: 'YW Tang', takeaways: ['Golgari brings graveyard recursion to a four-deck 60-card pod.', 'The matchups are hypotheses for testing, not completed results.', 'Play each matchup more than once before changing the lists.'], action: 'Read the Battle Box article', target: '/blog/full-color-temporal-invaders-golgari-entropy' },
 };
+export const ZINE_HERO_COVERS: Record<string, string> = {
+  'learn-magic-free-on-mtg-arena-before-buying-cards': '/images/zine/hero-01.svg',
+  'five-magic-playstyles-explained-arena-and-in-person': '/images/zine/hero-02.svg',
+  'from-screen-to-kitchen-table-digital-habits-vs-paper-magic': '/images/zine/hero-03.svg',
+};
+
 export function readingFeature(slug: string) { return features[slug as keyof typeof features] as ((typeof features)[keyof typeof features] & { artistCredit?: string }) | undefined; }
 export function readingMinutes(body: string) { return Math.max(1, Math.ceil(body.split(/\s+/).length / 220)); }
 export function headingId(text: string) {
@@ -185,6 +191,13 @@ export function articleSections(body: string) {
 }
 
 export function ArticleCover({ slug, compact = false, article }: { slug: string; compact?: boolean; article?: ReadingArticle }) {
+  const zineCover = ZINE_HERO_COVERS[slug];
+  if (zineCover) {
+    return <figure className={`journal-cover ${compact ? 'journal-cover--compact' : ''} journal-cover--art`}>
+      <img src={zineCover} alt={`Zine cover illustration: ${article?.title ?? slug}`} width="1200" height="675" loading={compact ? 'lazy' : 'eager'} className="h-auto w-full object-cover" />
+      <figcaption><span>Zine cover illustration</span><small>Illustration by MTG Tracker · unofficial Fan Content</small></figcaption>
+    </figure>;
+  }
   const feature = readingFeature(slug);
   if (!feature) { const primaryCommander = article?.commander?.split(/\s+vs\.?\s+/i)[0]?.trim(); if (!primaryCommander) return null; const imageUrl = `https://api.scryfall.com/cards/named?exact=${encodeURIComponent(primaryCommander)}&format=image&version=normal`; const cardHref = `/card/${encodeURIComponent(primaryCommander)}`; const image = <img src={imageUrl} alt={primaryCommander} width="488" height="680" loading={compact ? 'lazy' : 'eager'} />; return <figure className={`journal-cover ${compact ? 'journal-cover--compact' : ''} journal-cover--commander`}><Link href={cardHref} aria-label={`Explore ${primaryCommander}`} className="journal-cover-link">{image}</Link><figcaption><span>Primary commander · full card</span><Link href={cardHref}>{primaryCommander} <ArrowRight size={14} aria-hidden="true" /></Link>{cardReference(primaryCommander)?.oracleText && <p className="journal-cover-oracle"><strong>Oracle text</strong><br />{cardReference(primaryCommander)!.oracleText}</p>}<small>Card art and Oracle text via Scryfall · © Wizards of the Coast</small></figcaption></figure>; }
   const ref = journalCardImage(slug);
@@ -200,6 +213,8 @@ export function ArticleCover({ slug, compact = false, article }: { slug: string;
 }
 
 export function journalCardImage(slug: string) {
+  const zineCover = ZINE_HERO_COVERS[slug];
+  if (zineCover) return { imageUrl: zineCover, artUrl: zineCover, artistCredit: undefined };
   const feature = readingFeature(slug);
   if (!feature) return undefined;
   if ('imageUrl' in feature && feature.imageUrl) return { imageUrl: feature.imageUrl, artUrl: feature.imageUrl.replace(/version=normal/, 'version=art_crop'), artistCredit: 'artistCredit' in feature ? feature.artistCredit : undefined };

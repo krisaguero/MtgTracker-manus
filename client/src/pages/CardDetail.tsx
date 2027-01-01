@@ -586,8 +586,6 @@ export default function CardDetail() {
                 )}
               </div>
 
-              <SocialShare path={`/card/${encodeURIComponent(cardNameParam)}`} title={cardNameParam} />
-
               {/* Price Drop Watchlist Star */}
               <div className="flex flex-wrap items-center gap-2 border border-border bg-background p-3">
                 <button
@@ -611,7 +609,7 @@ export default function CardDetail() {
                     placeholder="Optional USD"
                     value={targetPriceInput}
                     onChange={(e) => handleTargetPriceChange(e.target.value)}
-                    className="w-28 border border-border bg-card px-2 py-1 font-mono text-xs text-foreground focus:border-primary focus:outline-none"
+                    className="w-40 border border-border bg-card px-3 py-1.5 font-mono text-xs text-foreground focus:border-primary focus:outline-none"
                   />
                 </label>
                 {isTargetMet && (
@@ -636,6 +634,8 @@ export default function CardDetail() {
                   {cardData.oracleText}
                 </p>
               </div>
+
+              <SocialShare path={`/card/${encodeURIComponent(cardNameParam)}`} title={cardNameParam} />
             </div>
 
             {/* Alternate Printings & Different Art Gallery */}

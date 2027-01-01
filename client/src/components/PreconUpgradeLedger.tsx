@@ -148,13 +148,13 @@ export function PreconUpgradeLedger({ initialData }: { initialData?: LedgerData 
           <p className="font-mono text-[10px] font-black uppercase tracking-[0.18em] text-primary">Living precon ledger</p>
           <h2 className="mt-1 text-2xl font-black">Precon upgrades &amp; market moves</h2>
           <p className="mt-1 text-xs text-muted-foreground">Source update: {data?.lastUpdated ?? "Loading…"} · Public byline: MoxLedger</p>
+          <p className="mt-2 text-[11px] leading-5 text-muted-foreground">Temporary public test — owned-precon matches are visible while this exception remains active. See the <a href="/privacy" className="underline">Privacy page</a> for details.</p>
         </div>
         <a href={SOURCE_DOC_URL} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-1 text-xs font-bold text-primary hover:underline">
           Open source Doc <ExternalLink className="h-3 w-3" aria-hidden="true" />
         </a>
       </div>
       <div className="mt-4 border-2 border-amber-500 bg-amber-500/10 p-3" role="note">
-        <p className="font-mono text-[10px] font-black uppercase tracking-wider text-amber-700 dark:text-amber-400">Temporary public test — owned-precon matches are visible</p>
         <p className="mt-1 text-xs leading-5 text-muted-foreground">This display is temporary for testing. Keep ownership-matched records internal before treating this surface as a permanent public feature.</p>
       </div>
       {error ? (

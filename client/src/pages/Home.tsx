@@ -522,10 +522,10 @@ export default function Home() {
             >
               <div>
                 <div className="font-mono text-[10px] font-black uppercase tracking-wider text-primary">
-                  01 · Deck Archive
+                  Deck Archive
                 </div>
                 <h2 className="mt-1 text-sm font-black tracking-tight text-foreground group-hover:text-primary">
-                  1. Browse Chronological Precons &amp; Sets
+                  Browse Chronological Precons &amp; Sets
                 </h2>
                 <p className="mt-1 text-xs leading-relaxed text-muted-foreground">
                   Walk through Commander precons and Magic sets in release order — see what aged well and what belongs on your shelf.
@@ -541,10 +541,10 @@ export default function Home() {
             >
               <div>
                 <div className="font-mono text-[10px] font-black uppercase tracking-wider text-primary">
-                  02 · Kitchen Table Ready
+                  Kitchen Table Ready
                 </div>
                 <h2 className="mt-1 text-sm font-black tracking-tight text-foreground group-hover:text-primary">
-                  2. Pull 60-Card Battle Boxes
+                  Pull 60-Card Battle Boxes
                 </h2>
                 <p className="mt-1 text-xs leading-relaxed text-muted-foreground">
                   Grab balanced, sleeve-ready 60-card pods built to play straight out of the box with zero prep.
@@ -560,10 +560,10 @@ export default function Home() {
             >
               <div>
                 <div className="font-mono text-[10px] font-black uppercase tracking-wider text-primary">
-                  03 · Field Notes
+                  Field Notes
                 </div>
                 <h2 className="mt-1 text-sm font-black tracking-tight text-foreground group-hover:text-primary">
-                  3. Blog
+                  Blog
                 </h2>
                 <p className="mt-1 text-xs leading-relaxed text-muted-foreground">
                   Candid essays on deckbuilding, reprints, and why certain cards actually feel great to cast.
@@ -596,8 +596,8 @@ export default function Home() {
                 Commander Spoiler Radar
               </span>
             </div>
-            <div className="mt-2 grid gap-2 sm:grid-cols-2 lg:grid-cols-3">
-              {publicSpoilerHighlights.slice(0, 6).map((card) => (
+            <div className="mt-2 grid gap-2 sm:grid-cols-2 lg:grid-cols-4">
+              {publicSpoilerHighlights.slice(0, 4).map((card) => (
                 <div
                   key={`${card.set}-${card.name}`}
                   className="flex items-baseline justify-between gap-2 border border-border/70 bg-background px-2.5 py-1.5 text-xs"

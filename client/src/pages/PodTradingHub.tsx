@@ -1,5 +1,6 @@
 import { useCallback, useEffect, useState } from 'react';
-import { InternalPageNav } from '@/components/InternalPageNav';
+import { Link } from 'wouter';
+import { Breadcrumbs } from '@/components/Breadcrumbs';
 import { PodTradeBalancePanel } from '@/components/PodTradeBalancePanel';
 import {
   createPodTrade,
@@ -103,13 +104,14 @@ export default function PodTradingHub() {
     .map(member => ({ ...member, podName: pod.setting.pod_name })));
 
   return <div className="min-h-screen bg-background text-foreground">
-    <InternalPageNav />
     <main id="main-content" className="mx-auto flex max-w-5xl flex-col gap-6 px-4 py-6 sm:px-6">
-      <header className="border-b border-border pb-4">
-        <p className="font-mono text-[10px] font-black uppercase tracking-[0.2em] text-primary">PRIVATE POD TRADE DESK</p>
+      <section aria-label="Trade pod heading" className="border-b border-border pb-4">
+        <Breadcrumbs items={[{ label: 'My Shelf', href: '/shelf' }, { label: 'Trade Pod' }]} />
+        <Link href="/shelf" className="text-xs font-semibold text-primary hover:underline">← Back to My Shelf</Link>
+        <p className="mt-3 font-mono text-[10px] font-black uppercase tracking-[0.2em] text-primary">PRIVATE POD TRADE DESK</p>
         <h1 className="mt-1 font-serif text-2xl font-bold sm:text-3xl">Trade proposals &amp; approvals</h1>
         <p className="mt-2 max-w-3xl text-sm text-muted-foreground">This desk does not load or show full collection rows. Every trade starts as a proposal; both parties approve it, and each separately confirms completion.</p>
-      </header>
+      </section>
 
       {loading ? <p role="status" className="text-sm text-muted-foreground">Checking private pod access…</p>
         : pods.length === 0 && !error ? <section className="border border-border bg-card p-5 text-sm text-muted-foreground">No verified pod membership is connected to this signed-in account yet. No collection data is shared here.</section>

@@ -1,4 +1,5 @@
 import React, { useState } from "react";
+import { Breadcrumbs } from '@/components/Breadcrumbs';
 import {
   BarChart3,
   CalendarDays,
@@ -117,7 +118,7 @@ function DeskCard({ desk }: { desk: WeeklyDesk }) {
           <p className="font-mono text-xs font-black uppercase tracking-widest text-primary">
             {desk.label}
           </p>
-          <h2 className="mt-2 text-2xl font-black">Weekly market desk</h2>
+          <h2 className="mt-2 text-2xl font-black">{desk.label}</h2>
           <p className="mt-2 text-sm text-muted-foreground">
             {desk.posts} daily research post{desk.posts === 1 ? "" : "s"}{" "}
             consolidated into a ranked review layer.
@@ -390,8 +391,9 @@ export default function MarketDesk() {
     );
   return (
     <div className="min-h-screen bg-background text-foreground">
-      <header className="border-b-2 border-border bg-card">
+      <section aria-label="Market Desk header" className="border-b border-border bg-card">
         <div className="mx-auto max-w-7xl px-4 py-8 sm:px-8">
+          <Breadcrumbs items={[{ label: 'Market', href: '/movers' }, { label: 'Market Desk' }]} />
           <div className="flex flex-wrap items-end justify-between gap-5">
             <div>
               <Link
@@ -431,8 +433,8 @@ export default function MarketDesk() {
             </span>
           </div>
         </div>
-      </header>
-      <main className="mx-auto max-w-7xl px-4 py-8 sm:px-8">
+      </section>
+      <main id="main-content" className="mx-auto max-w-7xl px-4 py-8 sm:px-8">
         <nav
           className="grid gap-2 border-2 border-border bg-card p-2 sm:grid-cols-4"
           aria-label="Market Desk sections"
@@ -458,6 +460,9 @@ export default function MarketDesk() {
           <summary className="cursor-pointer font-mono text-xs font-bold uppercase tracking-wider text-muted-foreground">
             Methodology &amp; forecast notes
           </summary>
+          <p className="mt-3 border-l-2 border-amber-500 pl-3 text-xs leading-5 text-muted-foreground">
+            Temporary public test — owned-precon matches are visible while this exception remains active. See the <Link href="/privacy" className="underline">Privacy page</Link> for details.
+          </p>
           <footer className="mt-10 flex flex-wrap items-center justify-between gap-3 border-t-2 border-border pt-5 font-mono text-[10px] uppercase text-muted-foreground">
             <span className="inline-flex items-center gap-2">
               <Clock3 className="h-3 w-3" /> Generated from committed research
