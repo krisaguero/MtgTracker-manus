@@ -5,18 +5,19 @@ import { SocialShare } from "@/components/SocialShare";
 import { CommanderHelmPanel } from "@/components/CommanderHelmPanel";
 import { MakesItHumSection } from "@/components/MakesItHumSection";
 import { DeckPlaytestWidgets } from "@/components/DeckPlaytestWidgets";
+import { DeckGalleryAttribution, useScryfallArtists } from "@/components/DeckGalleryAttribution";
 import { getDeckGalleryRoleReading } from "@/lib/deckGalleryRoles";
 import { resolveMakesItHum } from "@/lib/makesItHum";
+import type { MakeItHumPick } from "@/lib/makesItHum";
+import { loadCuratedMakesItHumPicks } from "@/lib/curatedMakesItHum";
 import { DeckGalleryRoleReading } from "@/components/DeckGalleryRoleReading";
-import { getDeckGalleryCardImageUri } from "@/lib/deckGalleryImageUris";
-import { getMarketCardImageUrls } from "@/lib/marketCardArtLookup";
-import { scryfallArtCropUrl } from "@/lib/unifiedBattleBox";
 import {
   buildPublicBrowseHref,
   readPublicBrowseState,
 } from "@/lib/publicBrowseState";
 import {
   getDeckGalleryDisplayMeta,
+  getDeckGallerySimilarDecks,
   isDeckGalleryWip,
   loadDeckGallery,
   type DeckGalleryEntry,
@@ -50,8 +51,22 @@ export function DeckGalleryDetailView({
   tunedChildren?: DeckGalleryTunedChild[];
 }) {
   const meta = getDeckGalleryDisplayMeta(entry); useEffect(() => { try { const key = "mtgtracker-recent-decks"; const slug = (entry as { slug?: string }).slug || entry.id; const commander = entry.commander || entry.helm?.commanders?.map((c) => c.name).filter(Boolean).join(" // ") || entry.helm?.label || ""; const raw = localStorage.getItem(key); const parsed = raw ? JSON.parse(raw) : []; const list = Array.isArray(parsed) ? parsed.filter((item): item is { slug: string; title: string; commander: string } => Boolean(item && typeof item.slug === "string" && item.slug !== slug)) : []; localStorage.setItem(key, JSON.stringify([{ slug, title: entry.title, commander }, ...list].slice(0, 5))); } catch {} }, [entry]);
-  const roleReading = getDeckGalleryRoleReading(entry.id); const [helmLiveImages, setHelmLiveImages] = useState<Record<string, string>>({}); useEffect(() => { const commanders = entry.helm.commanders ?? []; const missing = commanders.filter(c => !getDeckGalleryCardImageUri(c.name, "art_crop")); if (!missing.length) return; let cancelled = false; for (const c of missing) { getMarketCardImageUrls(c.name).then(urls => { if (cancelled || !urls) return; const resolved = urls.normal ?? urls.small; if (resolved) { setHelmLiveImages(prev => (prev[c.name] === resolved ? prev : { ...prev, [c.name]: resolved })); } }); } return () => { cancelled = true; }; }, [entry]);
-  const makesItHum = resolveMakesItHum({ deckId: entry.id, roleReading, cards: entry.main });
+  const roleReading = getDeckGalleryRoleReading(entry.id);
+  const helmAttributions = useScryfallArtists((entry.helm.commanders ?? []).map(card => card.name));
+  const [curatedMakesItHumState, setCuratedMakesItHumState] = useState<{ deckId: string; picks: MakeItHumPick[] } | null>(null);
+  useEffect(() => {
+    let active = true;
+    loadCuratedMakesItHumPicks(entry.id)
+      .then(picks => { if (active) setCuratedMakesItHumState({ deckId: entry.id, picks }); })
+      .catch(() => { if (active) setCuratedMakesItHumState({ deckId: entry.id, picks: [] }); });
+    return () => { active = false; };
+  }, [entry.id]);
+  const fallbackMakesItHum = resolveMakesItHum({ deckId: entry.id, roleReading, cards: entry.main });
+  const safeFallbackMakesItHum = fallbackMakesItHum.filter(pick =>
+    !/core synergy piece in the main decklist|^core .* piece that drives the deck/i.test(pick.reason)
+  );
+  const curatedMakesItHum = curatedMakesItHumState?.deckId === entry.id ? curatedMakesItHumState.picks : null;
+  const makesItHum = curatedMakesItHum?.length ? curatedMakesItHum : safeFallbackMakesItHum;
   const { snapshot: privateInventory } = usePrivateInventory();
   const shelfOwnedMap = useMemo(() => privateInventoryOwnedMap(privateInventory), [privateInventory]);
   const ownedMatch = useMemo(() => computeOwnedDeckCount(entry.main, shelfOwnedMap), [entry.main, shelfOwnedMap]);
@@ -160,42 +175,10 @@ export function DeckGalleryDetailView({
     };
   }, [entry.id]);
 
-  const similarDecks = useMemo(() => {
-    const baseColors = new Set<string>(
-      Array.isArray(entryAny.colors) ? entryAny.colors.map((c: string) => String(c).toUpperCase()) : []
-    );
-    const baseTags = new Set<string>(
-      Array.isArray(entryAny.tags) ? entryAny.tags.map((t: string) => String(t).toLowerCase()) : []
-    );
-    const baseFormat = String(entryAny.format || entry.savedFormat || meta.formatLabel || "").trim().toLowerCase();
-
-    return galleryEntries
-      .filter((candidate) => candidate.id !== entry.id)
-      .map((candidate) => {
-        const candAny = candidate as any;
-        const candMeta = getDeckGalleryDisplayMeta(candidate);
-        let score = 0;
-
-        if (baseColors.size > 0 && Array.isArray(candAny.colors)) {
-          for (const c of candAny.colors) {
-            if (baseColors.has(String(c).toUpperCase())) score += 3;
-          }
-        }
-        if (baseTags.size > 0 && Array.isArray(candAny.tags)) {
-          for (const t of candAny.tags) {
-            if (baseTags.has(String(t).toLowerCase())) score += 2;
-          }
-        }
-        const candFormat = String(candAny.format || candidate.savedFormat || candMeta.formatLabel || "").trim().toLowerCase();
-        if (baseFormat && candFormat && baseFormat === candFormat) {
-          score += 2;
-        }
-        return { candidate, candMeta, score };
-      })
-      .filter((item) => item.score > 0)
-      .sort((a, b) => b.score - a.score || a.candidate.title.localeCompare(b.candidate.title))
-      .slice(0, 3);
-  }, [galleryEntries, entry.id, entry.savedFormat, entryAny.colors, entryAny.tags, entryAny.format, meta.formatLabel]);
+  const similarDecks = useMemo(
+    () => getDeckGallerySimilarDecks(entry, galleryEntries),
+    [entry, galleryEntries]
+  );
 
   return (
     <main className="container min-h-[75vh] py-8 sm:py-12">
@@ -227,7 +210,7 @@ export function DeckGalleryDetailView({
         <div className="grid gap-0 lg:grid-cols-[minmax(0,1fr)_18rem]">
           <div className="p-5 sm:p-8">
             <p className="font-mono text-xs font-black uppercase tracking-[0.2em] text-primary">
-              Individual deck page · visual source-list view
+              {isRobert ? "Robogles title-credit list" : "Deck archive"}
             </p>
             <div className="mt-4 flex flex-wrap gap-2 text-[11px] font-bold">
               <span
@@ -256,7 +239,7 @@ export function DeckGalleryDetailView({
                   {Math.round((ownedMatch.owned / ownedMatch.total) * 100)}% owned · {ownedMatch.owned}/{ownedMatch.total}
                 </span>
               )}
-              {!privateInventory && <Link href="/shelf" className="border border-border bg-background px-2 py-1 font-mono uppercase text-muted-foreground underline">Coverage unknown · sign in at My Shelf</Link>}
+              {!privateInventory && <Link href="/shelf" className="border border-border bg-background px-2 py-1 text-muted-foreground underline">Sign in to check owned</Link>}
               {isKeptSealedOnShelf && (
                 <span className="border border-amber-600/50 bg-amber-500/15 px-2 py-1 font-mono uppercase text-amber-900 dark:text-amber-200">
                   Kept Sealed on Shelf
@@ -266,6 +249,9 @@ export function DeckGalleryDetailView({
             <h1 className="mt-4 break-words text-3xl font-black tracking-tight sm:text-5xl">
               {entry.title}
             </h1>
+            <p className="mt-2 text-sm font-semibold text-muted-foreground">
+              {[entry.savedFormat || meta.formatLabel, entry.setCode ? `${entry.setCode.toUpperCase()}${entry.releaseYear ? ` · ${entry.releaseYear}` : ""}` : ""].filter(Boolean).join(" · ")}
+            </p>
             <div className="mt-4 flex flex-wrap gap-3">
               {entry.helm?.evidence?.[0]?.url?.startsWith("/blog/") && (
                 <Link
@@ -295,15 +281,11 @@ export function DeckGalleryDetailView({
                 value={`${entry.mainCopies} copies`}
                 detail={`${entry.mainRows} rows`}
               />
-              <Stat
-                label="Sideboard"
-                value={`${entry.sideboardCopies} copies`}
-                detail={`${entry.sideboardRows} rows`}
-              />
+              {entry.sideboardCopies > 0 && <Stat label="Sideboard" value={`${entry.sideboardCopies} copies`} detail={`${entry.sideboardRows} rows`} />}
               <Stat
                 label="Saved format"
                 value={entry.savedFormat || "Not specified"}
-                detail="Source label retained"
+                detail="As saved"
               />
               <Stat
                 label="List status"
@@ -311,7 +293,7 @@ export function DeckGalleryDetailView({
                 detail={
                   meta.contextualTarget === null
                     ? "No target implied"
-                    : `Contextual target: ${meta.contextualTarget}`
+                    : `Target: ${meta.contextualTarget} cards`
                 }
               />
             </div>
@@ -320,24 +302,11 @@ export function DeckGalleryDetailView({
             <CommanderHelmPanel
               helm={entry.helm}
               className="border-0 bg-transparent p-0"
-              imageUriForName={name => getDeckGalleryCardImageUri(name, "art_crop") ?? helmLiveImages[name] ?? scryfallArtCropUrl(name)}
+              imageUriForName={name => helmAttributions[name]?.artCrop}
             />
+            {entry.helm.commanders.filter(card => helmAttributions[card.name]?.artist && helmAttributions[card.name]?.artCrop).map(card => <p key={card.name} className="mt-2 text-xs text-muted-foreground">{card.name} · Art by {helmAttributions[card.name].artist} · Scryfall</p>)}
           </div>
         </div>
-        {meta.formatNote && (
-          <p className="border-t-2 border-amber-500 bg-amber-50 px-5 py-3 text-xs leading-5 text-amber-950 dark:bg-amber-950/20 dark:text-amber-100 sm:px-8">
-            {meta.formatNote}
-          </p>
-        )}
-        {entry.sourceSectionsOmitted && (
-          <p className="border-t-2 border-amber-500 bg-amber-50 px-5 py-3 text-xs leading-5 text-amber-950 dark:bg-amber-950/20 dark:text-amber-100 sm:px-8">
-            One or more source sections were unavailable in the export and are
-            omitted here. This is not the complete Deckbox record.
-          </p>
-        )}
-        <p className="border-t border-border px-5 py-3 text-xs leading-5 text-muted-foreground sm:px-8">
-          {entry.creditLine}
-        </p>
       </header>
       <div className="mx-auto max-w-7xl">
         <SocialShare path={`/deck-gallery/${encodeURIComponent(entry.id)}`} title={entry.title} />
@@ -519,7 +488,7 @@ export function DeckGalleryDetailView({
             <div className="flex flex-wrap items-center justify-between gap-2 border-b border-border pb-3">
               <h2 className="text-xl font-black tracking-tight">Similar Decks</h2>
               <span className="font-mono text-[10px] font-bold uppercase tracking-wider text-muted-foreground">
-                Matched by shared colors, format, or tags
+                Matched by shared colors or tags; same-format fallback when metadata is missing
               </span>
             </div>
             <div className="mt-4 grid gap-3 sm:grid-cols-3">
@@ -550,22 +519,7 @@ export function DeckGalleryDetailView({
           </section>
         )}
 
-        <footer className="mt-8 border-t-2 border-border pt-4 text-xs leading-5 text-muted-foreground">
-          Representative card images are loaded from{" "}
-          <a
-            href="https://scryfall.com/"
-            target="_blank"
-            rel="noopener noreferrer"
-            className="underline"
-          >
-            Scryfall
-          </a>
-          ; card imagery © Wizards of the Coast. Images do not identify a
-          specific printing or imply ownership. The saved source rows remain the
-          reference for the exact list. Owned coverage, when shown, is loaded only
-          from your authenticated private inventory in this tab. Pod results above
-          are labeled sample data and are not live member holdings.
-        </footer>
+        <DeckGalleryAttribution />
 
         <nav
           aria-label="More Deck Gallery pages"
@@ -597,12 +551,18 @@ export function DeckGalleryDetailView({
             Open in Workshop
           </Link>
         </nav>
-        <p className="mt-6 border-t border-border pt-4 text-xs leading-5 text-muted-foreground">
-          A precon-inspired visual layout for this saved list—not an official
-          preconstructed deck, format certification, or claim that the source is
-          complete. Card names, quantities, order, and main/sideboard separation
-          stay as saved.
-        </p>
+        <details className="mt-8 border-2 border-border bg-card p-4 sm:p-5">
+          <summary className="cursor-pointer text-sm font-bold">Methodology &amp; source notes</summary>
+          <div className="mt-3 space-y-3 text-xs leading-5 text-muted-foreground">
+            <p>This page presents the saved list for browsing. Card names, quantities, source order, and main/sideboard separation remain as supplied; display groupings are editorial, not source-author categories.</p>
+            <p>The commander panel is a reference view and does not change the saved list.</p>
+            <p>Categories combine clear deck themes with EDHREC-style functional roles such as lands, ramp, draw, removal, protection, recursion, and tokens. Each card name appears in at most one category within its zone. These are editorial groupings, not categories supplied by the source list’s author. Switch views to see the complete source list in its exact saved order.</p>
+            <p>A precon-inspired visual layout for this saved list—not an official preconstructed deck, format certification, or claim that the source is complete. Card names, quantities, order, and main/sideboard separation stay as saved.</p>
+            <p>{entry.sourceSectionsOmitted ? "The export omits one or more source sections, so this view may not include the full Deckbox record. " : ""}{meta.formatNote ? meta.formatNote : "The saved format label and card count are shown as source context, not as a legality or completion check."}</p>
+            <p>Owned counts appear only when a signed-in private inventory is available in this tab. The local pod preview uses sample workspace data, not live member holdings.</p>
+            {entry.creditLine && <p>Source and attribution: {entry.creditLine}</p>}
+          </div>
+        </details>
       </div>
     </main>
   );

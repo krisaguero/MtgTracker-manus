@@ -83,8 +83,6 @@ export const sharedConceptShelf = {
       colors: "Mono-Black",
       shaped: 20,
       status: "CONCEPT",
-      statusNote:
-        "CONCEPT is the prior build's inferred safe default; this status has not been user-verified.",
     },
     {
       id: "kess-spells-and-locusts",

@@ -16,8 +16,9 @@ import {
 import { CardImageZoom } from "@/components/CardImageZoom";
 import { getDeckGalleryCardImageUri } from "@/lib/deckGalleryImageUris";
 import { getMarketCardImageUrls } from "@/lib/marketCardArtLookup";
+import preconColorIdentityData from "@/data/preconColorIdentities.json";
 
-type PlaytestCardInput = {
+export type PlaytestCardInput = {
   name: string;
   quantity: number;
   category?: string;
@@ -135,6 +136,25 @@ const LAND_EXACT = new Set([
   "bayou",
   "plateau",
   "tropical island",
+  "cinder glade",
+  "dragonskull summit",
+  "hinterland harbor",
+  "rootbound crag",
+  "smoldering marsh",
+  // Additional Turtle Power lands confirmed as Land by the local Scryfall
+  // Oracle snapshot at /data/precon-oracle/tmc.json.
+  "big apple, 3 a.m.",
+  "escape tunnel",
+  "grand coliseum",
+  "hidden hideout",
+  "rain-slicked copse",
+  "sodden verdure",
+  "spire garden",
+  "sunken hollow",
+  "turtle lair",
+  "undergrowth stadium",
+  "vernal fen",
+  "vibrant cityscape",
 ]);
 
 const LAND_SUBSTRINGS = [
@@ -163,74 +183,7 @@ const LAND_SUBSTRINGS = [
   "tranquil thicket",
 ];
 
-const EARLY_PLAY_EXACT = new Set([
-  "sol ring",
-  "arcane signet",
-  "fellwar stone",
-  "mind stone",
-  "wayfarer's bauble",
-  "llanowar elves",
-  "elvish mystic",
-  "fyndhorn elves",
-  "birds of paradise",
-  "noble hierarch",
-  "deathrite shaman",
-  "dark ritual",
-  "lightning bolt",
-  "chain lightning",
-  "shock",
-  "incinerate",
-  "swords to plowshares",
-  "path to exile",
-  "brainstorm",
-  "ponder",
-  "preordain",
-  "opt",
-  "consider",
-  "counterspell",
-  "daze",
-  "duress",
-  "thoughtseize",
-  "inquisition of kozilek",
-  "faithless looting",
-  "rampant growth",
-  "farseek",
-  "nature's lore",
-  "three visits",
-  "wild growth",
-  "utopia sprawl",
-  "goblin guide",
-  "monastery swiftspear",
-  "jackal pup",
-  "savannah lions",
-  "mother of runes",
-  "delver of secrets",
-  "wild nacatl",
-  "kird ape",
-  "rancor",
-  "disenchant",
-  "naturalize",
-  "lotus petal",
-  "chrome mox",
-  "mana vault",
-  "mana crypt",
-  "skullclamp",
-  "sensei's divining top",
-  "sakura-tribe elder",
-  "wall of roots",
-  "wall of blossoms",
-  "sign in blood",
-  "night's whisper",
-  "reckless impulse",
-  "wrenn's resolve",
-  "dragon's approach",
-  "slime against humanity",
-  "persistent petitioners",
-  "relentless rats",
-  "rat colony",
-]);
-
-function isLandCard(name: string, meta?: PlaytestCardInput): boolean {
+export function isLandCard(name: string, meta?: PlaytestCardInput): boolean {
   const cat = (meta?.category ?? "").toLowerCase();
   const typeLine = (meta?.typeLine ?? "").toLowerCase();
   if (cat.includes("land") || typeLine.includes("land")) return true;
@@ -241,11 +194,111 @@ function isLandCard(name: string, meta?: PlaytestCardInput): boolean {
 
 function isEarlyPlayCard(name: string, meta?: PlaytestCardInput): boolean {
   if (isLandCard(name, meta)) return false;
-  if (typeof meta?.cmc === "number") return meta.cmc <= 2;
-  const lower = name.trim().toLowerCase();
-  if (EARLY_PLAY_EXACT.has(lower)) return true;
-  if (lower.includes("signet") || lower.includes("talisman of")) return true;
-  return false;
+  return typeof meta?.cmc === "number" && Number.isFinite(meta.cmc) && meta.cmc <= 2;
+}
+
+export type ManaSpeedometer = {
+  lands: number;
+  spells: number;
+  lowCmcSpells: number | null;
+  landPct: number;
+  lowCmcPct: number | null;
+  tempoLabel: string | null;
+  cmcPending: boolean;
+};
+
+export function calculateManaSpeedometer(
+  cards: PlaytestCardInput[]
+): ManaSpeedometer {
+  let lands = 0;
+  let spells = 0;
+  let lowCmcSpells = 0;
+  let cmcPending = false;
+  for (const card of cards) {
+    const quantity = Math.max(0, Math.floor(card.quantity || 0));
+    if (quantity === 0) continue;
+    if (isLandCard(card.name, card)) {
+      lands += quantity;
+      continue;
+    }
+    spells += quantity;
+    if (typeof card.cmc === "number" && Number.isFinite(card.cmc)) {
+      if (card.cmc <= 2) lowCmcSpells += quantity;
+    } else {
+      cmcPending = true;
+    }
+  }
+  const landPct = lands + spells > 0 ? Math.round((lands / (lands + spells)) * 100) : 0;
+  const lowCmcPct = !cmcPending && spells > 0 ? Math.round((lowCmcSpells / spells) * 100) : null;
+  const tempoLabel = lowCmcPct === null
+    ? null
+    : lowCmcPct >= 45
+      ? "Turbo"
+      : lowCmcPct >= 25
+        ? "Balanced"
+        : "Top-Heavy";
+  return {
+    lands,
+    spells,
+    lowCmcSpells: cmcPending ? null : lowCmcSpells,
+    landPct,
+    lowCmcPct,
+    tempoLabel,
+    cmcPending,
+  };
+}
+
+const COLOR_ORDER = ["W", "U", "B", "R", "G"] as const;
+const COLOR_NAME_TO_CODE: Record<string, string> = {
+  white: "W",
+  blue: "U",
+  black: "B",
+  red: "R",
+  green: "G",
+};
+
+function colorCodeSet(value: string | string[] | undefined): string[] {
+  const values = Array.isArray(value) ? value : value ? [value] : [];
+  const found = new Set<string>();
+  for (const raw of values) {
+    const normalized = raw.trim().toUpperCase();
+    if (!normalized) continue;
+    if (COLOR_ORDER.every((color) => /^[WUBRG]+$/.test(normalized))) {
+      for (const color of normalized) found.add(color);
+      continue;
+    }
+    for (const token of normalized.split(/[^A-Z]+/).filter(Boolean)) {
+      const color = COLOR_ORDER.includes(token as (typeof COLOR_ORDER)[number])
+        ? token
+        : COLOR_NAME_TO_CODE[token.toLowerCase()];
+      if (color) found.add(color);
+    }
+  }
+  return COLOR_ORDER.filter((color) => found.has(color));
+}
+
+export function resolveDeckColorDisplay(
+  colors: string | string[] | undefined,
+  commander?: string,
+  deckTitle?: string
+): string {
+  const explicitColors = colorCodeSet(colors);
+  if (explicitColors.length > 0) return explicitColors.join("");
+
+  const normalize = (value: string | undefined) =>
+    (value ?? "").toLowerCase().replace(/[^a-z0-9]+/g, " ").trim();
+  const normalizedCommander = normalize(commander);
+  const normalizedTitle = normalize(deckTitle);
+  const records = Object.values(preconColorIdentityData.records);
+  const identity = records.find((record) => {
+    const commanderMatch = record.commanderNames.some(
+      (name) => normalize(name) === normalizedCommander
+    );
+    const titleMatch = normalize(record.deckName) === normalizedTitle;
+    return (normalizedCommander && commanderMatch) || (normalizedTitle && titleMatch);
+  });
+  const fallbackColors = identity ? colorCodeSet(identity.colorIdentity) : [];
+  return fallbackColors.length > 0 ? fallbackColors.join("") : "Color identity pending";
 }
 
 function shuffleDeck(deck: string[]): string[] {
@@ -299,7 +352,7 @@ export function DeckPlaytestWidgets({
   makesItHumCount?: number;
   deckSlug?: string;
   commander?: string;
-  colors?: string;
+  colors?: string | string[];
   format?: string;
 }) {
   const cardMetaMap = useMemo(() => {
@@ -395,28 +448,14 @@ return { src: gallerySrc || lookupSrc || fallbackSrc, fallbackSrc };
 
   const totalCount = flatCards.length;
 
-  const manaSpeedometer = useMemo(() => {
-    let lands = 0;
-    let spells = 0;
-    let lowCmcSpells = 0;
-    for (const c of cards) {
-      const qty = Math.max(0, Math.floor(c.quantity || 0));
-      if (qty === 0) continue;
-      if (isLandCard(c.name, c)) {
-        lands += qty;
-      } else {
-        spells += qty;
-        if (isEarlyPlayCard(c.name, c)) {
-          lowCmcSpells += qty;
-        }
-      }
-    }
-    const landPct = totalCount > 0 ? Math.round((lands / totalCount) * 100) : 0;
-    const lowCmcPct = spells > 0 ? Math.round((lowCmcSpells / spells) * 100) : 0;
-    const tempoLabel =
-      lowCmcPct >= 45 ? "Turbo" : lowCmcPct >= 25 ? "Balanced" : "Top-Heavy";
-    return { lands, spells, lowCmcSpells, landPct, lowCmcPct, tempoLabel };
-  }, [cards, totalCount]);
+  const manaSpeedometer = useMemo(
+    () => calculateManaSpeedometer(cards),
+    [cards]
+  );
+  const colorDisplay = useMemo(
+    () => resolveDeckColorDisplay(colors, commander, deckTitle),
+    [colors, commander, deckTitle]
+  );
 
   const mulliganCoach = useMemo(() => {
     if (hand.length === 0) return null;
@@ -504,12 +543,12 @@ return { src: gallerySrc || lookupSrc || fallbackSrc, fallbackSrc };
       format || (totalCount === 100 ? "Commander" : totalCount === 60 ? "60-Card" : "Custom");
     const parts = [
       inferredFormat,
-      colors ? `Colors: ${colors}` : null,
+      `Colors: ${colorDisplay}`,
       `${totalCount} cards`,
-    ].filter(Boolean);
+    ];
     const line2 = parts.join(" · ");
     return `${line1}\n${line2}`;
-  }, [deckTitle, commander, format, colors, totalCount]);
+  }, [deckTitle, commander, format, colorDisplay, totalCount]);
 
   const plaintextDecklist = useMemo(
     () =>
@@ -711,9 +750,14 @@ return { src: gallerySrc || lookupSrc || fallbackSrc, fallbackSrc };
           </span>
           <span>
             Low-CMC Density:{" "}
-            <strong>{manaSpeedometer.lowCmcPct}%</strong>{" "}
+            <strong>
+              {manaSpeedometer.cmcPending
+                ? "CMC data pending"
+                : `${manaSpeedometer.lowCmcPct ?? 0}%`}
+            </strong>{" "}
             <span className="text-muted-foreground">
-              ({manaSpeedometer.lowCmcSpells} early plays · {manaSpeedometer.tempoLabel})
+              {!manaSpeedometer.cmcPending &&
+                `(${manaSpeedometer.lowCmcSpells} early plays · ${manaSpeedometer.tempoLabel})`}
             </span>
           </span>
         </div>

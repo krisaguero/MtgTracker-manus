@@ -1,6 +1,7 @@
 import React, { useEffect, useState } from "react";
 import { ArrowRight } from "lucide-react";
 import { Link } from "wouter";
+import { useAuth } from "@/_core/hooks/useAuth";
 import {
   SHARED_CONCEPT_ENTRIES,
   SHARED_CONCEPT_SHELF_DESCRIPTION,
@@ -18,6 +19,7 @@ const STATUS_STYLES = {
 
 type Match = { href: string; title: string; credit: string };
 type MatchData = { archive: DeckGalleryEntry[]; children: DeckGalleryTunedChild[] };
+const SHREDDER_STATUS_VERIFY_KEY = "mtgtracker:concept-status:shredders-scrap-heap";
 
 const normalizeCommander = (name: string) =>
   name.normalize("NFKC").trim().toLocaleLowerCase().replace(/\s+/g, " ");
@@ -67,9 +69,25 @@ function MatchList({ label, matches }: { label: string; matches: Match[] }) {
 }
 
 export function SharedConceptCards({ compact = false }: { compact?: boolean }) {
+  const { user } = useAuth();
   const [data, setData] = useState<MatchData>({ archive: [], children: [] });
   const [loading, setLoading] = useState(true);
   const [loadError, setLoadError] = useState(false);
+  const [shredderVerified, setShredderVerified] = useState(false);
+  const [verificationError, setVerificationError] = useState(false);
+  const shredderVerificationKey = user?.id ? `${SHREDDER_STATUS_VERIFY_KEY}:${user.id}` : null;
+
+  useEffect(() => {
+    if (!shredderVerificationKey) {
+      setShredderVerified(false);
+      return;
+    }
+    try {
+      setShredderVerified(localStorage.getItem(shredderVerificationKey) === "verified");
+    } catch {
+      setShredderVerified(false);
+    }
+  }, [shredderVerificationKey]);
 
   useEffect(() => {
     let active = true;
@@ -120,6 +138,28 @@ export function SharedConceptCards({ compact = false }: { compact?: boolean }) {
                 </div>
               )}
               {entry.statusNote && <p className="mt-3 border-l-2 border-amber-500 pl-2 text-xs leading-5 text-muted-foreground">{entry.statusNote}</p>}
+              {entry.id === "shredders-scrap-heap" && user?.role === "admin" && (
+                <div className="mt-3">
+                  <button
+                    type="button"
+                    disabled={shredderVerified}
+                    onClick={() => {
+                      if (!shredderVerificationKey) return;
+                      try {
+                        localStorage.setItem(shredderVerificationKey, "verified");
+                        setVerificationError(false);
+                        setShredderVerified(true);
+                      } catch {
+                        setVerificationError(true);
+                      }
+                    }}
+                    className="min-h-9 border border-primary px-3 text-xs font-bold text-primary hover:bg-primary/10 disabled:cursor-default disabled:opacity-70"
+                  >
+                    {shredderVerified ? "Status verified on this device" : "Verify status"}
+                  </button>
+                  {verificationError && <p role="alert" className="mt-2 text-xs text-destructive">Status could not be saved on this device.</p>}
+                </div>
+              )}
               {!!entry.links?.length && (
                 <div className="mt-3 border-t border-border pt-3">
                   <p className="text-xs font-black">Linked builds</p>

@@ -1,9 +1,5 @@
-import React, { useEffect, useState } from "react";
+import React, { useState } from "react";
 import { CardImageZoom } from "@/components/CardImageZoom";
-import {
-  getDeckGalleryCardImageUri,
-  getPublicCardImageSrcSet,
-} from "@/lib/deckGalleryImageUris";
 import {
   getDeckGalleryRoleReading,
   getDeckGalleryRemainderCards,
@@ -12,8 +8,8 @@ import {
   type DeckGalleryRoleReading as Reading,
 } from "@/lib/deckGalleryRoles";
 import type { DeckGalleryEntry } from "@/lib/deckGallery";
-import { getMarketCardImageUrls } from "@/lib/marketCardArtLookup";
 import { type MakeItHumPick, getMakesItHumMap, resolveMakesItHum } from "@/lib/makesItHum";
+import { useScryfallArtists } from "@/components/DeckGalleryAttribution";
 
 type DeckSourceView = Pick<
   DeckGalleryEntry,
@@ -33,47 +29,32 @@ function CardGrid({
   cards: DeckGalleryCategoryCard[];
   view: "category" | "remainder"; makesItHumMap: Map<string, MakeItHumPick>;
 }) {
-  const [liveImages, setLiveImages] = useState<Record<string, string>>({});
-  useEffect(() => {
-    const missing = cards.filter(card => !getDeckGalleryCardImageUri(card.name, "normal"));
-    if (!missing.length) return;
-    let cancelled = false;
-    for (const card of missing) {
-      getMarketCardImageUrls(card.name).then(urls => {
-         if (cancelled || !urls) return;
-        const resolved = urls.normal ?? urls.small;
-       if (resolved) {
-           setLiveImages(prev => (prev[card.name] === resolved ? prev : { ...prev, [card.name]: resolved }));
-         }
-      });
-    }
-    return () => { cancelled = true; };
-    }, [cards]);
+  const attributions = useScryfallArtists(cards.map(card => card.name));
     if (!cards.length) return null;
   return( 
     <ul className="mt-4 grid grid-cols-2 gap-4 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
-      {cards.map(card => { const humPick = makesItHumMap.get(card.name.trim().toLowerCase()); return (
+      {cards.map(card => { const humPick = makesItHumMap.get(card.name.trim().toLowerCase()); const attribution = attributions[card.name]; return (
         <li
           key={card.name}
           data-gallery-card-name={card.name}
           data-gallery-card-view={view}
           className={`min-w-0 border p-2 ${humPick ? "border-primary ring-2 ring-primary/60 bg-primary/5" : "border-border bg-background"}`}
         >
-          <div className="aspect-[488/680] overflow-hidden bg-muted">
-              <CardImageZoom
-                src={getDeckGalleryCardImageUri(card.name, "normal") ?? liveImages[card.name]}
-                srcSet={getPublicCardImageSrcSet(card.name)}
-                sizes="(min-width: 1280px) 20vw, (min-width: 1024px) 25vw, (min-width: 640px) 33vw, 50vw"
-                alt={`${card.name} representative card image`}
-              className="h-full w-full"
-            />
-          </div>
+          {attribution?.artist && attribution.normal && <div className="aspect-[488/680] overflow-hidden bg-muted">
+                <CardImageZoom
+                  src={attribution.normal}
+                  alt={`${card.name} representative card image`}
+                  className="h-full w-full"
+                />
+          </div>}
           <div className="mt-2 flex items-start justify-between gap-1 text-[11px] leading-4">
             <span className="min-w-0 break-words font-semibold">{card.name}</span>
             <span className="shrink-0 font-mono tabular-nums text-muted-foreground">
               {card.quantity}×
             </span>
-          </div> {humPick ? (<div className="mt-1"><span title={humPick.reason} className="inline-block bg-primary px-1.5 py-0.5 font-mono text-[9px] font-black uppercase tracking-wider text-primary-foreground">Makes it hum</span></div>) : null}
+          </div>
+          {attribution?.artist && attribution.normal && <p className="mt-1 text-[10px] leading-4 text-muted-foreground">Art by {attribution.artist} · Scryfall</p>}
+          {humPick ? (<div className="mt-1"><span title={humPick.reason} className="inline-block bg-primary px-1.5 py-0.5 font-mono text-[9px] font-black uppercase tracking-wider text-primary-foreground">Makes it hum</span></div>) : null}
         </li>
       ); })}
     </ul>
@@ -119,61 +100,46 @@ function CategorySection({
   );
 }
 
-function RemainderSection({
-  title,
-  sourceRows,
-  categories, makesItHumMap,
-}: {
-  title: string;
-  sourceRows: DeckSourceView["main"];
-  categories: DeckGalleryCategory[]; makesItHumMap: Map<string, MakeItHumPick>;
-}) {
-  const cards = getDeckGalleryRemainderCards(sourceRows, categories);
-  if (!cards.length) return null;
-  const copies = cards.reduce((total, card) => total + card.quantity, 0);
-  return (
-    <section aria-label={title} className="mt-7">
-      <div className="flex flex-wrap items-end justify-between gap-2 border-b-2 border-border pb-2">
-        <h3 className="text-xl font-black tracking-tight">{title}</h3>
-        <p className="font-mono text-[10px] font-bold uppercase tracking-wider text-muted-foreground">
-          {copies} remaining copies · {cards.length} cards
-        </p>
-      </div>
-      <CardGrid cards={cards} view="remainder" makesItHumMap={makesItHumMap} />
-    </section>
-  );
-}
+type CardWithTypeLine = DeckGalleryCategoryCard & { type_line?: string; typeLine?: string };
 
-function SectionCountReconciliation({
-  section,
-  sourceRows,
-  categories,
-}: {
-  section: "Main" | "Sideboard";
-  sourceRows: DeckSourceView["main"];
-  categories: DeckGalleryCategory[];
-}) {
-  const categoryCopies = categories.reduce(
-    (total, category) =>
-      total + category.cards.reduce((copies, card) => copies + card.quantity, 0),
-    0
-  );
-  const remainderCopies = getDeckGalleryRemainderCards(sourceRows, categories)
-    .reduce((total, card) => total + card.quantity, 0);
-  const sourceCopies = sourceRows.reduce((total, card) => total + card.quantity, 0);
-  const reconciled = categoryCopies + remainderCopies === sourceCopies;
-  return (
-    <p
-      data-count-reconciliation={section.toLocaleLowerCase()}
-      aria-label={`${section} category count reconciliation`}
-      className="mt-4 border border-border bg-background px-3 py-2 text-xs leading-5"
-    >
-      <strong>{section}:</strong> {categoryCopies} functional category copies + {remainderCopies} {section.toLocaleLowerCase()} fallback copies = {sourceCopies} saved {section.toLocaleLowerCase()} copies
-      <span className={`ml-1 font-bold ${reconciled ? "text-emerald-700 dark:text-emerald-300" : "text-rose-700 dark:text-rose-300"}`}>
-        {reconciled ? "· balances with saved list" : "· count mismatch"}
-      </span>
-    </p>
-  );
+const STANDARD_CARD_TYPES = [
+  { id: "land", title: "Lands", pattern: /\bland\b/i },
+  { id: "creature", title: "Creatures", pattern: /\bcreature\b/i },
+  { id: "spells", title: "Instants & sorceries", pattern: /\b(?:instant|sorcery)\b/i },
+  { id: "artifact", title: "Artifacts", pattern: /\bartifact\b/i },
+  { id: "enchantment", title: "Enchantments", pattern: /\benchantment\b/i },
+  { id: "planeswalker", title: "Planeswalkers", pattern: /\bplaneswalker\b/i },
+  { id: "battle", title: "Battles", pattern: /\bbattle\b/i },
+];
+
+function groupRemainderByCardType(
+  sourceRows: DeckSourceView["main"],
+  categories: DeckGalleryCategory[]
+): DeckGalleryCategory[] {
+  const sourceByName = new Map(sourceRows.map(card => [card.name.trim().toLowerCase(), card as CardWithTypeLine]));
+  const remainder = getDeckGalleryRemainderCards(sourceRows, categories);
+  const groups = new Map<string, DeckGalleryCategoryCard[]>();
+  for (const card of remainder) {
+    const source = sourceByName.get(card.name.trim().toLowerCase());
+    const typeLine = source?.type_line ?? source?.typeLine;
+    const type = typeLine ? STANDARD_CARD_TYPES.find(item => item.pattern.test(typeLine)) : undefined;
+    const id = type?.id ?? "additional";
+    groups.set(id, [...(groups.get(id) ?? []), card]);
+  }
+  return [...STANDARD_CARD_TYPES.map(type => ({
+    type,
+    cards: groups.get(type.id) ?? [],
+  })).filter(group => group.cards.length), ...(groups.has("additional") ? [{
+    type: { id: "additional", title: "Additional cards" },
+    cards: groups.get("additional")!,
+  }] : [])].map(({ type, cards }) => ({
+    id: `type-${type.id}`,
+    title: type.title,
+    copies: cards.reduce((total, card) => total + card.quantity, 0),
+    rows: cards.length,
+    description: type.id === "additional" ? "Card type is not available for these source rows." : "Standard card type.",
+    cards,
+  }));
 }
 
 function ExactSavedOrderList({ entry, makesItHumMap }: { entry: DeckSourceView ; makesItHumMap: Map<string, MakeItHumPick>}) {
@@ -248,37 +214,22 @@ export function DeckGalleryCardPresentation({
 
   const mainCategories = reading?.main ?? [];
   const sideboardCategories = reading?.sideboard ?? [];
+  const mainRemainder = groupRemainderByCardType(entry.main, mainCategories);
+  const sideboardRemainder = groupRemainderByCardType(entry.sideboard, sideboardCategories);
   return (
     <>
-      {!mainCategories.length && !sideboardCategories.length && (
-        <p className="mt-5 border border-dashed border-border p-4 text-sm leading-6 text-muted-foreground">
-          No clear theme or named package was identified for categories. The saved cards remain in the main-deck and sideboard sections below.
-        </p>
+      <section aria-label="Main deck categories and card types" className="mt-5">
+        <h3 className="border-b-2 border-border pb-2 text-xl font-black">Main deck · {entry.mainCopies} copies</h3>
+        <CategorySection title="Main deck themes and roles" categories={mainCategories} makesItHumMap={makesItHumMap} />
+        <CategorySection title="Additional main-deck cards" categories={mainRemainder} makesItHumMap={makesItHumMap} />
+      </section>
+      {entry.sideboardCopies > 0 && (
+        <section aria-label="Sideboard categories and card types" className="mt-7">
+          <h3 className="border-b-2 border-border pb-2 text-xl font-black">Sideboard · {entry.sideboardCopies} copies</h3>
+          <CategorySection title="Sideboard themes and roles" categories={sideboardCategories} makesItHumMap={makesItHumMap} />
+          <CategorySection title="Additional sideboard cards" categories={sideboardRemainder} makesItHumMap={makesItHumMap} />
+        </section>
       )}
-      <SectionCountReconciliation
-        section="Main"
-        sourceRows={entry.main}
-        categories={mainCategories}
-      />
-      <CategorySection title="Main deck categories" categories={mainCategories}  makesItHumMap={makesItHumMap}/>
-      <RemainderSection
-        title="Main (functional fallback)"
-        sourceRows={entry.main}
-        categories={mainCategories}
-          makesItHumMap={makesItHumMap}
-      />
-      <SectionCountReconciliation
-        section="Sideboard"
-        sourceRows={entry.sideboard}
-        categories={sideboardCategories}
-      />
-      <CategorySection title="Sideboard categories" categories={sideboardCategories} makesItHumMap={makesItHumMap} />
-      <RemainderSection
-        title="Sideboard (functional fallback)"
-        sourceRows={entry.sideboard}
-        categories={sideboardCategories}
-makesItHumMap={makesItHumMap}
-      />
     </>
   );
 }
@@ -289,6 +240,10 @@ export function DeckGalleryRoleReading({ entry, makesItHumPicks }: { entry: Deck
 const effectivePicks = makesItHumPicks ?? resolveMakesItHum({ roleReading: reading });
 const makesItHumMap = getMakesItHumMap(effectivePicks);
   const commanderNames = entry.helm.commanders.map(card => card.name);
+  const mainCategories = reading?.main ?? [];
+  const sideboardCategories = reading?.sideboard ?? [];
+  const mainRemainder = groupRemainderByCardType(entry.main, mainCategories);
+  const sideboardRemainder = groupRemainderByCardType(entry.sideboard, sideboardCategories);
 
   return (
     <section
@@ -317,9 +272,7 @@ const makesItHumMap = getMakesItHumMap(effectivePicks);
             {view === "saved-order" ? "Show categories" : "Show exact saved-order list"}
           </button>
         </div>
-        <p className="mt-2 max-w-4xl text-sm leading-6 text-muted-foreground">
-          Categories combine clear deck themes with EDHREC-style functional roles such as lands, ramp, draw, removal, protection, recursion, and tokens. Each card name appears in at most one category within its zone. These are editorial groupings, not categories supplied by the source list’s author. Switch views to see the complete source list in its exact saved order.
-        </p>
+        <p className="mt-2 max-w-4xl text-sm leading-6 text-muted-foreground">Grouped by role · Switch to list order.</p>
       </header>
       {commanderNames.length > 0 && (
         <div
@@ -360,7 +313,18 @@ const makesItHumMap = getMakesItHumMap(effectivePicks);
           </div>
         </section>
       )}
-      <DeckGalleryCardPresentation entry={entry} reading={reading} view={view} makesItHumMap={makesItHumMap} />
+      {view === "saved-order" ? <ExactSavedOrderList entry={entry} makesItHumMap={makesItHumMap} /> : <>
+        <section aria-label="Main deck categories and card types" className="mt-5">
+          <h3 className="border-b-2 border-border pb-2 text-xl font-black">Main deck · {entry.mainCopies} copies</h3>
+          <CategorySection title="Main deck themes and roles" categories={mainCategories} makesItHumMap={makesItHumMap} />
+          <CategorySection title="Additional main-deck cards" categories={mainRemainder} makesItHumMap={makesItHumMap} />
+        </section>
+        {entry.sideboardCopies > 0 && <section aria-label="Sideboard categories and card types" className="mt-7">
+          <h3 className="border-b-2 border-border pb-2 text-xl font-black">Sideboard · {entry.sideboardCopies} copies</h3>
+          <CategorySection title="Sideboard themes and roles" categories={sideboardCategories} makesItHumMap={makesItHumMap} />
+          <CategorySection title="Additional sideboard cards" categories={sideboardRemainder} makesItHumMap={makesItHumMap} />
+        </section>}
+      </>}
     </section>
   );
 }
