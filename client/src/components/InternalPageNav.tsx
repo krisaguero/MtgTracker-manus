@@ -11,6 +11,8 @@ type SiteItem =
   | { type: 'group'; id: string; label: string; sections: SiteSection[] };
 
 const navigation: SiteItem[] = [
+  { type: 'link', href: '/deck-gallery', label: 'Deck Archive' },
+  { type: 'link', href: '/sitemap', label: 'Sitemap' },
   {
     type: 'group',
     id: 'decks',
