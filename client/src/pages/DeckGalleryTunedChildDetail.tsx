@@ -9,6 +9,7 @@ import {
 import { CardIndexLink, CardMediaFrame, cardIndexHref } from "@/components/CardIndexLink";
 import { CardImageZoom } from "@/components/CardImageZoom";
 import { getPublicCardImageUri } from "@/lib/deckGalleryImageUris";
+import { TunedChildSkeleton } from "@/components/PageSkeletons";
 
 export function DeckGalleryTunedChildView({ child }: { child: DeckGalleryTunedChild }) {
   const pairedCuts = new Map<string, number>();
@@ -350,7 +351,7 @@ export default function DeckGalleryTunedChildDetail({ params }: { params: { chil
   }, [child?.title]);
 
   if (loadError) return <MessagePage title="Tuned child unavailable" message={loadError} />;
-  if (!children) return <MessagePage title="Loading tuned child" message="Loading the separate proposed child revision…" status />;
+  if (!children) return <TunedChildSkeleton />;
   if (!child) return <MessagePage title="Tuned child not found" message="This child revision is not in the public tuned-child catalog." />;
   return <DeckGalleryTunedChildView child={child} />;
 }

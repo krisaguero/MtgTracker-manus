@@ -97,11 +97,13 @@ function WatchCard({ signal }: { signal: StarTrekMarketSignal }) {
   }, [signal.collectorNumber, signal.name, signal.setCode]);
   const positive = signal.moveUsd !== undefined && signal.moveUsd > 0;
   const negative = signal.moveUsd !== undefined && signal.moveUsd < 0;
-  const tone = positive
-    ? "text-emerald-700 dark:text-emerald-400"
-    : negative || signal.status === "confirmed-decline"
-      ? "text-destructive"
-      : "text-amber-700 dark:text-amber-400";
+  const tone = signal.status === "unverified"
+    ? "text-amber-800 dark:text-amber-300"
+    : positive
+      ? "text-emerald-700 dark:text-emerald-400"
+      : negative || signal.status === "confirmed-decline"
+        ? "text-destructive"
+        : "text-amber-700 dark:text-amber-400";
 
   return (
     <article className="border border-border bg-card p-3">
@@ -135,7 +137,7 @@ function WatchCard({ signal }: { signal: StarTrekMarketSignal }) {
             {signal.setLabel}{signal.collectorNumber ? ` · #${signal.collectorNumber}` : ""}
           </p>
         </div>
-        <span className={`shrink-0 border border-current px-1.5 py-1 font-mono text-[9px] font-black uppercase ${tone}`}>
+        <span className={`shrink-0 border border-current px-1.5 py-1 font-mono text-xs font-black uppercase ${tone}`}>
           {statusLabel[signal.status]}
         </span>
       </div>

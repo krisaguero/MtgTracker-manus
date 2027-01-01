@@ -154,14 +154,14 @@ function RouteTabs({ mode }: { mode: GalleryMode }) {
           key={item.mode}
           href={item.href}
           aria-current={mode === item.mode ? "page" : undefined}
-          className={`inline-flex min-h-10 items-center border-2 px-4 text-xs font-black transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary ${mode === item.mode ? "border-primary bg-primary text-primary-foreground" : "border-border bg-background text-foreground hover:border-primary hover:text-primary"}`}
+          className={`inline-flex min-h-10 items-center border px-4 text-xs font-black transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary ${mode === item.mode ? "border-primary bg-primary text-primary-foreground" : "border-border bg-background text-foreground hover:border-primary hover:text-primary"}`}
         >
           {item.label}
         </Link>
       ))}
       <Link
         href="/deck-gallery/children"
-        className="inline-flex min-h-10 items-center border-2 border-border bg-background px-4 text-xs font-black text-foreground transition-colors hover:border-primary hover:text-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary"
+        className="inline-flex min-h-10 items-center border border-border bg-background px-4 text-xs font-black text-foreground transition-colors hover:border-primary hover:text-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary"
       >
         Tuned children
       </Link>
@@ -295,7 +295,7 @@ function PageIntro({
 
 function Stat({ value, label }: { value: number; label: string }) {
   return (
-    <div className="border-2 border-border bg-card p-4 shadow-sm">
+    <div className="border border-border bg-card p-4 shadow-sm">
       <p className="font-mono text-2xl font-black tabular-nums">{value}</p>
       <p className="mt-1 text-xs leading-5 text-muted-foreground">{label}</p>
     </div>
@@ -314,7 +314,7 @@ function CardRows({
       <h4 className="font-mono text-xs font-black uppercase tracking-[0.16em] text-primary">
         {heading}
       </h4>
-      <ul className="mt-2 divide-y divide-border border-2 border-border bg-background">
+      <ul className="mt-2 divide-y divide-border border border-border bg-background">
         {cards.map((card, index) => (
           <li
             key={`${card.name}-${index}`}
@@ -367,7 +367,7 @@ function getDeckStatusSignal(entry: DeckGalleryEntry): "THEORYCRAFT" | "PRECON S
   return (
     <article
       id={entry.id}
-      className={`scroll-mt-24 border-2 bg-card shadow-sm transition-colors ${
+      className={`scroll-mt-24 border bg-card shadow-sm transition-colors ${
         isCompared ? "border-primary ring-2 ring-primary/20" : "border-border"
       } ${compact ? "p-3" : "p-4 sm:p-5"}`}
     >
@@ -412,7 +412,7 @@ function getDeckStatusSignal(entry: DeckGalleryEntry): "THEORYCRAFT" | "PRECON S
             onClick={onToggleCompare}
             disabled={compareDisabled}
             aria-pressed={isCompared}
-            className={`inline-flex min-h-9 items-center gap-1 border-2 px-2.5 text-xs font-bold transition-colors disabled:opacity-40 ${
+            className={`inline-flex min-h-9 items-center gap-1 border px-2.5 text-xs font-bold transition-colors disabled:opacity-40 ${
               isCompared
                 ? "border-primary bg-primary text-primary-foreground"
                 : "border-border bg-background text-foreground hover:border-primary hover:text-primary"
@@ -422,7 +422,7 @@ function getDeckStatusSignal(entry: DeckGalleryEntry): "THEORYCRAFT" | "PRECON S
           </button>
           <Link
             href={detailHref}
-            className="inline-flex min-h-10 items-center gap-2 border-2 border-primary bg-primary px-3 text-xs font-bold text-primary-foreground hover:opacity-90"
+            className="inline-flex min-h-10 items-center gap-2 border border-primary bg-primary px-3 text-xs font-bold text-primary-foreground hover:opacity-90"
             aria-label={`Open visual deck page for ${entry.title}`}
           >
             Visual deck page <ArrowRight className="h-4 w-4" aria-hidden="true" />
@@ -469,7 +469,7 @@ function getDeckStatusSignal(entry: DeckGalleryEntry): "THEORYCRAFT" | "PRECON S
         onClick={onToggle}
         aria-expanded={open}
         aria-controls={`list-${entry.id}`}
-        className={`${compact ? "mt-3 min-h-9 px-3 text-xs" : "mt-4 min-h-10 px-4 text-sm"} inline-flex items-center gap-2 border-2 border-primary bg-primary font-semibold text-primary-foreground transition-opacity hover:opacity-90 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2`}
+        className={`${compact ? "mt-3 min-h-9 px-3 text-xs" : "mt-4 min-h-10 px-4 text-sm"} inline-flex items-center gap-2 border border-primary bg-primary font-semibold text-primary-foreground transition-opacity hover:opacity-90 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2`}
       >
         {open
           ? "Hide exact card list"
@@ -553,7 +553,7 @@ function CompareDecksModal({
       aria-modal="true"
       aria-label="Compare Two Decks"
     >
-      <div className="max-h-[90vh] w-full max-w-4xl overflow-y-auto border-2 border-primary bg-card p-5 shadow-2xl sm:p-6">
+      <div className="max-h-[90vh] w-full max-w-4xl overflow-y-auto border border-primary bg-card p-5 shadow-2xl sm:p-6">
         <div className="flex items-center justify-between gap-3 border-b-2 border-border pb-3">
           <h2 className="flex items-center gap-2 text-lg font-black uppercase tracking-wider">
             <Columns2 className="h-5 w-5 text-primary" aria-hidden="true" />
@@ -574,7 +574,7 @@ function CompareDecksModal({
             { deck: deckA, meta: metaA, colors: colorsA, uniqueCount: uniqueACount, humCount: humA },
             { deck: deckB, meta: metaB, colors: colorsB, uniqueCount: uniqueBCount, humCount: humB },
           ].map(({ deck, meta, colors, uniqueCount, humCount }) => (
-            <div key={deck.id} className="border-2 border-border bg-background p-4 space-y-2">
+            <div key={deck.id} className="border border-border bg-background p-4 space-y-2">
               <h3 className="text-base font-bold">{deck.title}</h3>
               <dl className="grid grid-cols-2 gap-2 font-mono text-xs">
                 <div>
@@ -598,7 +598,7 @@ function CompareDecksModal({
           ))}
         </div>
 
-        <div className="mt-5 border-2 border-border bg-background p-4">
+        <div className="mt-5 border border-border bg-background p-4">
           <h3 className="font-mono text-xs font-black uppercase tracking-wider text-primary">
             Shared Cards ({sharedCards.length})
           </h3>
@@ -648,7 +648,7 @@ function SpotlightCards({ payload }: { payload: DeckGalleryPayload | null }) {
         {highlights.map(item => (
           <article
             key={item.deckTitle}
-            className="border-2 border-border bg-card p-5 shadow-sm"
+            className="border border-border bg-card p-5 shadow-sm"
           >
             <h3 className="break-words text-lg font-bold">{item.deckTitle}</h3>
             <p className="mt-3 border-l-4 border-emerald-600 pl-3 text-sm leading-6">
@@ -913,9 +913,9 @@ function DeckGalleryPage({ mode }: { mode: GalleryMode }) {
         className="mx-auto mt-7 max-w-7xl"
         aria-label={listLabel}
         aria-live="polite"
-      >{recentDecks.length > 0 && (<section aria-label="Recently Viewed Decks" className="mb-4 border-2 border-border bg-card p-3 sm:p-4"><div className="flex flex-wrap items-center justify-between gap-2"><p className="font-mono text-xs font-black uppercase tracking-wider text-primary">Recently Viewed (5-Deck Strip)</p><button type="button" onClick={() => { setRecentDecks([]); try { localStorage.removeItem(RECENT_DECKS_STORAGE_KEY); } catch {} }} className="text-xs font-bold text-muted-foreground hover:text-foreground">Clear</button></div><div className="mt-2 grid gap-2 sm:grid-cols-2 lg:grid-cols-5">{recentDecks.map(item => (<Link key={item.slug} href={`/deck-gallery/${item.slug}`} className="block border border-border bg-background p-2 transition-colors hover:border-primary"><p className="truncate text-xs font-bold text-foreground">{item.title}</p>{item.commander && <p className="mt-0.5 truncate text-[11px] text-muted-foreground">{item.commander}</p>}</Link>))}</div></section>)}<div className="mb-3 flex flex-wrap items-center justify-between gap-2 border-2 border-border bg-muted/30 p-2.5"><div className="flex flex-wrap items-center gap-2" role="group" aria-label="Precon Release-Year Jump Bar"><span className="font-mono text-[11px] font-black uppercase tracking-wider text-muted-foreground">Precon Era:</span>{ERA_FILTERS.map(era => { const active = eraFilter === era.id; return (<button key={era.id} type="button" onClick={() => setEraFilter(era.id)} aria-pressed={active} className={`border-2 px-3 py-1 text-xs font-bold transition-colors ${active ? "border-primary bg-primary text-primary-foreground" : "border-border bg-background text-foreground hover:border-primary"}`}>{era.label}</button>); })}</div><button type="button" onClick={() => setSpoilerFree(prev => !prev)} aria-pressed={spoilerFree} className={`border-2 px-3 py-1 text-xs font-bold transition-colors ${spoilerFree ? "border-primary bg-primary text-primary-foreground" : "border-border bg-background text-foreground hover:border-primary"}`}>Spoiler-Free {spoilerFree ? "(On)" : "(Off)"}</button></div>
+      >{recentDecks.length > 0 && (<section aria-label="Recently Viewed Decks" className="mb-4 border border-border bg-card p-3 sm:p-4"><div className="flex flex-wrap items-center justify-between gap-2"><p className="font-mono text-xs font-black uppercase tracking-wider text-primary">Recently Viewed (5-Deck Strip)</p><button type="button" onClick={() => { setRecentDecks([]); try { localStorage.removeItem(RECENT_DECKS_STORAGE_KEY); } catch {} }} className="text-xs font-bold text-muted-foreground hover:text-foreground">Clear</button></div><div className="mt-2 grid gap-2 sm:grid-cols-2 lg:grid-cols-5">{recentDecks.map(item => (<Link key={item.slug} href={`/deck-gallery/${item.slug}`} className="block border border-border bg-background p-2 transition-colors hover:border-primary"><p className="truncate text-xs font-bold text-foreground">{item.title}</p>{item.commander && <p className="mt-0.5 truncate text-[11px] text-muted-foreground">{item.commander}</p>}</Link>))}</div></section>)}<div className="mb-3 flex flex-wrap items-center justify-between gap-2 border border-border bg-muted/30 p-2.5"><div className="flex flex-wrap items-center gap-2" role="group" aria-label="Precon Release-Year Jump Bar"><span className="font-mono text-[11px] font-black uppercase tracking-wider text-muted-foreground">Precon Era:</span>{ERA_FILTERS.map(era => { const active = eraFilter === era.id; return (<button key={era.id} type="button" onClick={() => setEraFilter(era.id)} aria-pressed={active} className={`border px-3 py-1 text-xs font-bold transition-colors ${active ? "border-primary bg-primary text-primary-foreground" : "border-border bg-background text-foreground hover:border-primary"}`}>{era.label}</button>); })}</div><button type="button" onClick={() => setSpoilerFree(prev => !prev)} aria-pressed={spoilerFree} className={`border px-3 py-1 text-xs font-bold transition-colors ${spoilerFree ? "border-primary bg-primary text-primary-foreground" : "border-border bg-background text-foreground hover:border-primary"}`}>Spoiler-Free {spoilerFree ? "(On)" : "(Off)"}</button></div>
         <div className="mb-3 flex flex-wrap items-center justify-between gap-2">
-          <div className="flex flex-wrap gap-2" role="group" aria-label="Quick filters"><button type="button" onClick={() => setIncludeCollectors(prev => !prev)} aria-pressed={includeCollectors} className={`border-2 px-3 py-1.5 text-xs font-bold transition-colors ${includeCollectors ? "border-primary bg-primary text-primary-foreground" : "border-border bg-background text-foreground hover:border-primary"}`}>Include Collector&apos;s</button>
+          <div className="flex flex-wrap gap-2" role="group" aria-label="Quick filters"><button type="button" onClick={() => setIncludeCollectors(prev => !prev)} aria-pressed={includeCollectors} className={`border px-3 py-1.5 text-xs font-bold transition-colors ${includeCollectors ? "border-primary bg-primary text-primary-foreground" : "border-border bg-background text-foreground hover:border-primary"}`}>Include Collector&apos;s</button>
             {QUICK_FILTERS.map(filter => {
               const active = quickFilter === filter.id;
               return (
@@ -924,7 +924,7 @@ function DeckGalleryPage({ mode }: { mode: GalleryMode }) {
                   type="button"
                   onClick={() => setQuickFilter(filter.id)}
                   aria-pressed={active}
-                  className={`border-2 px-3 py-1.5 text-xs font-bold transition-colors ${
+                  className={`border px-3 py-1.5 text-xs font-bold transition-colors ${
                     active
                       ? "border-primary bg-primary text-primary-foreground"
                       : "border-border bg-background text-foreground hover:border-primary"
@@ -940,12 +940,12 @@ function DeckGalleryPage({ mode }: { mode: GalleryMode }) {
               type="button"
               onClick={handleShufflePick}
               disabled={!baseEntries.length}
-              className="inline-flex min-h-9 items-center gap-2 border-2 border-primary bg-primary/10 px-3 text-xs font-bold text-primary transition-colors hover:bg-primary hover:text-primary-foreground disabled:opacity-40"
+              className="inline-flex min-h-9 items-center gap-2 border border-primary bg-primary/10 px-3 text-xs font-bold text-primary transition-colors hover:bg-primary hover:text-primary-foreground disabled:opacity-40"
             >
               <Shuffle className="h-3.5 w-3.5" aria-hidden="true" />
               Shuffle &amp; Pick Random Deck
             </button>
-            <div className="inline-flex border-2 border-border bg-background" role="group" aria-label="Gallery density">
+            <div className="inline-flex border border-border bg-background" role="group" aria-label="Gallery density">
               <button
                 type="button"
                 onClick={() => setDensity("cozy")}
@@ -972,7 +972,7 @@ function DeckGalleryPage({ mode }: { mode: GalleryMode }) {
                   aria-label="Sort decks chronologically"
                   value={sortOrder}
                   onChange={e => setSortOrder(e.target.value as SortOrder)}
-                  className="min-h-9 border-2 border-border bg-background px-3 text-xs font-bold text-foreground focus:border-primary focus:outline-none"
+                  className="min-h-9 border border-border bg-background px-3 text-xs font-bold text-foreground focus:border-primary focus:outline-none"
                 >
                   <option value="default">Sort: Featured</option>
                   <option value="oldest">Sort: Oldest (C13 → 2026)</option>
@@ -980,8 +980,8 @@ function DeckGalleryPage({ mode }: { mode: GalleryMode }) {
                 </select>
           </div>
         </div>
-        <div className="mb-4 grid gap-3 border-2 border-border bg-muted/40 p-3 sm:grid-cols-[minmax(0,1fr)_auto] sm:p-4">
-          <label className="flex min-h-11 items-center gap-2 border-2 border-border bg-background px-3 focus-within:border-primary">
+        <div className="mb-4 grid gap-3 border border-border bg-muted/40 p-3 sm:grid-cols-[minmax(0,1fr)_auto] sm:p-4">
+          <label className="flex min-h-11 items-center gap-2 border border-border bg-background px-3 focus-within:border-primary">
             <Search
               className="h-4 w-4 shrink-0 text-muted-foreground"
               aria-hidden="true"
@@ -996,7 +996,7 @@ function DeckGalleryPage({ mode }: { mode: GalleryMode }) {
               placeholder="Search titles, cards, or saved format"
             />
           </label>
-          <label className="flex min-h-11 items-center gap-2 border-2 border-border bg-background px-3 text-sm">
+          <label className="flex min-h-11 items-center gap-2 border border-border bg-background px-3 text-sm">
             <span className="shrink-0 text-muted-foreground">Status</span>
             <select
               value={statusFilter}
@@ -1018,7 +1018,7 @@ function DeckGalleryPage({ mode }: { mode: GalleryMode }) {
 
         {loadError && (
           <div
-            className="border-2 border-destructive/40 bg-destructive/5 p-5 text-sm leading-6"
+            className="border border-destructive/40 bg-destructive/5 p-5 text-sm leading-6"
             role="alert"
           >
             {loadError}
@@ -1026,14 +1026,14 @@ function DeckGalleryPage({ mode }: { mode: GalleryMode }) {
         )}
         {!payload && !loadError && (
           <div
-            className="border-2 border-border bg-card p-5 text-sm text-muted-foreground"
+            className="border border-border bg-card p-5 text-sm text-muted-foreground"
             role="status"
           >
             Loading approved public source lists…
           </div>
         )}
         {payload && visibleEntries.length === 0 && (
-          <div className="border-2 border-dashed border-border p-7 text-sm text-muted-foreground">
+          <div className="border border-dashed border-border p-7 text-sm text-muted-foreground">
             No lists match this search.
           </div>
         )}
@@ -1070,7 +1070,7 @@ function DeckGalleryPage({ mode }: { mode: GalleryMode }) {
                         type="button"
                         onClick={() => setPage(p => Math.max(1, p - 1))}
                         disabled={currentPage <= 1}
-                        className="inline-flex min-h-10 items-center border-2 border-border bg-background px-4 text-xs font-bold disabled:opacity-40 hover:border-primary"
+                        className="inline-flex min-h-10 items-center border border-border bg-background px-4 text-xs font-bold disabled:opacity-40 hover:border-primary"
                       >
                         Previous
                       </button>
@@ -1081,7 +1081,7 @@ function DeckGalleryPage({ mode }: { mode: GalleryMode }) {
                         type="button"
                         onClick={() => setPage(p => Math.min(totalPages, p + 1))}
                         disabled={currentPage >= totalPages}
-                        className="inline-flex min-h-10 items-center border-2 border-border bg-background px-4 text-xs font-bold disabled:opacity-40 hover:border-primary"
+                        className="inline-flex min-h-10 items-center border border-border bg-background px-4 text-xs font-bold disabled:opacity-40 hover:border-primary"
                       >
                         Next
                       </button>
@@ -1096,7 +1096,7 @@ function DeckGalleryPage({ mode }: { mode: GalleryMode }) {
                   type="button"
                   onClick={() => setShowAll(prev => !prev)}
                   aria-pressed={showAll}
-                  className={`inline-flex min-h-10 items-center border-2 px-4 text-xs font-bold transition-colors ${
+                  className={`inline-flex min-h-10 items-center border px-4 text-xs font-bold transition-colors ${
                     showAll
                       ? "border-primary bg-primary text-primary-foreground"
                       : "border-border bg-background text-foreground hover:border-primary"
@@ -1112,7 +1112,7 @@ function DeckGalleryPage({ mode }: { mode: GalleryMode }) {
 
       {compareDecks.length >= 1 && (
         <div
-          className="sticky bottom-4 z-40 mx-auto mt-6 flex max-w-4xl flex-wrap items-center justify-between gap-3 border-2 border-primary bg-card p-3 shadow-lg sm:px-5"
+          className="sticky bottom-4 z-40 mx-auto mt-6 flex max-w-4xl flex-wrap items-center justify-between gap-3 border border-primary bg-card p-3 shadow-lg sm:px-5"
           role="region"
           aria-label="Deck comparison bar"
         >
@@ -1145,7 +1145,7 @@ function DeckGalleryPage({ mode }: { mode: GalleryMode }) {
               type="button"
               disabled={compareDecks.length < 2}
               onClick={() => setCompareModalOpen(true)}
-              className="border-2 border-primary bg-primary px-3 py-1.5 text-xs font-bold text-primary-foreground disabled:opacity-40"
+              className="border border-primary bg-primary px-3 py-1.5 text-xs font-bold text-primary-foreground disabled:opacity-40"
             >
               Compare Side-by-Side
             </button>

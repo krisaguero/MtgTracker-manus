@@ -1,7 +1,58 @@
 import { Skeleton } from '@/components/ui/skeleton';
 
 function Shimmer({ className = '' }: { className?: string }) {
-  return <Skeleton className={`rounded-none bg-muted ${className}`} />;
+  return <Skeleton className={`rounded-none bg-muted motion-reduce:animate-none ${className}`} />;
+}
+
+export function RouteLoadingSkeleton() {
+  return (
+    <div className="container flex min-h-[40vh] flex-col gap-4 py-12" role="status" aria-live="polite" aria-busy="true">
+      <span className="sr-only">Loading page</span>
+      <Shimmer className="h-4 w-40" />
+      <Shimmer className="h-10 w-3/4 max-w-xl" />
+      <Shimmer className="h-4 w-full max-w-2xl" />
+      <div className="mt-2 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+        {[0, 1, 2].map((index) => (
+          <div key={index} className="border border-border bg-card p-4">
+            <Shimmer className="h-4 w-1/2" />
+            <Shimmer className="mt-3 h-3 w-full" />
+            <Shimmer className="mt-2 h-3 w-5/6" />
+          </div>
+        ))}
+      </div>
+    </div>
+  );
+}
+
+export function TunedChildSkeleton() {
+  return (
+    <main className="container min-h-[60vh] py-12" role="status" aria-live="polite" aria-busy="true">
+      <span className="sr-only">Loading tuned child</span>
+      <Shimmer className="h-4 w-36" />
+      <div className="mt-4 border border-border bg-card p-5 sm:p-8">
+        <Shimmer className="h-3 w-56" />
+        <Shimmer className="mt-4 h-10 w-3/4" />
+        <Shimmer className="mt-4 h-4 w-full" />
+        <Shimmer className="mt-2 h-4 w-5/6" />
+        <div className="mt-6 grid gap-3 sm:grid-cols-2 xl:grid-cols-4">
+          {[0, 1, 2, 3].map((index) => (
+            <div key={index} className="border border-border bg-background p-3">
+              <Shimmer className="h-3 w-20" />
+              <Shimmer className="mt-2 h-5 w-24" />
+              <Shimmer className="mt-2 h-3 w-full" />
+            </div>
+          ))}
+        </div>
+      </div>
+      <div className="mt-6 border border-border bg-card p-5 sm:p-7">
+        <Shimmer className="h-3 w-40" />
+        <Shimmer className="mt-3 h-7 w-2/3" />
+        <div className="mt-5 grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-4">
+          {[0, 1, 2, 3, 4, 5, 6, 7].map((index) => <Shimmer key={index} className="aspect-[5/7] w-full" />)}
+        </div>
+      </div>
+    </main>
+  );
 }
 
 export function CardModuleSkeleton({ count = 8 }: { count?: number }) {

@@ -1,6 +1,6 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { Link, useLocation } from 'wouter';
-import { ChevronDown, Menu, Search, X } from 'lucide-react';
+import { ChevronDown, Menu, Moon, Search, Sun, X } from 'lucide-react';
 import { loadDeckGallery } from '@/lib/deckGallery';
 import { CURATED_MAKES_IT_HUM } from '@/lib/makesItHum';
 
@@ -149,7 +149,7 @@ function routeIsActive(path: string, href: string) {
 }
 
 function linkClass(active: boolean, compact = false) {
-  return `block border px-3 py-2 font-mono text-[10px] font-black uppercase tracking-wider transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary ${compact ? 'w-full' : ''} ${active ? 'border-primary bg-primary text-primary-foreground' : 'border-border bg-background text-muted-foreground hover:border-primary hover:text-foreground'}`;
+  return `inline-flex min-h-11 items-center border px-3 py-2 text-xs font-bold transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary ${compact ? 'w-full' : ''} ${active ? 'border-primary bg-primary text-primary-foreground' : 'border-border bg-background text-muted-foreground hover:border-primary hover:text-foreground'}`;
 }
 
 /** Shared navigation used by every route. Legacy per-page instances are intentionally suppressed. */
@@ -280,13 +280,13 @@ setShortcutsOpen((prev) => !prev);
     <header className="sticky top-0 z-40 border-b-2 border-border bg-card/95 backdrop-blur supports-[backdrop-filter]:bg-card/85">
       <a href="#main-content" className="skip-to-content">Skip to main content</a>
       <div className="mx-auto flex max-w-7xl items-center justify-between gap-3 px-4 py-2.5 sm:px-6">
-        <Link href="/" onClick={closeMenus} className="group flex min-w-0 items-center gap-2.5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary">
-          <div className="flex h-8 w-8 shrink-0 items-center justify-center border-2 border-primary bg-primary text-primary-foreground">
+        <Link href="/" onClick={closeMenus} className="group flex min-h-11 min-w-0 items-center gap-2.5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+          <div className="flex h-9 w-9 shrink-0 items-center justify-center border-2 border-primary bg-primary text-primary-foreground">
             <span className="font-mono text-xs font-black tracking-tighter">MTG</span>
           </div>
           <div className="min-w-0">
             <div className="truncate font-serif text-sm font-bold tracking-tight text-foreground group-hover:text-primary sm:text-base">MTG Tracker</div>
-            <div className="hidden font-mono text-[9px] uppercase tracking-[0.2em] text-muted-foreground sm:block">Market &amp; Collection Desk</div>
+            <div className="hidden font-mono text-xs tracking-wide text-muted-foreground sm:block">Market &amp; Collection Desk</div>
           </div>
         </Link>
 
@@ -301,7 +301,7 @@ setShortcutsOpen((prev) => !prev);
             const isOpen = openDesktopMenu === item.id;
             return (
               <div key={item.id} className="relative">
-                <button type="button" aria-expanded={isOpen} aria-haspopup="true" aria-controls={`desktop-submenu-${item.id}`} onClick={() => setOpenDesktopMenu(isOpen ? null : item.id)} className={`inline-flex items-center gap-1 border px-3 py-2 font-mono text-[10px] font-black uppercase tracking-wider transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary ${selected || isOpen ? 'border-primary bg-primary text-primary-foreground' : 'border-border bg-background text-muted-foreground hover:border-primary hover:text-foreground'}`}>
+                <button type="button" aria-expanded={isOpen} aria-haspopup="true" aria-controls={`desktop-submenu-${item.id}`} onClick={() => setOpenDesktopMenu(isOpen ? null : item.id)} className={`inline-flex min-h-11 items-center gap-1 border px-3 py-2 text-xs font-bold transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary ${selected || isOpen ? 'border-primary bg-primary text-primary-foreground' : 'border-border bg-background text-muted-foreground hover:border-primary hover:text-foreground'}`}>
                   <span>{item.label}</span>
                   <ChevronDown className={`h-3 w-3 transition-transform ${isOpen ? 'rotate-180' : ''}`} />
                 </button>
@@ -312,7 +312,7 @@ setShortcutsOpen((prev) => !prev);
                         <div className="px-3 py-1 font-mono text-[10px] font-bold uppercase tracking-wider text-muted-foreground">{section.title}</div>
                         {section.links.map((link) => {
                           const linkActive = routeIsActive(location, link.href);
-                          return <Link key={link.href} role="menuitem" href={link.href} onClick={closeMenus} aria-current={linkActive ? 'page' : undefined} className={`block px-3 py-2 text-xs font-semibold transition-colors ${linkActive ? 'bg-primary text-primary-foreground' : 'text-foreground hover:bg-muted hover:text-primary'}`}>{link.label}</Link>;
+                          return <Link key={link.href} role="menuitem" href={link.href} onClick={closeMenus} aria-current={linkActive ? 'page' : undefined} className={`flex min-h-11 items-center px-3 py-2 text-xs font-semibold transition-colors ${linkActive ? 'bg-primary text-primary-foreground' : 'text-foreground hover:bg-muted hover:text-primary'}`}>{link.label}</Link>;
                         })}
                       </div>
                     ))}
@@ -326,24 +326,24 @@ setShortcutsOpen((prev) => !prev);
 <button
 type="button"
 onClick={() => setUiTheme((prev) => (prev === 'v1' ? 'v1.2' : prev === 'v1.2' ? 'v1.2-dark' : 'v1'))}
-aria-label="Toggle UI theme"
-title="Cycle Theme v1 / v1.2 GRIT / v1.2 DARK (T)"
-className="inline-flex h-8 items-center gap-1.5 border border-border bg-card px-2.5 font-mono text-[10px] font-bold uppercase tracking-wider text-foreground transition-colors hover:border-primary/40 hover:bg-muted/40"
+aria-label={`Switch color theme (current: ${uiTheme === 'v1.2-dark' ? 'dark' : uiTheme === 'v1.2' ? 'high contrast' : 'classic'})`}
+title="Switch color theme (T)"
+className="inline-flex h-11 w-11 items-center justify-center border border-border bg-card text-foreground transition-colors hover:border-primary/40 hover:bg-muted/40"
 >
-{uiTheme === 'v1.2-dark' ? 'v1.2 DARK' : uiTheme === 'v1.2' ? 'v1.2 GRIT' : 'v1'}
+{uiTheme === 'v1.2-dark' ? <Sun className="h-5 w-5" aria-hidden="true" /> : <Moon className="h-5 w-5" aria-hidden="true" />}
 </button>
 <button
 type="button"
 onClick={() => setShortcutsOpen(true)}
 aria-label="Keyboard shortcuts"
 title="Keyboard shortcuts (?)"
-className="inline-flex h-8 w-8 items-center justify-center border border-border bg-card font-mono text-[11px] font-bold text-muted-foreground transition-colors hover:border-primary/40 hover:text-foreground"
+className="inline-flex h-11 w-11 items-center justify-center border border-border bg-card text-sm font-bold text-muted-foreground transition-colors hover:border-primary/40 hover:text-foreground"
 >
 ?
 </button>
-          <Link href="/roadmap" onClick={closeMenus} aria-current={routeIsActive(location, '/roadmap') ? 'page' : undefined} className="hidden h-8 items-center border border-border bg-card px-2.5 font-mono text-[10px] font-bold uppercase tracking-wider text-muted-foreground transition-colors hover:border-primary/40 hover:text-foreground sm:inline-flex">Roadmap</Link>
-          <button type="button" onClick={() => setSearchOpen(true)} aria-label="Open search" className="inline-flex h-9 items-center gap-2 border border-border bg-card px-2.5 font-mono text-[10px] font-black uppercase tracking-wider text-muted-foreground transition-colors hover:border-primary/40 hover:text-foreground"><Search className="h-3.5 w-3.5" /><span>Search</span><kbd className="hidden border border-border bg-background px-1.5 py-0.5 text-[9px] text-muted-foreground lg:inline-block">⌘K</kbd></button>
-        <button type="button" onClick={() => setOpenMobileMenu((v) => !v)} aria-expanded={openMobileMenu} aria-controls="mobile-site-nav" aria-label={openMobileMenu ? 'Close navigation menu' : 'Open navigation menu'} className="inline-flex h-11 items-center gap-1.5 border border-border bg-background px-3 font-mono text-[10px] font-black uppercase tracking-wider text-foreground hover:border-primary lg:hidden">
+          <Link href="/roadmap" onClick={closeMenus} aria-current={routeIsActive(location, '/roadmap') ? 'page' : undefined} className="hidden min-h-11 items-center border border-border bg-card px-3 text-xs font-bold text-muted-foreground transition-colors hover:border-primary/40 hover:text-foreground sm:inline-flex">Roadmap</Link>
+          <button type="button" onClick={() => setSearchOpen(true)} aria-label="Open search" className="inline-flex min-h-11 items-center gap-2 border border-border bg-card px-3 text-xs font-bold text-muted-foreground transition-colors hover:border-primary/40 hover:text-foreground"><Search className="h-4 w-4" /><span>Search</span><kbd className="hidden border border-border bg-background px-1.5 py-0.5 text-xs text-muted-foreground lg:inline-block">⌘K</kbd></button>
+        <button type="button" onClick={() => setOpenMobileMenu((v) => !v)} aria-expanded={openMobileMenu} aria-controls="mobile-site-nav" aria-label={openMobileMenu ? 'Close navigation menu' : 'Open navigation menu'} className="inline-flex h-11 items-center gap-1.5 border border-border bg-background px-3 text-xs font-bold text-foreground hover:border-primary lg:hidden">
           {openMobileMenu ? <X className="h-4 w-4" /> : <Menu className="h-4 w-4" />}
           <span>Menu</span>
         </button>
@@ -363,7 +363,7 @@ className="inline-flex h-8 w-8 items-center justify-center border border-border 
               const isOpen = openMobileGroup === item.id;
               return (
                 <div key={item.id} className="border border-border bg-card/30">
-                  <button type="button" aria-expanded={isOpen} aria-controls={`mobile-submenu-${item.id}`} onClick={() => setOpenMobileGroup(isOpen ? null : item.id)} className={`flex min-h-11 w-full items-center justify-between px-3 py-2 text-left font-mono text-[10px] font-black uppercase tracking-wider ${selected ? 'text-primary' : 'text-foreground'}`}>
+                  <button type="button" aria-expanded={isOpen} aria-controls={`mobile-submenu-${item.id}`} onClick={() => setOpenMobileGroup(isOpen ? null : item.id)} className={`flex min-h-11 w-full items-center justify-between px-3 py-2 text-left text-sm font-bold ${selected ? 'text-primary' : 'text-foreground'}`}>
                     <span>{item.label}</span>
                     <ChevronDown className={`h-3.5 w-3.5 transition-transform ${isOpen ? 'rotate-180' : ''}`} />
                   </button>
@@ -386,7 +386,7 @@ className="inline-flex h-8 w-8 items-center justify-center border border-border 
               );
             })}
             <div className="mt-1 flex items-center justify-between border-t border-border pt-2">
-              <Link href="/roadmap" onClick={closeMenus} aria-current={routeIsActive(location, '/roadmap') ? 'page' : undefined} className="font-mono text-[10px] font-bold uppercase tracking-wider text-muted-foreground hover:text-primary">Roadmap →</Link>
+              <Link href="/roadmap" onClick={closeMenus} aria-current={routeIsActive(location, '/roadmap') ? 'page' : undefined} className="inline-flex min-h-11 items-center text-xs font-bold text-muted-foreground hover:text-primary">Roadmap →</Link>
             </div>
           </div>
         </div>
@@ -423,7 +423,7 @@ className="inline-flex h-8 w-8 items-center justify-center border border-border 
                 type="button"
                 onClick={() => setSearchOpen(false)}
                 aria-label="Close search"
-                className="inline-flex h-7 w-7 items-center justify-center border border-border bg-card text-muted-foreground hover:text-foreground"
+                className="inline-flex h-11 w-11 shrink-0 items-center justify-center border border-border bg-card text-muted-foreground hover:text-foreground"
               >
                 <X className="h-3.5 w-3.5" />
               </button>
@@ -440,7 +440,7 @@ Recently Viewed
 key={page.href}
 href={page.href}
 onClick={() => setSearchOpen(false)}
-className="flex items-center justify-between gap-3 px-3 py-1.5 text-left transition-colors hover:bg-muted/60"
+className="flex min-h-11 items-center justify-between gap-3 px-3 py-1.5 text-left transition-colors hover:bg-muted/60"
 >
 <span className="truncate text-xs font-semibold text-foreground">{page.title}</span>
 <span className="shrink-0 font-mono text-[10px] text-muted-foreground">{page.href}</span>
@@ -460,7 +460,7 @@ className="flex items-center justify-between gap-3 px-3 py-1.5 text-left transit
                       key={item.id}
                       href={item.href}
                       onClick={() => setSearchOpen(false)}
-                      className="flex items-center justify-between gap-3 px-3 py-2 text-left transition-colors hover:bg-muted"
+                      className="flex min-h-11 items-center justify-between gap-3 px-3 py-2 text-left transition-colors hover:bg-muted"
                     >
                       <div className="min-w-0">
                         <div className="truncate text-xs font-semibold text-foreground">
@@ -501,9 +501,9 @@ Keyboard Shortcuts
 type="button"
 onClick={() => setShortcutsOpen(false)}
 aria-label="Close keyboard shortcuts"
-className="border border-border px-1.5 py-0.5 font-mono text-[10px] font-bold text-muted-foreground hover:text-foreground"
+className="inline-flex h-11 w-11 shrink-0 items-center justify-center border border-border text-muted-foreground hover:text-foreground"
 >
-ESC
+<X className="h-5 w-5" aria-hidden="true" />
 </button>
 </div>
 <div className="flex flex-col gap-2 font-mono text-xs">
@@ -512,7 +512,7 @@ ESC
 <kbd className="border border-border bg-muted px-1.5 py-0.5 text-[10px] font-bold text-foreground">⌘K</kbd>
 </div>
 <div className="flex items-center justify-between">
-<span className="text-muted-foreground">Cycle Theme v1 / v1.2 / Dark</span>
+<span className="text-muted-foreground">Switch color theme</span>
 <kbd className="border border-border bg-muted px-1.5 py-0.5 text-[10px] font-bold text-foreground">T</kbd>
 </div>
 <div className="flex items-center justify-between">

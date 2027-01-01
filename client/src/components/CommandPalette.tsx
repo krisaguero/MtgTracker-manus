@@ -304,7 +304,7 @@ export function CommandPalette() {
               <button
                 type="button"
                 onClick={() => setOpen(false)}
-                className="rounded p-1 text-muted-foreground hover:bg-muted hover:text-foreground"
+                className="inline-flex h-11 w-11 shrink-0 items-center justify-center rounded text-muted-foreground hover:bg-muted hover:text-foreground"
                 aria-label="Close command palette"
               >
                 <X className="h-4 w-4" />
@@ -326,7 +326,7 @@ export function CommandPalette() {
                           type="button"
                           onMouseEnter={() => setActiveIndex(idx)}
                           onClick={() => navigateToItem(item)}
-                          className={`flex w-full items-center justify-between gap-3 rounded-lg px-3 py-2 text-left text-sm transition-colors ${
+                          className={`flex min-h-11 w-full items-center justify-between gap-3 rounded-lg px-3 py-2 text-left text-sm transition-colors ${
                             active
                               ? 'bg-primary text-primary-foreground'
                               : 'hover:bg-muted'
@@ -382,7 +382,7 @@ export function CommandPalette() {
                 <button
                   type="button"
                   onClick={toggleDarkTheme}
-                  className="inline-flex items-center gap-1 hover:text-foreground"
+                  className="inline-flex min-h-11 items-center gap-1 hover:text-foreground"
                 >
                   <SunMoon className="h-3.5 w-3.5" />
                   <span>D: Dark Mode</span>
@@ -390,7 +390,7 @@ export function CommandPalette() {
                 <button
                   type="button"
                   onClick={() => void jumpToRandomBattleBoxDeck()}
-                  className="inline-flex items-center gap-1 hover:text-foreground"
+                  className="inline-flex min-h-11 items-center gap-1 hover:text-foreground"
                 >
                   <Shuffle className="h-3.5 w-3.5" />
                   <span>R: Random Battle Box</span>
@@ -406,7 +406,7 @@ export function CommandPalette() {
           type="button"
           data-back-to-top="true"
           onClick={() => window.scrollTo({ top: 0, behavior: 'smooth' })}
-          className="print:hidden fixed bottom-5 right-5 z-40 inline-flex items-center gap-1.5 rounded-full border border-border bg-card px-3.5 py-2 font-mono text-xs font-semibold text-foreground shadow-lg transition-transform hover:-translate-y-0.5 hover:bg-muted"
+          className="print:hidden fixed bottom-24 left-4 z-40 inline-flex min-h-11 items-center gap-1.5 rounded-full border border-border bg-card px-4 py-2 font-mono text-xs font-semibold text-foreground shadow-lg transition-transform hover:-translate-y-0.5 hover:bg-muted sm:bottom-5 sm:left-4"
           aria-label="Back to top"
         >
           <ArrowUp className="h-3.5 w-3.5" />
