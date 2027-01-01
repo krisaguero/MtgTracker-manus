@@ -605,9 +605,24 @@ export function applyMyStuffAccountCopyToLocal(
   ownerId: string,
   storage: StorageLike,
   collectionMode: "merge" | "replace" = "merge",
+  activeOwnerId?: string,
 ): { bundle: MyBuildBundle; commanders: string[]; collection: OwnedCard[]; metadataSaved: boolean } {
   const parsedRow = parseRemoteRow(row);
-  if (!ownerId.trim()) throw new Error("The signed-in account could not be verified. Nothing was loaded here.");
+  const normalizedOwnerId = ownerId.trim();
+  if (!normalizedOwnerId) throw new Error("The signed-in account could not be verified. Nothing was loaded here.");
+  if (activeOwnerId !== undefined && !activeOwnerId.trim()) {
+    throw new Error("The signed-in account could not be verified. Nothing was loaded here.");
+  }
+  const metadata = loadMyStuffSyncMetadata(storage);
+  if (metadata && metadata.ownerId !== normalizedOwnerId) {
+    throw new Error("The account owner does not match this browser's sync marker. Nothing was loaded here.");
+  }
+  if (activeOwnerId !== undefined && metadata && metadata.ownerId !== activeOwnerId.trim()) {
+    throw new Error("Account ownership could not be verified. Nothing was loaded here.");
+  }
+  if (activeOwnerId !== undefined && activeOwnerId.trim() !== normalizedOwnerId) {
+    throw new Error("The signed-in account changed while restoring. Nothing was loaded here.");
+  }
   const accountBundle = localBundleFromPayload(parsedRow.payload);
   const previousStateRaw = storage.getItem(PRIVATE_MY_STUFF_LOCAL_STATE_KEY);
   const previousCollectionRaw = storage.getItem(OWNED_COLLECTION_STORAGE_KEY);
@@ -629,7 +644,7 @@ export function applyMyStuffAccountCopyToLocal(
     throw new Error("The account copy could not be saved locally. Existing My Stuff records are unchanged.");
   }
   const metadataSaved = saveMetadata(storage, {
-    ownerId,
+    ownerId: normalizedOwnerId,
     revision: parsedRow.revision,
     payloadHash: hashPayload(parsedRow.payload),
   });

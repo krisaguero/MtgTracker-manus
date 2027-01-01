@@ -202,7 +202,8 @@ export function MyStuffAccountSyncPanel({ bundle, commanders, onApplyAccountCopy
       const saved = await syncMyStuffToAccount(merged, preview.row.revision, config);
       setPreview((current) => current ? { ...current, row: saved.row } : current);
       try {
-        const applied = applyMyStuffAccountCopyToLocal(saved.row, preview.ownerId, window.localStorage, "merge");
+        const activeOwnerId = loadSupabaseWorkspaceSession()?.user.id;
+        const applied = applyMyStuffAccountCopyToLocal(saved.row, preview.ownerId, window.localStorage, "merge", activeOwnerId);
         onApplyAccountCopy(applied.bundle, applied.commanders);
         setMessage(`Merged ${addedBuilds} additional manual build${addedBuilds === 1 ? "" : "s"}, ${addedCommanders} additional commander name${addedCommanders === 1 ? "" : "s"}, and ${addedCollectionRows} collection printing${addedCollectionRows === 1 ? "" : "s"} into the account and this browser at revision ${saved.row.revision}. The merged collection contains ${mergedCollectionCopies} copies.`);
       } catch (error) {
@@ -223,7 +224,8 @@ export function MyStuffAccountSyncPanel({ bundle, commanders, onApplyAccountCopy
       return;
     }
     try {
-      const result = applyMyStuffAccountCopyToLocal(preview.row, preview.ownerId, window.localStorage, "replace");
+      const activeOwnerId = loadSupabaseWorkspaceSession()?.user.id;
+      const result = applyMyStuffAccountCopyToLocal(preview.row, preview.ownerId, window.localStorage, "replace", activeOwnerId);
       onApplyAccountCopy(result.bundle, result.commanders);
       setMessage(`Loaded the account copy at revision ${preview.row.revision} into this browser.${result.metadataSaved ? "" : " The sync marker could not be saved locally."}`);
     } catch (error) {

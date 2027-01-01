@@ -498,3 +498,44 @@ describe("My Stuff account sync", () => {
     expect(areMyStuffPayloadsEqual(payload, reversed)).toBe(true);
   });
 });
+
+describe("My Stuff restore ownership guard", () => {
+  it("fails closed when the active account changed mid-restore", () => {
+    const storage = new MemoryStorage();
+    expect(() => applyMyStuffAccountCopyToLocal(sampleRow(), "user-uuid-1", storage, "replace", "user-uuid-2")).toThrow("changed while restoring");
+    expect(storage.getItem(PRIVATE_MY_STUFF_LOCAL_STATE_KEY)).toBeNull();
+    expect(storage.getItem(MY_STUFF_SYNC_META_KEY)).toBeNull();
+  });
+
+  it("fails closed when ownerId does not match the browser sync marker", () => {
+    const storage = new MemoryStorage();
+    storage.setItem(MY_STUFF_SYNC_META_KEY, JSON.stringify({ ownerId: "other-account", revision: 4, payloadHash: "fnv1a32:12345678" }));
+    expect(() => applyMyStuffAccountCopyToLocal(sampleRow(), "user-uuid-1", storage, "replace")).toThrow("does not match this browser's sync marker");
+    expect(storage.getItem(PRIVATE_MY_STUFF_LOCAL_STATE_KEY)).toBeNull();
+  });
+
+  it("fails closed on ambiguous ownership when active and stored owners disagree", () => {
+    const storage = new MemoryStorage();
+    storage.setItem(MY_STUFF_SYNC_META_KEY, JSON.stringify({ ownerId: "stored-account", revision: 4, payloadHash: "fnv1a32:12345678" }));
+    expect(() => applyMyStuffAccountCopyToLocal(sampleRow(), "stored-account", storage, "replace", "active-account")).toThrow("could not be verified");
+    expect(storage.getItem(PRIVATE_MY_STUFF_LOCAL_STATE_KEY)).toBeNull();
+  });
+
+  it("fails closed when the owner id is empty", () => {
+    const storage = new MemoryStorage();
+    expect(() => applyMyStuffAccountCopyToLocal(sampleRow(), "   ", storage, "replace")).toThrow("could not be verified");
+  });
+
+  it("preserves existing data when restore is blocked", () => {
+    const storage = new MemoryStorage();
+    const previousSnapshot = JSON.stringify({ schemaVersion: 1, privacy: "private-local-only", builds: null, commanders: [] });
+    const previousCollection = JSON.stringify([{ name: "Local card", quantity: 2, setCode: "SET", collectorNumber: "1", finish: "foil", language: "ja" }]);
+    storage.setItem(PRIVATE_MY_STUFF_LOCAL_STATE_KEY, previousSnapshot);
+    storage.setItem(OWNED_COLLECTION_STORAGE_KEY, previousCollection);
+    storage.setItem(MY_STUFF_SYNC_META_KEY, JSON.stringify({ ownerId: "other-account", revision: 4, payloadHash: "fnv1a32:12345678" }));
+
+    expect(() => applyMyStuffAccountCopyToLocal(sampleRow(), "user-uuid-1", storage, "replace")).toThrow();
+    expect(storage.getItem(PRIVATE_MY_STUFF_LOCAL_STATE_KEY)).toBe(previousSnapshot);
+    expect(storage.getItem(OWNED_COLLECTION_STORAGE_KEY)).toBe(previousCollection);
+  });
+});
