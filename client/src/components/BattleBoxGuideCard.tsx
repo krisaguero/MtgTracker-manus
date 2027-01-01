@@ -58,7 +58,7 @@ export function BattleBoxGuideCard({
           View Card
         </Link>
         <div className="mt-1 flex flex-wrap items-center gap-x-3 text-[10px] font-semibold">
-          <a href={buyLink.href} target="_blank" rel={buyLink.isTracked ? "sponsored noopener noreferrer" : "noopener noreferrer"} aria-label={`Buy ${card.name} on TCGplayer`} className="inline-flex min-h-10 items-center gap-1 text-primary underline">
+          <a href={buyLink.href} target="_blank" rel={buyLink.isTracked ? "sponsored noopener noreferrer" : "noopener noreferrer"} aria-label={`Buy ${card.name} on TCGplayer`} className="inline-flex min-h-11 items-center gap-1 text-primary underline">
             Buy on TCGplayer <ExternalLink className="h-3 w-3" aria-hidden="true" />
           </a>
           <a href={scryfallHref} target="_blank" rel="noopener noreferrer" className="inline-flex min-h-10 items-center text-muted-foreground underline">

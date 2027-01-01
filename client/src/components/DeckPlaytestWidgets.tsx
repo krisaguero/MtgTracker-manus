@@ -592,7 +592,7 @@ return { src: gallerySrc || lookupSrc || fallbackSrc, fallbackSrc };
   return (
     <section
       aria-label={`Playtest workbench for ${deckTitle}`}
-      className="bg-card border-2 border-border p-4 shadow-sm space-y-4"
+      className="bg-card border border-border p-4 shadow-sm space-y-4"
     >
       <div className="flex flex-wrap items-center justify-between gap-3">
         <div className="flex flex-wrap items-center gap-4 font-mono text-xs tabular-nums">
@@ -632,7 +632,7 @@ return { src: gallerySrc || lookupSrc || fallbackSrc, fallbackSrc };
             type="button"
             onClick={handleDeal}
             disabled={flatCards.length === 0}
-            className="inline-flex min-h-9 items-center gap-1.5 border-2 border-primary bg-primary px-3 text-xs font-bold text-primary-foreground hover:opacity-90 disabled:opacity-50"
+            className="inline-flex min-h-9 items-center gap-1.5 border border-primary bg-primary px-3 text-xs font-bold text-primary-foreground hover:opacity-90 disabled:opacity-50"
           >
             <Shuffle className="h-3.5 w-3.5" aria-hidden="true" />
             Deal 7
@@ -642,7 +642,7 @@ return { src: gallerySrc || lookupSrc || fallbackSrc, fallbackSrc };
               type="button"
               onClick={handleDrawTurn}
               disabled={library.length === 0}
-              className="inline-flex min-h-9 items-center gap-1.5 border-2 border-primary bg-background px-3 text-xs font-bold text-primary hover:bg-primary/10 disabled:opacity-50"
+              className="inline-flex min-h-9 items-center gap-1.5 border border-primary bg-background px-3 text-xs font-bold text-primary hover:bg-primary/10 disabled:opacity-50"
             >
               <Plus className="h-3.5 w-3.5" aria-hidden="true" />
               Draw Turn

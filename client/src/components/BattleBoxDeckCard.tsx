@@ -63,7 +63,7 @@ export function BattleBoxDeckCard({
   return (
     <article
       id={deck.id}
-      className={`flex scroll-mt-20 flex-col border-2 bg-card shadow-sm transition-colors ${
+      className={`flex scroll-mt-20 flex-col border bg-card shadow-sm transition-colors ${
         isSelected
           ? "border-primary ring-2 ring-primary/25"
           : "border-border"
@@ -181,7 +181,7 @@ export function BattleBoxDeckCard({
         {/* Optional house rule overlay (Retro Core Deck #14 etc.) */}
         {deck.houseRule && (
           <aside
-            className="mt-4 border-2 border-primary/40 bg-primary/5 p-3"
+            className="mt-4 border border-primary/40 bg-primary/5 p-3"
             aria-label={`Optional house rule for ${deck.title}`}
           >
             <h4 className="font-mono text-[9px] font-black uppercase tracking-widest text-primary">
@@ -248,7 +248,7 @@ export function BattleBoxDeckCard({
         <Link
           href={battleBoxDeckPath(deck.id)}
           onClick={() => onSelectDeck(deck)}
-          className="mt-4 inline-flex min-h-11 items-center justify-between gap-2 border-2 border-primary bg-primary px-3 py-3 font-mono text-[10px] font-black uppercase tracking-wide text-primary-foreground hover:opacity-90"
+          className="mt-4 inline-flex min-h-11 items-center justify-between gap-2 border border-primary bg-primary px-3 py-3 font-mono text-[10px] font-black uppercase tracking-wide text-primary-foreground hover:opacity-90"
         >
           <span>Explore deck &amp; strategy</span>
           <ArrowRight className="h-4 w-4 shrink-0" />

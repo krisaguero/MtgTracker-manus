@@ -84,7 +84,7 @@ function CardGrid({
 
 function CategoryGroup({ category, makesItHumMap }: { category: DeckGalleryCategory; makesItHumMap: Map<string, MakeItHumPick> }) {
   return (
-    <article className="min-w-0 border-2 border-border bg-card p-4 sm:p-5">
+    <article className="min-w-0 border border-border bg-card p-4 sm:p-5">
       <div className="flex flex-wrap items-start justify-between gap-2">
         <h4 className="text-lg font-black">{category.title}</h4>
         <span className="shrink-0 border border-border bg-background px-2 py-1 font-mono text-[10px] font-bold">
@@ -190,7 +190,7 @@ function ExactSavedOrderList({ entry, makesItHumMap }: { entry: DeckSourceView ;
         </span>
       </div>
       {cards.length ? (
-        <ol className="mt-2 divide-y divide-border border-2 border-border bg-background">
+        <ol className="mt-2 divide-y divide-border border border-border bg-background">
           {cards.map((card, index) => { const humPick = makesItHumMap.get(card.name.trim().toLowerCase()); return (
             <li
               key={`${card.name}-${index}`}
@@ -204,7 +204,7 @@ function ExactSavedOrderList({ entry, makesItHumMap }: { entry: DeckSourceView ;
           ); })}
         </ol>
       ) : (
-        <p className="mt-2 border-2 border-dashed border-border p-4 text-sm text-muted-foreground">
+        <p className="mt-2 border border-dashed border-border p-4 text-sm text-muted-foreground">
           No exported rows in this section.
         </p>
       )}
@@ -294,7 +294,7 @@ const makesItHumMap = getMakesItHumMap(effectivePicks);
 
   return (
     <section
-      className="mt-8 border-2 border-primary/35 bg-primary/5 p-4 sm:p-6"
+      className="mt-8 border border-primary/35 bg-primary/5 p-4 sm:p-6"
       aria-labelledby={`role-reading-${entry.id}`}
     >
       <header className="border-b border-border pb-4">
@@ -314,7 +314,7 @@ const makesItHumMap = getMakesItHumMap(effectivePicks);
             type="button"
             aria-pressed={view === "saved-order"}
             onClick={() => setView(current => current === "categories" ? "saved-order" : "categories")}
-            className="inline-flex min-h-11 items-center justify-center border-2 border-border bg-background px-3 py-2 text-xs font-bold hover:border-primary"
+            className="inline-flex min-h-11 items-center justify-center border border-border bg-background px-3 py-2 text-xs font-bold hover:border-primary"
           >
             {view === "saved-order" ? "Show categories" : "Show exact saved-order list"}
           </button>

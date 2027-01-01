@@ -27,7 +27,7 @@ function cardLinks(name: string) {
 function CardPurchaseLinks({ name }: { name: string }) {
   const links = cardLinks(name);
   return <div className="flex flex-wrap items-center gap-2">
-    <a href={links.tcgplayer.href} target="_blank" rel={links.tcgplayer.isTracked ? 'sponsored noopener noreferrer' : 'noopener noreferrer'} className="inline-flex items-center gap-1 border border-primary bg-primary px-3 py-2 text-xs font-bold text-primary-foreground hover:opacity-90">Buy on TCGplayer <ExternalLink className="h-3 w-3" /></a>
+    <a href={links.tcgplayer.href} target="_blank" rel={links.tcgplayer.isTracked ? 'sponsored noopener noreferrer' : 'noopener noreferrer'} className="inline-flex min-h-11 items-center gap-1 border border-primary bg-primary px-4 py-2 text-xs font-bold text-primary-foreground hover:opacity-90">Buy on TCGplayer <ExternalLink className="h-3 w-3" /></a>
     <details className="border border-border px-2 py-1.5 text-xs">
       <summary className="cursor-pointer font-semibold">More sources</summary>
       <div className="mt-2 flex flex-wrap gap-2">{links.references.map(link => <a key={link.label} href={link.href} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-1 border border-border px-2 py-1 text-xs hover:border-primary">{link.label}<ExternalLink className="h-3 w-3" /></a>)}</div>

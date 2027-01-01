@@ -8,6 +8,9 @@ const APPROVED_BLOG_SEO_SLUGS = new Set([
   'nauctis-casual-tables-preview',
   'why-bigger-graveyards-make-better-games',
   'sea-monster-rules-smooth-table-nights',
+  'learn-magic-free-on-mtg-arena-before-buying-cards',
+  'five-magic-playstyles-explained-arena-and-in-person',
+  'from-screen-to-kitchen-table-digital-habits-vs-paper-magic',
 ]);
 
 export function generateBlogSeoPages(projectRoot = PROJECT_ROOT, siteOrigin = process.env.SITE_URL || BLOG_SITE_ORIGIN): number {

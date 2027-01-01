@@ -526,26 +526,26 @@ if (ids.length > 0) { setDealtPodIds(ids); setSelectedDeckId(ids[0]); }
               <div className="mt-6 flex flex-wrap gap-3">
                 <a
                   href="#deck-library"
-                  className="inline-flex min-h-11 items-center gap-2 border-2 border-primary bg-primary px-4 py-2 font-mono text-xs font-black uppercase text-primary-foreground hover:opacity-90"
+                  className="inline-flex min-h-11 items-center gap-2 border border-primary bg-primary px-4 py-2 font-mono text-xs font-black uppercase text-primary-foreground hover:opacity-90"
                 >
                   Browse {totalHeroDecks} decks{" "}
                   <ArrowRight className="h-4 w-4" />
                 </a>
                 <a
                   href="#zone-2-workbench"
-                  className="inline-flex min-h-11 items-center gap-2 border-2 border-border bg-background px-4 py-2 font-mono text-xs font-black uppercase hover:border-primary"
+                  className="inline-flex min-h-11 items-center gap-2 border border-border bg-background px-4 py-2 font-mono text-xs font-black uppercase hover:border-primary"
                 >
                   Goldfish &amp; Pull-Sheet <ArrowRight className="h-4 w-4" />
                 </a>
                 <a
                   href="#inventory-queue"
-                  className="inline-flex min-h-11 items-center gap-2 border-2 border-border bg-background px-4 py-2 font-mono text-xs font-black uppercase hover:border-primary"
+                  className="inline-flex min-h-11 items-center gap-2 border border-border bg-background px-4 py-2 font-mono text-xs font-black uppercase hover:border-primary"
                 >
                   <FolderOpen className="h-4 w-4" /> Order / print queue
                 </a>
                 <Link
                   href="/battle-box-method"
-                  className="inline-flex min-h-11 items-center gap-2 border-2 border-border bg-background px-4 py-2 font-mono text-xs font-black uppercase hover:border-primary"
+                  className="inline-flex min-h-11 items-center gap-2 border border-border bg-background px-4 py-2 font-mono text-xs font-black uppercase hover:border-primary"
                 >
                   Method <ArrowRight className="h-4 w-4" />
                 </Link>
@@ -553,26 +553,26 @@ if (ids.length > 0) { setDealtPodIds(ids); setSelectedDeckId(ids[0]); }
                   href="/gemini/MTG_Tracker_Battle_Box_Gemini_Reference.md"
                   target="_blank"
                   rel="noreferrer"
-                  className="inline-flex min-h-11 items-center gap-2 border-2 border-border bg-background px-4 py-2 font-mono text-xs font-black uppercase hover:border-primary"
+                  className="inline-flex min-h-11 items-center gap-2 border border-border bg-background px-4 py-2 font-mono text-xs font-black uppercase hover:border-primary"
                 >
                   <ExternalLink className="h-4 w-4" /> Gemini deck reference
                 </a>
                 <Link
                   href="/daily-gemini-ideas"
-                  className="inline-flex min-h-11 items-center gap-2 border-2 border-primary/60 bg-primary/5 px-4 py-2 font-mono text-xs font-black uppercase text-primary hover:bg-primary/10"
+                  className="inline-flex min-h-11 items-center gap-2 border border-primary/60 bg-primary/5 px-4 py-2 font-mono text-xs font-black uppercase text-primary hover:bg-primary/10"
                 >
                   <Sparkles className="h-4 w-4" /> Daily Gemini Ideas <ArrowRight className="h-4 w-4" />
                 </Link>
                 <Link
                   href="/classic-duel-boxes"
-                  className="inline-flex min-h-11 items-center gap-2 border-2 border-border bg-background px-4 py-2 font-mono text-xs font-black uppercase hover:border-primary"
+                  className="inline-flex min-h-11 items-center gap-2 border border-border bg-background px-4 py-2 font-mono text-xs font-black uppercase hover:border-primary"
                 >
                   Classic Duel Boxes <ArrowRight className="h-4 w-4" />
                 </Link>
               </div>
             </div>
             <div className="grid grid-cols-2 gap-2">
-              <div className="border-2 border-border bg-background/90 p-3 text-center sm:p-4">
+              <div className="border border-border bg-background/90 p-3 text-center sm:p-4">
                 <strong className="block text-2xl font-black text-primary sm:text-3xl">
                   {totalHeroDecks}
                 </strong>
@@ -580,7 +580,7 @@ if (ids.length > 0) { setDealtPodIds(ids); setSelectedDeckId(ids[0]); }
                   decks
                 </span>
               </div>
-              <div className="border-2 border-border bg-background/90 p-3 text-center sm:p-4">
+              <div className="border border-border bg-background/90 p-3 text-center sm:p-4">
                 <strong className="block text-2xl font-black text-primary sm:text-3xl">
                   {totalHeroCards.toLocaleString()}
                 </strong>
@@ -589,7 +589,7 @@ if (ids.length > 0) { setDealtPodIds(ids); setSelectedDeckId(ids[0]); }
                 </span>
               </div>
               {proxyPrintEnabled && (
-                <div className="col-span-2 border-2 border-border bg-background/90 p-2.5 text-center">
+                <div className="col-span-2 border border-border bg-background/90 p-2.5 text-center">
                   <strong className="text-lg font-black text-primary">
                     {retroStats.proxyCopies}
                   </strong>{" "}
@@ -626,7 +626,7 @@ if (ids.length > 0) { setDealtPodIds(ids); setSelectedDeckId(ids[0]); }
                     `unified-battle-box-${totalHeroDecks}-decks.txt`
                   )
                 }
-                className="inline-flex min-h-10 items-center gap-2 border-2 border-border bg-card px-3 py-2 font-mono text-[10px] font-black uppercase hover:border-primary"
+                className="inline-flex min-h-10 items-center gap-2 border border-border bg-card px-3 py-2 font-mono text-[10px] font-black uppercase hover:border-primary"
               >
                 <Download className="h-4 w-4" /> Download all ({totalHeroDecks})
               </button>
@@ -669,7 +669,7 @@ if (ids.length > 0) { setDealtPodIds(ids); setSelectedDeckId(ids[0]); }
                       setSourceTab(tab.id);
                       setDealtPodIds(null);
                     }}
-                    className={`min-h-10 border-2 px-3 py-1.5 font-mono text-xs font-black uppercase tracking-wider transition-colors ${
+                    className={`min-h-10 border px-3 py-1.5 font-mono text-xs font-black uppercase tracking-wider transition-colors ${
                       active
                         ? "border-primary bg-primary text-primary-foreground"
                         : "border-border bg-card text-foreground hover:border-primary"
@@ -681,7 +681,7 @@ if (ids.length > 0) { setDealtPodIds(ids); setSelectedDeckId(ids[0]); }
               })}
             </div>
 
-            <label className="inline-flex min-h-10 cursor-pointer items-center gap-2 border-2 border-border bg-card px-3 py-1.5 font-mono text-[11px] font-black uppercase">
+            <label className="inline-flex min-h-10 cursor-pointer items-center gap-2 border border-border bg-card px-3 py-1.5 font-mono text-[11px] font-black uppercase">
               <input
                 type="checkbox"
                 checked={includeOther60}
@@ -738,7 +738,7 @@ if (ids.length > 0) { setDealtPodIds(ids); setSelectedDeckId(ids[0]); }
 
           {/* Contextual Box Story / Clancey Banner */}
           {activePeriodBox && (
-            <div className="mt-4 border-2 border-primary/40 bg-card p-4">
+            <div className="mt-4 border border-primary/40 bg-card p-4">
               <div className="flex flex-wrap items-center justify-between gap-2">
                 <p className="font-mono text-[10px] font-black uppercase tracking-widest text-primary">
                   Booster Box Memory · {activePeriodBox.drawerId}
@@ -825,7 +825,7 @@ if (ids.length > 0) { setDealtPodIds(ids); setSelectedDeckId(ids[0]); }
             <button
               type="button"
               onClick={dealFourDeckPod}
-              className="inline-flex min-h-9 items-center gap-1.5 border-2 border-primary bg-primary px-3 py-1.5 font-mono text-[10px] font-black uppercase text-primary-foreground hover:opacity-90"
+              className="inline-flex min-h-9 items-center gap-1.5 border border-primary bg-primary px-3 py-1.5 font-mono text-[10px] font-black uppercase text-primary-foreground hover:opacity-90"
             >
               <Shuffle className="h-3.5 w-3.5" /> Deal 4-Deck Pod
             </button>
@@ -853,7 +853,7 @@ if (ids.length > 0) { setDealtPodIds(ids); setSelectedDeckId(ids[0]); }
             <div
               role="status"
               aria-label="Pod Balancer Score"
-              className="mt-3 flex flex-wrap items-center justify-between gap-3 border-2 border-primary/50 bg-primary/5 px-4 py-3 text-xs"
+              className="mt-3 flex flex-wrap items-center justify-between gap-3 border border-primary/50 bg-primary/5 px-4 py-3 text-xs"
             >
               <div className="flex flex-wrap items-center gap-3">
                 <span className="border border-primary bg-primary px-2 py-0.5 font-mono text-[10px] font-black uppercase text-primary-foreground">
@@ -927,7 +927,7 @@ if (ids.length > 0) { setDealtPodIds(ids); setSelectedDeckId(ids[0]); }
                       `${selectedDeck.id}.txt`
                     )
                   }
-                  className="inline-flex min-h-10 items-center gap-2 border-2 border-border bg-card px-3 py-2 font-mono text-[10px] font-black uppercase hover:border-primary"
+                  className="inline-flex min-h-10 items-center gap-2 border border-border bg-card px-3 py-2 font-mono text-[10px] font-black uppercase hover:border-primary"
                 >
                   <Download className="h-4 w-4" /> Download .txt
                 </button>
@@ -935,7 +935,7 @@ if (ids.length > 0) { setDealtPodIds(ids); setSelectedDeckId(ids[0]); }
                   !selectedDeck.sourceUrl.startsWith("#") && (
                     <Link
                       href={selectedDeck.sourceUrl}
-                      className="inline-flex min-h-10 items-center gap-2 border-2 border-primary bg-primary px-3 py-2 font-mono text-[10px] font-black uppercase text-primary-foreground hover:opacity-90"
+                      className="inline-flex min-h-10 items-center gap-2 border border-primary bg-primary px-3 py-2 font-mono text-[10px] font-black uppercase text-primary-foreground hover:opacity-90"
                     >
                       Open full deck guide <ArrowRight className="h-4 w-4" />
                     </Link>
@@ -1031,7 +1031,7 @@ if (ids.length > 0) { setDealtPodIds(ids); setSelectedDeckId(ids[0]); }
             {/* Collapsed-by-default Interactive Pull-Sheet (#period-pull-sheet) */}
             <div
               id="period-pull-sheet"
-              className="scroll-mt-20 border-2 border-border bg-card p-4"
+              className="scroll-mt-20 border border-border bg-card p-4"
             >
               <div className="flex flex-wrap items-center justify-between gap-3">
                 <div>
@@ -1047,7 +1047,7 @@ if (ids.length > 0) { setDealtPodIds(ids); setSelectedDeckId(ids[0]); }
                     type="button"
                     aria-expanded={showPullSheet}
                     onClick={() => setShowPullSheet((v) => !v)}
-                    className="inline-flex items-center gap-1.5 border-2 border-primary bg-primary px-3 py-1.5 font-mono text-[10px] font-black uppercase text-primary-foreground"
+                    className="inline-flex items-center gap-1.5 border border-primary bg-primary px-3 py-1.5 font-mono text-[10px] font-black uppercase text-primary-foreground"
                   >
                     {showPullSheet ? (
                       <>
@@ -1167,7 +1167,7 @@ if (ids.length > 0) { setDealtPodIds(ids); setSelectedDeckId(ids[0]); }
           <TabletopScoreboard decks={visibleDecks} allDecks={activeCatalog} selectedDeck={selectedDeck} clanceyLog={clanceyLog} onClanceyLogChange={handleClanceyLogChange} /> <BattleBoxPrintKit decks={visibleDecks} contextLabel={dealtPodIds ? "Dealt 4-Deck Pod" : activePeriodBox ? activePeriodBox.title : sourceTab === "all" ? "All Active Decks" : sourceTab} /> </section> )} {/* Collapsed-by-default Print / Order Queue (#inventory-queue) */}
         <section
           id="inventory-queue"
-          className="scroll-mt-20 border-2 border-border bg-card p-4 sm:p-6"
+          className="scroll-mt-20 border border-border bg-card p-4 sm:p-6"
         >
           <div className="flex flex-wrap items-start justify-between gap-4">
             <div className="max-w-3xl">
@@ -1189,7 +1189,7 @@ if (ids.length > 0) { setDealtPodIds(ids); setSelectedDeckId(ids[0]); }
                 type="button"
                 onClick={() => setShowInventoryQueue((prev) => !prev)}
                 aria-expanded={showInventoryQueue}
-                className="inline-flex min-h-10 items-center gap-2 border-2 border-primary bg-primary px-3 py-2 font-mono text-[10px] font-black uppercase tracking-wider text-primary-foreground"
+                className="inline-flex min-h-10 items-center gap-2 border border-primary bg-primary px-3 py-2 font-mono text-[10px] font-black uppercase tracking-wider text-primary-foreground"
               >
                 {showInventoryQueue
                   ? "Collapse Print Queue"
@@ -1198,7 +1198,7 @@ if (ids.length > 0) { setDealtPodIds(ids); setSelectedDeckId(ids[0]); }
               <button
                 type="button"
                 onClick={() => fileInput.current?.click()}
-                className="inline-flex min-h-10 items-center gap-2 border-2 border-border px-3 py-2 font-mono text-[10px] font-black uppercase hover:border-primary"
+                className="inline-flex min-h-10 items-center gap-2 border border-border px-3 py-2 font-mono text-[10px] font-black uppercase hover:border-primary"
               >
                 <Upload className="h-4 w-4" /> Load local scans
               </button>
@@ -1217,7 +1217,7 @@ if (ids.length > 0) { setDealtPodIds(ids); setSelectedDeckId(ids[0]); }
                     "text/csv"
                   )
                 }
-                className="inline-flex min-h-10 items-center gap-2 border-2 border-border px-3 py-2 font-mono text-[10px] font-black uppercase hover:border-primary"
+                className="inline-flex min-h-10 items-center gap-2 border border-border px-3 py-2 font-mono text-[10px] font-black uppercase hover:border-primary"
               >
                 <FileUp className="h-4 w-4" /> Export CSV
               </button>

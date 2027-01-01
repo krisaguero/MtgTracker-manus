@@ -278,19 +278,19 @@ export default function BattleBoxDeckDetail({
             <nav aria-label="Jump to deck sections" className="mt-4 flex flex-wrap gap-2">
               <a
                 href="#battle-box-cards"
-                className="inline-flex min-h-9 items-center border-2 border-primary bg-primary/10 px-3 py-1.5 font-mono text-[10px] font-black uppercase tracking-wider text-primary hover:bg-primary hover:text-primary-foreground"
+                className="inline-flex min-h-11 items-center border border-primary bg-primary/10 px-4 py-2 font-mono text-xs font-black uppercase tracking-wider text-primary hover:bg-primary hover:text-primary-foreground"
               >
                 Visual Spoiler &amp; Decklist ↓
               </a>
               <a
                 href="#battle-box-tools"
-                className="inline-flex min-h-9 items-center border border-border bg-background px-3 py-1.5 font-mono text-[10px] font-black uppercase tracking-wider hover:border-primary"
+                className="inline-flex min-h-11 items-center border border-border bg-background px-4 py-2 font-mono text-xs font-black uppercase tracking-wider hover:border-primary"
               >
                 Engine, Goldfish &amp; Export ↓
               </a>
               <a
                 href="#source-list"
-                className="inline-flex min-h-9 items-center border border-border bg-background px-3 py-1.5 font-mono text-[10px] font-black uppercase tracking-wider hover:border-primary"
+                className="inline-flex min-h-11 items-center border border-border bg-background px-4 py-2 font-mono text-xs font-black uppercase tracking-wider hover:border-primary"
               >
                 Original List ↓
               </a>
