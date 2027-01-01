@@ -39,7 +39,6 @@ export function BattleBoxGuideCard({
       <div className={view === "visual" ? "min-w-0 p-3" : "min-w-0"}>
         <div className="flex flex-wrap gap-1.5 text-[10px] font-bold">
           <span className="border border-border px-1.5 py-0.5">{card.quantity}×</span>
-          {card.proxy && <span className="border border-amber-700/40 bg-amber-500/10 px-1.5 py-0.5 text-amber-800 dark:text-amber-300">Source proxy</span>}
           {humPick && <span className="bg-primary px-1.5 py-0.5 font-mono text-[9px] font-black uppercase tracking-wider text-primary-foreground">Makes it hum</span>}
         </div>
         <h3 className="mt-2 break-words text-sm font-black leading-5">
