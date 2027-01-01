@@ -52,7 +52,7 @@ describe("public social share links", () => {
     );
     expect(targets).not.toBeNull();
     expect(targets?.url).toBe(`${PUBLIC_SITE_ORIGIN}/deck-gallery/example`);
-    expect(targets?.message).toBe("View this page on MTG Tracker");
+    expect(targets?.message).toBe("View this page on DeckTune");
     expect(decodeURIComponent(targets?.x ?? "")).not.toMatch(
       /owned|price|inventory|37|99/
     );

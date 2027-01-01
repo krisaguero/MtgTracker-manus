@@ -2,6 +2,8 @@ import { useEffect, useMemo, useRef, useState } from 'react';
 import { Link, useLocation } from 'wouter';
 import { ChevronDown, Menu, Moon, Search, Sun, X } from 'lucide-react';
 import { loadDeckGallery } from '@/lib/deckGallery';
+import { DeckTuneThemeToggle } from '@/components/DeckTuneThemeToggle';
+import { DECKTUNE_THEMES, useDeckTuneTheme } from '@/contexts/DeckTuneThemeContext';
 import { CURATED_MAKES_IT_HUM } from '@/lib/makesItHum';
 
 type SiteLink = { href: string; label: string };
@@ -155,6 +157,8 @@ function linkClass(active: boolean, compact = false) {
 /** Shared navigation used by every route. Legacy per-page instances are intentionally suppressed. */
 export function InternalPageNav({ active: _legacyActive }: { active?: string } = {}) {
   const [location] = useLocation();
+  const { theme: deckTuneTheme } = useDeckTuneTheme();
+  const deckTuneBrand = DECKTUNE_THEMES[deckTuneTheme];
   const [openDesktopMenu, setOpenDesktopMenu] = useState<string | null>(null);
   const [openMobileMenu, setOpenMobileMenu] = useState(false);
   const [openMobileGroup, setOpenMobileGroup] = useState<string | null>(null);
@@ -280,14 +284,34 @@ setShortcutsOpen((prev) => !prev);
     <header className="sticky top-0 z-40 border-b-2 border-border bg-card/95 backdrop-blur supports-[backdrop-filter]:bg-card/85">
       <a href="#main-content" className="skip-to-content">Skip to main content</a>
       <div className="mx-auto flex max-w-7xl items-center justify-between gap-3 px-4 py-2.5 sm:px-6">
-        <Link href="/" onClick={closeMenus} className="group flex min-h-11 min-w-0 items-center gap-2.5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary">
-          <div className="flex h-9 w-9 shrink-0 items-center justify-center border-2 border-primary bg-primary text-primary-foreground">
-            <span className="font-mono text-xs font-black tracking-tighter">MTG</span>
-          </div>
-          <div className="min-w-0">
-            <div className="truncate font-serif text-sm font-bold tracking-tight text-foreground group-hover:text-primary sm:text-base">MTG Tracker</div>
-            <div className="hidden font-mono text-xs tracking-wide text-muted-foreground sm:block">Market &amp; Collection Desk</div>
-          </div>
+        <Link href="/" onClick={closeMenus} aria-label="DeckTune home" className="group flex min-h-11 min-w-0 items-center gap-2.5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+          <span className="flex shrink-0 items-center gap-2 sm:hidden">
+            <img
+              src={deckTuneBrand.emblem}
+              alt="DeckTune emblem"
+              width="40"
+              height="40"
+              className="h-10 w-10 rounded-sm border-2 object-cover"
+              style={{ borderColor: deckTuneBrand.accent }}
+            />
+            <span className="whitespace-nowrap font-serif text-lg font-black tracking-tight text-foreground group-hover:text-primary">DeckTune</span>
+          </span>
+          <span className="hidden shrink-0 items-center sm:flex">
+            {deckTuneTheme === 'zine' ? (
+              <img
+                src="/brand/logo-decktune-desktop-lockup-woodcut.jpg"
+                alt="DeckTune"
+                width="160"
+                height="40"
+                className="h-11 w-auto max-w-[280px] rounded-sm object-contain"
+              />
+            ) : (
+              <span className="flex items-center gap-2.5">
+                <img src={deckTuneBrand.emblem} alt="DeckTune emblem" width="40" height="40" className="h-10 w-10 rounded-sm border-2 border-[#C9342B] object-cover" />
+                <span className="whitespace-nowrap font-serif text-xl font-black tracking-tight text-foreground group-hover:text-primary">DeckTune</span>
+              </span>
+            )}
+          </span>
         </Link>
 
         <nav ref={navRef} className="hidden items-center gap-1.5 lg:flex" aria-label="Primary navigation">
@@ -322,13 +346,14 @@ setShortcutsOpen((prev) => !prev);
             );
           })}
         </nav>
-        <div className="flex items-center gap-2">
+        <div className="flex items-center gap-1.5 sm:gap-2">
+          <DeckTuneThemeToggle />
 <button
 type="button"
 onClick={() => setUiTheme((prev) => (prev === 'v1' ? 'v1.2' : prev === 'v1.2' ? 'v1.2-dark' : 'v1'))}
 aria-label={`Switch color theme (current: ${uiTheme === 'v1.2-dark' ? 'dark' : uiTheme === 'v1.2' ? 'high contrast' : 'classic'})`}
 title="Switch color theme (T)"
-className="inline-flex h-11 w-11 items-center justify-center border border-border bg-card text-foreground transition-colors hover:border-primary/40 hover:bg-muted/40"
+className="hidden h-11 w-11 items-center justify-center border border-border bg-card text-foreground transition-colors hover:border-primary/40 hover:bg-muted/40 sm:inline-flex"
 >
 {uiTheme === 'v1.2-dark' ? <Sun className="h-5 w-5" aria-hidden="true" /> : <Moon className="h-5 w-5" aria-hidden="true" />}
 </button>
@@ -337,15 +362,15 @@ type="button"
 onClick={() => setShortcutsOpen(true)}
 aria-label="Keyboard shortcuts"
 title="Keyboard shortcuts (?)"
-className="inline-flex h-11 w-11 items-center justify-center border border-border bg-card text-sm font-bold text-muted-foreground transition-colors hover:border-primary/40 hover:text-foreground"
+className="hidden h-11 w-11 items-center justify-center border border-border bg-card text-sm font-bold text-muted-foreground transition-colors hover:border-primary/40 hover:text-foreground sm:inline-flex"
 >
 ?
 </button>
           <Link href="/roadmap" onClick={closeMenus} aria-current={routeIsActive(location, '/roadmap') ? 'page' : undefined} className="hidden min-h-11 items-center border border-border bg-card px-3 text-xs font-bold text-muted-foreground transition-colors hover:border-primary/40 hover:text-foreground sm:inline-flex">Roadmap</Link>
-          <button type="button" onClick={() => setSearchOpen(true)} aria-label="Open search" className="inline-flex min-h-11 items-center gap-2 border border-border bg-card px-3 text-xs font-bold text-muted-foreground transition-colors hover:border-primary/40 hover:text-foreground"><Search className="h-4 w-4" /><span>Search</span><kbd className="hidden border border-border bg-background px-1.5 py-0.5 text-xs text-muted-foreground lg:inline-block">⌘K</kbd></button>
-        <button type="button" onClick={() => setOpenMobileMenu((v) => !v)} aria-expanded={openMobileMenu} aria-controls="mobile-site-nav" aria-label={openMobileMenu ? 'Close navigation menu' : 'Open navigation menu'} className="inline-flex h-11 items-center gap-1.5 border border-border bg-background px-3 text-xs font-bold text-foreground hover:border-primary lg:hidden">
+          <button type="button" onClick={() => setSearchOpen(true)} aria-label="Open search" className="inline-flex min-h-11 min-w-11 items-center justify-center gap-2 border border-border bg-card px-2 text-xs font-bold text-muted-foreground transition-colors hover:border-primary/40 hover:text-foreground sm:px-3"><Search className="h-4 w-4" /><span className="hidden sm:inline">Search</span><kbd className="hidden border border-border bg-background px-1.5 py-0.5 text-xs text-muted-foreground lg:inline-block">⌘K</kbd></button>
+        <button type="button" onClick={() => setOpenMobileMenu((v) => !v)} aria-expanded={openMobileMenu} aria-controls="mobile-site-nav" aria-label={openMobileMenu ? 'Close navigation menu' : 'Open navigation menu'} className="inline-flex h-11 items-center justify-center gap-1.5 border border-border bg-background px-2 text-xs font-bold text-foreground hover:border-primary sm:px-3 lg:hidden">
           {openMobileMenu ? <X className="h-4 w-4" /> : <Menu className="h-4 w-4" />}
-          <span>Menu</span>
+          <span className="hidden sm:inline">Menu</span>
         </button>
               </div>
       </div>

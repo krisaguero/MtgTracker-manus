@@ -184,7 +184,47 @@ export function articleSections(body: string) {
   return Array.from(body.matchAll(/^## (.+)$/gm)).map(match => ({ title: match[1], id: headingId(match[1]) }));
 }
 
+export const DECKTUNE_WOODCUT_COVERS: Record<string, { src: string; alt: string }> = {
+  'learn-magic-free-on-mtg-arena-before-buying-cards': {
+    src: '/og/blog-part01-learn-magic-free-arena-woodcut.jpg',
+    alt: 'DeckTune woodcut cover for Part 1: learning Magic for free on MTG Arena before buying cards',
+  },
+  'five-magic-playstyles-explained-arena-and-in-person': {
+    src: '/og/blog-part02-five-playstyles-woodcut.jpg',
+    alt: 'DeckTune woodcut cover for Part 2: five Magic playstyles explained for Arena and in-person play',
+  },
+  'from-screen-to-kitchen-table-digital-habits-vs-paper-magic': {
+    src: '/og/blog-part03-screen-to-kitchen-table-woodcut.jpg',
+    alt: 'DeckTune woodcut cover for Part 3: from screen to kitchen table, digital habits versus paper Magic',
+  },
+};
+
+export function woodcutCover(slug: string) {
+  return DECKTUNE_WOODCUT_COVERS[slug];
+}
+
 export function ArticleCover({ slug, compact = false, article }: { slug: string; compact?: boolean; article?: ReadingArticle }) {
+  const woodcut = woodcutCover(slug);
+  if (woodcut) {
+    return (
+      <figure className={`journal-cover journal-cover--art journal-cover--woodcut ${compact ? 'journal-cover--compact' : ''}`}>
+        <div className="journal-cover-link">
+          <img
+            src={woodcut.src}
+            alt={woodcut.alt}
+            width="1344"
+            height="756"
+            loading={compact ? 'lazy' : 'eager'}
+            className="object-cover"
+          />
+        </div>
+        <figcaption>
+          <span>DeckTune Field Guide · Woodcut cover</span>
+          <Link href={`/blog/${slug}`}>{article?.title ?? 'Read the field guide'} <ArrowRight size={14} aria-hidden="true" /></Link>
+        </figcaption>
+      </figure>
+    );
+  }
   const feature = readingFeature(slug);
   if (!feature) { const primaryCommander = article?.commander?.split(/\s+vs\.?\s+/i)[0]?.trim(); if (!primaryCommander) return null; const imageUrl = `https://api.scryfall.com/cards/named?exact=${encodeURIComponent(primaryCommander)}&format=image&version=normal`; const cardHref = `/card/${encodeURIComponent(primaryCommander)}`; const image = <img src={imageUrl} alt={primaryCommander} width="488" height="680" loading={compact ? 'lazy' : 'eager'} />; return <figure className={`journal-cover ${compact ? 'journal-cover--compact' : ''} journal-cover--commander`}><Link href={cardHref} aria-label={`Explore ${primaryCommander}`} className="journal-cover-link">{image}</Link><figcaption><span>Primary commander · full card</span><Link href={cardHref}>{primaryCommander} <ArrowRight size={14} aria-hidden="true" /></Link>{cardReference(primaryCommander)?.oracleText && <p className="journal-cover-oracle"><strong>Oracle text</strong><br />{cardReference(primaryCommander)!.oracleText}</p>}<small>Card art and Oracle text via Scryfall · © Wizards of the Coast</small></figcaption></figure>; }
   const ref = journalCardImage(slug);

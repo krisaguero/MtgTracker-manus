@@ -63,7 +63,7 @@ export function buildSocialShareTargets(
   const url = buildPublicShareUrl(path);
   if (!url) return null;
 
-  const message = "View this page on MTG Tracker";
+  const message = "View this page on DeckTune";
   return {
     url,
     message,

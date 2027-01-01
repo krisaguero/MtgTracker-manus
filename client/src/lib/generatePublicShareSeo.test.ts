@@ -94,9 +94,9 @@ describe("crawler-readable metadata for public share routes", () => {
     const template = `<!doctype html><html><head><title>old</title><!-- BLOG_SEO_START -->old metadata<!-- BLOG_SEO_END --></head><body><div id="root"></div></body></html>`;
     const route: PublicSeoRoute = {
       path: "/card/Up%20the%20Beanstalk",
-      title: "Up the Beanstalk | MTG Tracker Card Profile",
+      title: "Up the Beanstalk | DeckTune Card Profile",
       description:
-        "Card profile for Up the Beanstalk, with rules text and public deck connections on MTG Tracker.",
+        "Card profile for Up the Beanstalk, with rules text and public deck connections on DeckTune.",
     };
     const html = renderPublicSeoHtml(template, route);
 
@@ -108,7 +108,7 @@ describe("crawler-readable metadata for public share routes", () => {
     expect(html).toContain('<meta property="og:description"');
     expect(html).toContain('<meta property="og:url"');
     expect(html).toContain('<meta name="twitter:card" content="summary_large_image" />');
-    expect(html).not.toContain("MTG Tracker Blog");
+    expect(html).not.toContain("DeckTune Blog");
     expect(html).not.toContain("old metadata");
   });
 
@@ -116,7 +116,7 @@ describe("crawler-readable metadata for public share routes", () => {
     const template = `<!doctype html><html><head><title>old</title><!-- BLOG_SEO_START -->old metadata<!-- BLOG_SEO_END --></head><body></body></html>`;
     const route: PublicSeoRoute = {
       path: "/card/Example%20Card",
-      title: `Example <script>alert("x")</script> | MTG Tracker`,
+      title: `Example <script>alert("x")</script> | DeckTune`,
       description: "A public card's rules & deck uses.",
     };
 
