@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="675" viewBox="0 0 1200 675" role="img" aria-label="Paper habits for a first kitchen-table night">
+  <rect width="1200" height="675" fill="#111111"/>
+  <rect x="18" y="18" width="1164" height="639" fill="none" stroke="#38bdf8" stroke-width="6"/>
+  <circle cx="984" cy="189" r="108" fill="#38bdf8" opacity="0.85"/>
+  <rect x="72" y="371" width="600" height="81" fill="#38bdf8" transform="rotate(-4 72 371)"/>
+  <text x="72" y="216" fill="#f8fafc" font-family="Georgia, serif" font-weight="900" font-size="81">SCREEN TO TABLE</text>
+  <text x="72" y="567" fill="#e2e8f0" font-family="ui-monospace, monospace" font-size="37">Paper habits for a first kitchen-table night</text>
+  <text x="1116" y="628" fill="#94a3b8" font-family="ui-monospace, monospace" font-size="27" text-anchor="end">MTG Tracker</text>
+</svg>

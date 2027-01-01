@@ -9,6 +9,45 @@ import { ShelfOwnedPrecons } from "@/components/ShelfOwnedPrecons";
 import { ShelfCurrentDecks } from "@/components/ShelfCurrentDecks";
 import { ShelfMoverHighlights } from "@/components/ShelfMoverHighlights";
 import ShelfMyBuilds from "@/components/ShelfMyBuilds";
+import { ShelfAchievements } from "@/components/ShelfAchievements";
+import { Breadcrumbs } from "@/components/Breadcrumbs";
+
+function ShelfSkipTheBoxTracker() {
+  const KEY = "mtgtracker-box-saved";
+  const [saved, setSaved] = useState<number>(() => {
+    try {
+      const raw = typeof window !== "undefined" ? localStorage.getItem(KEY) : null;
+      const n = raw ? Number(raw) : 0;
+      return Number.isFinite(n) && n >= 0 ? n : 0;
+    } catch {
+      return 0;
+    }
+  });
+  const addBox = () => {
+    setSaved((prev) => {
+      const next = prev + 140;
+      try { localStorage.setItem(KEY, String(next)); } catch { /* ignore */ }
+      return next;
+    });
+  };
+  return (
+    <section className="rounded-xl border border-primary/40 bg-primary/5 p-5" aria-labelledby="skip-box-heading">
+      <div className="flex flex-wrap items-center justify-between gap-4">
+        <div>
+          <h2 id="skip-box-heading" className="text-base font-semibold">&ldquo;Skip the Box&rdquo; Singles Savings Tracker</h2>
+          <p className="mt-1 text-xs text-muted-foreground">Reinforce buying targeted singles over sealed booster boxes.</p>
+        </div>
+        <div className="flex items-center gap-4">
+          <div>
+            <div className="font-mono text-[10px] font-bold uppercase tracking-wider text-muted-foreground">Total Saved</div>
+            <div className="font-mono text-2xl font-black text-primary">${saved.toLocaleString()}</div>
+          </div>
+          <button type="button" onClick={addBox} className="min-h-10 rounded-lg border-2 border-primary bg-primary px-4 py-2 font-mono text-xs font-black uppercase tracking-wider text-primary-foreground hover:opacity-90">+ Skip a $140 Box</button>
+        </div>
+      </div>
+    </section>
+  );
+}
 import { usePrivateInventory } from "@/contexts/PrivateInventoryContext";
 import { loadOwnedPrecons, OWNED_PRECONS_CHANGED_EVENT } from "@/lib/preconInventory";
 import preconColorIdentities from "@/data/preconColorIdentities.json";
@@ -22,8 +61,36 @@ import {
 } from "@/lib/battleBoxGenerator";
 const PROXY_ENABLED_KEY = "mtgtracker-proxy-enabled";
 
+type ShelfTab = "collection" | "decks" | "builds";
+const SHELF_TABS: ShelfTab[] = ["collection", "decks", "builds"];
+function readShelfTab(): ShelfTab {
+  if (typeof window === "undefined") return "collection";
+  const fromQuery = new URLSearchParams(window.location.search).get("tab");
+  const fromHash = window.location.hash.replace(/^#/, "");
+  const candidate = fromQuery ?? fromHash;
+  return SHELF_TABS.includes(candidate as ShelfTab) ? (candidate as ShelfTab) : "collection";
+}
+
 export default function AccountShelf() {
-  const [activeTab, setActiveTab] = useState<"collection" | "decks" | "builds">("collection");
+  const [activeTab, setActiveTabState] = useState<ShelfTab>(() => readShelfTab());
+  const setActiveTab = (tab: ShelfTab) => {
+    setActiveTabState(tab);
+    if (typeof window !== "undefined") {
+      const url = new URL(window.location.href);
+      if (tab === "collection") url.searchParams.delete("tab");
+      else url.searchParams.set("tab", tab);
+      window.history.replaceState(null, "", `${url.pathname}${url.search}${url.hash}`);
+    }
+  };
+  useEffect(() => {
+    const syncFromUrl = () => setActiveTabState(readShelfTab());
+    window.addEventListener("hashchange", syncFromUrl);
+    window.addEventListener("popstate", syncFromUrl);
+    return () => {
+      window.removeEventListener("hashchange", syncFromUrl);
+      window.removeEventListener("popstate", syncFromUrl);
+    };
+  }, []);
   const [ownedPreconMarkers, setOwnedPreconMarkers] = useState(() => loadOwnedPrecons());
   const [proxyEnabled, setProxyEnabled] = useState<boolean>(() => {
     try {
@@ -206,7 +273,13 @@ export default function AccountShelf() {
   return (
     <div className="mx-auto max-w-4xl px-4 py-8 space-y-6">
       <header className="border-b border-border pb-4">
-        <h1 className="text-2xl font-bold tracking-tight">My Shelf &amp; Account</h1>
+        <Breadcrumbs items={[{ label: 'My Shelf' }]} />
+        <div className="flex flex-wrap items-center justify-between gap-2">
+          <h1 className="text-2xl font-bold tracking-tight">My Shelf &amp; Account</h1>
+          <span className={`inline-flex items-center gap-1 rounded-full border px-2.5 py-1 font-mono text-[10px] font-black uppercase tracking-wider ${privateInventory ? 'border-emerald-600/60 bg-emerald-600/10 text-emerald-700 dark:text-emerald-300' : 'border-border bg-muted/50 text-muted-foreground'}`}>
+            {privateInventory ? 'SYNCED' : 'LOCAL ONLY'}
+          </span>
+        </div>
         <p className="text-sm text-muted-foreground mt-1">
           Private account inventory, owned coverage, scan-unmatched cards, and pod/deck tools.
         </p>
@@ -218,30 +291,32 @@ export default function AccountShelf() {
         </div>
       )}
 
-      <div role="tablist" aria-label="My Shelf sections" className="grid grid-cols-1 gap-2 rounded-2xl border border-border bg-muted/50 p-2 sm:grid-cols-3">
-        <button type="button" role="tab" aria-selected={activeTab === "collection"} onClick={() => setActiveTab("collection")} className={`min-h-12 rounded-xl px-4 text-sm font-bold transition-colors ${activeTab === "collection" ? "bg-card text-foreground shadow-sm" : "text-muted-foreground hover:bg-card/70"}`}>Collection &amp; precons</button>
-        <button type="button" role="tab" aria-selected={activeTab === "decks"} onClick={() => setActiveTab("decks")} className={`min-h-12 rounded-xl px-4 text-sm font-bold transition-colors ${activeTab === "decks" ? "bg-card text-foreground shadow-sm" : "text-muted-foreground hover:bg-card/70"}`}>Current decks &amp; profile</button>
-        <button type="button" role="tab" aria-selected={activeTab === "builds"} onClick={() => setActiveTab("builds")} className={`min-h-12 rounded-xl px-4 text-sm font-bold transition-colors ${activeTab === "builds" ? "bg-card text-foreground shadow-sm" : "text-muted-foreground hover:bg-card/70"}`}>My Builds · local</button>
+      <div role="tablist" aria-label="My Shelf sections" className="grid grid-cols-1 gap-2 rounded-xl border border-border bg-muted/50 p-2 sm:grid-cols-3">
+        <button type="button" role="tab" aria-selected={activeTab === "collection"} onClick={() => setActiveTab("collection")} className={`min-h-12 rounded-lg px-4 text-sm font-bold transition-colors ${activeTab === "collection" ? "bg-card text-foreground shadow-sm" : "text-muted-foreground hover:bg-card/70"}`}>Collection &amp; precons</button>
+        <button type="button" role="tab" aria-selected={activeTab === "decks"} onClick={() => setActiveTab("decks")} className={`min-h-12 rounded-lg px-4 text-sm font-bold transition-colors ${activeTab === "decks" ? "bg-card text-foreground shadow-sm" : "text-muted-foreground hover:bg-card/70"}`}>Current decks &amp; profile</button>
+        <button type="button" role="tab" aria-selected={activeTab === "builds"} onClick={() => setActiveTab("builds")} className={`min-h-12 rounded-lg px-4 text-sm font-bold transition-colors ${activeTab === "builds" ? "bg-card text-foreground shadow-sm" : "text-muted-foreground hover:bg-card/70"}`}>My Builds · local</button>
       </div>
 
       {activeTab === "builds" ? <ShelfMyBuilds /> : activeTab === "decks" ? <ShelfCurrentDecks collectionStats={collectionStats} preconAchievements={preconAchievements} ownedMap={privateInventory ? ownedMap : null} /> : <>
       <nav aria-label="Shelf tools" className="rounded-lg border border-border bg-card p-4 space-y-3">
         <h2 className="text-base font-semibold">Plan, collect &amp; trade</h2>
         <p className="text-xs leading-5 text-muted-foreground">Your signed-in shelf stays private. Collection and Dupe-Decks use separate browser-local data; they do not automatically contain your shelf scans.</p>
-        <div className="flex flex-wrap gap-2">
-          <a href="#deck-coordination" className="inline-flex min-h-10 items-center border border-primary bg-primary/10 px-3 py-2 text-xs font-semibold text-primary hover:bg-primary hover:text-primary-foreground">Compare two decks</a>
-          <a href="#friend-duplicates" className="inline-flex min-h-10 items-center border border-border bg-background px-3 py-2 text-xs font-semibold hover:border-primary">Friend duplicates &amp; sharing</a>
-          <Link href="/trade-pod" className="inline-flex min-h-10 items-center border border-border bg-background px-3 py-2 text-xs font-semibold hover:border-primary">Pod trade desk</Link>
-          <Link href="/dupe-decks" className="inline-flex min-h-10 items-center border border-border bg-background px-3 py-2 text-xs font-semibold hover:border-primary">Dupe-Decks builder</Link>
-          <Link href="/collection" className="inline-flex min-h-10 items-center border border-border bg-background px-3 py-2 text-xs font-semibold hover:border-primary">Local collection</Link>
-          <Link href="/collection/sets" className="inline-flex min-h-10 items-center border border-border bg-background px-3 py-2 text-xs font-semibold hover:border-primary">Set checklists</Link>
-          <Link href="/precons" className="inline-flex min-h-10 items-center border border-border bg-background px-3 py-2 text-xs font-semibold hover:border-primary">Owned precon checklist</Link>
-          <Link href="/movers#precon-upgrade-ledger" className="inline-flex min-h-10 items-center border border-border bg-background px-3 py-2 text-xs font-semibold hover:border-primary">Movers &amp; precon ledger</Link>
+        <div className="grid gap-2 sm:grid-cols-3">
+          <a href="#deck-coordination" className="inline-flex min-h-10 items-center justify-center border border-primary bg-primary/10 px-3 py-2 text-xs font-semibold text-primary hover:bg-primary hover:text-primary-foreground">Compare two decks</a>
+          <a href="#friend-duplicates" className="inline-flex min-h-10 items-center justify-center border border-border bg-background px-3 py-2 text-xs font-semibold hover:border-primary">Friend duplicates &amp; sharing</a>
+          <Link href="/trade-pod" className="inline-flex min-h-10 items-center justify-center border border-border bg-background px-3 py-2 text-xs font-semibold hover:border-primary">Pod trade desk</Link>
+          <Link href="/dupe-decks" className="inline-flex min-h-10 items-center justify-center border border-border bg-background px-3 py-2 text-xs font-semibold hover:border-primary">Dupe-Decks builder</Link>
+          <Link href="/collection" className="inline-flex min-h-10 items-center justify-center border border-border bg-background px-3 py-2 text-xs font-semibold hover:border-primary">Local collection</Link>
+          <Link href="/collection/sets" className="inline-flex min-h-10 items-center justify-center border border-border bg-background px-3 py-2 text-xs font-semibold hover:border-primary">Set checklists</Link>
+          <Link href="/precons" className="inline-flex min-h-10 items-center justify-center border border-border bg-background px-3 py-2 text-xs font-semibold hover:border-primary">Owned precon checklist</Link>
+          <Link href="/movers#precon-upgrade-ledger" className="inline-flex min-h-10 items-center justify-center border border-border bg-background px-3 py-2 text-xs font-semibold hover:border-primary">Movers &amp; precon ledger</Link>
         </div>
       </nav>
 
       <SupabaseWorkspaceBackup mode="shelf" />
       <ShelfOwnedPrecons ownedPrecons={ownedPreconMarkers} />
+      <ShelfAchievements marduUnits={preconAchievements.mardu} abzanUnits={preconAchievements.abzan} />
+      <ShelfSkipTheBoxTracker />
       <ShelfMoverHighlights inventory={privateInventory ? inventorySummary : null} />
 
       <ShelfDeckPlanner ownedMap={privateInventory ? ownedMap : null} onUnmatchedChange={setPlanUnmatched} />

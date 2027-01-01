@@ -146,7 +146,9 @@ export function DeckBreweryReviewIndexView({
   useEffect(() => {
     replacePublicBrowseState({ query, filter }, "filter", REVIEW_FILTERS);
   }, [query, filter]);
-  const visibleEntries = useMemo(() => {
+  const [page, setPage] = useState(1);
+  useEffect(() => { setPage(1); }, [query, filter]);
+  const allVisibleEntries = useMemo(() => {
     const normalized = query.trim().toLocaleLowerCase();
     return payload.entries.filter(entry => {
       const matchesText =
@@ -168,6 +170,11 @@ export function DeckBreweryReviewIndexView({
       return matchesText && matchesFilter;
     });
   }, [payload.entries, query, filter]);
+  const pageSize = 24;
+  const pageCount = Math.max(1, Math.ceil(allVisibleEntries.length / pageSize));
+  const safePage = Math.min(page, pageCount);
+  const visibleEntries = allVisibleEntries.slice((safePage - 1) * pageSize, safePage * pageSize);
+  const totalReviews = payload.entries.length;
   const revisedCount = payload.entries.filter(
     entry => entry.alternateV2
   ).length;
@@ -202,7 +209,7 @@ export function DeckBreweryReviewIndexView({
                 Deck Brewery
               </h1>
               <p className="mt-4 max-w-3xl text-sm leading-6 text-muted-foreground sm:text-base">
-                Browse independent, untested ideas attached to 166 source lists.
+                Browse independent, untested ideas attached to {totalReviews} source lists.
                 Additions, cuts, and section moves stay separate from each
                 original list, and every review keeps its own count and format
                 caveats.
@@ -318,7 +325,7 @@ export function DeckBreweryReviewIndexView({
                 onChange={event => setFilter(event.currentTarget.value)}
                 className="mt-1 block min-h-11 w-full border-2 border-border bg-background px-3 text-xs font-semibold normal-case text-foreground outline-none focus:border-primary"
               >
-                <option value="all">All 166 reviews</option>
+                <option value="all">All {totalReviews} reviews</option>
                 <option value="proposals">Proposed changes</option>
                 <option value="conditional">Conditional candidates</option>
                 <option value="partial">Partial / count-unbalanced</option>
@@ -332,7 +339,7 @@ export function DeckBreweryReviewIndexView({
             </label>
           </div>
           <p className="mt-3 font-mono text-[9px] font-bold uppercase tracking-widest text-muted-foreground">
-            Showing {visibleEntries.length} of {payload.entries.length} reviews
+            Showing {visibleEntries.length} of {allVisibleEntries.length} reviews (page {safePage} of {pageCount})
           </p>
         </section>
 
@@ -416,15 +423,7 @@ export function DeckBreweryReviewIndexView({
                   <p className="line-clamp-2 text-xs leading-5 text-muted-foreground">
                     {entry.proposal.adds.length
                       ? `+${entry.proposal.addCopies} proposed card copies`
-                      : "No proposed additions"}{" "}
-                    ·{" "}
-                    {entry.proposal.cuts.length
-                      ? `−${entry.proposal.cutCopies} proposed cut copies`
-                      : "no proposed cuts"}{" "}
-                    ·{" "}
-                    {entry.proposal.moves.length
-                      ? `${entry.proposal.moves.length} section/zone moves`
-                      : "no section move"}
+                      : "No changes"}
                   </p>
                   {entry.titleCredit && (
                     <p className="border-l-2 border-primary pl-2 text-[10px] leading-4 text-muted-foreground">
@@ -441,6 +440,13 @@ export function DeckBreweryReviewIndexView({
             );
           })}
         </section>
+        {pageCount > 1 && (
+          <nav aria-label="Review pagination" className="mt-6 flex flex-wrap items-center justify-center gap-2">
+            <button type="button" onClick={() => setPage(p => Math.max(1, p - 1))} disabled={safePage === 1} className="min-h-10 border-2 border-border px-4 text-xs font-bold disabled:opacity-40">Previous</button>
+            <span className="font-mono text-xs text-muted-foreground">Page {safePage} of {pageCount}</span>
+            <button type="button" onClick={() => setPage(p => Math.min(pageCount, p + 1))} disabled={safePage === pageCount} className="min-h-10 border-2 border-border px-4 text-xs font-bold disabled:opacity-40">Next</button>
+          </nav>
+        )}
         {visibleEntries.length === 0 && (
           <p className="border border-border bg-card p-5 text-sm text-muted-foreground">
             No reviews match those filters.

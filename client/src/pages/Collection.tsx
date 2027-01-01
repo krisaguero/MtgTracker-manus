@@ -1,6 +1,7 @@
 import { useEffect, useMemo, useState } from 'react';
 import { ArrowLeft, Archive, Layers3 } from 'lucide-react';
 import { Link } from 'wouter';
+import { Breadcrumbs } from '@/components/Breadcrumbs';
 import { CollectionOverview } from '@/components/CollectionOverview';
 import { CommanderPassport } from '@/components/CommanderPassport';
 import { ManaBoxImportModal } from '@/components/ManaBoxImportModal';
@@ -33,10 +34,12 @@ export default function Collection() {
 
   return (
     <div className="min-h-screen bg-background text-foreground">
-      <header className="border-b border-border bg-background/95 backdrop-blur-sm">
-        <div className="container flex min-h-12 items-center justify-between gap-4 py-2">
-          <Link href="/" className="inline-flex items-center gap-2 text-sm font-semibold text-muted-foreground transition-colors hover:text-foreground">
-            <ArrowLeft className="h-4 w-4" /> Back to recent sets
+      <section aria-label="Collection header" className="border-b border-border bg-background/95">
+        <div className="container py-2">
+          <Breadcrumbs items={[{ label: 'My Shelf', href: '/shelf' }, { label: 'Collection' }]} />
+          <div className="flex min-h-12 items-center justify-between gap-4">
+          <Link href="/shelf" className="inline-flex items-center gap-2 text-sm font-semibold text-muted-foreground transition-colors hover:text-foreground">
+            <ArrowLeft className="h-4 w-4" /> Back to My Shelf
           </Link>
           <nav className="flex flex-wrap items-center justify-end gap-2 text-xs font-bold uppercase tracking-[0.14em]" aria-label="Collection workspace navigation">
             <Link href="/collection" className="border border-primary bg-primary px-3 py-2 text-primary-foreground">Collection</Link>
@@ -51,10 +54,11 @@ export default function Collection() {
               </button>
             )}
           </nav>
+          </div>
         </div>
-      </header>
+      </section>
 
-      <main className="container py-6 sm:py-10">
+      <main id="main-content" className="container py-6 sm:py-10">
         <section className="border-l-4 border-primary pl-4 sm:pl-5">
           <div className="flex items-center gap-2 text-xs font-bold uppercase tracking-[0.22em] text-primary">
             <Archive className="h-4 w-4" /> Private workspace

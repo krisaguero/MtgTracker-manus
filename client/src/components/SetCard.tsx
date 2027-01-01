@@ -299,7 +299,7 @@ return () => controller.abort();
               {set.name}
             </h2>
             <p className="mt-1 text-xs text-muted-foreground">
-              {formattedDate} · {set.card_count} cards
+              {formattedDate} · {set.card_count}&nbsp;cards
             </p>
             </div>
           </div>
@@ -329,7 +329,7 @@ return () => controller.abort();
           </div>
         </div>
 
-        <div className="mt-4 flex flex-wrap items-center justify-between gap-3 pt-3 border-t border-border">
+        <div className="mt-auto flex flex-col gap-2 border-t border-border pt-3 sm:flex-row sm:items-center sm:justify-between">
           <div className="flex items-center gap-2">
             <Button
               asChild
@@ -337,7 +337,7 @@ return () => controller.abort();
               className="min-h-11 font-mono text-xs uppercase font-bold"
             >
               <Link href={`/${set.code.toLowerCase()}`}>
-                View Set Catalog ({set.card_count})
+                View Set Catalog
               </Link>
             </Button>
           </div>

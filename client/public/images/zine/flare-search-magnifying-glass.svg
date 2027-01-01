@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="320" height="240" viewBox="0 0 320 240" role="img" aria-label="SEARCH">
+  <rect width="320" height="240" fill="#111111"/>
+  <rect x="18" y="18" width="284" height="204" fill="none" stroke="#c084fc" stroke-width="6"/>
+  <circle cx="262" cy="67" r="38" fill="#c084fc" opacity="0.85"/>
+  <rect x="19" y="132" width="160" height="29" fill="#c084fc" transform="rotate(-4 19 132)"/>
+  <text x="19" y="77" fill="#f8fafc" font-family="Georgia, serif" font-weight="900" font-size="29">SEARCH</text>
+  <text x="19" y="202" fill="#e2e8f0" font-family="ui-monospace, monospace" font-size="13"></text>
+  <text x="298" y="223" fill="#94a3b8" font-family="ui-monospace, monospace" font-size="10" text-anchor="end">MTG Tracker</text>
+</svg>

@@ -46,7 +46,7 @@ describe("public Deck Brewery pages", () => {
     expect(html).toContain("Open proposal shelf · no sign-in");
     expect(html).toContain("source lists with a review page");
     expect(html).toContain(">163</strong>");
-    expect(html).toContain('href="/deck-brewery/reviews/xenagos-budget-edh"');
+    expect(html).toContain('page 1 of 7');
     expect(html).toContain("Gisa and Geralf — Graveyard Mashup");
     expect(html).toContain("110 main + 33 sideboard");
     expect(html).toContain("with a best-fit / inferred helm");
@@ -56,8 +56,7 @@ describe("public Deck Brewery pages", () => {
     expect(html).toContain("Search a title, card, role, or status");
     expect(html).toContain("Best-fit / inferred");
     expect(html).toContain("Proposal · untested");
-    expect(html).toContain("Title credit");
-    expect(html).toContain("Helm inferred");
+    expect(html).toContain("Next");
     expect(html).not.toMatch(
       /\/home\/ubuntu|private_source|archive_id|owned_cards_checked/i
     );

@@ -149,7 +149,7 @@ function ComboCard({ combo, entry }: { combo: DeckBreweryComboSpotlight; entry: 
         </div>)}
       </div>
       <div className="mt-4 border-l-4 border-primary bg-primary/[0.035] p-3 text-xs leading-6"><strong>How the line works:</strong> {combo.sequence}</div>
-      <p className="mt-3 border-l-4 border-amber-600 bg-amber-500/5 p-3 text-xs leading-5"><strong>Limit:</strong> {combo.caveat}</p>
+      <details className="mt-3 border-l-4 border-amber-600 bg-amber-500/5 p-3 text-xs leading-5"><summary className="cursor-pointer font-bold">Limit</summary><p className="mt-2">{combo.caveat}</p></details>
       <details className="mt-4 border border-border bg-background p-3">
         <summary className="min-h-10 cursor-pointer content-center text-xs font-black">Open card-text and rules sources</summary>
         <CitationList sources={combo.sources} />

@@ -25,7 +25,7 @@ export function DeckGalleryTunedChildView({ child }: { child: DeckGalleryTunedCh
     <main className="container min-h-[75vh] py-8 sm:py-12">
       <nav aria-label="Breadcrumb" className="mx-auto flex max-w-6xl flex-wrap items-center gap-2 text-xs font-bold">
         <Link href="/deck-gallery/children" className="inline-flex min-h-11 items-center gap-2 text-primary hover:underline">
-          <ArrowLeft className="h-4 w-4" aria-hidden="true" /> Tuned children
+          <ArrowLeft className="h-4 w-4" aria-hidden="true" /> Tuned Revisions
         </Link>
         <span aria-hidden="true">/</span>
         <span aria-current="page" className="max-w-[min(70vw,42rem)] truncate text-muted-foreground">{child.title}</span>
@@ -85,7 +85,7 @@ export function DeckGalleryTunedChildView({ child }: { child: DeckGalleryTunedCh
         <section className="border-2 border-primary/30 bg-primary/5 p-5 sm:p-7" aria-labelledby="build-thesis-heading">
           <div className="flex flex-wrap items-baseline justify-between gap-3">
             <div>
-              <p className="font-mono text-[10px] font-black uppercase tracking-[0.2em] text-primary">Tuned child · proposed upgrade</p>
+              <p className="font-mono text-[10px] font-black uppercase tracking-[0.2em] text-primary">Tuned revision · proposed upgrade</p>
               <SectionHeading id="build-thesis-heading">Build thesis</SectionHeading>
             </div>
             <span className="font-mono text-xs font-bold text-primary">{child.validation.totalCount} cards · {child.validation.scryfallLandCount} lands</span>
@@ -347,15 +347,15 @@ export default function DeckGalleryTunedChildDetail({ params }: { params: { chil
 
   const child = children?.find(candidate => candidate.childSlug === params.childSlug);
   useEffect(() => {
-    if (child) document.title = `${child.title} · Tuned child | Deck Gallery`;
+    if (child) document.title = `${child.title} · Tuned revision | Deck Gallery`;
   }, [child?.title]);
 
-  if (loadError) return <MessagePage title="Tuned child unavailable" message={loadError} />;
+  if (loadError) return <MessagePage title="Tuned revision unavailable" message={loadError} />;
   if (!children) return <TunedChildSkeleton />;
-  if (!child) return <MessagePage title="Tuned child not found" message="This child revision is not in the public tuned-child catalog." />;
+  if (!child) return <MessagePage title="Tuned revision not found" message="This child revision is not in the public tuned-child catalog." />;
   return <DeckGalleryTunedChildView child={child} />;
 }
 
 function MessagePage({ title, message, status = false }: { title: string; message: string; status?: boolean }) {
-  return <main className="container min-h-[60vh] py-12"><h1 className="text-3xl font-black">{title}</h1><p className="mt-3 text-sm leading-6 text-muted-foreground" role={status ? "status" : "alert"}>{message}</p><Link href="/deck-gallery/children" className="mt-6 inline-flex min-h-11 items-center gap-2 text-primary hover:underline"><ArrowLeft className="h-4 w-4" aria-hidden="true" /> Tuned children</Link></main>;
+  return <main className="container min-h-[60vh] py-12"><h1 className="text-3xl font-black">{title}</h1><p className="mt-3 text-sm leading-6 text-muted-foreground" role={status ? "status" : "alert"}>{message}</p><Link href="/deck-gallery/children" className="mt-6 inline-flex min-h-11 items-center gap-2 text-primary hover:underline"><ArrowLeft className="h-4 w-4" aria-hidden="true" /> Tuned Revisions</Link></main>;
 }

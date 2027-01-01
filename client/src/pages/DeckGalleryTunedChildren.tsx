@@ -13,7 +13,7 @@ export default function DeckGalleryTunedChildren() {
 
   useEffect(() => {
     const previousTitle = document.title;
-    document.title = "Tuned child revisions · Deck Gallery | MTG Tracker";
+    document.title = "Tuned revision revisions · Deck Gallery | MTG Tracker";
     let active = true;
     loadDeckGalleryTunedChildren()
       .then(value => {
@@ -36,7 +36,7 @@ export default function DeckGalleryTunedChildren() {
   if (loadError) {
     return (
       <main className="container min-h-[60vh] py-12">
-        <h1 className="text-3xl font-black">Tuned children unavailable</h1>
+        <h1 className="text-3xl font-black">Tuned Revisions unavailable</h1>
         <p className="mt-3 text-sm leading-6 text-muted-foreground" role="alert">
           {loadError}
         </p>
@@ -64,7 +64,7 @@ export default function DeckGalleryTunedChildren() {
           Separate child revisions · original rows kept intact
         </p>
         <h1 className="mt-3 text-4xl font-black tracking-tight sm:text-5xl">
-          Tuned Commander Children
+          Tuned Commander Revisions
         </h1>
         <p className="mt-4 max-w-3xl text-sm leading-7 text-muted-foreground">
           These are proposed, unplayed tuned-casual builds based on public Deckbox parent lists. Each child is a separate revision: the parent list stays unchanged, no collection match is made, and no ownership is claimed.

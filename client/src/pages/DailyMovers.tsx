@@ -16,7 +16,7 @@ import { MarketCardItem } from "@/components/MarketCardItem";
 import { StarTrekMarketPanel } from "@/components/StarTrekMarketPanel";
 import { buildTcgplayerCardSearchUrl } from "@/lib/affiliateLinks";
 import { MOVER_CATEGORIES, type MoverCard } from "@/lib/dailyMoversEngine";
-import { NavigationSearch } from "@/components/NavigationSearch";
+import { Breadcrumbs } from "@/components/Breadcrumbs";
 import { PreconUpgradeLedger } from "@/components/PreconUpgradeLedger";
 import {
   isMarketCardWatched,
@@ -515,24 +515,24 @@ export function DailyMovers() {
 
   return (
     <div className="min-h-screen bg-background text-foreground flex flex-col font-sans">
-      {/* Top Header Bar */}
-      <header className="border-b-2 border-border bg-card px-4 py-4 sm:px-8">
-        <div className="mx-auto flex max-w-7xl flex-wrap items-center justify-between gap-4">
+      {/* Breadcrumb bar (non-sticky) */}
+      <section aria-label="Daily movers header" className="border-b border-border bg-card px-4 py-4 sm:px-8">
+        <div className="mx-auto max-w-7xl">
+          <Breadcrumbs items={[{ label: 'Market', href: '/movers' }, { label: 'Current Movers' }]} />
+          <div className="flex flex-wrap items-center justify-between gap-4">
           <div className="flex items-center gap-3">
             <Link
               href="/"
-              className="inline-flex items-center gap-2 border-2 border-border bg-muted px-3 py-1.5 font-mono text-xs font-bold uppercase tracking-wider hover:border-primary"
+              className="inline-flex items-center gap-2 border border-border bg-muted px-3 py-1.5 font-mono text-xs font-bold uppercase tracking-wider hover:border-primary"
             >
               ← Back to Sets
             </Link>
-            <div className="hidden sm:block h-6 w-px bg-border" />
-            <span className="hidden sm:inline-block font-mono text-xs font-bold uppercase tracking-widest text-primary">
+            <span className="hidden font-mono text-xs font-bold uppercase tracking-widest text-primary sm:inline-block">
               Dated Market Snapshots
             </span>
           </div>
 
           <div className="flex min-w-0 w-full flex-wrap items-center gap-3 md:w-auto">
-            <NavigationSearch />
             <Link
               href="/market-watch"
               className="inline-flex min-h-11 items-center gap-1.5 border-2 border-amber-500 bg-amber-500/10 px-3 py-1.5 font-mono text-xs font-bold tracking-wider text-amber-700 hover:border-amber-600 whitespace-nowrap dark:text-[#f59e0b]"
@@ -567,7 +567,8 @@ export function DailyMovers() {
             </details>
           </div>
         </div>
-      </header>
+        </div>
+      </section>
 
       <StarTrekMarketPanel />
 
