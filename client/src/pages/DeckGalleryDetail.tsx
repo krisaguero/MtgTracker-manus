@@ -233,7 +233,7 @@ export function DeckGalleryDetailView({
               <span
                 className={`border px-2 py-1 ${isRobert ? "border-violet-400 bg-violet-50 text-violet-900 dark:bg-violet-950/40 dark:text-violet-100" : "border-emerald-400 bg-emerald-50 text-emerald-900 dark:bg-emerald-950/30 dark:text-emerald-100"}`}
               >
-                {isRobert ? "Robogles title credit" : "Kris archive"}
+                {isRobert ? "Guest title credit" : "DeckTune archive"}
               </span>
               {isRobert && (
                 <span className="border border-violet-400 bg-background px-2 py-1">

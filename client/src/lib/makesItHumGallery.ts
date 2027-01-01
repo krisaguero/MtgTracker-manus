@@ -11,6 +11,7 @@ export type MakesItHumRecord = MakeItHumPick & {
   sourceLabel: string;
   deckHref: string;
   deckStatus?: string;
+  colors?: string[];
 };
 
 export type MakesItHumCardGroup = {
@@ -70,6 +71,7 @@ export function buildMakesItHumRecords(
         deckFormat: "60-card Battle Box",
         sourceLabel: "Retro Core Battle Box",
         deckHref: `/battle-box/${encodeURIComponent(deck.id)}`,
+        colors: deck.colors,
       }, sourceCardNames);
     }
   }
@@ -88,6 +90,7 @@ export function buildMakesItHumRecords(
           deckFormat: "60-card Period Battle Box",
           sourceLabel: box.title,
           deckHref: `/battle-box/${encodeURIComponent(deck.id)}`,
+          colors: deck.colors,
         }, sourceCardNames);
       }
     }
@@ -114,6 +117,7 @@ export function buildMakesItHumRecords(
         sourceLabel: "Public Deck Gallery",
         deckHref: `/deck-gallery/${encodeURIComponent(entry.id)}`,
         deckStatus: entry.displayStatus || undefined,
+        colors: entry.colors,
       }, sourceCardNames);
     }
   }

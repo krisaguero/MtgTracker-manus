@@ -44,7 +44,6 @@ describe('Brawlternatives commander gallery', () => {
 
   it('keeps author and image attribution on the index, without expanded deck content', () => {
     const html = renderToStaticMarkup(<Router ssrPath="/brawl-box"><BrawlBox /></Router>);
-    expect(html).toContain('Kris Aguero');
     expect(html).toContain('Card imagery © Wizards of the Coast');
     expect(html).toContain('Scryfall');
     expect(html).toContain('Separate from Retro Battle Box');

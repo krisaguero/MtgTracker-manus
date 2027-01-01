@@ -12,7 +12,7 @@ export function SiteFooter() {
       <div className="mx-auto flex max-w-7xl flex-col gap-3 text-xs text-muted-foreground">
         <p className="flex flex-wrap items-center gap-2">
           <img src={brand.emblem} alt="DeckTune emblem" width="28" height="28" className="h-7 w-7 rounded-sm border object-cover" style={{ borderColor: brand.accent }} />
-          <strong className="font-serif text-sm text-foreground">DeckTune</strong> · created by Kris Aguero · collection data stays browser-local by default. {affiliateTracking ? 'We may earn a commission on qualifying TCGplayer purchases at no extra cost to you.' : 'Our TCGplayer retailer-link tool currently uses direct, untracked links.'}
+          <strong className="font-serif text-sm text-foreground">DeckTune</strong> · created by DeckTune · collection data stays browser-local by default. {affiliateTracking ? 'We may earn a commission on qualifying TCGplayer purchases at no extra cost to you.' : 'Our TCGplayer retailer-link tool currently uses direct, untracked links.'}
         </p>
         <p>Unofficial Fan Content permitted under the Fan Content Policy. Not approved or endorsed by Wizards of the Coast.</p>
         <nav className="flex flex-wrap items-center gap-x-4 gap-y-1 text-xs font-semibold" aria-label="Footer links">

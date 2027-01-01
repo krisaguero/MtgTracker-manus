@@ -1,5 +1,6 @@
 import React, { useEffect, useMemo, useState } from "react";
 import { Link } from "wouter";
+import { toast } from "sonner";
 import {
   Check,
   ChevronDown,
@@ -579,6 +580,16 @@ return { src: gallerySrc || lookupSrc || fallbackSrc, fallbackSrc };
     }
   };
 
+  const copyAndLaunch = async (url: string, label: string) => {
+    try {
+      await navigator.clipboard.writeText(plaintextDecklist);
+    } catch {
+      // ignore clipboard errors
+    }
+    window.open(url, "_blank", "noopener,noreferrer");
+    toast.success(`Copied decklist — opening ${label}`);
+  };
+
   const handleLentChange = (value: string) => {
     setLentTo(value);
     writeStorage(lentKey, value);
@@ -610,7 +621,7 @@ return { src: gallerySrc || lookupSrc || fallbackSrc, fallbackSrc };
             <span className="font-bold">{cards.length}</span>
           </div>
           <div>
-            <span className="text-muted-foreground">Makes it hum Engine Picks: </span>
+            <span className="text-muted-foreground">Key Cards: </span>
             <span className="font-bold">{makesItHumCount ?? 0}</span>
           </div>
           {hand.length > 0 && (
@@ -835,6 +846,18 @@ className="inline-flex items-center gap-1.5 border border-border bg-background p
 })}
 </div>
 )}
+
+<div className="flex flex-wrap items-center gap-2 print:hidden">
+  <button type="button" onClick={() => copyAndLaunch("https://convoke.games/", "Convoke")} className="inline-flex min-h-9 items-center gap-1.5 border border-border bg-background px-3 text-xs font-semibold hover:border-primary hover:text-primary">
+    Test in Convoke
+  </button>
+  <button type="button" onClick={() => copyAndLaunch("https://aura0.app/", "Aura")} className="inline-flex min-h-9 items-center gap-1.5 border border-border bg-background px-3 text-xs font-semibold hover:border-primary hover:text-primary">
+    Sandbox in Aura
+  </button>
+  <button type="button" onClick={() => copyAndLaunch("https://deckcheck.co/", "DeckCheck")} className="inline-flex min-h-9 items-center gap-1.5 border border-border bg-background px-3 text-xs font-semibold hover:border-primary hover:text-primary">
+    Check Bracket (DeckCheck)
+  </button>
+</div>
 
 <div>
 <div className="mb-2 flex items-center justify-between text-[11px] font-bold uppercase tracking-wider text-muted-foreground">
@@ -1161,6 +1184,20 @@ T{entry.turn}
             className="w-full border border-border bg-card px-2.5 py-1.5 text-xs focus:border-primary focus:outline-none"
           />
         </div>
+      </div>
+
+      {/* Export tray */}
+      <div className="border-t border-border pt-3 space-y-2 print:hidden">
+        <div className="text-[11px] font-bold uppercase tracking-wider text-muted-foreground">
+          Export
+        </div>
+        <button
+          type="button"
+          onClick={() => copyAndLaunch("https://mtgprint.net/", "MTG Print")}
+          className="inline-flex min-h-9 items-center gap-1.5 border border-border bg-background px-3 text-xs font-semibold hover:border-primary hover:text-primary"
+        >
+          Print Playtest PDF
+        </button>
       </div>
     </section>
   );
