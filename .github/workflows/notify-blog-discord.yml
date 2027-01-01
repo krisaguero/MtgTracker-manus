@@ -12,6 +12,11 @@ on:
         description: 'Optional blog slug to announce (manual run)'
         required: false
         type: string
+      dry_run:
+        description: 'Validate and print payloads without posting to Discord'
+        required: false
+        type: boolean
+        default: false
 
 permissions:
   contents: read
@@ -40,4 +45,5 @@ jobs:
           DISCORD_WEBHOOK_UPDATES: ${{ secrets.DISCORD_WEBHOOK_UPDATES }}
           DIFF_BASE: ${{ github.event.before }}
           BLOG_SLUG: ${{ inputs.slug }}
+          DRY_RUN: ${{ inputs.dry_run && '1' || '0' }}
         run: node scripts/notify-blog-discord.mjs
