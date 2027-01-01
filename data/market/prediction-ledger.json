@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "updatedAt": "2026-12-31T20:51:09.492Z",
+  "updatedAt": "2027-01-01T02:35:14.984Z",
   "records": [
     {
       "id": "2026-12-31-constructed-format-watch:1:msc:263",
@@ -5850,7 +5850,13 @@
         "openedAt": "2026-12-18",
         "evaluationDate": "2027-01-01"
       },
-      "outcome": null
+      "outcome": {
+        "status": "EVALUATED",
+        "correct": false,
+        "evaluatedAt": "2027-01-01",
+        "actualChangePct": 20,
+        "actualDirection": "UP"
+      }
     },
     {
       "id": "2026-12-18-penny-watch:2:c18:199",
@@ -5876,7 +5882,13 @@
         "openedAt": "2026-12-18",
         "evaluationDate": "2027-01-01"
       },
-      "outcome": null
+      "outcome": {
+        "status": "EVALUATED",
+        "correct": false,
+        "evaluatedAt": "2027-01-01",
+        "actualChangePct": -3.45,
+        "actualDirection": "DOWN"
+      }
     },
     {
       "id": "2026-12-18-penny-watch:3:drc:112",
@@ -5902,7 +5914,13 @@
         "openedAt": "2026-12-18",
         "evaluationDate": "2027-01-01"
       },
-      "outcome": null
+      "outcome": {
+        "status": "EVALUATED",
+        "correct": true,
+        "evaluatedAt": "2027-01-01",
+        "actualChangePct": 27.78,
+        "actualDirection": "UP"
+      }
     },
     {
       "id": "2026-12-18-penny-watch:4:dsc:152",
@@ -5928,7 +5946,13 @@
         "openedAt": "2026-12-18",
         "evaluationDate": "2027-01-01"
       },
-      "outcome": null
+      "outcome": {
+        "status": "EVALUATED",
+        "correct": true,
+        "evaluatedAt": "2027-01-01",
+        "actualChangePct": -16.33,
+        "actualDirection": "DOWN"
+      }
     },
     {
       "id": "2026-12-18-penny-watch:5:dsc:275",
@@ -5954,7 +5978,13 @@
         "openedAt": "2026-12-18",
         "evaluationDate": "2027-01-01"
       },
-      "outcome": null
+      "outcome": {
+        "status": "EVALUATED",
+        "correct": true,
+        "evaluatedAt": "2027-01-01",
+        "actualChangePct": -2.5,
+        "actualDirection": "DOWN"
+      }
     },
     {
       "id": "2026-12-18-penny-watch:6:msc:86",
@@ -5980,7 +6010,13 @@
         "openedAt": "2026-12-18",
         "evaluationDate": "2027-01-01"
       },
-      "outcome": null
+      "outcome": {
+        "status": "EVALUATED",
+        "correct": false,
+        "evaluatedAt": "2027-01-01",
+        "actualChangePct": 58.14,
+        "actualDirection": "UP"
+      }
     },
     {
       "id": "2026-12-18-penny-watch:7:c19:19",
@@ -6006,7 +6042,13 @@
         "openedAt": "2026-12-18",
         "evaluationDate": "2027-01-01"
       },
-      "outcome": null
+      "outcome": {
+        "status": "EVALUATED",
+        "correct": false,
+        "evaluatedAt": "2027-01-01",
+        "actualChangePct": 1.79,
+        "actualDirection": "FLAT"
+      }
     },
     {
       "id": "2026-12-18-penny-watch:8:m3c:347",
@@ -6032,7 +6074,13 @@
         "openedAt": "2026-12-18",
         "evaluationDate": "2027-01-01"
       },
-      "outcome": null
+      "outcome": {
+        "status": "EVALUATED",
+        "correct": false,
+        "evaluatedAt": "2027-01-01",
+        "actualChangePct": -51.92,
+        "actualDirection": "DOWN"
+      }
     },
     {
       "id": "2026-12-18-penny-watch:9:mh3:7",
@@ -6058,7 +6106,13 @@
         "openedAt": "2026-12-18",
         "evaluationDate": "2027-01-01"
       },
-      "outcome": null
+      "outcome": {
+        "status": "EVALUATED",
+        "correct": false,
+        "evaluatedAt": "2027-01-01",
+        "actualChangePct": -31.28,
+        "actualDirection": "DOWN"
+      }
     },
     {
       "id": "2026-12-18-penny-watch:10:cmd:141",
@@ -6084,7 +6138,13 @@
         "openedAt": "2026-12-18",
         "evaluationDate": "2027-01-01"
       },
-      "outcome": null
+      "outcome": {
+        "status": "EVALUATED",
+        "correct": false,
+        "evaluatedAt": "2027-01-01",
+        "actualChangePct": 0,
+        "actualDirection": "FLAT"
+      }
     },
     {
       "id": "2026-12-18-penny-watch:11:lcc:213",
@@ -6110,7 +6170,13 @@
         "openedAt": "2026-12-18",
         "evaluationDate": "2027-01-01"
       },
-      "outcome": null
+      "outcome": {
+        "status": "EVALUATED",
+        "correct": true,
+        "evaluatedAt": "2027-01-01",
+        "actualChangePct": -19.77,
+        "actualDirection": "DOWN"
+      }
     },
     {
       "id": "2026-12-18-penny-watch:12:eoc:79",
@@ -6136,7 +6202,13 @@
         "openedAt": "2026-12-18",
         "evaluationDate": "2027-01-01"
       },
-      "outcome": null
+      "outcome": {
+        "status": "EVALUATED",
+        "correct": false,
+        "evaluatedAt": "2027-01-01",
+        "actualChangePct": -15.05,
+        "actualDirection": "DOWN"
+      }
     },
     {
       "id": "2026-12-18-penny-watch:13:ecc:107",
@@ -6162,7 +6234,13 @@
         "openedAt": "2026-12-18",
         "evaluationDate": "2027-01-01"
       },
-      "outcome": null
+      "outcome": {
+        "status": "EVALUATED",
+        "correct": true,
+        "evaluatedAt": "2027-01-01",
+        "actualChangePct": -15.91,
+        "actualDirection": "DOWN"
+      }
     },
     {
       "id": "2026-12-18-penny-watch:14:msc:33",
@@ -6188,7 +6266,13 @@
         "openedAt": "2026-12-18",
         "evaluationDate": "2027-01-01"
       },
-      "outcome": null
+      "outcome": {
+        "status": "EVALUATED",
+        "correct": false,
+        "evaluatedAt": "2027-01-01",
+        "actualChangePct": 46.9,
+        "actualDirection": "UP"
+      }
     },
     {
       "id": "2026-12-18-penny-watch:15:msc:229",
@@ -6214,7 +6298,13 @@
         "openedAt": "2026-12-18",
         "evaluationDate": "2027-01-01"
       },
-      "outcome": null
+      "outcome": {
+        "status": "EVALUATED",
+        "correct": false,
+        "evaluatedAt": "2027-01-01",
+        "actualChangePct": -2,
+        "actualDirection": "DOWN"
+      }
     },
     {
       "id": "2026-12-18-penny-watch:16:lcc:294",
@@ -6240,7 +6330,13 @@
         "openedAt": "2026-12-18",
         "evaluationDate": "2027-01-01"
       },
-      "outcome": null
+      "outcome": {
+        "status": "EVALUATED",
+        "correct": true,
+        "evaluatedAt": "2027-01-01",
+        "actualChangePct": 71.43,
+        "actualDirection": "UP"
+      }
     },
     {
       "id": "2026-12-18-penny-watch:17:fic:56",
@@ -6266,7 +6362,13 @@
         "openedAt": "2026-12-18",
         "evaluationDate": "2027-01-01"
       },
-      "outcome": null
+      "outcome": {
+        "status": "EVALUATED",
+        "correct": false,
+        "evaluatedAt": "2027-01-01",
+        "actualChangePct": 0,
+        "actualDirection": "FLAT"
+      }
     },
     {
       "id": "2026-12-18-penny-watch:18:mkc:4",
@@ -6292,7 +6394,13 @@
         "openedAt": "2026-12-18",
         "evaluationDate": "2027-01-01"
       },
-      "outcome": null
+      "outcome": {
+        "status": "EVALUATED",
+        "correct": false,
+        "evaluatedAt": "2027-01-01",
+        "actualChangePct": -2.94,
+        "actualDirection": "DOWN"
+      }
     },
     {
       "id": "2026-12-18-penny-watch:19:c13:87",
@@ -6318,7 +6426,13 @@
         "openedAt": "2026-12-18",
         "evaluationDate": "2027-01-01"
       },
-      "outcome": null
+      "outcome": {
+        "status": "EVALUATED",
+        "correct": false,
+        "evaluatedAt": "2027-01-01",
+        "actualChangePct": -17.5,
+        "actualDirection": "DOWN"
+      }
     },
     {
       "id": "2026-12-18-penny-watch:20:c16:334",
@@ -6344,7 +6458,13 @@
         "openedAt": "2026-12-18",
         "evaluationDate": "2027-01-01"
       },
-      "outcome": null
+      "outcome": {
+        "status": "EVALUATED",
+        "correct": false,
+        "evaluatedAt": "2027-01-01",
+        "actualChangePct": 20,
+        "actualDirection": "UP"
+      }
     },
     {
       "id": "2026-12-18-penny-watch:21:ecl:271",
@@ -6370,7 +6490,13 @@
         "openedAt": "2026-12-18",
         "evaluationDate": "2027-01-01"
       },
-      "outcome": null
+      "outcome": {
+        "status": "EVALUATED",
+        "correct": false,
+        "evaluatedAt": "2027-01-01",
+        "actualChangePct": 0,
+        "actualDirection": "FLAT"
+      }
     },
     {
       "id": "2026-12-18-penny-watch:22:cmr:417",
@@ -6396,7 +6522,13 @@
         "openedAt": "2026-12-18",
         "evaluationDate": "2027-01-01"
       },
-      "outcome": null
+      "outcome": {
+        "status": "EVALUATED",
+        "correct": false,
+        "evaluatedAt": "2027-01-01",
+        "actualChangePct": 185.11,
+        "actualDirection": "UP"
+      }
     },
     {
       "id": "2026-12-18-penny-watch:23:fic:332",
@@ -6422,7 +6554,13 @@
         "openedAt": "2026-12-18",
         "evaluationDate": "2027-01-01"
       },
-      "outcome": null
+      "outcome": {
+        "status": "EVALUATED",
+        "correct": false,
+        "evaluatedAt": "2027-01-01",
+        "actualChangePct": 0,
+        "actualDirection": "FLAT"
+      }
     },
     {
       "id": "2026-12-18-penny-watch:24:msc:164",
@@ -6448,7 +6586,13 @@
         "openedAt": "2026-12-18",
         "evaluationDate": "2027-01-01"
       },
-      "outcome": null
+      "outcome": {
+        "status": "EVALUATED",
+        "correct": false,
+        "evaluatedAt": "2027-01-01",
+        "actualChangePct": -7.55,
+        "actualDirection": "DOWN"
+      }
     },
     {
       "id": "2026-12-18-penny-watch:25:fic:81",
@@ -6474,7 +6618,13 @@
         "openedAt": "2026-12-18",
         "evaluationDate": "2027-01-01"
       },
-      "outcome": null
+      "outcome": {
+        "status": "EVALUATED",
+        "correct": true,
+        "evaluatedAt": "2027-01-01",
+        "actualChangePct": -15.15,
+        "actualDirection": "DOWN"
+      }
     },
     {
       "id": "2026-12-17-constructed-format-watch:1:cma:238",
