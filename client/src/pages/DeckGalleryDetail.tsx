@@ -1,6 +1,7 @@
 import React, { useEffect, useMemo, useState } from "react";
 import { ArrowLeft, ArrowRight, Check, Copy, Wrench } from "lucide-react";
 import { Link } from "wouter";
+import { SocialShare } from "@/components/SocialShare";
 import { CommanderHelmPanel } from "@/components/CommanderHelmPanel";
 import { MakesItHumSection } from "@/components/MakesItHumSection";
 import { DeckPlaytestWidgets } from "@/components/DeckPlaytestWidgets";
@@ -265,12 +266,6 @@ export function DeckGalleryDetailView({
             <h1 className="mt-4 break-words text-3xl font-black tracking-tight sm:text-5xl">
               {entry.title}
             </h1>
-            <p className="mt-4 max-w-3xl text-sm leading-7 text-muted-foreground">
-              A precon-inspired visual layout for this saved list—not an
-              official preconstructed deck, format certification, or claim that
-              the source is complete. Card names, quantities, order, and
-              main/sideboard separation stay as saved.
-            </p>
             <div className="mt-4 flex flex-wrap gap-3">
               {entry.helm?.evidence?.[0]?.url?.startsWith("/blog/") && (
                 <Link
@@ -345,6 +340,7 @@ export function DeckGalleryDetailView({
         </p>
       </header>
       <div className="mx-auto max-w-7xl">
+        <SocialShare path={`/deck-gallery/${encodeURIComponent(entry.id)}`} title={entry.title} />
         <div id="deck-visuals" className="mt-6 scroll-mt-24">
           <DeckGalleryRoleReading entry={entry} makesItHumPicks={makesItHum} />
         </div>
@@ -601,6 +597,12 @@ export function DeckGalleryDetailView({
             Open in Workshop
           </Link>
         </nav>
+        <p className="mt-6 border-t border-border pt-4 text-xs leading-5 text-muted-foreground">
+          A precon-inspired visual layout for this saved list—not an official
+          preconstructed deck, format certification, or claim that the source is
+          complete. Card names, quantities, order, and main/sideboard separation
+          stay as saved.
+        </p>
       </div>
     </main>
   );

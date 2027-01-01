@@ -11,7 +11,7 @@ import {
   type MtgColor,
   type RivalDeckLink,
 } from "@/data/periodBattleBoxes";
-import { cardsNamedInEngineNote } from "@/lib/makesItHum";
+import { cardsNamedInEngineNote, CURATED_MAKES_IT_HUM } from "@/lib/makesItHum";
 import { getDeckboxBattleBoxEntries } from "@/lib/deckboxBattleBox";
 import deckboxMetadata from "@/data/deckboxBattleBoxMetadata.json";
 import { type DeckGalleryEntry, type DeckGalleryPayload } from "@/lib/deckGallery";
@@ -369,10 +369,15 @@ export function normalizePeriodBoxDecks(): UnifiedBattleBoxDeck[] {
       const totalCards = nonlandCount + landCount;
       const leadCardName = spells[0]?.name ?? cards[0]?.name ?? deck.name;
       const namedEngineCards = cardsNamedInEngineNote(deck.rpgSupercharge, spells);
-      const engines = namedEngineCards.map((c) => ({
-        card: c.name,
-        reason: deck.rpgSupercharge,
-      }));
+      const reviewedDecks = new Set([
+        "email550-mono-green-beanstalk-cascade",
+        "email550-izzet-pirate-wizard-monarch",
+      ]);
+      const curatedPicks = reviewedDecks.has(deck.id) ? CURATED_MAKES_IT_HUM[deck.id] : undefined;
+      const presentPicks = curatedPicks?.filter((pick) => spells.some((card) => card.name === pick.card));
+      const engines = presentPicks?.length
+        ? presentPicks
+        : namedEngineCards.map((c) => ({ card: c.name, reason: deck.rpgSupercharge }));
 
       return {
         id: deck.id,

@@ -92,16 +92,16 @@ export const CURATED_MAKES_IT_HUM: Record<string, MakeItHumPick[]> = {
 {"card": "Mayhem Devil", "role": "Treasure Punisher", "reason": "Turns every Treasure cracked at the table—yours or opponents'—into targeted 1-damage pings."}
 ],
 "email550-mono-green-beanstalk-cascade": [
-{"card": "Ghalta, Primal Hunger", "role": "Discounted Finisher", "reason": "Slams onto the board for GG once your mid-curve tramplers establish 10+ total power."},
-{"card": "Up the Beanstalk", "role": "5+ MV Draw Engine", "reason": "Draws a card on Ghalta, Annoyed Altisaur, and Maelstrom Colossus regardless of cost reductions."},
-{"card": "Garruk's Uprising", "role": "Trample & ETB Draw", "reason": "Gives every threat trample and keeps your hand full as big bodies hit the battlefield."},
-{"card": "Unnatural Growth", "role": "Combat Multiplier", "reason": "Doubles your attackers' stats every combat to punch through any Battle Box board."}
+{"card": "Ghalta, Primal Hunger", "role": "Discounted Finisher", "reason": "Your creatures' total power reduces its cost; with 10 or more power, this 12/12 trampler costs {G}{G}."},
+{"card": "Up the Beanstalk", "role": "5+ MV Draw Engine", "reason": "Draws on entry and when you cast Ghalta, Annoyed Altisaur, or Maelstrom Colossus; Ghalta's mana value stays 12 even if it costs less."},
+{"card": "Garruk's Uprising", "role": "Trample & ETB Draw", "reason": "Gives your creatures trample and draws when a creature with power 4 or greater enters; it can also draw on entry if you already control one."},
+{"card": "Unnatural Growth", "role": "Combat Multiplier", "reason": "Doubles your creatures' power and toughness at the beginning of each combat, making your tramplers more threatening."}
 ],
 "email550-izzet-pirate-wizard-monarch": [
-{"card": "Johann, Apprentice Sorcerer", "role": "Top-Deck Spell Engine", "reason": "Lets you cast instants and sorceries straight off the top of your library once per turn."},
-{"card": "Boarding Party", "role": "Haste Cascade", "reason": "Cascades into free spells or Fall from Favor while swinging immediately for Monarch."},
-{"card": "Azure Fleet Admiral", "role": "Monarch Striker", "reason": "Reclaims the Monarch cleanly with unblockable combat damage whenever an opponent holds the crown."},
-{"card": "Fall from Favor", "role": "Monarch Removal", "reason": "Locks down the biggest opposing blocker while introducing the Monarch card-draw race."}
+{"card": "Johann, Apprentice Sorcerer", "role": "Top-Deck Spell Engine", "reason": "Lets you look at your top card and cast an instant or sorcery from there once each turn, paying its costs and following timing rules."},
+{"card": "Boarding Party", "role": "Haste Cascade", "reason": "Cascade can cast a lower-mana-value spell such as Fall from Favor for free; haste lets the Party attack immediately and potentially reclaim the crown."},
+{"card": "Azure Fleet Admiral", "role": "Monarch Striker", "reason": "Makes you the monarch on entry and can't be blocked by the monarch's creatures, helping reclaim the crown from an opponent."},
+{"card": "Fall from Favor", "role": "Monarch Removal", "reason": "Taps a creature and makes you the monarch; the creature won't untap during its controller's untap step unless that player is the monarch."}
 ],
 "email550-colorless-anvil-golems": [
 {"card": "Syr Ginger, the Meal Ender", "role": "Artifact Growth Engine", "reason": "Grows +1/+1 counters and scries every time an artifact hits your graveyard."},

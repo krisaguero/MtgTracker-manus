@@ -59,6 +59,36 @@ describe('product roadmap page', () => {
     expect(page).toContain('Open the Deck Matrix');
   });
 
+  it('tracks Cue skill work by status without claiming measured performance gains', () => {
+    const page = read('client/src/pages/Roadmap.tsx');
+    const dataStart = page.indexOf('const cueSkillLog');
+    const dataEnd = page.indexOf('type VerifiedMilestone', dataStart);
+    const logData = page.slice(dataStart, dataEnd);
+    const start = page.indexOf('<section aria-labelledby="cue-skill-log-heading"');
+    const end = page.indexOf('<section aria-labelledby="timeline-heading"', start);
+    const section = page.slice(start, end);
+    expect(dataStart).toBeGreaterThanOrEqual(0);
+    expect(dataEnd).toBeGreaterThan(dataStart);
+    expect(start).toBeGreaterThanOrEqual(0);
+    expect(end).toBeGreaterThan(start);
+    expect(section).toContain('Seven new playbooks, tracked by result');
+    expect(logData).toContain('my-stuff-a11y-privacy-qa');
+    expect(logData).toContain('supabase-postgres-best-practices');
+    expect(logData).toContain('supabase-rls-policies');
+    expect(logData).toContain('mtg-daily-pricing-sync');
+    expect(logData).toContain('shareability-and-og-cards');
+    expect(logData).toContain('schema-versioning-and-extensibility');
+    expect(logData).toContain('repo-agents-md-and-feature-intake');
+    expect(logData).toContain('918 tests');
+    expect(logData).toContain('27/27');
+    expect(logData).toContain('fresh rerun could not start');
+    expect(logData).toContain('No code or PR was created');
+    expect(logData).toContain('Audit in progress');
+    expect(section).toContain('no before/after benchmark has been collected');
+    expect(logData).toContain('https://github.com/krisaguero/MtgTracker-manus/pull/50');
+    expect(logData).not.toMatch(/private inventory|raw scans|Parts? 9|Parts? 10|secret/i);
+  });
+
   it('records the separate Battle Box and Brawlternatives status while keeping shared submissions as future work', () => {
     const page = read('client/src/pages/Roadmap.tsx');
     expect(page).toContain('non-Commander 9-deck Battle Box');

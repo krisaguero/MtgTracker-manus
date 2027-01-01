@@ -5,7 +5,7 @@
   "license": "MIT",
   "scripts": {
     "dev": "NODE_ENV=development tsx watch server/_core/index.ts",
-    "build": "SITE_URL=https://mtg-tracker-manus-current.vercel.app node scripts/generate-feeds.mjs --rss-only && vite build && SITE_URL=https://mtg-tracker-manus-current.vercel.app tsx scripts/generate-blog-seo-pages.ts && esbuild server/_core/index.ts --platform=node --packages=external --bundle --format=esm --outdir=dist",
+    "build": "SITE_URL=https://mtg-tracker-manus-current.vercel.app node scripts/generate-feeds.mjs --rss-only && vite build && SITE_URL=https://mtg-tracker-manus-current.vercel.app tsx scripts/generate-blog-seo-pages.ts && SITE_URL=https://mtg-tracker-manus-current.vercel.app tsx scripts/generate-public-share-seo.ts && esbuild server/_core/index.ts --platform=node --packages=external --bundle --format=esm --outdir=dist",
     "start": "NODE_ENV=production node dist/index.js",
     "check": "tsc --noEmit",
     "market:research-feed": "node scripts/build-market-research-feed.mjs",

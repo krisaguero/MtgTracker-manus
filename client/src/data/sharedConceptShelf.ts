@@ -25,14 +25,6 @@ export const sharedConceptShelf = {
     "Half-built concepts stay here until they are promoted to the completed Commander roster. Add card ideas, mark needs, or propose a trade from confirmed household inventory.",
   entries: [
     {
-      id: "the-queens-heavy-hitters",
-      title: "The Queen's Heavy Hitters",
-      commander: "Queen Marchesa",
-      colors: "Mardu",
-      shaped: 45,
-      status: "ASSEMBLING",
-    },
-    {
       id: "alesha-recursion-workshop",
       title: "Alesha Recursion Workshop",
       commander: "Alesha, Who Smiles at Death",

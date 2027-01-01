@@ -79,7 +79,8 @@ function generateSitemap(articles) {
   addUrl("/blog", today, "daily", "0.9");
   addUrl("/deck-gallery", today, "weekly", "0.9");
   addUrl("/battle-box", today, "weekly", "0.9");
-  addUrl("/shelf", today, "weekly", "0.8");
+  addUrl("/arena-duel", today, "weekly", "0.8");
+  addUrl("/sitemap", today, "weekly", "0.5");
   addUrl("/roadmap", today, "weekly", "0.8");
   addUrl("/precons", today, "weekly", "0.8");
 

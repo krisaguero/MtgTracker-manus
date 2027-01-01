@@ -9,12 +9,43 @@ import { useMarketPriceIndex } from '@/lib/marketPriceIndex';
 import { useCommanderArchive } from '@/lib/commanderArchive';
 import { MarketBuyActions } from '@/components/MarketPostCard';
 import { MakesItHumCardSection } from '@/components/MakesItHumSection';
+import { SocialShare } from '@/components/SocialShare';
 import journalArticles from '@/data/journalArticles.json';
 import { loadDeckGallery, type DeckGalleryEntry } from '@/lib/deckGallery';
 import { buildMakesItHumRecords, makesItHumForCard } from '@/lib/makesItHumGallery';
+import { isLookupForRequestedRoute, matchesRequestedCardIdentity, requestedCardFaceIndex } from './cardIdentity';
 
 type JournalCardArticle = { slug: string; title: string; category: string; dateLabel: string; summary: string; body: string };
 const journalCardArticles = journalArticles as JournalCardArticle[];
+
+type CardDetailData = {
+  name: string;
+  setName: string;
+  setCode: string;
+  rarity: string;
+  typeLine: string;
+  manaCost: string;
+  oracleText: string;
+  imageUrl: string;
+  price: number | null;
+  priceNonfoilUsd: number | null;
+  priceFoilUsd: number | null;
+  artist: string;
+  isBrandNewCard?: boolean;
+  mechanicDescription?: string;
+};
+
+type CardLookupState = {
+  requestedName: string;
+  status: 'loading' | 'resolved' | 'unavailable';
+  data?: CardDetailData;
+};
+
+const EMPTY_CARD_DETAIL: CardDetailData = {
+  name: '', setName: '', setCode: '', rarity: '', typeLine: '', manaCost: '',
+  oracleText: '', imageUrl: '', price: null, priceNonfoilUsd: null,
+  priceFoilUsd: null, artist: '',
+};
 
 const WATCHLIST_STORAGE_KEY = 'mtgtracker-watchlist';
 const BASIC_LAND_NAMES = new Set(['plains', 'island', 'swamp', 'mountain', 'forest', 'wastes']);
@@ -54,8 +85,11 @@ function articleMentionsCard(article: JournalCardArticle, cardName: string) {
   });
 }
 
-function scryfallFullResolutionImage(card: any): string {
-  return card.image_uris?.png || card.image_uris?.large || card.card_faces?.[0]?.image_uris?.png || card.card_faces?.[0]?.image_uris?.large || card.image_uris?.normal || card.card_faces?.[0]?.image_uris?.normal || '';
+function scryfallFullResolutionImage(card: any, requestedName?: string): string {
+  const requestedFaceIndex = requestedName ? requestedCardFaceIndex(card, requestedName) : null;
+  const requestedFace = requestedFaceIndex === null ? undefined : card.card_faces?.[requestedFaceIndex];
+  const defaultFace = card.card_faces?.[0];
+  return requestedFace?.image_uris?.png || requestedFace?.image_uris?.large || card.image_uris?.png || card.image_uris?.large || defaultFace?.image_uris?.png || defaultFace?.image_uris?.large || card.image_uris?.normal || requestedFace?.image_uris?.normal || defaultFace?.image_uris?.normal || '';
 }
 
 interface PrintingVersion {
@@ -85,41 +119,12 @@ export default function CardDetail() {
     return () => window.cancelAnimationFrame(frame);
   }, [cardNameParam]);
 
-  const [cardData, setCardData] = useState<{
-    name: string;
-    setName: string;
-    setCode: string;
-    rarity: string;
-    typeLine: string;
-    manaCost: string;
-    oracleText: string;
-    imageUrl: string;
-    price: number | null;
-    priceNonfoilUsd?: number | null;
-    priceFoilUsd?: number | null;
-    artist?: string;
-    moverCategory?: string;
-    percentageChange?: number;
-    isBrandNewCard?: boolean;
-    mechanicDescription?: string;
-  }>(() => ({
-    name: cardNameParam || 'Lightning Bolt',
-    setName: 'Master Index',
-    setCode: 'set',
-    rarity: 'common',
-    typeLine: 'Instant',
-    manaCost: '{R}',
-    oracleText: 'Lightning Bolt deals 3 damage to any target.',
-    imageUrl: '',
-    price: null,
-    priceNonfoilUsd: null,
-    priceFoilUsd: null,
-    artist: '',
-    moverCategory: 'High Value Spikes',
-    percentageChange: 18.5,
-    isBrandNewCard: true,
-    mechanicDescription: 'Brand new set-defining printing introducing a unique rules interaction or archetype mechanic.',
+  const [cardLookup, setCardLookup] = useState<CardLookupState>(() => ({
+    requestedName: cardNameParam,
+    status: 'loading',
   }));
+  const currentLookup = isLookupForRequestedRoute(cardLookup, cardNameParam) ? cardLookup : null;
+  const cardData = currentLookup?.data ?? EMPTY_CARD_DETAIL;
 
   const [printings, setPrintings] = useState<PrintingVersion[]>([]);
   const [selectedPrinting, setSelectedPrinting] = useState<PrintingVersion | null>(null);
@@ -148,21 +153,40 @@ export default function CardDetail() {
   useEffect(() => {
     let isMounted = true;
     async function fetchPrintings() {
-      if (!cardNameParam) return;
+      setCardLookup({ requestedName: cardNameParam, status: 'loading' });
+      setPrintings([]);
+      setSelectedPrinting(null);
+      if (!cardNameParam.trim()) {
+        setCardLookup({ requestedName: cardNameParam, status: 'unavailable' });
+        setLoadingPrintings(false);
+        return;
+      }
       try {
         setLoadingPrintings(true);
         const res = await fetch(`https://api.scryfall.com/cards/search?q=${encodeURIComponent(`!"${cardNameParam}" include:extras unique:prints`)}`);
-        if (!res.ok) return;
+        if (!res.ok) {
+          if (isMounted) setCardLookup({ requestedName: cardNameParam, status: 'unavailable' });
+          return;
+        }
         const json = await res.json();
-        if (json && json.data && isMounted) {
-          const rawCards = json.data;
+        if (json && Array.isArray(json.data) && isMounted) {
+          const firstResult = json.data[0];
+          if (!firstResult || !matchesRequestedCardIdentity(firstResult, cardNameParam)) {
+            setCardLookup({ requestedName: cardNameParam, status: 'unavailable' });
+            return;
+          }
+          const rawCards = json.data.filter((card: any) => matchesRequestedCardIdentity(card, cardNameParam));
+          if (rawCards.length === 0) {
+            setCardLookup({ requestedName: cardNameParam, status: 'unavailable' });
+            return;
+          }
           const versions: PrintingVersion[] = rawCards.map((card: any) => ({
             id: card.id,
             setName: card.set_name || card.set?.toUpperCase(),
             setCode: card.set || 'SET',
             collectorNumber: card.collector_number || '1',
             rarity: card.rarity || 'common',
-            imageUrl: scryfallFullResolutionImage(card),
+            imageUrl: scryfallFullResolutionImage(card, cardNameParam),
             priceUsd: card.prices?.usd ? Number(card.prices.usd) : (card.prices?.usd_foil ? Number(card.prices.usd_foil) : null),
             priceNonfoilUsd: card.prices?.usd ? Number(card.prices.usd) : null,
             priceFoilUsd: card.prices?.usd_foil ? Number(card.prices.usd_foil) : null,
@@ -174,8 +198,11 @@ export default function CardDetail() {
           setPrintings(versions);
 
           const primaryCard = rawCards[0];
-          const oracle = primaryCard.oracle_text || primaryCard.card_faces?.[0]?.oracle_text || '';
-          const typeLine = primaryCard.type_line || '';
+          const requestedFaceIndex = requestedCardFaceIndex(primaryCard, cardNameParam);
+          const requestedFace = requestedFaceIndex === null ? undefined : primaryCard.card_faces?.[requestedFaceIndex];
+          const defaultFace = primaryCard.card_faces?.[0];
+          const oracle = requestedFace?.oracle_text || primaryCard.oracle_text || defaultFace?.oracle_text || '';
+          const typeLine = requestedFace?.type_line || primaryCard.type_line || '';
           const isReprint = primaryCard.reprint === true;
           const isBrandNew = !isReprint;
 
@@ -194,29 +221,33 @@ export default function CardDetail() {
 
           if (versions.length > 0) {
             const preferredPrinting = versions.find((version) => version.imageUrl) || versions[0];
-            const directPrimaryImage = scryfallFullResolutionImage(primaryCard) || preferredPrinting.imageUrl;
+            const directPrimaryImage = scryfallFullResolutionImage(primaryCard, cardNameParam) || preferredPrinting.imageUrl;
             setSelectedPrinting(preferredPrinting);
-            setCardData((prev) => ({
-              ...prev,
+            setCardLookup({ requestedName: cardNameParam, status: 'resolved', data: {
               name: cardNameParam,
               setName: primaryCard.set_name || versions[0].setName,
               setCode: primaryCard.set || versions[0].setCode,
               rarity: primaryCard.rarity || versions[0].rarity,
               typeLine,
-              manaCost: primaryCard.mana_cost || primaryCard.card_faces?.[0]?.mana_cost || '{1}',
+              manaCost: requestedFace?.mana_cost || primaryCard.mana_cost || defaultFace?.mana_cost || '{1}',
               oracleText: oracle,
-              imageUrl: directPrimaryImage || prev.imageUrl,
-              price: preferredPrinting.priceUsd ?? prev.price,
+              imageUrl: directPrimaryImage,
+              price: preferredPrinting.priceUsd,
               priceNonfoilUsd: preferredPrinting.priceNonfoilUsd ?? null,
               priceFoilUsd: preferredPrinting.priceFoilUsd ?? null,
               artist: primaryCard.artist || preferredPrinting.artist || '',
               isBrandNewCard: isBrandNew,
               mechanicDescription: mechanicDesc,
-            }));
+            } });
+          } else {
+            setCardLookup({ requestedName: cardNameParam, status: 'unavailable' });
           }
+        } else if (isMounted) {
+          setCardLookup({ requestedName: cardNameParam, status: 'unavailable' });
         }
       } catch (err) {
         console.error('Failed to fetch Scryfall printings:', err);
+        if (isMounted) setCardLookup({ requestedName: cardNameParam, status: 'unavailable' });
       } finally {
         if (isMounted) setLoadingPrintings(false);
       }
@@ -416,6 +447,27 @@ export default function CardDetail() {
   
   const activeImage = selectedPrinting?.imageUrl || cardData.imageUrl;
 
+  if (!currentLookup || currentLookup.status === 'loading') {
+    return (
+      <main className="min-h-screen bg-background px-4 py-12 text-foreground sm:px-8">
+        <p className="mx-auto max-w-3xl border-2 border-border bg-card p-6 text-center font-mono text-sm text-muted-foreground" role="status">
+          Verifying exact card identity…
+        </p>
+      </main>
+    );
+  }
+
+  if (currentLookup.status !== 'resolved' || !currentLookup.data) {
+    return (
+      <main className="min-h-screen bg-background px-4 py-12 text-foreground sm:px-8">
+        <section className="mx-auto max-w-3xl border-2 border-border bg-card p-6 text-center">
+          <h1 className="text-xl font-bold">Card profile unavailable</h1>
+          <p className="mt-2 text-sm text-muted-foreground">No exact card identity could be verified for this route.</p>
+        </section>
+      </main>
+    );
+  }
+
   return (
     <div className="min-h-screen bg-background text-foreground flex flex-col font-sans">
       <header className="border-b-2 border-border bg-card px-4 py-4 sm:px-8">
@@ -533,6 +585,8 @@ export default function CardDetail() {
                   </a>
                 )}
               </div>
+
+              <SocialShare path={`/card/${encodeURIComponent(cardNameParam)}`} title={cardNameParam} />
 
               {/* Price Drop Watchlist Star */}
               <div className="flex flex-wrap items-center gap-2 border border-border bg-background p-3">

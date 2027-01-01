@@ -8,6 +8,7 @@ import { ShelfSetCoverage } from "@/components/ShelfSetCoverage";
 import { ShelfOwnedPrecons } from "@/components/ShelfOwnedPrecons";
 import { ShelfCurrentDecks } from "@/components/ShelfCurrentDecks";
 import { ShelfMoverHighlights } from "@/components/ShelfMoverHighlights";
+import ShelfMyBuilds from "@/components/ShelfMyBuilds";
 import { usePrivateInventory } from "@/contexts/PrivateInventoryContext";
 import { loadOwnedPrecons, OWNED_PRECONS_CHANGED_EVENT } from "@/lib/preconInventory";
 import preconColorIdentities from "@/data/preconColorIdentities.json";
@@ -22,7 +23,7 @@ import {
 const PROXY_ENABLED_KEY = "mtgtracker-proxy-enabled";
 
 export default function AccountShelf() {
-  const [activeTab, setActiveTab] = useState<"collection" | "decks">("collection");
+  const [activeTab, setActiveTab] = useState<"collection" | "decks" | "builds">("collection");
   const [ownedPreconMarkers, setOwnedPreconMarkers] = useState(() => loadOwnedPrecons());
   const [proxyEnabled, setProxyEnabled] = useState<boolean>(() => {
     try {
@@ -217,12 +218,13 @@ export default function AccountShelf() {
         </div>
       )}
 
-      <div role="tablist" aria-label="My Shelf sections" className="grid grid-cols-2 gap-2 rounded-2xl border border-border bg-muted/50 p-2">
+      <div role="tablist" aria-label="My Shelf sections" className="grid grid-cols-1 gap-2 rounded-2xl border border-border bg-muted/50 p-2 sm:grid-cols-3">
         <button type="button" role="tab" aria-selected={activeTab === "collection"} onClick={() => setActiveTab("collection")} className={`min-h-12 rounded-xl px-4 text-sm font-bold transition-colors ${activeTab === "collection" ? "bg-card text-foreground shadow-sm" : "text-muted-foreground hover:bg-card/70"}`}>Collection &amp; precons</button>
         <button type="button" role="tab" aria-selected={activeTab === "decks"} onClick={() => setActiveTab("decks")} className={`min-h-12 rounded-xl px-4 text-sm font-bold transition-colors ${activeTab === "decks" ? "bg-card text-foreground shadow-sm" : "text-muted-foreground hover:bg-card/70"}`}>Current decks &amp; profile</button>
+        <button type="button" role="tab" aria-selected={activeTab === "builds"} onClick={() => setActiveTab("builds")} className={`min-h-12 rounded-xl px-4 text-sm font-bold transition-colors ${activeTab === "builds" ? "bg-card text-foreground shadow-sm" : "text-muted-foreground hover:bg-card/70"}`}>My Builds · local</button>
       </div>
 
-      {activeTab === "decks" ? <ShelfCurrentDecks collectionStats={collectionStats} preconAchievements={preconAchievements} ownedMap={privateInventory ? ownedMap : null} /> : <>
+      {activeTab === "builds" ? <ShelfMyBuilds /> : activeTab === "decks" ? <ShelfCurrentDecks collectionStats={collectionStats} preconAchievements={preconAchievements} ownedMap={privateInventory ? ownedMap : null} /> : <>
       <nav aria-label="Shelf tools" className="rounded-lg border border-border bg-card p-4 space-y-3">
         <h2 className="text-base font-semibold">Plan, collect &amp; trade</h2>
         <p className="text-xs leading-5 text-muted-foreground">Your signed-in shelf stays private. Collection and Dupe-Decks use separate browser-local data; they do not automatically contain your shelf scans.</p>
@@ -364,7 +366,7 @@ export default function AccountShelf() {
             type="button"
             onClick={() => void handleGenerateBattleBox()}
             disabled={inventorySummary.length === 0 || isGeneratingBox}
-            className="rounded-md bg-primary px-3.5 py-1.5 text-xs font-semibold text-primary-foreground hover:opacity-90 disabled:opacity-50"
+            className="inline-flex min-h-11 items-center justify-center rounded-md bg-primary px-4 py-2 text-xs font-semibold text-primary-foreground hover:opacity-90 disabled:opacity-50"
           >
             {isGeneratingBox ? "Generating..." : "Generate 60-Card Battle Box"}
           </button>

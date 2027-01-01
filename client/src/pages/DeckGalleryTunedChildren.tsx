@@ -1,6 +1,7 @@
 import React, { useEffect, useState } from "react";
 import { ArrowLeft, ArrowRight } from "lucide-react";
 import { Link } from "wouter";
+import { TunedChildSkeleton } from "@/components/PageSkeletons";
 import {
   loadDeckGalleryTunedChildren,
   type DeckGalleryTunedChildrenPayload,
@@ -47,13 +48,7 @@ export default function DeckGalleryTunedChildren() {
   }
 
   if (!payload) {
-    return (
-      <main className="container min-h-[60vh] py-12">
-        <p className="border-2 border-border bg-card p-5 text-sm text-muted-foreground" role="status">
-          Loading tuned child revisions…
-        </p>
-      </main>
-    );
+    return <TunedChildSkeleton />;
   }
 
   return (

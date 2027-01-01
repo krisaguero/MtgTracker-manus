@@ -11,7 +11,7 @@ import type { DeckGalleryTunedChildrenPayload } from "@/lib/deckGalleryTunedChil
 import { findConceptMatches, SharedConceptShelfFeature } from "./SharedConceptShelf";
 
 const expectedTitles = [
-  "The Queen's Heavy Hitters", "Alesha Recursion Workshop", "Mirri's Controlled Combat",
+  "Alesha Recursion Workshop", "Mirri's Controlled Combat",
   "Krang in the Machine", "Energy Blink Lab", "Mothman Proliferation Lab",
   "Shredder's Scrap Heap", "Kess · Spells and Locusts",
 ];
@@ -28,11 +28,11 @@ const concept = (id: string) => {
 };
 
 describe("shared Commander concept shelf", () => {
-  it("keeps the seven original stages and adds Kess without an invented percentage", () => {
+  it("keeps the public concept stages and adds Kess without an invented percentage", () => {
     expect(SHARED_CONCEPT_ENTRIES.map(entry => entry.title)).toEqual(expectedTitles);
     expect(SHARED_CONCEPT_ENTRIES.map(entry => [entry.shaped, entry.status])).toEqual([
-      [45, "ASSEMBLING"], [50, "ASSEMBLING"], [30, "CONCEPT"], [25, "CONCEPT"],
-      [60, "TESTING"], [55, "ASSEMBLING"], [20, "CONCEPT"], [null, "CONCEPT"],
+      [50, "ASSEMBLING"], [30, "CONCEPT"], [25, "CONCEPT"], [60, "TESTING"],
+      [55, "ASSEMBLING"], [20, "CONCEPT"], [null, "CONCEPT"],
     ]);
     expect(SHARED_CONCEPT_SHELF_DESCRIPTION).toContain("Half-built concepts");
     expect(pageMarkup).toContain("Progress not estimated");
@@ -57,17 +57,14 @@ describe("shared Commander concept shelf", () => {
     expect(alesha.map(x => x.href)).toContain("/deck-gallery/deck-alesha-modular-v1-0-build");
     expect(alesha.map(x => x.href)).toContain("/deck-gallery/child/deck-alesha-modular-v1-0-build-tuned-child");
     expect(alesha.find(x => x.href.includes("robogles"))?.credit).toContain("Robogles");
-    const queen = findConceptMatches(concept("the-queens-heavy-hitters"), data).exact;
-    expect(queen.map(x => x.href)).toContain("/deck-gallery/deck-queen-marchesa");
-    expect(queen.map(x => x.href)).toContain("/deck-gallery/child/deck-queen-marchesa-tuned-child");
     expect(findConceptMatches(concept("kess-spells-and-locusts"), data).exact.map(x => x.href)).toContain("/deck-gallery/deck-kess-them-zombies");
   });
 
   it("discovers new exact matches automatically without matching partial names", () => {
-    const base = archive.entries.find(x => x.id === "deck-queen-marchesa")!;
-    const hypothetical = { ...base, id: "test-new-archive", title: "New Queen List", helm: { ...base.helm, commanders: [{ ...base.helm.commanders[0], name: "  QUEEN   MARCHESA  " }] } };
-    const partial = { ...hypothetical, id: "test-partial", helm: { ...hypothetical.helm, commanders: [{ ...base.helm.commanders[0], name: "Marchesa, the Black Rose" }] } };
-    const matches = findConceptMatches(concept("the-queens-heavy-hitters"), { archive: [hypothetical, partial], children: [] }).exact;
+    const base = archive.entries.find(x => x.id === "deck-alesha-modular-v1-0-build")!;
+    const hypothetical = { ...base, id: "test-new-archive", title: "New Alesha List", helm: { ...base.helm, commanders: [{ ...base.helm.commanders[0], name: "  ALESHA, WHO SMILES AT DEATH  " }] } };
+    const partial = { ...hypothetical, id: "test-partial", helm: { ...base.helm, commanders: [{ ...base.helm.commanders[0], name: "Alesha, Who Smiles" }] } };
+    const matches = findConceptMatches(concept("alesha-recursion-workshop"), { archive: [hypothetical, partial], children: [] }).exact;
     expect(matches.map(x => x.href)).toEqual(["/deck-gallery/test-new-archive"]);
   });
 

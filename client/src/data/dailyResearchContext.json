@@ -1,8 +1,8 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-12-31T02:22:50.971Z",
-  "pricingDate": "2026-12-31",
-  "dataWindow": "2026-12-16 through 2026-12-31",
+  "generatedAt": "2027-01-01T02:35:14.489Z",
+  "pricingDate": "2027-01-01",
+  "dataWindow": "2026-12-16 through 2027-01-01",
   "marketStatus": [
     "Commander-driven"
   ],
@@ -15,8 +15,8 @@
       "MTGJSON paper price data",
       "Scryfall image endpoint"
     ],
-    "singleSourceSignals": 155,
-    "multiSourceSignals": 12356,
+    "singleSourceSignals": 153,
+    "multiSourceSignals": 12358,
     "limitation": "Price snapshots are not completed-sale or broad-market volume evidence; single-source and thin-listing moves remain unverified."
   },
   "categoryStats": [
@@ -29,9 +29,9 @@
     }
   ],
   "executiveSummary": [
-    "12511 exact-printing price observations were screened for 2026-12-31; 0 rose and 0 fell in the latest snapshot.",
+    "12511 exact-printing price observations were screened for 2027-01-01; 0 rose and 0 fell in the latest snapshot.",
     "commander-picks has the strongest latest average movement at +0% across 12511 cards.",
-    "155 signals have fewer than two price sources; treat large percentage changes as a research queue, not confirmed demand.",
+    "153 signals have fewer than two price sources; treat large percentage changes as a research queue, not confirmed demand.",
     "No reprint-floor observations were present in the latest snapshot.",
     "Live catalyst, policy, tournament, EDHREC, completed-sale, and retailer evidence must be reviewed separately before a signal is promoted to Confirmed."
   ],
@@ -43,124 +43,124 @@
   },
   "historicalSignalCheck": {
     "windowDays": 21,
-    "snapshotsReviewed": 12,
+    "snapshotsReviewed": 13,
     "repeatedMovers": [
       {
         "name": "Reality Scramble",
         "setCode": "c18",
         "collectorNumber": "25",
-        "observations": 12,
+        "observations": 13,
         "firstDate": "2026-12-16",
-        "lastDate": "2026-12-31",
-        "totalPctChange": 612.82,
-        "positiveDays": 10,
+        "lastDate": "2027-01-01",
+        "totalPctChange": 774.36,
+        "positiveDays": 11,
         "negativeDays": 0
       },
       {
         "name": "Roiling Regrowth",
         "setCode": "eoc",
         "collectorNumber": "105",
-        "observations": 12,
+        "observations": 13,
         "firstDate": "2026-12-16",
-        "lastDate": "2026-12-31",
-        "totalPctChange": 472.97,
+        "lastDate": "2027-01-01",
+        "totalPctChange": 378.38,
         "positiveDays": 8,
-        "negativeDays": 2
-      },
-      {
-        "name": "Madame Hydra",
-        "setCode": "msh",
-        "collectorNumber": "221",
-        "observations": 12,
-        "firstDate": "2026-12-16",
-        "lastDate": "2026-12-31",
-        "totalPctChange": 430,
-        "positiveDays": 6,
         "negativeDays": 3
       },
       {
         "name": "Ogre Slumlord",
         "setCode": "blc",
         "collectorNumber": "186",
-        "observations": 12,
+        "observations": 13,
         "firstDate": "2026-12-16",
-        "lastDate": "2026-12-31",
-        "totalPctChange": 297.3,
+        "lastDate": "2027-01-01",
+        "totalPctChange": 245.95,
         "positiveDays": 9,
-        "negativeDays": 2
+        "negativeDays": 3
       },
       {
-        "name": "Vile Mutilator",
-        "setCode": "dsk",
-        "collectorNumber": "122",
-        "observations": 12,
+        "name": "Choked Estuary",
+        "setCode": "mic",
+        "collectorNumber": "169",
+        "observations": 13,
         "firstDate": "2026-12-16",
-        "lastDate": "2026-12-31",
-        "totalPctChange": 278.57,
-        "positiveDays": 3,
-        "negativeDays": 2
+        "lastDate": "2027-01-01",
+        "totalPctChange": 218.42,
+        "positiveDays": 4,
+        "negativeDays": 1
+      },
+      {
+        "name": "Dune Chanter",
+        "setCode": "otc",
+        "collectorNumber": "31",
+        "observations": 13,
+        "firstDate": "2026-12-16",
+        "lastDate": "2027-01-01",
+        "totalPctChange": 169.71,
+        "positiveDays": 11,
+        "negativeDays": 1
       }
     ],
     "predictionsDue": [
       {
-        "name": "Akoum Refuge",
-        "setCode": "cma",
-        "collectorNumber": "238",
-        "evaluationDate": "2026-12-31"
+        "name": "Revive the Shire",
+        "setCode": "ltr",
+        "collectorNumber": "185",
+        "evaluationDate": "2027-01-01"
       },
       {
-        "name": "Command Tower",
-        "setCode": "ltc",
-        "collectorNumber": "301",
-        "evaluationDate": "2026-12-31"
+        "name": "Chief of the Foundry",
+        "setCode": "c18",
+        "collectorNumber": "199",
+        "evaluationDate": "2027-01-01"
       },
       {
-        "name": "Path of Ancestry",
-        "setCode": "ltc",
-        "collectorNumber": "322",
-        "evaluationDate": "2026-12-31"
+        "name": "Explosive Vegetation",
+        "setCode": "drc",
+        "collectorNumber": "112",
+        "evaluationDate": "2027-01-01"
       },
       {
-        "name": "Brushland",
-        "setCode": "fic",
-        "collectorNumber": "377",
-        "evaluationDate": "2026-12-31"
+        "name": "Ob Nixilis Reignited",
+        "setCode": "dsc",
+        "collectorNumber": "152",
+        "evaluationDate": "2027-01-01"
       },
       {
         "name": "Exotic Orchard",
-        "setCode": "fic",
-        "collectorNumber": "390",
-        "evaluationDate": "2026-12-31"
-      },
-      {
-        "name": "Hornet Queen",
         "setCode": "dsc",
-        "collectorNumber": "184",
-        "evaluationDate": "2026-12-31"
+        "collectorNumber": "275",
+        "evaluationDate": "2027-01-01"
       },
       {
-        "name": "Sulfur Falls",
+        "name": "Loki, the Deceiver",
         "setCode": "msc",
-        "collectorNumber": "269",
-        "evaluationDate": "2026-12-31"
+        "collectorNumber": "86",
+        "evaluationDate": "2027-01-01"
       },
       {
-        "name": "Arcane Signet",
-        "setCode": "msc",
-        "collectorNumber": "191",
-        "evaluationDate": "2026-12-31"
+        "name": "Mire in Misery",
+        "setCode": "c19",
+        "collectorNumber": "19",
+        "evaluationDate": "2027-01-01"
       },
       {
-        "name": "Battlefield Forge",
-        "setCode": "fic",
-        "collectorNumber": "375",
-        "evaluationDate": "2026-12-31"
+        "name": "Hashep Oasis",
+        "setCode": "m3c",
+        "collectorNumber": "347",
+        "evaluationDate": "2027-01-01"
       },
       {
-        "name": "Adarkar Wastes",
-        "setCode": "eoc",
-        "collectorNumber": "147",
-        "evaluationDate": "2026-12-31"
+        "name": "Glaring Fleshraker",
+        "setCode": "mh3",
+        "collectorNumber": "7",
+        "evaluationDate": "2027-01-01"
+      },
+      {
+        "name": "Aquastrand Spider",
+        "setCode": "cmd",
+        "collectorNumber": "141",
+        "evaluationDate": "2027-01-01"
       }
     ],
     "predictionsResolved": [],

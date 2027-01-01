@@ -45,7 +45,7 @@ describe("public Deck Brewery pages", () => {
     );
     expect(html).toContain("Open proposal shelf · no sign-in");
     expect(html).toContain("source lists with a review page");
-    expect(html).toContain(">166</strong>");
+    expect(html).toContain(">163</strong>");
     expect(html).toContain('href="/deck-brewery/reviews/xenagos-budget-edh"');
     expect(html).toContain("Gisa and Geralf — Graveyard Mashup");
     expect(html).toContain("110 main + 33 sideboard");
@@ -146,11 +146,11 @@ describe("public Deck Brewery pages", () => {
     }
   });
 
-  it("keeps all 166 review helms synchronized with their Gallery source pages", () => {
+  it("keeps all 163 review helms synchronized with their Gallery source pages", () => {
     const galleryById = new Map(
       gallery.entries.map(candidate => [candidate.id, candidate])
     );
-    expect(payload.entries).toHaveLength(166);
+    expect(payload.entries).toHaveLength(163);
     for (const review of payload.entries) {
       const id = review.sourceGalleryHref.split("/").at(-1)!;
       expect(review.helm, review.title).toEqual(galleryById.get(id)?.helm);
