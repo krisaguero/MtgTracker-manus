@@ -221,7 +221,7 @@ export default function AccountShelf() {
       <div role="tablist" aria-label="My Shelf sections" className="grid grid-cols-1 gap-2 rounded-2xl border border-border bg-muted/50 p-2 sm:grid-cols-3">
         <button type="button" role="tab" aria-selected={activeTab === "collection"} onClick={() => setActiveTab("collection")} className={`min-h-12 rounded-xl px-4 text-sm font-bold transition-colors ${activeTab === "collection" ? "bg-card text-foreground shadow-sm" : "text-muted-foreground hover:bg-card/70"}`}>Collection &amp; precons</button>
         <button type="button" role="tab" aria-selected={activeTab === "decks"} onClick={() => setActiveTab("decks")} className={`min-h-12 rounded-xl px-4 text-sm font-bold transition-colors ${activeTab === "decks" ? "bg-card text-foreground shadow-sm" : "text-muted-foreground hover:bg-card/70"}`}>Current decks &amp; profile</button>
-        <button type="button" role="tab" aria-selected={activeTab === "builds"} onClick={() => setActiveTab("builds")} className={`min-h-12 rounded-xl px-4 text-sm font-bold transition-colors ${activeTab === "builds" ? "bg-card text-foreground shadow-sm" : "text-muted-foreground hover:bg-card/70"}`}>My Builds · local</button>
+        <button type="button" role="tab" aria-selected={activeTab === "builds"} onClick={() => setActiveTab("builds")} className={`min-h-12 rounded-xl px-4 text-sm font-bold transition-colors ${activeTab === "builds" ? "bg-card text-foreground shadow-sm" : "text-muted-foreground hover:bg-card/70"}`}>My Stuff · local</button>
       </div>
 
       {activeTab === "builds" ? <ShelfMyBuilds /> : activeTab === "decks" ? <ShelfCurrentDecks collectionStats={collectionStats} preconAchievements={preconAchievements} ownedMap={privateInventory ? ownedMap : null} /> : <>
