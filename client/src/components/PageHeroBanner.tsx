@@ -28,17 +28,29 @@ export function PageHeroBanner({
   titleClassName = 'mt-3 max-w-2xl text-4xl font-black leading-[0.98] tracking-tight sm:text-6xl',
 }: PageHeroBannerProps) {
   const { theme } = useDeckTuneTheme();
-  const src = theme === 'zine' && imageZine ? imageZine : image;
+  const showZine = theme === 'zine' && Boolean(imageZine);
   return (
     <header className={`relative isolate overflow-hidden border-b-2 border-border bg-card ${className}`}>
       <img
-        src={src}
+        src={image}
         alt=""
         aria-hidden="true"
-        className="absolute inset-0 h-full w-full object-cover object-right"
+        className="absolute inset-0 h-full w-full object-cover object-right transition-opacity duration-500 motion-reduce:transition-none"
+        style={{ opacity: showZine ? 0 : 1 }}
         loading="eager"
         decoding="async"
       />
+      {imageZine ? (
+        <img
+          src={imageZine}
+          alt=""
+          aria-hidden="true"
+          className="absolute inset-0 h-full w-full object-cover object-right transition-opacity duration-500 motion-reduce:transition-none"
+          style={{ opacity: showZine ? 1 : 0 }}
+          loading="eager"
+          decoding="async"
+        />
+      ) : null}
       <div
         aria-hidden="true"
         className="absolute inset-0 bg-gradient-to-r from-background via-background/90 to-background/10 sm:via-background/80 sm:to-transparent"

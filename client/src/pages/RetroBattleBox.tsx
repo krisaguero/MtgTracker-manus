@@ -499,7 +499,7 @@ if (ids.length > 0) { setDealtPodIds(ids); setSelectedDeckId(ids[0]); }
       {/* HERO */}
       <header className="relative isolate overflow-hidden border-b-2 border-border bg-card">
         <img
-          src="/images/decktune/hero-battle-box-obsidian-16x9.jpg"
+          src="/images/decktune/hero-battle-box-obsidian-16x9-fullbleed.jpg"
           alt=""
           aria-hidden="true"
           className="absolute inset-0 h-full w-full object-cover object-right"
