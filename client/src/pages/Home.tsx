@@ -11,6 +11,7 @@ import {
   Users,
 } from "lucide-react";
 import { SetCard } from "@/components/SetCard";
+import { PageHeroBanner } from "@/components/PageHeroBanner";
 import { HomePreconCard } from "@/components/HomePreconCard";
 import { CatalogSkeleton } from "@/components/CatalogSkeleton";
 import {
@@ -503,6 +504,23 @@ export default function Home() {
   return (
     <div className="home-page min-h-screen bg-background text-foreground">
 
+      <PageHeroBanner
+        image="/images/decktune/hero-deck-crate-obsidian-16x9.jpg"
+        imageZine="/images/decktune/hero-deck-crate-zine-16x9.jpg"
+        eyebrow="DeckTune · MTG tracker"
+        title="Browse Magic releases"
+        subtitle="Honest decklists, 60-card battle boxes, and field notes from real games."
+      >
+        <div className="mt-5 flex flex-wrap gap-3">
+          <Link
+            href="/blog/deal-7-to-game-night-test-any-deck-online-30-seconds"
+            className="inline-flex min-h-11 items-center gap-2 border-2 border-primary bg-primary px-4 py-2 font-mono text-xs font-black uppercase tracking-wider text-primary-foreground hover:opacity-90"
+          >
+            Deal 7
+          </Link>
+        </div>
+      </PageHeroBanner>
+
       <main className="container py-4 sm:py-6">
         <section aria-label="Start here" className="mb-5 border-2 border-border bg-card p-3 shadow-sm sm:p-4">
           <div className="mb-3 flex flex-wrap items-baseline justify-between gap-2 border-b border-border pb-2">
@@ -623,9 +641,9 @@ export default function Home() {
             <p className="font-mono text-[10px] font-black uppercase tracking-[0.18em] text-primary">
               MTG tracker index
             </p>
-            <h1 className="mt-1 text-xl font-black uppercase tracking-tight sm:text-2xl">
+            <h2 className="mt-1 text-xl font-black uppercase tracking-tight sm:text-2xl">
               Browse Magic releases
-            </h1>
+            </h2>
           </div>
           </div><div className="mb-4 flex flex-col gap-2 border-2 border-border bg-card p-2.5 shadow-sm lg:flex-row lg:items-center lg:justify-between"><div className="flex min-w-0 flex-1 flex-wrap items-center gap-2 sm:flex-nowrap"><div role="tablist"
             aria-label="Homepage catalog"
