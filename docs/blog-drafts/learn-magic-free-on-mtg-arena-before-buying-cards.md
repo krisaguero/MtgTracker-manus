@@ -10,7 +10,7 @@ tags: ["mtg-arena", "new-players", "free-to-play", "basics"]
 lane: "A"
 status: "published"
 category: "Getting Started"
-og_image: "/og/new-player-field-guide-learn-magic-free-on-mtg-arena-before-buying-cards.svg"
+og_image: "/og/blog-part01-learn-magic-free-arena-woodcut.jpg"
 ---
 
 Magic is at its best across a kitchen table, with cardboard in your hands and friends talking through wild turns. The catch is that buying physical decks before you know what you actually enjoy can feel expensive fast. If you are short on spare cash or do not have a local playgroup yet, **MTG Arena** (free on both mobile and PC) is the easiest zero-risk practice ground.

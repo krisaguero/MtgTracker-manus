@@ -42,7 +42,7 @@ describe("privacy and affiliate disclosures", () => {
     expect(footer).toContain("at no extra cost to you");
     expect(footer).toContain('href="/privacy"');
     expect(footer).toContain('href="/affiliate-disclosure"');
-    expect(footer).toContain("created by Kris Aguero");
+    expect(footer).toContain("created by DeckTune");
     expect(footer).toContain("Unofficial Fan Content");
   });
 

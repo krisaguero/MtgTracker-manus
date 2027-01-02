@@ -174,11 +174,13 @@ describe("Deckbox 60-card Battle Box references", () => {
   it("renders the complete source order only when the alternate view is selected", () => {
     const entry = entries[0];
     const html = renderToStaticMarkup(
-      <DeckGalleryCardPresentation
-        entry={entry}
-        reading={getDeckGalleryRoleReading(entry.id)}
-        view="saved-order"
-      />
+      <Router ssrPath={`/battle-box/deckbox/${entry.id}`}>
+        <DeckGalleryCardPresentation
+          entry={entry}
+          reading={getDeckGalleryRoleReading(entry.id)}
+          view="saved-order"
+        />
+      </Router>
     );
     expect(html).toContain(`Main deck · ${entry.mainCopies} copies`);
     expect(html).toContain(`Sideboard · ${entry.sideboardCopies} copies`);

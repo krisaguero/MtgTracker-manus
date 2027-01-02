@@ -59,6 +59,7 @@ export type MakesItHumRecord = MakeItHumPick & {
   isGenericStaple?: boolean;
   artist?: string;
   curatedHref?: boolean;
+  colors?: string[];
 };
 
 export type MakesItHumCardGroup = {
@@ -185,19 +186,15 @@ export function buildMakesItHumRecords(
     const mainCards = deck.groups.flatMap(group => group.cards);
     const sourceCardNames = new Set(mainCards.map(card => cardKey(card.name)));
     for (const pick of deck.engines ?? []) {
-      addRecord(
-        records,
-        seen,
-        {
-          ...pick,
-          deckId: deck.id,
-          deckTitle: deck.name,
-          deckFormat: "60-card Battle Box",
-          sourceLabel: "Retro Core Battle Box",
-          deckHref: `/battle-box/${encodeURIComponent(deck.id)}`,
-        },
-        sourceCardNames
-      );
+      addRecord(records, seen, {
+        ...pick,
+        deckId: deck.id,
+        deckTitle: deck.name,
+        deckFormat: "60-card Battle Box",
+        sourceLabel: "Retro Core Battle Box",
+        deckHref: `/battle-box/${encodeURIComponent(deck.id)}`,
+        colors: deck.colors,
+      }, sourceCardNames);
     }
   }
 
@@ -208,21 +205,17 @@ export function buildMakesItHumRecords(
         deck.cards.map(card => cardKey(card.name))
       );
       for (const card of cardsNamedInEngineNote(deck.rpgSupercharge, spells)) {
-        addRecord(
-          records,
-          seen,
-          {
-            card: card.name,
-            role: "RPG engine card",
-            reason: deck.rpgSupercharge,
-            deckId: deck.id,
-            deckTitle: deck.name,
-            deckFormat: "60-card Period Battle Box",
-            sourceLabel: box.title,
-            deckHref: `/battle-box/${encodeURIComponent(deck.id)}`,
-          },
-          sourceCardNames
-        );
+        addRecord(records, seen, {
+          card: card.name,
+          role: "RPG engine card",
+          reason: deck.rpgSupercharge,
+          deckId: deck.id,
+          deckTitle: deck.name,
+          deckFormat: "60-card Period Battle Box",
+          sourceLabel: box.title,
+          deckHref: `/battle-box/${encodeURIComponent(deck.id)}`,
+          colors: deck.colors,
+        }, sourceCardNames);
       }
     }
   }
@@ -240,24 +233,20 @@ export function buildMakesItHumRecords(
       cards: entry.main,
     });
     for (const pick of picks) {
-      addRecord(
-        records,
-        seen,
-        {
-          ...pick,
-          deckId: entry.id,
-          deckTitle: entry.title,
-          deckFormat: entry.savedFormat || entry.format || "Deck Gallery",
-          sourceLabel: "Public Deck Gallery",
-          deckHref: `/deck-gallery/${encodeURIComponent(entry.slug || entry.id)}`,
-          deckStatus: entry.displayStatus || undefined,
-          commander:
-            entry.commander ||
-            entry.helm.commanders.map(c => c.name).join(" // ") ||
-            undefined,
-        },
-        sourceCardNames
-      );
+      addRecord(records, seen, {
+        ...pick,
+        deckId: entry.id,
+        deckTitle: entry.title,
+        deckFormat: entry.savedFormat || entry.format || "Deck Gallery",
+        sourceLabel: "Public Deck Gallery",
+        deckHref: `/deck-gallery/${encodeURIComponent(entry.slug || entry.id)}`,
+        deckStatus: entry.displayStatus || undefined,
+        commander:
+          entry.commander ||
+          entry.helm.commanders.map(c => c.name).join(" // ") ||
+          undefined,
+        colors: entry.colors,
+      }, sourceCardNames);
     }
   }
 

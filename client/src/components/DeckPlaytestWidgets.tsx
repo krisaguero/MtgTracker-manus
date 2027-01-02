@@ -1,5 +1,6 @@
 import React, { useEffect, useMemo, useState } from "react";
 import { Link } from "wouter";
+import { toast } from "sonner";
 import {
   Check,
   ChevronDown,
@@ -17,6 +18,7 @@ import { CardImageZoom } from "@/components/CardImageZoom";
 import { getDeckGalleryCardImageUri } from "@/lib/deckGalleryImageUris";
 import { getMarketCardImageUrls } from "@/lib/marketCardArtLookup";
 import preconColorIdentityData from "@/data/preconColorIdentities.json";
+import { awardAchievement, appendRefParam } from "@/lib/achievementEngine";
 
 export type PlaytestCardInput = {
   name: string;
@@ -566,6 +568,7 @@ return { src: gallerySrc || lookupSrc || fallbackSrc, fallbackSrc };
     setTurn(0);
     setMulligans(0);
     writeStorage("mtgtracker-ach-hand", "1");
+    awardAchievement("deal-7-run", { uniqueKey: deckTitle });
   };
 
   const handleMulligan = () => {
@@ -575,6 +578,7 @@ return { src: gallerySrc || lookupSrc || fallbackSrc, fallbackSrc };
     setDrawnCards([]);
     setTurn(0);
     setMulligans((prev) => prev + 1);
+    awardAchievement("mulligan-maniac", { uniqueKey: deckTitle });
   };
 
   const handleDrawTurn = () => {
@@ -618,6 +622,31 @@ return { src: gallerySrc || lookupSrc || fallbackSrc, fallbackSrc };
     }
   };
 
+  const copyAndLaunch = async (url: string, label: string) => {
+    try {
+      await navigator.clipboard.writeText(plaintextDecklist);
+    } catch {
+      // ignore clipboard errors
+    }
+    window.open(url, "_blank", "noopener,noreferrer");
+    awardAchievement("roadie-tested", { uniqueKey: label });
+    if (label.includes("MTG Print")) awardAchievement("proxy-shop-regular");
+    toast.success(`Copied decklist — opening ${label}`);
+  };
+
+  const handleShareDecklist = async () => {
+    const base = typeof window === "undefined" ? "/deck-gallery" : `${window.location.origin}${window.location.pathname}`;
+    const url = appendRefParam(base);
+    try {
+      await navigator.clipboard.writeText(url);
+      awardAchievement("share-decklist");
+      awardAchievement("friend-share-link");
+      toast.success("Decklist link copied with your ref code");
+    } catch {
+      // ignore clipboard errors
+    }
+  };
+
   const handleLentChange = (value: string) => {
     setLentTo(value);
     writeStorage(lentKey, value);
@@ -626,6 +655,7 @@ return { src: gallerySrc || lookupSrc || fallbackSrc, fallbackSrc };
   const handleNotesChange = (value: string) => {
     setSandboxNotes(value);
     writeStorage(notesKey, value);
+    if (value.trim().length > 0) awardAchievement("play-notes", { uniqueKey: deckTitle });
   };
 
   return (
@@ -649,7 +679,7 @@ return { src: gallerySrc || lookupSrc || fallbackSrc, fallbackSrc };
             <span className="font-bold">{cards.length}</span>
           </div>
           <div>
-            <span className="text-muted-foreground">Makes it hum Engine Picks: </span>
+            <span className="text-muted-foreground">Key Cards: </span>
             <span className="font-bold">{makesItHumCount ?? 0}</span>
           </div>
           {hand.length > 0 && (
@@ -706,6 +736,13 @@ return { src: gallerySrc || lookupSrc || fallbackSrc, fallbackSrc };
               Clear
             </button>
           )}
+          <button
+            type="button"
+            onClick={() => void handleShareDecklist()}
+            className="inline-flex min-h-9 items-center gap-1.5 border border-border bg-background px-3 text-xs font-semibold hover:border-primary hover:text-primary"
+          >
+            Share Decklist
+          </button>
           <button
             type="button"
             onClick={handleCopyPlaintext}
@@ -879,6 +916,18 @@ className="inline-flex items-center gap-1.5 border border-border bg-background p
 })}
 </div>
 )}
+
+<div className="flex flex-wrap items-center gap-2 print:hidden">
+  <button type="button" onClick={() => copyAndLaunch("https://convoke.games/", "Convoke")} className="inline-flex min-h-9 items-center gap-1.5 border border-border bg-background px-3 text-xs font-semibold hover:border-primary hover:text-primary">
+    Test in Convoke
+  </button>
+  <button type="button" onClick={() => copyAndLaunch("https://aura0.app/", "Aura")} className="inline-flex min-h-9 items-center gap-1.5 border border-border bg-background px-3 text-xs font-semibold hover:border-primary hover:text-primary">
+    Sandbox in Aura
+  </button>
+  <button type="button" onClick={() => copyAndLaunch("https://deckcheck.co/", "DeckCheck")} className="inline-flex min-h-9 items-center gap-1.5 border border-border bg-background px-3 text-xs font-semibold hover:border-primary hover:text-primary">
+    Check Bracket (DeckCheck)
+  </button>
+</div>
 
 <div>
 <div className="mb-2 flex items-center justify-between text-[11px] font-bold uppercase tracking-wider text-muted-foreground">
@@ -1205,6 +1254,20 @@ T{entry.turn}
             className="w-full border border-border bg-card px-2.5 py-1.5 text-xs focus:border-primary focus:outline-none"
           />
         </div>
+      </div>
+
+      {/* Export tray */}
+      <div className="border-t border-border pt-3 space-y-2 print:hidden">
+        <div className="text-[11px] font-bold uppercase tracking-wider text-muted-foreground">
+          Export
+        </div>
+        <button
+          type="button"
+          onClick={() => copyAndLaunch("https://mtgprint.net/", "MTG Print")}
+          className="inline-flex min-h-9 items-center gap-1.5 border border-border bg-background px-3 text-xs font-semibold hover:border-primary hover:text-primary"
+        >
+          Print Playtest PDF
+        </button>
       </div>
     </section>
   );

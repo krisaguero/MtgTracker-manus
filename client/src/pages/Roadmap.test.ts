@@ -85,7 +85,7 @@ describe('product roadmap page', () => {
     expect(logData).toContain('No code or PR was created');
     expect(logData).toContain('Audit in progress');
     expect(section).toContain('no before/after benchmark has been collected');
-    expect(logData).toContain('https://github.com/krisaguero/MtgTracker-manus/pull/50');
+    expect(logData).not.toContain('http');
     expect(logData).not.toMatch(/private inventory|raw scans|Parts? 9|Parts? 10|secret/i);
   });
 

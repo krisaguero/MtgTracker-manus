@@ -1,6 +1,7 @@
 import React, { useState } from "react";
 import { Check, Copy, Share2 } from "lucide-react";
 import { buildSocialShareTargets } from "@/lib/socialShare";
+import { awardAchievement, getLocalRefCode } from "@/lib/achievementEngine";
 
 type SocialShareProps = {
   /** A path from the current public route; queries and hashes are discarded. */
@@ -46,7 +47,8 @@ async function copyWithFallback(value: string): Promise<boolean> {
 export function SocialShare({ path, title = "this page" }: SocialShareProps) {
   const currentPath =
     path ?? (typeof window === "undefined" ? "" : window.location.pathname);
-  const targets = buildSocialShareTargets(currentPath);
+  const refCode = typeof window === "undefined" ? undefined : getLocalRefCode();
+  const targets = buildSocialShareTargets(currentPath, refCode);
   const [copyState, setCopyState] = useState<"idle" | "copied" | "failed">(
     "idle"
   );
@@ -55,6 +57,7 @@ export function SocialShare({ path, title = "this page" }: SocialShareProps) {
 
   const handleCopy = async () => {
     const copied = await copyWithFallback(targets.url);
+    if (copied) awardAchievement("friend-share-link");
     setCopyState(copied ? "copied" : "failed");
     window.setTimeout(() => setCopyState("idle"), 3000);
   };
@@ -74,6 +77,7 @@ export function SocialShare({ path, title = "this page" }: SocialShareProps) {
           target="_blank"
           rel="noopener noreferrer"
           aria-label="Share this page on Facebook"
+          onClick={() => awardAchievement("friend-share-link")}
           className="inline-flex min-h-11 items-center border-2 border-border bg-background px-3 py-2 text-xs font-bold hover:border-primary hover:text-primary focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
         >
           Facebook
@@ -83,6 +87,7 @@ export function SocialShare({ path, title = "this page" }: SocialShareProps) {
           target="_blank"
           rel="noopener noreferrer"
           aria-label="Share this page on X"
+          onClick={() => awardAchievement("friend-share-link")}
           className="inline-flex min-h-11 items-center border-2 border-border bg-background px-3 py-2 text-xs font-bold hover:border-primary hover:text-primary focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
         >
           X
@@ -92,6 +97,7 @@ export function SocialShare({ path, title = "this page" }: SocialShareProps) {
           target="_blank"
           rel="noopener noreferrer"
           aria-label="Share this page on WhatsApp"
+          onClick={() => awardAchievement("friend-share-link")}
           className="inline-flex min-h-11 items-center border-2 border-border bg-background px-3 py-2 text-xs font-bold hover:border-primary hover:text-primary focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
         >
           WhatsApp

@@ -44,11 +44,12 @@ export function buildPublicShareUrl(path: string): string | null {
   const isPublicDeckGalleryPath =
     normalizedPath === "/deck-gallery" ||
     normalizedPath.startsWith("/deck-gallery/");
+  const isPublicBrewsPath = normalizedPath === "/brews";
   const isPublicCardPath = /^\/card\/[^/]+$/i.test(normalizedPath);
   const isPublicBattleBoxPath =
     /^\/battle-box\/[^/]+$/i.test(normalizedPath) &&
     /^\/battle-box\/[^/]+$/i.test(normalizedDecodedPath);
-  if (!isPublicDeckGalleryPath && !isPublicCardPath && !isPublicBattleBoxPath) {
+  if (!isPublicDeckGalleryPath && !isPublicCardPath && !isPublicBattleBoxPath && !isPublicBrewsPath) {
     return null;
   }
   if (PRIVATE_SWERVE_PART_PATTERN.test(decodedPath)) return null;
@@ -58,12 +59,19 @@ export function buildPublicShareUrl(path: string): string | null {
 
 /** Share text deliberately excludes deck contents, inventory, quantities, and prices. */
 export function buildSocialShareTargets(
-  path: string
+  path: string,
+  refCode?: string
 ): SocialShareTargets | null {
-  const url = buildPublicShareUrl(path);
-  if (!url) return null;
+  const baseUrl = buildPublicShareUrl(path);
+  if (!baseUrl) return null;
+  let url = baseUrl;
+  if (refCode && /^dt-[a-z0-9]+$/.test(refCode)) {
+    const parsed = new URL(baseUrl);
+    parsed.searchParams.set("ref", refCode);
+    url = parsed.toString();
+  }
 
-  const message = "View this page on MTG Tracker";
+  const message = "View this page on DeckTune";
   return {
     url,
     message,

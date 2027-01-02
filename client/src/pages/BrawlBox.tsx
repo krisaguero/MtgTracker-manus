@@ -45,7 +45,7 @@ export default function BrawlBox() {
           </Link>
           <div className="mt-6 max-w-4xl">
             <p className="font-mono text-xs font-black uppercase tracking-[0.22em] text-primary">
-              Kris Aguero’s personal deck shelf · custom alternatives to Brawl
+              Your Deckbox shelf · custom alternatives to Brawl
             </p>
             <h1 className="mt-3 text-4xl font-black leading-[0.98] tracking-tight sm:text-6xl">
               Brawlternatives

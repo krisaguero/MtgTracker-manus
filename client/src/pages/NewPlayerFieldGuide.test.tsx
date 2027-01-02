@@ -75,7 +75,11 @@ describe('New Player Field Guide public articles', () => {
       expect(html).toContain('Field Notes · No Login Required');
       expect(html).not.toContain('Owner-review draft');
       expect(html).toContain('Fan Content Policy Notice');
-      expect(html).not.toContain('journal-cover');
+      const cover = articles.find(item => item.slug === article.slug)?.ogImage;
+      expect(cover).toContain('/og/blog-part');
+      expect(html).toContain(`src="${cover}"`);
+      expect(html).toContain('journal-cover--woodcut');
+      expect(html).toContain('alt="DeckTune woodcut cover');
       expect(html).not.toContain('google.com/search?q=%2Fbattle-box');
       expect(article.body.trim()).toMatch(/© Wizards of the Coast LLC\.$/);
       expect(article.body).not.toMatch(/\$\s*\d/);
@@ -96,7 +100,7 @@ describe('New Player Field Guide public articles', () => {
       expect(item.robots).toBe('index,follow,max-image-preview:large');
       expect(item.imageUrl).toBe(`${siteOrigin}${article.ogImage}`);
       const tags = renderBlogSeoTags(item);
-      expect(tags).toContain(`property="og:title" content="${article.title} | MTG Tracker"`);
+      expect(tags).toContain(`property="og:title" content="${article.title} | DeckTune"`);
       expect(tags).toContain(`property="og:description" content="${article.dek}"`);
       expect(tags).toContain(`property="og:image" content="${siteOrigin}${article.ogImage}"`);
       expect(tags).toContain(`name="twitter:image" content="${siteOrigin}${article.ogImage}"`);

@@ -1,6 +1,8 @@
 import { useCallback, useEffect, useState } from 'react';
-import { InternalPageNav } from '@/components/InternalPageNav';
 import { PodTradeBalancePanel } from '@/components/PodTradeBalancePanel';
+import { PageHeroBanner } from '@/components/PageHeroBanner';
+import { awardAchievement } from '@/lib/achievementEngine';
+import { PodTradeMatcher } from '@/components/PodTradeMatcher';
 import {
   createPodTrade,
   listPodMembers,
@@ -87,6 +89,7 @@ export default function PodTradingHub() {
     try {
       const { config, session } = await loadPodSharingSettings();
       await performPodTradeAction(config, session, action, trade.id);
+      awardAchievement('trade-pod-broker');
       await reload();
     } catch {
       setError(action === 'complete'
@@ -103,13 +106,16 @@ export default function PodTradingHub() {
     .map(member => ({ ...member, podName: pod.setting.pod_name })));
 
   return <div className="min-h-screen bg-background text-foreground">
-    <InternalPageNav />
     <main id="main-content" className="mx-auto flex max-w-5xl flex-col gap-6 px-4 py-6 sm:px-6">
-      <header className="border-b border-border pb-4">
-        <p className="font-mono text-[10px] font-black uppercase tracking-[0.2em] text-primary">PRIVATE POD TRADE DESK</p>
-        <h1 className="mt-1 font-serif text-2xl font-bold sm:text-3xl">Trade proposals &amp; approvals</h1>
-        <p className="mt-2 max-w-3xl text-sm text-muted-foreground">This desk does not load or show full collection rows. Every trade starts as a proposal; both parties approve it, and each separately confirms completion.</p>
-      </header>
+      <PageHeroBanner
+        image="/images/decktune/hero-trade-pod-obsidian-16x9.jpg"
+        eyebrow="PRIVATE POD TRADE DESK"
+        title="Trade proposals & approvals"
+        titleClassName="mt-1 font-serif text-2xl font-bold sm:text-4xl"
+        subtitle="This desk does not load or show full collection rows. Every trade starts as a proposal; both parties approve it, and each separately confirms completion."
+      />
+
+      <PodTradeMatcher />
 
       {loading ? <p role="status" className="text-sm text-muted-foreground">Checking private pod access…</p>
         : pods.length === 0 && !error ? <section className="border border-border bg-card p-5 text-sm text-muted-foreground">No verified pod membership is connected to this signed-in account yet. No collection data is shared here.</section>

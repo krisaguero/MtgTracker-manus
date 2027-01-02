@@ -33,7 +33,9 @@ export function ThemeProvider({
     const root = document.documentElement;
     const syncDarkClass = () => {
       const dataTheme = root.getAttribute("data-theme");
-      const isDark = theme === "dark" || dataTheme === "v1.2-dark";
+      const deckTuneTheme = root.getAttribute("data-decktune-theme");
+      const isZine = deckTuneTheme === "zine" || dataTheme === "zine";
+      const isDark = !isZine && (theme === "dark" || dataTheme === "v1.2-dark" || deckTuneTheme === "obsidian");
       if (isDark) {
         root.classList.add("dark");
       } else {
@@ -52,7 +54,7 @@ export function ThemeProvider({
     });
     observer.observe(root, {
       attributes: true,
-      attributeFilter: ["data-theme"],
+      attributeFilter: ["data-theme", "data-decktune-theme"],
     });
 
     if (switchable) {

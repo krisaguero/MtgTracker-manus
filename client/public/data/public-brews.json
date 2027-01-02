@@ -1,0 +1,38 @@
+[
+  {
+    "id": "example-goblin-cavalcade",
+    "title": "Goblin Cavalcade Table Test",
+    "format": "60-Card Casual",
+    "commander": "Goblin Cavalcade",
+    "status": "playtested",
+    "gamesPlayed": 6,
+    "publicHandle": "DeckTune Example",
+    "avatar": "/avatars/obsidian/punk-goblin.png",
+    "notes": "A simple example brew for the public board. Swap two removal spells after testing against creature-heavy decks.",
+    "decklist": "4 Goblin Javelineer\n4 Goblin Instigator\n4 Battle Cry Goblin\n4 Hordeling Outburst\n4 Shock\n24 Mountain"
+  },
+  {
+    "id": "example-coffee-cat-control",
+    "title": "Coffee Cat Draw-Go",
+    "format": "60-Card Casual",
+    "commander": "Blue Control",
+    "status": "brew_idea",
+    "gamesPlayed": 0,
+    "publicHandle": "Kitchen Table Guest",
+    "avatar": "/avatars/zine/coffee-cat.png",
+    "notes": "An early example idea. The counter suite is not tested yet.",
+    "decklist": "4 Counterspell\n4 Opt\n4 Preordain\n2 Aetherize\n24 Island"
+  },
+  {
+    "id": "example-frog-wizard-commander",
+    "title": "Frog Wizard Ramp Shell",
+    "format": "Commander",
+    "commander": "Frog Wizard",
+    "status": "built_in_paper",
+    "gamesPlayed": 12,
+    "publicHandle": "Pod Tinkerer",
+    "avatar": "/avatars/zine/frog-wizard-dj.png",
+    "notes": "An example paper-built list used to show the board layout. Verify card legality before play.",
+    "decklist": "1 Frog Wizard\n1 Sol Ring\n1 Arcane Signet\n1 Cultivate\n1 Kodama's Reach\n35 Forest"
+  }
+]

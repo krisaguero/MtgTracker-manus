@@ -2,6 +2,7 @@ import React, { useEffect, useMemo, useState } from "react";
 import { Link, type RouteComponentProps } from "wouter";
 import { ArrowRight, Search, Sparkles } from "lucide-react";
 import { loadDeckGallery } from "@/lib/deckGallery";
+import { useDeckTuneTheme } from "@/contexts/DeckTuneThemeContext";
 import {
   buildMakesItHumRecords,
   extractMakesItHumScryfallArt,
@@ -83,6 +84,7 @@ function slugifyCardName(name: string): string {
 export default function MakesItHumGallery({
   initialRecords,
 }: MakesItHumGalleryProps) {
+  const { theme } = useDeckTuneTheme();
   const [records, setRecords] = useState<MakesItHumRecord[]>(
     () => initialRecords ?? buildMakesItHumRecords()
   );
@@ -516,6 +518,12 @@ export default function MakesItHumGallery({
           </div>
         ) : (
           <div className="mt-4 border-2 border-dashed border-border bg-card p-8 text-center">
+            <img
+              src={theme === "obsidian" ? "/images/decktune/sprite-404-empty-hand-obsidian-dark.jpg" : "/images/decktune/sprite-404-empty-hand-zine-light.jpg"}
+              alt="An empty hand of cards"
+              className="mx-auto mb-4 aspect-[4/3] w-full max-w-xs border border-border object-cover"
+              loading="lazy"
+            />
             <h2 className="text-lg font-bold">
               No engine cards match these filters
             </h2>

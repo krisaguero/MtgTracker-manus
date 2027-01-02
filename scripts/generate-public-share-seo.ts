@@ -66,8 +66,8 @@ export function buildPublicSeoRoutes(inputs: PublicSeoInputs): PublicSeoRoute[] 
     if (!cleanTitle || isPrivateSwerveId(path)) return;
     const route: PublicSeoRoute = {
       path,
-      title: `${cleanTitle} | MTG Tracker`,
-      description: `Public decklist and card-guide page for ${cleanTitle} on MTG Tracker.`,
+      title: `${cleanTitle} | DeckTune`,
+      description: `Public decklist and card-guide page for ${cleanTitle} on DeckTune.`,
     };
     const existing = byPath.get(path.toLowerCase());
     if (existing && existing.title !== route.title) {
@@ -131,8 +131,8 @@ export function buildPublicSeoRoutes(inputs: PublicSeoInputs): PublicSeoRoute[] 
     const segment = encodeURIComponent(name);
     const route: PublicSeoRoute = {
       path: `/card/${segment}`,
-      title: `${name} | MTG Tracker Card Profile`,
-      description: `Card profile for ${name}, with rules text and public deck connections on MTG Tracker.`,
+      title: `${name} | DeckTune Card Profile`,
+      description: `Card profile for ${name}, with rules text and public deck connections on DeckTune.`,
     };
     if (/\/(?:precon-swerve-part-(?:9|10)(?:-[^/]*)?)(?:\/|$)/i.test(decodeURIComponent(route.path))) continue;
     const key = route.path.toLowerCase();
@@ -171,7 +171,7 @@ export function renderPublicSeoHtml(
     `<meta property="og:title" content="${escapeHtml(route.title)}" />`,
     `<meta property="og:description" content="${escapeHtml(route.description)}" />`,
     `<meta property="og:url" content="${escapeHtml(canonical)}" />`,
-    '<meta property="og:site_name" content="MTG Tracker" />',
+    '<meta property="og:site_name" content="DeckTune" />',
     '<meta name="twitter:card" content="summary_large_image" />',
     `<meta name="twitter:title" content="${escapeHtml(route.title)}" />`,
     `<meta name="twitter:description" content="${escapeHtml(route.description)}" />`,
@@ -237,8 +237,8 @@ export function generatePublicShareSeoPages(
   });
   const rootRoute: PublicSeoRoute = {
     path: "/",
-    title: "MTG Tracker | Decks, Card Profiles, and Play Ideas",
-    description: "Explore Magic: The Gathering deck guides, card profiles, and open play ideas on MTG Tracker.",
+    title: "DeckTune | Decks, Card Profiles, and Play Ideas",
+    description: "Explore Magic: The Gathering deck guides, card profiles, and open play ideas on DeckTune.",
   };
   fs.writeFileSync(path.join(outputRoot, "index.html"), renderPublicSeoHtml(template, rootRoute, siteOrigin), "utf8");
 

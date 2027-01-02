@@ -1,0 +1,16 @@
+{
+  "cue": {
+    "name": "Cue",
+    "url": "https://cue.im/",
+    "code": "ASK9V",
+    "perk": "Free usage reset",
+    "disclosure": "Referral link — we both benefit when you join with this code."
+  },
+  "trademagic": {
+    "name": "TradeMagic",
+    "url": "https://trademagic.gg/",
+    "code": null,
+    "perk": "$15 signup credit",
+    "disclosure": "Third-party link — not affiliated with Wizards of the Coast."
+  }
+}

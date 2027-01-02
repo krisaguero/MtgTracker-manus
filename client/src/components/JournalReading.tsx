@@ -4,11 +4,13 @@ import ReactMarkdown from 'react-markdown';
 import remarkGfm from 'remark-gfm';
 import { ArrowRight, BookOpen, Check, ChevronLeft, ChevronRight,  Clock3, Layers3, List, MonitorPlay, ShoppingBag, TrendingUp } from 'lucide-react';
 import { cardReference } from '@/lib/brawlDecks';
+import { useDeckTuneTheme } from '@/contexts/DeckTuneThemeContext';
 import { battleBoxReferences } from '@/lib/battleBoxStrategy';
 import { MarketPostMarkdown } from './MarketPostMarkdown';
 import { marketJournalWithEmbeds } from '@/lib/marketJournalEmbeds';
 import './journal-reading.css';
 import { JournalDecklistBlock } from '@/components/JournalDecklistBlock';
+import { ReferralChip } from '@/components/ReferralChip';
 import { PreconSwerveSeriesNav } from '@/components/PreconSwerveSeriesNav'; import { PERIOD_BATTLE_BOXES } from '@/data/periodBattleBoxes';
 
 export type ReadingArticle = { slug: string; title: string; body: string; summary: string; category?: string; tags?: string[]; relatedSlugs?: string[]; series?: string; part?: number; commander?: string; decklists?: Array<{ label: string; downloadUrl: string; text: string; makesItHumCards?: string[] }> };
@@ -156,7 +158,7 @@ const features = {
     takeaways: ['Estrid gets a strict sub-$50 upgrade path with a $3.08 observed two-card package.', 'Calling All Angels stays on a wait-for-supply posture until Foundations is open.', 'Exact printing, shipping, and completed-sale checks remain required.'],
     action: 'Open the precon upgrade desk', target: '/precon-upgrades?deck=adaptive-enchantment',
   },
-  'borg-cube-22489-cards-zero-dollar-commander': { label: 'Commander upgrade · $0 inventory build', icon: Layers3, card: 'Portal to Phyrexia', href: '/deck-gallery/borg-cube-zero-dollar-collective', imageUrl: 'https://api.scryfall.com/cards/named?exact=Portal%20to%20Phyrexia&format=image&version=normal', takeaways: ['Assembles a 100-card Borg Cube Commander list for $0 out-of-pocket directly from a 22,489-card personal inventory.', 'Combines Unwinding Clock and Clock of Omens to untap key artifacts every turn and fuel a relentless assimilation loop.', 'Uses an 8-card swap rule to pivot cleanly between Bracket 2.0 casual pods and Bracket 4.0 high-power tables.'], action: 'Open 100-Card Borg Cube Deck', target: '/deck-gallery/borg-cube-zero-dollar-collective' }, 
+  'borg-cube-22489-cards-zero-dollar-commander': { label: 'Commander upgrade · $0 inventory build', icon: Layers3, card: 'Portal to Phyrexia', href: '/deck-gallery/borg-cube-zero-dollar-collective', imageUrl: 'https://api.scryfall.com/cards/named?exact=Portal%20to%20Phyrexia&format=image&version=normal', takeaways: ['Assembles a 100-card Borg Cube Commander list for $0 out-of-pocket from an indexed collection.', 'Combines Unwinding Clock and Clock of Omens to untap key artifacts every turn and fuel a relentless assimilation loop.', 'Uses an 8-card swap rule to pivot cleanly between Bracket 2.0 casual pods and Bracket 4.0 high-power tables.'], action: 'Open 100-Card Borg Cube Deck', target: '/deck-gallery/borg-cube-zero-dollar-collective' },
   'fallout-wasteland-battle-box-precon-swerve-2026-11-12': {
     label: 'Fallout Battle Box swerve', icon: Layers3, card: 'The Master, Transcendent',
     href: '/pip', imageUrl: 'https://api.scryfall.com/cards/named?exact=The%20Master%2C%20Transcendent&format=image&version=normal',
@@ -164,6 +166,7 @@ const features = {
     action: 'Open the Fallout set index', target: '/pip',
   }, 'star-trek-mtg-zero-cut-battle-box-commander-guide': { label: 'Battle Box · Star Trek Guide', icon: TrendingUp, card: 'Command Tower', href: '/battle-box', imageUrl: 'https://api.scryfall.com/cards/named?exact=Command%20Tower&format=image&version=normal', takeaways: ['Zero-cut commander guide for the Star Trek Battle Box.', 'Compare decklists and track live card prices in Battle Box.'], action: 'Open Battle Box', target: '/battle-box', },
 
+  'from-manus-to-cue-to-gemini-freebuff-how-decktune-was-built': { label: 'Build Story · DeckTune workflow', icon: Layers3, card: 'Sol Ring', href: '/roadmap', imageUrl: 'https://api.scryfall.com/cards/named?exact=Sol%20Ring&format=image&version=normal', takeaways: ['The build moved from Manus to Cue, then Gemini plus Cue, then Gemini plus Freebuff with GitHub and Vercel.', 'Draft pull requests and preview builds keep every change reviewable before merge.', 'Privacy rules and source dates stayed the same across every tool change.'], action: 'Open the roadmap', target: '/roadmap' },
   'nauctis-casual-tables-preview': { label: 'Precon & Set Watch · Nauctis', icon: Layers3, card: 'Arixmethes, Slumbering Isle', href: '/card/Arixmethes%2C%20Slumbering%20Isle', imageUrl: 'https://api.scryfall.com/cards/named?exact=Arixmethes%2C%20Slumbering%20Isle&format=image&version=normal', artistCredit: 'Dimitar Marinski', takeaways: ['Four confirmed Commander deck identities offer distinct table plans.', 'Wait for official decklists before planning swaps.', 'Use the release schedule to follow the set without rushing into purchases.'], action: 'Read the Nauctis preview', target: '/blog/nauctis-casual-tables-preview' },
   'why-bigger-graveyards-make-better-games': { label: 'Kitchen Table Mechanics · Graveyard', icon: Layers3, card: 'Living Death', href: '/card/Living%20Death', imageUrl: 'https://api.scryfall.com/cards/named?exact=Living%20Death&format=image&version=normal', artistCredit: 'Mark Winters', takeaways: ['Graveyard plans can give a table a way back after a board wipe.', 'Match the deck’s plan and power to group expectations.', 'Reanimation is a story and timing choice, not only a speed contest.'], action: 'Read the graveyard guide', target: '/blog/why-bigger-graveyards-make-better-games' },
   'sea-monster-rules-smooth-table-nights': { label: 'Rules Made Friendly · Sea Monsters', icon: Layers3, card: 'Whelming Wave', href: '/card/Whelming%20Wave', imageUrl: 'https://api.scryfall.com/cards/named?exact=Whelming%20Wave&format=image&version=normal', artistCredit: 'Slawomir Maniak', takeaways: ['Whales are not among Whelming Wave’s protected creature types.', 'Slinn Voda’s kicker only matters when the spell is cast and kicked.', 'Living Death resolves its three instructions in sequence.'], action: 'Read the sea-monster rules guide', target: '/blog/sea-monster-rules-smooth-table-nights' },
@@ -184,7 +187,69 @@ export function articleSections(body: string) {
   return Array.from(body.matchAll(/^## (.+)$/gm)).map(match => ({ title: match[1], id: headingId(match[1]) }));
 }
 
+export const DECKTUNE_WOODCUT_COVERS: Record<string, { src: string; obsidianSrc?: string; alt: string }> = {
+  'learn-magic-free-on-mtg-arena-before-buying-cards': {
+    src: '/og/blog-part01-learn-magic-free-arena-woodcut.jpg',
+    alt: 'DeckTune woodcut cover for Part 1: learning Magic for free on MTG Arena before buying cards',
+  },
+  'five-magic-playstyles-explained-arena-and-in-person': {
+    src: '/og/blog-part02-five-playstyles-woodcut.jpg',
+    alt: 'DeckTune woodcut cover for Part 2: five Magic playstyles explained for Arena and in-person play',
+  },
+  'from-screen-to-kitchen-table-digital-habits-vs-paper-magic': {
+    src: '/og/blog-part03-screen-to-kitchen-table-woodcut.jpg',
+    alt: 'DeckTune woodcut cover for Part 3: from screen to kitchen table, digital habits versus paper Magic',
+  },
+  'deal-7-to-game-night-test-any-deck-online-30-seconds': {
+    src: '/og/blog-tool01-deal7-secretlair-4x3.jpg',
+    obsidianSrc: '/og/blog-tool01-deal7-obsidian-dark-4x3.jpg',
+    alt: 'DeckTune cover for the Deal 7 test tool guide',
+  },
+  'track-real-value-move-spares-echomtg-trademagic': {
+    src: '/og/blog-tool02-value-trade-zine-light-4x3.jpg',
+    obsidianSrc: '/og/blog-tool02-value-trade-secretlair-4x3.jpg',
+    alt: 'DeckTune cover for value tracking and trading spare cards',
+  },
+  'print-cut-sleeve-playtest-before-you-buy-mtg-print': {
+    src: '/og/blog-tool03-proxies-secretlair-4x3.jpg',
+    obsidianSrc: '/og/blog-tool03-proxies-obsidian-dark-4x3.jpg',
+    alt: 'DeckTune cover for printing and sleeving playtest proxies',
+  },
+  'from-manus-to-cue-to-gemini-freebuff-how-decktune-was-built': {
+    src: '/og/blog-build01-decktune-zine-light-4x3.jpg',
+    obsidianSrc: '/og/blog-build01-decktune-secretlair-4x3.jpg',
+    alt: 'DeckTune cover for the DeckTune build story',
+  },
+};
+
+export function woodcutCover(slug: string) {
+  return DECKTUNE_WOODCUT_COVERS[slug];
+}
+
 export function ArticleCover({ slug, compact = false, article }: { slug: string; compact?: boolean; article?: ReadingArticle }) {
+  const { theme } = useDeckTuneTheme();
+  const woodcut = woodcutCover(slug);
+  if (woodcut) {
+    const coverSrc = theme === 'obsidian' && woodcut.obsidianSrc ? woodcut.obsidianSrc : woodcut.src;
+    return (
+      <figure className={`journal-cover journal-cover--art journal-cover--woodcut ${compact ? 'journal-cover--compact' : ''}`}>
+        <div className="journal-cover-link">
+          <img
+            src={coverSrc}
+            alt={woodcut.alt}
+            width="1152"
+            height="864"
+            loading={compact ? 'lazy' : 'eager'}
+            className="object-cover"
+          />
+        </div>
+        <figcaption>
+          <span>DeckTune Field Guide · Woodcut cover</span>
+          <Link href={`/blog/${slug}`}>{article?.title ?? 'Read the field guide'} <ArrowRight size={14} aria-hidden="true" /></Link>
+        </figcaption>
+      </figure>
+    );
+  }
   const feature = readingFeature(slug);
   if (!feature) { const primaryCommander = article?.commander?.split(/\s+vs\.?\s+/i)[0]?.trim(); if (!primaryCommander) return null; const imageUrl = `https://api.scryfall.com/cards/named?exact=${encodeURIComponent(primaryCommander)}&format=image&version=normal`; const cardHref = `/card/${encodeURIComponent(primaryCommander)}`; const image = <img src={imageUrl} alt={primaryCommander} width="488" height="680" loading={compact ? 'lazy' : 'eager'} />; return <figure className={`journal-cover ${compact ? 'journal-cover--compact' : ''} journal-cover--commander`}><Link href={cardHref} aria-label={`Explore ${primaryCommander}`} className="journal-cover-link">{image}</Link><figcaption><span>Primary commander · full card</span><Link href={cardHref}>{primaryCommander} <ArrowRight size={14} aria-hidden="true" /></Link>{cardReference(primaryCommander)?.oracleText && <p className="journal-cover-oracle"><strong>Oracle text</strong><br />{cardReference(primaryCommander)!.oracleText}</p>}<small>Card art and Oracle text via Scryfall · © Wizards of the Coast</small></figcaption></figure>; }
   const ref = journalCardImage(slug);
@@ -378,7 +443,7 @@ const editorialSpotlights: Record<string, { heading: string; description: string
   },
   'fallout-wasteland-battle-box-precon-swerve-2026-11-12': {
     heading: 'Fallout Wasteland Battle Box · visual anchors',
-    description: 'The proposed 60-card ecosystem keeps the source Commander decks, Battle Box concepts, and personal inventory separate.',
+    description: 'The proposed 60-card ecosystem keeps the source Commander decks, Battle Box concepts, and collection layers separate.',
     cards: [
       { name: 'The Master, Transcendent', label: 'Rad-Aggro engine', reason: 'The proposed Mutant Menace route’s repeatable mill and reanimation anchor.' },
       { name: 'Liberty Prime, Recharged', label: 'Brotherhood Control finisher', reason: 'The Science! route’s singular end-game threat after the energy package is compressed.' },
@@ -481,11 +546,16 @@ function CardHoverLink({ href, children }: { href: string; children: React.React
     const title = section.match(/^## (.+)/)?.[1];
     return <section className={title ? 'journal-section' : 'journal-intro'} key={index} aria-label={title}>
       {section.split(/(?=^### )/m).map((subsection, subIndex) => <React.Fragment key={subIndex}>
-      <ReactMarkdown remarkPlugins={[remarkGfm]} components={{
-        h2: ({ children }) => <h2 id={headingId(title ?? String(children))}><span className="journal-section-number" aria-hidden="true">{String(index).padStart(2, '0')}</span>{children}</h2>,
-        h3: ({ children }) => <h3>{children}</h3>,
-        a: ({ href, children }) => href?.startsWith('/card/') ? <CardHoverLink href={href}>{children}</CardHoverLink> : href?.startsWith('/') ? <Link href={href}>{children}</Link> : <a href={href} {...(href?.startsWith('https://') ? { target: '_blank', rel: 'noopener noreferrer' } : {})}>{children}</a>,
-      }}>{EDITORIAL_BOLD_ARTICLE_SLUGS.has(article.slug) ? subsection : autoLinkLegacyCardMentions(subsection)}</ReactMarkdown>
+      {subsection.split(/(\[\[referral:(?:cue|trademagic)\]\]\s*)/g).map((part, partIndex) => {
+        const referralMatch = part.match(/^\[\[referral:(cue|trademagic)\]\]/);
+        if (referralMatch) return <ReferralChip key={`referral-${partIndex}`} id={referralMatch[1] as 'cue' | 'trademagic'} />;
+        if (!part.trim()) return null;
+        return <ReactMarkdown key={`md-${partIndex}`} remarkPlugins={[remarkGfm]} components={{
+          h2: ({ children }) => <h2 id={headingId(title ?? String(children))}><span className="journal-section-number" aria-hidden="true">{String(index).padStart(2, '0')}</span>{children}</h2>,
+          h3: ({ children }) => <h3>{children}</h3>,
+          a: ({ href, children }) => href?.startsWith('/card/') ? <CardHoverLink href={href}>{children}</CardHoverLink> : href?.startsWith('/') ? <Link href={href}>{children}</Link> : <a href={href} {...(href?.startsWith('https://') ? { target: '_blank', rel: 'noopener noreferrer' } : {})}>{children}</a>,
+        }}>{EDITORIAL_BOLD_ARTICLE_SLUGS.has(article.slug) ? part : autoLinkLegacyCardMentions(part)}</ReactMarkdown>;
+      })}
       {article.slug === 'brawlternative-shelf-roundup' && subsection.startsWith('### ') && spotlights.filter(item => subsection.split('\n')[0].includes(item.href)).map(item => <InlineDeck key={item.href} {...item} />)}
       </React.Fragment>)}
     </section>;
@@ -497,6 +567,7 @@ export function ReadingMeta({ body }: { body: string }) {
 }
 
 const EDITORIAL_BOLD_ARTICLE_SLUGS = new Set([
+  'from-manus-to-cue-to-gemini-freebuff-how-decktune-was-built',
   'welcome-to-magic-the-gathering',
   'your-first-mtg-deck-start-with-the-table',
   'simple-mtg-collection-management-for-beginners',

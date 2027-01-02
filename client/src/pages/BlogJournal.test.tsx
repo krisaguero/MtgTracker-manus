@@ -54,7 +54,7 @@ describe('published journal', () => {
     expect(html).toContain('What does this deck want to do?');
     expect(html).toContain('Start with one idea, see how it plays, then make a small change and try again.');
     expect(articles.find(article => article.slug === 'welcome-to-magic-the-gathering')?.summary).toContain('with a Daft Punk analogy');
-    expect(html).toContain('Message Kris to arrange a match');
+    expect(html).toContain('Message the host to arrange a match');
     expect(html).toContain('Explore Sol Ring');
     expect(html).toContain('journal-cover--art');
     expect(html).toContain('version=art_crop');
@@ -90,12 +90,12 @@ describe('published journal', () => {
     expect(metadata.publishedAt).toBe('2026-12-30');
     expect(metadata.robots).toBe('index,follow,max-image-preview:large');
     const staticPage = renderBlogSeoHtml('<!doctype html><html><head><title>Generic</title><!-- BLOG_SEO_START --><!-- BLOG_SEO_END --></head><body></body></html>', article);
-    expect(staticPage).toContain(`<title>${article.title} | MTG Tracker</title>`);
+    expect(staticPage).toContain(`<title>${article.title} | DeckTune</title>`);
     expect(staticPage).toContain(`name="description" content="${article.summary}"`);
     expect(staticPage).toContain(`rel="canonical" href="${metadata.canonicalUrl}"`);
     expect(staticPage).toContain(`name="publish-date" content="2026-12-30"`);
     expect(staticPage).toContain(`name="article:slug" content="${article.slug}"`);
-    expect(staticPage).toContain(`property="og:title" content="${article.title} | MTG Tracker"`);
+    expect(staticPage).toContain(`property="og:title" content="${article.title} | DeckTune"`);
     expect(staticPage).toContain(`property="og:description" content="${article.summary}"`);
     expect(article.relatedSlugs).toHaveLength(3);
     for (const relatedSlug of article.relatedSlugs ?? []) expect(html).toContain(`/blog/${relatedSlug}`);
@@ -244,7 +244,8 @@ describe('published journal', () => {
   });
   it('keeps the hub illustrated and each article connected to three curated related links', () => {
     const hub = page('/blog');
-    expect(hub.match(/<img\b/g)).toHaveLength(articles.filter(article => !article.draft).length);
+    // One extra image is the SEO-safe page hero banner; each published article card keeps one cover image.
+    expect(hub.match(/<img\b/g)).toHaveLength(articles.filter(article => !article.draft).length + 1);
     for (const article of articles) {
       const html = page('/blog/' + article.slug);
       expect(html).toContain('aria-label="Keep reading"');

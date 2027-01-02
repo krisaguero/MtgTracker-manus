@@ -1,0 +1,49 @@
+name: Notify Blog Discord
+
+on:
+  push:
+    branches:
+      - main
+    paths:
+      - 'client/src/data/journalArticles.json'
+  workflow_dispatch:
+    inputs:
+      slug:
+        description: 'Optional blog slug to announce (manual run)'
+        required: false
+        type: string
+      dry_run:
+        description: 'Validate and print payloads without posting to Discord'
+        required: false
+        type: boolean
+        default: false
+
+permissions:
+  contents: read
+
+concurrency:
+  group: notify-blog-discord
+  cancel-in-progress: false
+
+jobs:
+  notify-blog:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 2
+
+      - name: Set up Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+
+      - name: Post concise blog alert to #decktune-updates
+        env:
+          DISCORD_WEBHOOK_UPDATES: ${{ secrets.DISCORD_WEBHOOK_UPDATES }}
+          DIFF_BASE: ${{ github.event.before }}
+          BLOG_SLUG: ${{ inputs.slug }}
+          DRY_RUN: ${{ inputs.dry_run && '1' || '0' }}
+        run: node scripts/notify-blog-discord.mjs

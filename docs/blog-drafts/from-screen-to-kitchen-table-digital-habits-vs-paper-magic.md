@@ -10,7 +10,7 @@ tags: ["paper-magic", "mtg-arena", "battle-box", "new-players", "etiquette"]
 lane: "A"
 status: "published"
 category: "Kitchen Table"
-og_image: "/og/new-player-field-guide-from-screen-to-kitchen-table-digital-habits-vs-paper-magic.svg"
+og_image: "/og/blog-part03-screen-to-kitchen-table-woodcut.jpg"
 ---
 
 Learning Magic on MTG Arena is like learning to drive with an automatic transmission. You pick up the rules of the road fast, and the software handles the mechanical bookkeeping in the background. When you sit down across from real people with paper cards, the rules are the same—you just become the computer.

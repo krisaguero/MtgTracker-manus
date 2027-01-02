@@ -497,16 +497,18 @@ if (ids.length > 0) { setDealtPodIds(ids); setSelectedDeckId(ids[0]); }
   return (
     <div className="min-h-screen bg-background text-foreground">
       {/* HERO */}
-      <header className="relative overflow-hidden border-b-2 border-border bg-card">
-        <div
-          className="pointer-events-none absolute inset-0 opacity-40"
+      <header className="relative isolate overflow-hidden border-b-2 border-border bg-card">
+        <img
+          src="/images/decktune/hero-battle-box-obsidian-16x9.jpg"
+          alt=""
           aria-hidden="true"
-          style={{
-            background:
-              "radial-gradient(circle at 15% 15%, rgba(185,85,66,.25), transparent 35%), radial-gradient(circle at 88% 82%, rgba(78,129,182,.22), transparent 36%)",
-          }}
+          className="absolute inset-0 h-full w-full object-cover object-right"
         />
-        <div className="relative mx-auto max-w-7xl px-4 py-8 sm:px-8 sm:py-12">
+        <div
+          className="pointer-events-none absolute inset-0 bg-gradient-to-r from-background via-background/90 to-background/10 sm:via-background/80 sm:to-transparent"
+          aria-hidden="true"
+        />
+        <div className="relative z-10 mx-auto max-w-7xl px-4 py-8 sm:px-8 sm:py-12">
           <div className="grid gap-8 lg:grid-cols-[minmax(0,1fr)_320px] lg:items-end">
             <div>
               <p className="font-mono text-xs font-black uppercase tracking-[0.22em] text-primary">
@@ -754,7 +756,7 @@ if (ids.length > 0) { setDealtPodIds(ids); setSelectedDeckId(ids[0]); }
                     </>
                   ) : (
                     <>
-                      <Copy className="h-3.5 w-3.5" /> Copy Remote Kit for Clancey
+                      <Copy className="h-3.5 w-3.5" /> Copy Remote Kit for Pod Member
                     </>
                   )}
                 </button>
@@ -812,7 +814,7 @@ if (ids.length > 0) { setDealtPodIds(ids); setSelectedDeckId(ids[0]); }
               })}
             </div>
 
-            <button type="button" aria-pressed={onlyUnplayedByClancey} onClick={() => { setDealtPodIds(null); setOnlyUnplayedByClancey((prev) => !prev); }} className={`border px-2.5 py-1 font-mono text-[10px] font-black uppercase transition-colors ${onlyUnplayedByClancey ? "border-primary bg-primary text-primary-foreground" : "border-border bg-background text-muted-foreground hover:border-primary hover:text-foreground"}`}>Unplayed by Clancey ({unplayedByClanceyCount})</button> <input type="search"
+            <button type="button" aria-pressed={onlyUnplayedByClancey} onClick={() => { setDealtPodIds(null); setOnlyUnplayedByClancey((prev) => !prev); }} className={`border px-2.5 py-1 font-mono text-[10px] font-black uppercase transition-colors ${onlyUnplayedByClancey ? "border-primary bg-primary text-primary-foreground" : "border-border bg-background text-muted-foreground hover:border-primary hover:text-foreground"}`}>Unplayed by Pod Member ({unplayedByClanceyCount})</button> <input type="search"
               value={query}
               onChange={(e) => {
                 setQuery(e.target.value);
@@ -888,7 +890,7 @@ if (ids.length > 0) { setDealtPodIds(ids); setSelectedDeckId(ids[0]); }
           )}
 
           {/* Unified 4-Column Grid */}
-          {viewMode === "grid" ? (<div className="mt-4 grid gap-4 sm:grid-cols-2 xl:grid-cols-4">{visibleDecks.map((deck, idx) => (<BattleBoxDeckCard key={deck.id} deck={deck} deckNumber={idx + 1} isSelected={selectedDeck?.id === deck.id} proxyPrintEnabled={proxyPrintEnabled} onSelectDeck={handleSelectDeck} onDownload={(d) => downloadFile(unifiedDeckListText(d), `${d.id}.txt`)} />))}</div>) : (<div className="mt-4 overflow-x-auto border border-border bg-card"><table className="w-full text-left text-xs"><thead className="border-b border-border bg-muted/40 font-mono text-[10px] uppercase text-muted-foreground"><tr><th className="p-2.5">#</th><th className="p-2.5">Deck</th><th className="p-2.5">Colors</th><th className="p-2.5">Archetype</th><th className="p-2.5">Source / Era</th><th className="p-2.5">Clancey</th><th className="p-2.5 text-right">Actions</th></tr></thead><tbody>{visibleDecks.map((deck, idx) => { const piloted = clanceyLog.pilotedDeckIds.includes(deck.id); const active = selectedDeck?.id === deck.id; return (<tr key={deck.id} className={`border-b border-border last:border-b-0 ${active ? "bg-primary/5" : "hover:bg-muted/20"}`}><td className="p-2.5 font-mono text-muted-foreground">{idx + 1}</td><td className="p-2.5 font-bold">{deck.title}</td><td className="p-2.5 font-mono">{deck.colors.join("") || "C"}</td><td className="p-2.5">{deck.archetype}</td><td className="p-2.5 text-muted-foreground">{deck.sourceLabel} · {deck.eraLabel}</td><td className="p-2.5 font-mono text-[10px] uppercase">{piloted ? <span className="text-emerald-600 dark:text-emerald-400">Piloted</span> : <span className="text-muted-foreground">Unplayed</span>}</td><td className="p-2.5 text-right"><div className="inline-flex gap-1.5"><button type="button" onClick={() => handleSelectDeck(deck)} className="border border-primary px-2 py-0.5 font-mono text-[10px] font-black uppercase text-primary hover:bg-primary hover:text-primary-foreground">Inspect</button><button type="button" onClick={() => downloadFile(unifiedDeckListText(deck), `${deck.id}.txt`)} className="border border-border px-2 py-0.5 font-mono text-[10px] font-black uppercase hover:border-primary">TXT</button></div></td></tr>); })}</tbody></table></div>)}
+          {viewMode === "grid" ? (<div className="mt-4 grid gap-4 sm:grid-cols-2 xl:grid-cols-4">{visibleDecks.map((deck, idx) => (<BattleBoxDeckCard key={deck.id} deck={deck} deckNumber={idx + 1} isSelected={selectedDeck?.id === deck.id} proxyPrintEnabled={proxyPrintEnabled} onSelectDeck={handleSelectDeck} onDownload={(d) => downloadFile(unifiedDeckListText(d), `${d.id}.txt`)} />))}</div>) : (<div className="mt-4 overflow-x-auto border border-border bg-card"><table className="w-full text-left text-xs"><thead className="border-b border-border bg-muted/40 font-mono text-[10px] uppercase text-muted-foreground"><tr><th className="p-2.5">#</th><th className="p-2.5">Deck</th><th className="p-2.5">Colors</th><th className="p-2.5">Archetype</th><th className="p-2.5">Source / Era</th><th className="p-2.5">Pod Member</th><th className="p-2.5 text-right">Actions</th></tr></thead><tbody>{visibleDecks.map((deck, idx) => { const piloted = clanceyLog.pilotedDeckIds.includes(deck.id); const active = selectedDeck?.id === deck.id; return (<tr key={deck.id} className={`border-b border-border last:border-b-0 ${active ? "bg-primary/5" : "hover:bg-muted/20"}`}><td className="p-2.5 font-mono text-muted-foreground">{idx + 1}</td><td className="p-2.5 font-bold">{deck.title}</td><td className="p-2.5 font-mono">{deck.colors.join("") || "C"}</td><td className="p-2.5">{deck.archetype}</td><td className="p-2.5 text-muted-foreground">{deck.sourceLabel} · {deck.eraLabel}</td><td className="p-2.5 font-mono text-[10px] uppercase">{piloted ? <span className="text-emerald-600 dark:text-emerald-400">Piloted</span> : <span className="text-muted-foreground">Unplayed</span>}</td><td className="p-2.5 text-right"><div className="inline-flex gap-1.5"><button type="button" onClick={() => handleSelectDeck(deck)} className="border border-primary px-2 py-0.5 font-mono text-[10px] font-black uppercase text-primary hover:bg-primary hover:text-primary-foreground">Inspect</button><button type="button" onClick={() => downloadFile(unifiedDeckListText(deck), `${deck.id}.txt`)} className="border border-border px-2 py-0.5 font-mono text-[10px] font-black uppercase hover:border-primary">TXT</button></div></td></tr>); })}</tbody></table></div>)}
 
           {visibleDecks.length === 0 && (
             <p className="mt-4 border border-border bg-card p-5 text-sm text-muted-foreground">
@@ -1440,7 +1442,7 @@ if (ids.length > 0) { setDealtPodIds(ids); setSelectedDeckId(ids[0]); }
             <ArrowDownToLine className="mt-0.5 h-5 w-5 shrink-0 text-primary" />
             <div>
               <h2 className="font-mono text-xs font-black uppercase tracking-widest">
-                Curated by Kris Aguero
+                Curated by DeckTune
               </h2>
               <p className="mt-1 text-xs leading-5 text-muted-foreground">
                 Static shared 60-card lists across Retro Core, Period Boxes, and

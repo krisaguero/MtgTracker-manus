@@ -56,6 +56,6 @@ describe('market mover linkage and Commander price lineage', () => {
     expect(value.pricedCards).toBeGreaterThan(0);
     expect(value.totalUsd).toBeGreaterThan(0);
     expect(value.coveragePercent).toBeGreaterThan(0);
-    expect(value.updatedAt).toMatch(/2026|Price index/);
+    expect(value.updatedAt).toMatch(/202[67]|Price index/);
   });
 });

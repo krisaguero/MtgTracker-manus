@@ -7,6 +7,7 @@ import { CommandPalette } from './components/CommandPalette';
 import { RouteLoadingSkeleton } from './components/PageSkeletons';
 import { SiteFooter } from './components/SiteFooter';
 import { ThemeProvider } from './contexts/ThemeContext';
+import { DeckTuneThemeProvider } from './contexts/DeckTuneThemeContext';
 import { PwaInstallBanner } from '@/components/PwaInstallBanner';
 import { Toaster } from '@/components/ui/sonner';
 import { PrivateInventoryProvider } from '@/contexts/PrivateInventoryContext';
@@ -137,6 +138,8 @@ const MarketHub = lazyWithRetry(() => import('@/pages/MarketHub'));
 const MarketDesk = lazyWithRetry(() => import('@/pages/MarketDesk'));
 const TabletopPaperSpotlight = lazyWithRetry(() => import('@/pages/TabletopPaperSpotlight'));
 const BlogJournal = lazyWithRetry(() => import('@/pages/BlogJournal'));
+const Contribute = lazyWithRetry(() => import('@/pages/Contribute'));
+const PublicBrews = lazyWithRetry(() => import('@/pages/PublicBrews'));
 const AccountShelf = lazyWithRetry(() => import('@/pages/AccountShelf'));
 const PublicDeckProfile = lazyWithRetry(() => import('@/pages/PublicDeckProfile'));
 const Privacy = lazyWithRetry(() => import('@/pages/Privacy'));
@@ -185,6 +188,8 @@ function Router() {
         <Route path="/market-report" component={MarketReport} />
         <Route path="/blog/:slug" component={BlogJournal} />
         <Route path="/blog" component={BlogJournal} />
+        <Route path="/contribute" component={Contribute} />
+        <Route path="/brews" component={PublicBrews} />
         <Route path="/privacy" component={Privacy} />
         <Route path="/affiliate-disclosure" component={AffiliateDisclosure} />
         <Route path="/shelf" component={AccountShelf} />
@@ -240,22 +245,20 @@ function Router() {
         <Route path="/scenarios" component={ScenariosHub} />
         <Route path="/arena-duel" component={ArenaDuelPage} />
         <Route path="/sitemap" component={SiteMap} />
-        <Route path={'/:setCode'} component={SetDetail} />
-        <Route path={'/card/:cardName'} component={CardDetail} />
         <Route path={'/404'} component={BlindEternitiesNotFound} />
+        <Route path={'/card/:cardName'} component={CardDetail} />
+        <Route path={'/:setCode'} component={SetDetail} />
         <Route component={BlindEternitiesNotFound} />
       </Switch>
     </Suspense>
   );
 }
 function BlindEternitiesNotFound() {
-  const triggerSearch = () => window.dispatchEvent(new KeyboardEvent('keydown', { key: 'k', metaKey: true, ctrlKey: true, bubbles: true }));
-  return (
-    <main className="container flex min-h-[60vh] items-center justify-center py-16">
-      <div className="w-full max-w-xl rounded-2xl border border-border bg-card p-8 text-center shadow-sm">
-        <p className="text-xs font-semibold uppercase tracking-[0.2em] text-muted-foreground">404 · Planeswalker Alert</p>
-       <h1 className="mt-2 text-3xl font-bold tracking-tight">Lost in the Blind Eternities</h1><p className="mt-3 text-sm text-muted-foreground">The page you requested has drifted beyond this plane. Jump back to a known destination or open quick search.</p>
-        <div className="mt-6 flex flex-wrap items-center justify-center gap-3"><Link href="/" className="rounded-md bg-primary px-4 py-2 text-sm font-medium text-primary-foreground hover:opacity-90">Home</Link><Link href="/deck-gallery" className="rounded-md border border-border px-4 py-2 text-sm font-medium hover:bg-muted">Deck Archive</Link><Link href="/blog" className="rounded-md border border-border px-4 py-2 text-sm font-medium hover:bg-muted">Journal</Link><button type="button" onClick={triggerSearch} className="rounded-md border border-border px-4 py-2 text-sm font-semibold hover:bg-muted">SEARCH ⌘K</button></div></div></main>);}
+  useEffect(() => {
+    import('@/lib/achievementEngine').then(({ record404Visit }) => record404Visit()).catch(() => {});
+  }, []);
+  return <NotFound />;
+}
 
 function RouteScrollReset() {
   const [location] = useLocation();
@@ -303,6 +306,7 @@ function App() {
 
   return (
     <ErrorBoundary>
+      <DeckTuneThemeProvider>
       <ThemeProvider defaultTheme="light">
         <PrivateInventoryProvider>
         <TooltipProvider>
@@ -316,6 +320,7 @@ function App() {
         </TooltipProvider>
         </PrivateInventoryProvider>
       </ThemeProvider>
+      </DeckTuneThemeProvider>
     </ErrorBoundary>
   );
 }

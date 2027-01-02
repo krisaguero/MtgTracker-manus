@@ -10,7 +10,7 @@ tags: ["playstyles", "archetypes", "mtg-arena", "commander", "battle-box"]
 lane: "A"
 status: "published"
 category: "Playstyles"
-og_image: "/og/new-player-field-guide-five-magic-playstyles-explained-arena-and-in-person.svg"
+og_image: "/og/blog-part02-five-playstyles-woodcut.jpg"
 ---
 
 When you first start Magic, most deck names sound like insider jargon. Once you strip away the buzzwords, almost every deck falls into one of **five broad playstyles**. Knowing which one matches your brain saves time, Gold, and cardboard.

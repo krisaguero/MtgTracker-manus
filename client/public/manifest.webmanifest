@@ -1,16 +1,22 @@
 {
-  "name": "MTG Sets Tracker",
-  "short_name": "MTG Tracker",
-  "description": "A chronological Magic: The Gathering set and Commander discovery hub.",
+  "name": "DeckTune",
+  "short_name": "DeckTune",
+  "description": "DeckTune is a Magic: The Gathering deck, card, and open play journal with a Zine and Obsidian theme.",
   "start_url": "/",
   "display": "standalone",
-  "background_color": "#f8f8f8",
-  "theme_color": "#3d2a8f",
+  "background_color": "#F2ECE0",
+  "theme_color": "#F2ECE0",
   "icons": [
     {
-      "src": "/mtg-mark.svg",
-      "sizes": "any",
-      "type": "image/svg+xml",
+      "src": "/icons/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/icons/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
       "purpose": "any maskable"
     }
   ]

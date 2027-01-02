@@ -49,17 +49,35 @@ export function battleBoxPackageRows(
   deck: RetroBattleBoxDeck,
   group: BattleBoxPackage
 ) {
-  // Preserve every source line and its proxy annotation, even repeated names.
-  return deck.groups
-    .flatMap((sourceGroup, groupIndex) =>
-      sourceGroup.cards.map((card, cardIndex) => ({
-        ...card,
-        sourceGroup: sourceGroup.label,
-        sourceKey: `${groupIndex}-${cardIndex}`,
-        role: group.cards.find(entry => entry.name === card.name)?.role,
-      }))
-    )
-    .filter(card => group.cards.some(entry => entry.name === card.name));
+  // Public Battle Box tiles show one clean row per card name. Split source lines
+  // such as a real copy plus a [PROXY] copy are merged into a single total.
+  const merged = new Map<string, {
+    name: string;
+    quantity: number;
+    proxy?: boolean;
+    sourceGroup: string;
+    sourceKey: string;
+    role?: string;
+  }>();
+  deck.groups.forEach((sourceGroup, groupIndex) => {
+    sourceGroup.cards.forEach((card, cardIndex) => {
+      if (!group.cards.some(entry => entry.name === card.name)) return;
+      const key = card.name.trim().toLowerCase();
+      const existing = merged.get(key);
+      if (existing) {
+        existing.quantity += card.quantity;
+      } else {
+        merged.set(key, {
+          ...card,
+          proxy: false,
+          sourceGroup: sourceGroup.label,
+          sourceKey: `${groupIndex}-${cardIndex}`,
+          role: group.cards.find(entry => entry.name === card.name)?.role,
+        });
+      }
+    });
+  });
+  return Array.from(merged.values());
 }
 export function battleBoxOracleText(reference: BattleBoxReference | undefined) {
   return (

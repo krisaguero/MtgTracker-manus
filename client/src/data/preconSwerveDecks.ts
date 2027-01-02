@@ -27,7 +27,7 @@ function buildSwerveEntry(opts: {
     id: opts.id,
     title: opts.title,
     group: "owner_archive_list",
-    creditLine: "Commander Precon Swerve Series · Kris Aguero",
+    creditLine: "Commander Precon Swerve Series · DeckTune",
     savedFormat: opts.savedFormat,
     displayStatus: "Target met · Precon Swerve",
     mainCopies,

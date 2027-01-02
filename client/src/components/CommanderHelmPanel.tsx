@@ -1,5 +1,7 @@
 import React, { useState, useEffect } from "react";
 import { ExternalLink } from "lucide-react";
+import { Link } from "wouter";
+import { cardIndexHref } from "@/components/CardIndexLink";
 import { getPublicCardImageUri } from "@/lib/deckGalleryImageUris";
 import { getMarketCardImageUrls } from "@/lib/marketCardArtLookup";
 import type {
@@ -124,7 +126,7 @@ function SeparateChildGuess({
           imageUriForName={imageUriForName}
         />
         <div className="min-w-0">
-          <p className="break-words text-sm font-black">{guess.name}</p>
+              <Link href={cardIndexHref(guess.name)} className="mt-2 block break-words text-sm font-black text-primary underline decoration-primary/40 underline-offset-2 hover:decoration-primary">{guess.name}</Link>
           <p className="mt-1 text-[10px] leading-4 text-muted-foreground">
             {childLocationText(guess)}
           </p>
@@ -205,9 +207,9 @@ export function CommanderHelmPanel({
                 className="aspect-[488/330] w-full"
                 imageUriForName={imageUriForName}
               />
-              <p className="mt-2 break-words text-sm font-black leading-5">
+              <Link href={cardIndexHref(card.name)} className="mt-2 block break-words text-sm font-black leading-5 text-primary underline decoration-primary/40 underline-offset-2 hover:decoration-primary">
                 {card.name}
-              </p>
+              </Link>
               <p className="mt-1 text-[10px] leading-4 text-muted-foreground">
                 {sourceLocationText(card)}
               </p>

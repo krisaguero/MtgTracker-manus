@@ -1,5 +1,7 @@
 import React, { useState } from "react";
+
 import { CardImageZoom } from "@/components/CardImageZoom";
+import { cardIndexHref } from "@/components/CardIndexLink";
 import {
   getDeckGalleryRoleReading,
   getDeckGalleryRemainderCards,
@@ -48,7 +50,7 @@ function CardGrid({
                 />
           </div>}
           <div className="mt-2 flex items-start justify-between gap-1 text-[11px] leading-4">
-            <span className="min-w-0 break-words font-semibold">{card.name}</span>
+            <a href={cardIndexHref(card.name)} className="min-w-0 break-words font-semibold text-primary underline decoration-primary/40 underline-offset-2 hover:decoration-primary">{card.name}</a>
             <span className="shrink-0 font-mono tabular-nums text-muted-foreground">
               {card.quantity}×
             </span>
@@ -160,7 +162,7 @@ function ExactSavedOrderList({ entry, makesItHumMap }: { entry: DeckSourceView ;
               key={`${card.name}-${index}`}
               className={`flex items-start justify-between gap-4 px-3 py-2 text-sm ${humPick ? "border-primary ring-2 ring-primary/60 bg-primary/5" : ""}`}
             >
-              <span className="min-w-0 break-words">{card.name} {humPick ? (<span title={humPick.reason} className="ml-2 inline-block bg-primary px-1.5 py-0.5 font-mono text-[9px] font-black uppercase tracking-wider text-primary-foreground">Makes it hum</span>) : null}</span>
+              <span className="min-w-0 break-words"><a href={cardIndexHref(card.name)} className="text-primary underline decoration-primary/40 underline-offset-2 hover:decoration-primary">{card.name}</a> {humPick ? (<span title={humPick.reason} className="ml-2 inline-block bg-primary px-1.5 py-0.5 font-mono text-[9px] font-black uppercase tracking-wider text-primary-foreground">Makes it hum</span>) : null}</span>
               <span className="shrink-0 font-mono text-xs tabular-nums text-muted-foreground">
                 {card.quantity}×
               </span>

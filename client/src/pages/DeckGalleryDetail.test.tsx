@@ -7,6 +7,7 @@ import { describe, expect, it } from "vitest";
 import type { DeckGalleryPayload } from "@/lib/deckGallery";
 import type { DeckGalleryTunedChildrenPayload } from "@/lib/deckGalleryTunedChildren";
 import { DeckGalleryCardPresentation } from "@/components/DeckGalleryRoleReading";
+import { cardIndexHref } from "@/components/CardIndexLink";
 import { getDeckGalleryCardImageUri } from "@/lib/deckGalleryImageUris";
 import { DeckGalleryDetailView } from "./DeckGalleryDetail";
 import {
@@ -67,6 +68,16 @@ describe("individual public Deck Gallery pages", () => {
       expect(html).toContain(escapeHtml(deck.creditLine));
       expect(html).toContain("Show exact saved-order list");
       expect(html).toContain("Categories");
+      for (const card of [...deck.main, ...deck.sideboard]) {
+        expect(html, `${deck.title}: internal card link for ${card.name}`).toContain(
+          `href="${escapeHtml(cardIndexHref(card.name))}"`
+        );
+      }
+      for (const commander of deck.helm.commanders) {
+        expect(html, `${deck.title}: internal commander link for ${commander.name}`).toContain(
+          `href="${escapeHtml(cardIndexHref(commander.name))}"`
+        );
+      }
       if (deck.helm.commanders.length > 0) {
         expect(html).toContain('aria-label="Commander focus"');
         expect(html).toContain("Commander focus");
@@ -182,15 +193,27 @@ describe("individual public Deck Gallery pages", () => {
   it("shows the exact source order only in the alternate view", () => {
     const deck = entry("Akiri-Silas Tokens");
     const savedOrderHtml = renderToStaticMarkup(
-      <DeckGalleryCardPresentation
-        entry={deck}
-        reading={getDeckGalleryRoleReading(deck.id)}
-        view="saved-order"
-      />
+      <Router ssrPath={`/deck-gallery/${deck.id}`}>
+        <DeckGalleryCardPresentation
+          entry={deck}
+          reading={getDeckGalleryRoleReading(deck.id)}
+          view="saved-order"
+        />
+      </Router>
     );
       expect(savedOrderHtml).toContain(`Main deck · ${deck.mainCopies} copies`);
       expect(savedOrderHtml).toContain(`Sideboard · ${deck.sideboardCopies} copies`);
     expect(savedOrderHtml).not.toContain("data-gallery-card-view=");
+    for (const card of [
+      ...deck.main,
+      ...deck.sideboard,
+      ...(deck.sourceZones?.commander ?? []),
+      ...(deck.sourceZones?.maybeboard ?? []),
+    ]) {
+      expect(savedOrderHtml, `saved-order card link for ${card.name}`).toContain(
+        `href="${escapeHtml(cardIndexHref(card.name))}"`
+      );
+    }
     if (deck.main.length > 1) {
       expect(savedOrderHtml.indexOf(escapeHtml(deck.main[0].name))).toBeLessThan(
         savedOrderHtml.indexOf(escapeHtml(deck.main[deck.main.length - 1].name))
