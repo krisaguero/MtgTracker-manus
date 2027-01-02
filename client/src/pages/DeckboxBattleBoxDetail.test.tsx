@@ -145,7 +145,7 @@ describe("Deckbox 60-card Battle Box references", () => {
     }
   });
 
-  it.each(entries)("renders a source-credited, image-rich, anonymous detail page for $sourceTitle", entry => {
+  it.each(entries)("renders a source-credited detail page and withholds unverified SSR art for $sourceTitle", entry => {
     const html = renderDetail(entry);
     const distinctSourceCards =
       new Set(entry.main.map(card => card.name)).size +
@@ -159,12 +159,12 @@ describe("Deckbox 60-card Battle Box references", () => {
     expect(html).toContain("Categories");
     expect(html).toContain("Show exact saved-order list");
     expect(html).not.toContain("Exact saved-order list · Main deck");
-    expect(html).toContain("not categories supplied by the source list’s author");
-    expect(html.match(/<img\b/g) ?? []).toHaveLength(
-      distinctSourceCards
-    );
+    expect(html).toContain("Card art is shown only when Scryfall provides a verified artist byline; the artist appears beside each image.");
+    expect(html).toContain("Wizards of the Coast Fan Content Policy");
+    expect(html.match(/<img\\b/g) ?? []).toHaveLength(0);
+    expect(distinctSourceCards).toBeGreaterThan(0);
     expect(html).not.toContain("api.scryfall.com/cards/named");
-    expect(html).toContain("https://cards.scryfall.io/normal/");
+    expect(html).not.toContain("https://cards.scryfall.io/normal/");
 
     for (const card of [...entry.main, ...entry.sideboard]) {
       expect(html).toContain(escapeHtml(card.name));

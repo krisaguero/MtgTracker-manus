@@ -6,9 +6,8 @@ import {
   type DeckGalleryTunedChild,
   type DeckGalleryTunedChildChange,
 } from "@/lib/deckGalleryTunedChildren";
-import { CardIndexLink, CardMediaFrame, cardIndexHref } from "@/components/CardIndexLink";
-import { CardImageZoom } from "@/components/CardImageZoom";
-import { getPublicCardImageUri } from "@/lib/deckGalleryImageUris";
+import { CardIndexLink } from "@/components/CardIndexLink";
+import { DeckGalleryAttribution } from "@/components/DeckGalleryAttribution";
 import { TunedChildSkeleton } from "@/components/PageSkeletons";
 
 export function DeckGalleryTunedChildView({ child }: { child: DeckGalleryTunedChild }) {
@@ -34,7 +33,7 @@ export function DeckGalleryTunedChildView({ child }: { child: DeckGalleryTunedCh
       <header className="mx-auto mt-4 max-w-6xl border-2 border-border bg-card shadow-sm">
         <div className="p-5 sm:p-8">
           <p className="font-mono text-xs font-black uppercase tracking-[0.2em] text-primary">
-            Separate child revision · source list unchanged
+            Tuned variant · original list untouched
           </p>
           <div className="mt-4 flex flex-wrap gap-2 text-[11px] font-bold">
             <Badge>{child.status}</Badge>
@@ -70,7 +69,7 @@ export function DeckGalleryTunedChildView({ child }: { child: DeckGalleryTunedCh
           </div>
           <div className="p-5 sm:p-6">
             <h2 className="text-sm font-black">Status and attribution</h2>
-            <p className="mt-2 text-sm leading-6 text-muted-foreground">{child.attributionNote}</p>
+            <p className="mt-2 text-sm leading-6 text-muted-foreground">This is a separate tuned variant. The original list is unchanged.{child.parentGroup === "robert_title_credit" ? " The source title credit remains with Robogles; this variant is not authored or endorsed by Robert." : ""}</p>
             <p className="mt-2 text-sm leading-6 text-muted-foreground">{child.ownershipStatus} This is proposed and unplayed; no purchase or ownership claim is made.</p>
           </div>
         </div>
@@ -163,6 +162,7 @@ export function DeckGalleryTunedChildView({ child }: { child: DeckGalleryTunedCh
         </section>
       </div>
 
+      <DeckGalleryAttribution />
       <footer className="mx-auto mt-8 flex max-w-6xl flex-wrap gap-3 border-t-2 border-border pt-5">
         <Link href={child.parentHref} className="inline-flex min-h-11 items-center gap-2 border-2 border-border bg-card px-4 py-2 text-xs font-bold hover:border-primary"><ArrowLeft className="h-4 w-4" aria-hidden="true" /> Return to parent list</Link>
         <Link href="/deck-gallery/children" className="inline-flex min-h-11 items-center gap-2 border-2 border-border bg-card px-4 py-2 text-xs font-bold hover:border-primary">More tuned children <ArrowRight className="h-4 w-4" aria-hidden="true" /></Link>
@@ -246,12 +246,8 @@ function PlanCard({ title, children }: { title: string; children: React.ReactNod
 }
 
 function VisualChildCard({ name, quantity, compact = false }: { name: string; quantity?: number; compact?: boolean }) {
-  const imageUri = getPublicCardImageUri(name, "normal");
   return (
     <article className="min-w-0 border border-border bg-card">
-      <CardMediaFrame className={compact ? "" : "bg-muted/40"}>
-        {imageUri ? <CardImageZoom src={imageUri} alt={name} /> : <div className="flex h-full items-center justify-center p-3 text-center text-xs font-bold text-muted-foreground">{name}<br />Artwork unavailable</div>}
-      </CardMediaFrame>
       <div className="min-w-0 p-2.5 sm:p-3">
         <div className="flex flex-wrap gap-1.5"><span className="border border-border px-1.5 py-0.5 text-[10px] font-bold">{quantity ?? 1}×</span></div>
         <h4 className="mt-2 break-words text-sm font-black leading-5">{name}</h4>
@@ -262,14 +258,8 @@ function VisualChildCard({ name, quantity, compact = false }: { name: string; qu
 }
 
 function CardMention({ name, quantity, compact = false }: { name: string; quantity?: number; compact?: boolean }) {
-  const imageUri = getPublicCardImageUri(name, "normal");
   return (
     <span className={`inline-flex min-w-0 items-center gap-2 ${compact ? "text-xs" : "text-sm"}`}>
-      <a href={cardIndexHref(name)} className={`group block shrink-0 border border-border bg-muted shadow-sm transition-transform hover:-translate-y-0.5 hover:border-primary focus:outline-none focus-visible:ring-2 focus-visible:ring-primary ${compact ? "w-10" : "w-14 sm:w-16"}`} aria-label={`Open ${name} card details`}>
-        <CardMediaFrame>
-          {imageUri ? <img src={imageUri} alt={`${name} card frame`} loading="lazy" decoding="async" className="h-full w-full object-cover" /> : <span className="flex h-full items-center justify-center p-1 text-center text-[8px] font-bold leading-tight text-muted-foreground">{name}</span>}
-        </CardMediaFrame>
-      </a>
       <span className="min-w-0">
         <span className="block font-semibold leading-5">{quantity ? `${quantity}× ` : ""}{name}</span>
         <CardIndexLink name={name} compact className="mt-1" />

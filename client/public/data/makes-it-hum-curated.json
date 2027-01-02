@@ -1,0 +1,717 @@
+{
+  "cards": [
+    {
+      "name": "Heroes in a Half Shell",
+      "role": "Combat Trigger Engine",
+      "isGenericStaple": false,
+      "decks": [
+        {
+          "name": "Turtle Power!",
+          "slug": "precon-tmc-turtle-power",
+          "commander": "Heroes in a Half Shell",
+          "format": "Commander · Official Precon (TMC · 2026)",
+          "why": "Vigilance, menace, trample, and haste keep the commander in combat; combat damage from your Mutants, Ninjas, and Turtles grows those creatures and draws cards."
+        }
+      ]
+    },
+    {
+      "name": "Leonardo, the Balance",
+      "role": "Tribal/Type Lord",
+      "isGenericStaple": false,
+      "decks": [
+        {
+          "name": "Turtle Power!",
+          "slug": "precon-tmc-turtle-power",
+          "commander": "Heroes in a Half Shell",
+          "format": "Commander · Official Precon (TMC · 2026)",
+          "why": "Once each turn, a token you make can put a +1/+1 counter on each creature you control; his five-color activation gives your team menace, trample, and lifelink for the turn."
+        }
+      ]
+    },
+    {
+      "name": "Donatello, the Brains",
+      "role": "Payoff Engine",
+      "isGenericStaple": false,
+      "decks": [
+        {
+          "name": "Turtle Power!",
+          "slug": "precon-tmc-turtle-power",
+          "commander": "Heroes in a Half Shell",
+          "format": "Commander · Official Precon (TMC · 2026)",
+          "why": "Whenever your effect creates tokens, it also creates a Mutagen token, adding another token entry to feed Leonardo’s once-per-turn counter trigger."
+        }
+      ]
+    },
+    {
+      "name": "Kambal, Profiteering Mayor",
+      "role": "Token/Resource Generator",
+      "isGenericStaple": false,
+      "decks": [
+        {
+          "name": "Borg Cube Zero-Dollar Collective",
+          "slug": "borg-cube-zero-dollar-collective",
+          "commander": "Borg Cube",
+          "format": "Commander · READY TO PLAY",
+          "why": "Mirrors opponents' token creation and drains the table whenever tokens enter under your control."
+        }
+      ]
+    },
+    {
+      "name": "Marionette Apprentice",
+      "role": "Sac/Trigger Enabler",
+      "isGenericStaple": false,
+      "decks": [
+        {
+          "name": "Borg Cube Zero-Dollar Collective",
+          "slug": "borg-cube-zero-dollar-collective",
+          "commander": "Borg Cube",
+          "format": "Commander · READY TO PLAY",
+          "why": "Punishes every artifact or creature leaving your board with reliable life drain while bringing a Servo body."
+        }
+      ]
+    },
+    {
+      "name": "Mirkwood Bats",
+      "role": "Payoff Engine",
+      "isGenericStaple": false,
+      "decks": [
+        {
+          "name": "Borg Cube Zero-Dollar Collective",
+          "slug": "borg-cube-zero-dollar-collective",
+          "commander": "Borg Cube",
+          "format": "Commander · READY TO PLAY",
+          "why": "Triggers life loss on both creating and sacrificing tokens, doubling the damage output of every treasure or creature loop."
+        }
+      ]
+    },
+    {
+      "name": "Nadier's Nightblade",
+      "role": "Payoff Engine",
+      "isGenericStaple": false,
+      "decks": [
+        {
+          "name": "Borg Cube Zero-Dollar Collective",
+          "slug": "borg-cube-zero-dollar-collective",
+          "commander": "Borg Cube",
+          "format": "Commander · READY TO PLAY",
+          "why": "Turns every sacrificed or dying token into a table-wide drain to close out stalled boards."
+        }
+      ]
+    },
+    {
+      "name": "Captain Jean-Luc Picard",
+      "role": "Tribal/Type Lord",
+      "isGenericStaple": false,
+      "decks": [
+        {
+          "name": "Star Trek Zero-Cut · 1. Starfleet Command (W → Azorius W/U)",
+          "slug": "star-trek-zero-cut-starfleet-command",
+          "commander": "Captain Jean-Luc Picard",
+          "format": "Battle Box · 60-Card Finale · READY TO PLAY",
+          "why": "His anthem boosts the crew, creature and Spacecraft casts add Officer tokens, and seven untapped Officers can find a Spacecraft and put it into play with charge counters."
+        }
+      ]
+    },
+    {
+      "name": "Picard, Leading by Example",
+      "role": "Tribal/Type Lord",
+      "isGenericStaple": false,
+      "decks": [
+        {
+          "name": "Star Trek Zero-Cut · 1. Starfleet Command (W → Azorius W/U)",
+          "slug": "star-trek-zero-cut-starfleet-command",
+          "commander": "Captain Jean-Luc Picard",
+          "format": "Battle Box · 60-Card Finale · READY TO PLAY",
+          "why": "His tap ability turns his current power into a same-turn boost for another creature, adding a focused combat push alongside the commander’s team-wide anthem."
+        }
+      ]
+    },
+    {
+      "name": "Una Chin-Riley, Number One",
+      "role": "Payoff Engine",
+      "isGenericStaple": false,
+      "decks": [
+        {
+          "name": "Star Trek Zero-Cut · 1. Starfleet Command (W → Azorius W/U)",
+          "slug": "star-trek-zero-cut-starfleet-command",
+          "commander": "Captain Jean-Luc Picard",
+          "format": "Battle Box · 60-Card Finale · READY TO PLAY",
+          "why": "When your attackers total at least 8 power, she gives an attacking creature +2/+0 and first strike for the turn, improving the crew’s combat math."
+        }
+      ]
+    },
+    {
+      "name": "Mr. Spock, Science Officer",
+      "role": "Payoff Engine",
+      "isGenericStaple": false,
+      "decks": [
+        {
+          "name": "Star Trek Zero-Cut · 2. Science & Temporal Division (U → Simic G/U)",
+          "slug": "star-trek-zero-cut-science-temporal",
+          "commander": "Mr. Spock, Science Officer",
+          "format": "Battle Box · 60-Card Finale · READY TO PLAY",
+          "why": "Every card you would draw becomes two cards instead, turning each draw effect into extra card flow for the Science deck."
+        }
+      ]
+    },
+    {
+      "name": "Lieutenant Commander Data",
+      "role": "Payoff Engine",
+      "isGenericStaple": false,
+      "decks": [
+        {
+          "name": "Star Trek Zero-Cut · 2. Science & Temporal Division (U → Simic G/U)",
+          "slug": "star-trek-zero-cut-science-temporal",
+          "commander": "Mr. Spock, Science Officer",
+          "format": "Battle Box · 60-Card Finale · READY TO PLAY",
+          "why": "Any player’s noncreature spell adds a +1/+1 counter to Data; he can trade three counters among your creatures for a card."
+        }
+      ]
+    },
+    {
+      "name": "Data, New Life",
+      "role": "Payoff Engine",
+      "isGenericStaple": false,
+      "decks": [
+        {
+          "name": "Star Trek Zero-Cut · 2. Science & Temporal Division (U → Simic G/U)",
+          "slug": "star-trek-zero-cut-science-temporal",
+          "commander": "Mr. Spock, Science Officer",
+          "format": "Battle Box · 60-Card Finale · READY TO PLAY",
+          "why": "Each card you draw adds a +1/+1 counter to Data; with Spock, a would-be single-card draw becomes two draws and can grow Data twice."
+        }
+      ]
+    },
+    {
+      "name": "Elim Garak, Simple Tailor",
+      "role": "Sac/Trigger Enabler",
+      "isGenericStaple": false,
+      "decks": [
+        {
+          "name": "Star Trek Zero-Cut · 3. Borg Collective & Section 31 (B → Golgari B/G)",
+          "slug": "star-trek-zero-cut-borg-section-31",
+          "commander": "Elim Garak, Simple Tailor",
+          "format": "Battle Box · 60-Card Finale · READY TO PLAY",
+          "why": "Menace pressures through blockers, while choosing modes to face a dilemma makes each opponent lose 2 life and gains you 2."
+        }
+      ]
+    },
+    {
+      "name": "Armus, Skin of Evil",
+      "role": "Payoff Engine",
+      "isGenericStaple": false,
+      "decks": [
+        {
+          "name": "Star Trek Zero-Cut · 3. Borg Collective & Section 31 (B → Golgari B/G)",
+          "slug": "star-trek-zero-cut-borg-section-31",
+          "commander": "Elim Garak, Simple Tailor",
+          "format": "Battle Box · 60-Card Finale · READY TO PLAY",
+          "why": "His end-step trigger makes a chosen opponent discard two cards, and he can be discarded to give a target creature -4/-4 for the turn."
+        }
+      ]
+    },
+    {
+      "name": "Commander Raffi Musiker",
+      "role": "Payoff Engine",
+      "isGenericStaple": false,
+      "decks": [
+        {
+          "name": "Star Trek Zero-Cut · 3. Borg Collective & Section 31 (B → Golgari B/G)",
+          "slug": "star-trek-zero-cut-borg-section-31",
+          "commander": "Elim Garak, Simple Tailor",
+          "format": "Battle Box · 60-Card Finale · READY TO PLAY",
+          "why": "On entry, choose graveyard cleanup and 2 life, or investigate for a Clue while paying 2 life, giving the deck flexible utility."
+        }
+      ]
+    },
+    {
+      "name": "Captain Michael Burnham",
+      "role": "Payoff Engine",
+      "isGenericStaple": false,
+      "decks": [
+        {
+          "name": "Star Trek Zero-Cut · 4. Klingon Vanguard & Tactical Strike (R → Rakdos B/R)",
+          "slug": "star-trek-zero-cut-klingon-vanguard",
+          "commander": "Captain Michael Burnham",
+          "format": "Battle Box · 60-Card Finale · READY TO PLAY",
+          "why": "Her landfall ability pings every opponent; when it resolves for the second time in a turn, she also gets a +1/+1 counter."
+        }
+      ]
+    },
+    {
+      "name": "Beckett Mariner, Impetuous Ensign",
+      "role": "Payoff Engine",
+      "isGenericStaple": false,
+      "decks": [
+        {
+          "name": "Star Trek Zero-Cut · 4. Klingon Vanguard & Tactical Strike (R → Rakdos B/R)",
+          "slug": "star-trek-zero-cut-klingon-vanguard",
+          "commander": "Captain Michael Burnham",
+          "format": "Battle Box · 60-Card Finale · READY TO PLAY",
+          "why": "She gains a promotion counter whenever she becomes tapped; the third counter converts into 2 damage to each opponent, with first strike for combat."
+        }
+      ]
+    },
+    {
+      "name": "La'An Noonien-Singh, Security",
+      "role": "Payoff Engine",
+      "isGenericStaple": false,
+      "decks": [
+        {
+          "name": "Star Trek Zero-Cut · 4. Klingon Vanguard & Tactical Strike (R → Rakdos B/R)",
+          "slug": "star-trek-zero-cut-klingon-vanguard",
+          "commander": "Captain Michael Burnham",
+          "format": "Battle Box · 60-Card Finale · READY TO PLAY",
+          "why": "When you attack with at least 8 total creature power, she can stop a target creature from blocking that turn and open a lane for damage."
+        }
+      ]
+    },
+    {
+      "name": "Jadzia Dax, Living Legacy",
+      "role": "Payoff Engine",
+      "isGenericStaple": false,
+      "decks": [
+        {
+          "name": "Star Trek Zero-Cut · 5. Strange New Worlds & Xenobiology (G → Naya R/W/G)",
+          "slug": "star-trek-zero-cut-strange-new-worlds",
+          "commander": "Jadzia Dax, Living Legacy",
+          "format": "Battle Box · 60-Card Finale · READY TO PLAY",
+          "why": "She adds a +1/+1 counter and then green mana for each counter on her at your first main phase; from hand, she can be discarded to put two counters on a creature."
+        }
+      ]
+    },
+    {
+      "name": "Saru, Unthreatened",
+      "role": "Payoff Engine",
+      "isGenericStaple": false,
+      "decks": [
+        {
+          "name": "Star Trek Zero-Cut · 5. Strange New Worlds & Xenobiology (G → Naya R/W/G)",
+          "slug": "star-trek-zero-cut-strange-new-worlds",
+          "commander": "Jadzia Dax, Living Legacy",
+          "format": "Battle Box · 60-Card Finale · READY TO PLAY",
+          "why": "Flash lets him arrive when timing matters; his entry trigger gives another creature you control hexproof for the turn."
+        }
+      ]
+    },
+    {
+      "name": "Neelix, Moral Support",
+      "role": "Token/Resource Generator",
+      "isGenericStaple": false,
+      "decks": [
+        {
+          "name": "Star Trek Zero-Cut · 5. Strange New Worlds & Xenobiology (G → Naya R/W/G)",
+          "slug": "star-trek-zero-cut-strange-new-worlds",
+          "commander": "Jadzia Dax, Living Legacy",
+          "format": "Battle Box · 60-Card Finale · READY TO PLAY",
+          "why": "He enters with a Food token, whose life-gain option triggers his ability; whenever you gain life, Neelix gets a +1/+1 counter."
+        }
+      ]
+    },
+    {
+      "name": "Guac & Marshmallow Pizza",
+      "role": "Token/Resource Generator",
+      "isGenericStaple": false,
+      "decks": [
+        {
+          "name": "Pizza-Powered Dinosaurs (TMNT × RIX)",
+          "slug": "tmt-rix-pizza-dinosaurs",
+          "commander": "None (Non-Commander)",
+          "format": "60-Card Period Battle Box · RG",
+          "why": "Its flash entry gives a creature +2/+2 and untaps it for a surprise combat swing; later, the Food can be sacrificed to gain 3 life.",
+          "href": "/battle-box/tmt-rix-pizza-dinosaurs"
+        }
+      ]
+    },
+    {
+      "name": "Manhole Missile",
+      "role": "Utility Staple",
+      "isGenericStaple": false,
+      "decks": [
+        {
+          "name": "Pizza-Powered Dinosaurs (TMNT × RIX)",
+          "slug": "tmt-rix-pizza-dinosaurs",
+          "commander": "None (Non-Commander)",
+          "format": "60-Card Period Battle Box · RG",
+          "why": "Three damage removes a target creature, and the optional hand-to-library swap followed by a draw helps cycle a card when removal is not enough.",
+          "href": "/battle-box/tmt-rix-pizza-dinosaurs"
+        }
+      ]
+    },
+    {
+      "name": "Colossal Dreadmaw",
+      "role": "Payoff Engine",
+      "isGenericStaple": false,
+      "decks": [
+        {
+          "name": "Pizza-Powered Dinosaurs (TMNT × RIX)",
+          "slug": "tmt-rix-pizza-dinosaurs",
+          "commander": "None (Non-Commander)",
+          "format": "60-Card Period Battle Box · RG",
+          "why": "Its trample lets the Dinosaur push excess combat damage past blockers, giving the battle box a direct way to convert a large attacker into player damage.",
+          "href": "/battle-box/tmt-rix-pizza-dinosaurs"
+        }
+      ]
+    },
+    {
+      "name": "Contagion Engine",
+      "role": "Payoff Engine",
+      "isGenericStaple": false,
+      "decks": [
+        {
+          "name": "Precon Swerve Part 1 · Eclipsed Perfection (Atraxa)",
+          "slug": "precon-swerve-part-1-atraxa-eclipsed-perfection",
+          "commander": "Atraxa, Praetors' Voice",
+          "format": "Commander · PRECON STOCK (107 copies)",
+          "why": "Spreads -1/-1 counters across an opponent's board and double-proliferates every turn."
+        }
+      ]
+    },
+    {
+      "name": "Midnight Banshee",
+      "role": "Sac/Trigger Enabler",
+      "isGenericStaple": false,
+      "decks": [
+        {
+          "name": "Precon Swerve Part 1 · Eclipsed Perfection (Atraxa)",
+          "slug": "precon-swerve-part-1-atraxa-eclipsed-perfection",
+          "commander": "Atraxa, Praetors' Voice",
+          "format": "Commander · PRECON STOCK (107 copies)",
+          "why": "Places -1/-1 counters on all nonblack creatures each upkeep, fueling proliferate and attrition."
+        }
+      ]
+    },
+    {
+      "name": "Necroskitter",
+      "role": "Payoff Engine",
+      "isGenericStaple": false,
+      "decks": [
+        {
+          "name": "Precon Swerve Part 1 · Eclipsed Perfection (Atraxa)",
+          "slug": "precon-swerve-part-1-atraxa-eclipsed-perfection",
+          "commander": "Atraxa, Praetors' Voice",
+          "format": "Commander · PRECON STOCK (107 copies)",
+          "why": "Steals opposing creatures that die with -1/-1 counters on them, turning removal into board presence."
+        }
+      ]
+    },
+    {
+      "name": "Puppeteer Clique",
+      "role": "Recursion Loop",
+      "isGenericStaple": false,
+      "decks": [
+        {
+          "name": "Precon Swerve Part 1 · Eclipsed Perfection (Atraxa)",
+          "slug": "precon-swerve-part-1-atraxa-eclipsed-perfection",
+          "commander": "Atraxa, Praetors' Voice",
+          "format": "Commander · PRECON STOCK (107 copies)",
+          "why": "Reanimates opposing threats with haste and returns via persist when paired with counter manipulation."
+        }
+      ]
+    },
+    {
+      "name": "Cyberdrive Awakener",
+      "role": "Payoff Engine",
+      "isGenericStaple": false,
+      "decks": [
+        {
+          "name": "Precon Swerve Part 2 · Warp Drive Superiority (Breya)",
+          "slug": "precon-swerve-part-2-breya-warp-drive-superiority",
+          "commander": "Breya, Etherium Shaper",
+          "format": "Commander · PRECON STOCK (107 copies)",
+          "why": "Turns your entire board of noncreature artifacts into flying 4/4s for an explosive finish."
+        }
+      ]
+    },
+    {
+      "name": "Displacer Kitten",
+      "role": "Recursion Loop",
+      "isGenericStaple": false,
+      "decks": [
+        {
+          "name": "Precon Swerve Part 2 · Warp Drive Superiority (Breya)",
+          "slug": "precon-swerve-part-2-breya-warp-drive-superiority",
+          "commander": "Breya, Etherium Shaper",
+          "format": "Commander · PRECON STOCK (107 copies)",
+          "why": "Flickers artifacts and creatures whenever you cast noncreature spells for repeated ETB value."
+        }
+      ]
+    },
+    {
+      "name": "Parhelion II",
+      "role": "Token/Resource Generator",
+      "isGenericStaple": false,
+      "decks": [
+        {
+          "name": "Precon Swerve Part 2 · Warp Drive Superiority (Breya)",
+          "slug": "precon-swerve-part-2-breya-warp-drive-superiority",
+          "commander": "Breya, Etherium Shaper",
+          "format": "Commander · PRECON STOCK (107 copies)",
+          "why": "Crews into a massive flying threat that generates attacking Angel tokens every combat."
+        }
+      ]
+    },
+    {
+      "name": "Shorikai, Genesis Engine",
+      "role": "Token/Resource Generator",
+      "isGenericStaple": false,
+      "decks": [
+        {
+          "name": "Precon Swerve Part 2 · Warp Drive Superiority (Breya)",
+          "slug": "precon-swerve-part-2-breya-warp-drive-superiority",
+          "commander": "Breya, Etherium Shaper",
+          "format": "Commander · PRECON STOCK (107 copies)",
+          "why": "Draws two cards and creates Pilot tokens every turn while dodging creature sweepers."
+        }
+      ]
+    },
+    {
+      "name": "Alibou, Ancient Witness",
+      "role": "Payoff Engine",
+      "isGenericStaple": false,
+      "decks": [
+        {
+          "name": "Precon Swerve Part 3 · Scrapyard Relics & Redshift (Osgir)",
+          "slug": "precon-swerve-part-3-osgir-scrapyard-relics-redshift",
+          "commander": "Osgir, the Reconstructor",
+          "format": "Commander · PRECON STOCK (111 copies)",
+          "why": "Turns tapped artifact creatures into direct damage and deep scry triggers every combat."
+        }
+      ]
+    },
+    {
+      "name": "Cursed Mirror",
+      "role": "Cost Reduction / Cheat",
+      "isGenericStaple": false,
+      "decks": [
+        {
+          "name": "Precon Swerve Part 3 · Scrapyard Relics & Redshift (Osgir)",
+          "slug": "precon-swerve-part-3-osgir-scrapyard-relics-redshift",
+          "commander": "Osgir, the Reconstructor",
+          "format": "Commander · PRECON STOCK (111 copies)",
+          "why": "Taps for red mana and enters as a hasty copy of the best creature on the battlefield."
+        }
+      ]
+    },
+    {
+      "name": "Daretti, Scrap Savant",
+      "role": "Recursion Loop",
+      "isGenericStaple": false,
+      "decks": [
+        {
+          "name": "Precon Swerve Part 3 · Scrapyard Relics & Redshift (Osgir)",
+          "slug": "precon-swerve-part-3-osgir-scrapyard-relics-redshift",
+          "commander": "Osgir, the Reconstructor",
+          "format": "Commander · PRECON STOCK (111 copies)",
+          "why": "Filters your hand into the graveyard and welds small tokens into high-impact artifacts."
+        }
+      ]
+    },
+    {
+      "name": "Goblin Welder",
+      "role": "Recursion Loop",
+      "isGenericStaple": false,
+      "decks": [
+        {
+          "name": "Precon Swerve Part 3 · Scrapyard Relics & Redshift (Osgir)",
+          "slug": "precon-swerve-part-3-osgir-scrapyard-relics-redshift",
+          "commander": "Osgir, the Reconstructor",
+          "format": "Commander · PRECON STOCK (111 copies)",
+          "why": "Swaps cheap artifact tokens for powerhouse threats in your graveyard at instant speed."
+        }
+      ]
+    },
+    {
+      "name": "Basilisk Collar",
+      "role": "Sac/Trigger Enabler",
+      "isGenericStaple": false,
+      "decks": [
+        {
+          "name": "Precon Swerve Part 4 · Brawlternative Frontier (Marath)",
+          "slug": "precon-swerve-part-4-marath-brawlternative-frontier",
+          "commander": "Marath, Will of the Wild",
+          "format": "Brawlternative · PRECON STOCK (60 copies)",
+          "why": "Gives Marath deathtouch and lifelink so every 1-damage ping removes any creature on sight."
+        }
+      ]
+    },
+    {
+      "name": "Bloom Tender",
+      "role": "Token/Resource Generator",
+      "isGenericStaple": false,
+      "decks": [
+        {
+          "name": "Precon Swerve Part 4 · Brawlternative Frontier (Marath)",
+          "slug": "precon-swerve-part-4-marath-brawlternative-frontier",
+          "commander": "Marath, Will of the Wild",
+          "format": "Brawlternative · PRECON STOCK (60 copies)",
+          "why": "Taps for three mana with Marath on board, funding huge X-spells and repeated activations."
+        }
+      ]
+    },
+    {
+      "name": "Conclave Mentor",
+      "role": "Payoff Engine",
+      "isGenericStaple": false,
+      "decks": [
+        {
+          "name": "Precon Swerve Part 4 · Brawlternative Frontier (Marath)",
+          "slug": "precon-swerve-part-4-marath-brawlternative-frontier",
+          "commander": "Marath, Will of the Wild",
+          "format": "Brawlternative · PRECON STOCK (60 copies)",
+          "why": "Boosts +1/+1 counter generation on your creatures while padding your life total."
+        }
+      ]
+    },
+    {
+      "name": "Hardened Scales",
+      "role": "Payoff Engine",
+      "isGenericStaple": false,
+      "decks": [
+        {
+          "name": "Precon Swerve Part 4 · Brawlternative Frontier (Marath)",
+          "slug": "precon-swerve-part-4-marath-brawlternative-frontier",
+          "commander": "Marath, Will of the Wild",
+          "format": "Brawlternative · PRECON STOCK (60 copies)",
+          "why": "Adds an extra +1/+1 counter to every counter placement, supercharging Marath's activations."
+        }
+      ]
+    },
+    {
+      "name": "Hammer of Nazahn",
+      "role": "Cost Reduction / Cheat",
+      "isGenericStaple": false,
+      "decks": [
+        {
+          "name": "Precon Swerve Part 5 · C14 Showdown: Nahiri, the Lithomancer",
+          "slug": "precon-swerve-part-5-nahiri-forged-in-stone",
+          "commander": "Nahiri, the Lithomancer",
+          "format": "Commander · C14 · 2014 · PRECON STOCK",
+          "why": "Auto-attaches incoming equipment and protects your primary threat from destruction."
+        }
+      ]
+    },
+    {
+      "name": "Puresteel Paladin",
+      "role": "Cost Reduction / Cheat",
+      "isGenericStaple": false,
+      "decks": [
+        {
+          "name": "Precon Swerve Part 5 · C14 Showdown: Nahiri, the Lithomancer",
+          "slug": "precon-swerve-part-5-nahiri-forged-in-stone",
+          "commander": "Nahiri, the Lithomancer",
+          "format": "Commander · C14 · 2014 · PRECON STOCK",
+          "why": "Draws a card on every equipment ETB and makes all equip costs free once metalcraft is active."
+        }
+      ]
+    },
+    {
+      "name": "Stoneforge Mystic",
+      "role": "Cost Reduction / Cheat",
+      "isGenericStaple": false,
+      "decks": [
+        {
+          "name": "Precon Swerve Part 5 · C14 Showdown: Nahiri, the Lithomancer",
+          "slug": "precon-swerve-part-5-nahiri-forged-in-stone",
+          "commander": "Nahiri, the Lithomancer",
+          "format": "Commander · C14 · 2014 · PRECON STOCK",
+          "why": "Finds the exact sword or hammer needed and cheats it onto the battlefield at instant speed."
+        }
+      ]
+    },
+    {
+      "name": "Sword of Feast and Famine",
+      "role": "Token/Resource Generator",
+      "isGenericStaple": false,
+      "decks": [
+        {
+          "name": "Precon Swerve Part 5 · C14 Showdown: Nahiri, the Lithomancer",
+          "slug": "precon-swerve-part-5-nahiri-forged-in-stone",
+          "commander": "Nahiri, the Lithomancer",
+          "format": "Commander · C14 · 2014 · PRECON STOCK",
+          "why": "Protects your attacker, strips an opponent's hand, and untaps all your lands on combat damage."
+        }
+      ]
+    },
+    {
+      "name": "Bolas's Citadel",
+      "role": "Cost Reduction / Cheat",
+      "isGenericStaple": false,
+      "decks": [
+        {
+          "name": "Precon Swerve Part 5 · C14 Showdown: Ob Nixilis of the Black Oath",
+          "slug": "precon-swerve-part-5-ob-nixilis-sworn-to-darkness",
+          "commander": "Ob Nixilis of the Black Oath",
+          "format": "Commander · C14 · 2014 · PRECON STOCK",
+          "why": "Casts spells directly off the top of your library using life and threatens a massive drain finish."
+        }
+      ]
+    },
+    {
+      "name": "Gray Merchant of Asphodel",
+      "role": "Payoff Engine",
+      "isGenericStaple": false,
+      "decks": [
+        {
+          "name": "Precon Swerve Part 5 · C14 Showdown: Ob Nixilis of the Black Oath",
+          "slug": "precon-swerve-part-5-ob-nixilis-sworn-to-darkness",
+          "commander": "Ob Nixilis of the Black Oath",
+          "format": "Commander · C14 · 2014 · PRECON STOCK",
+          "why": "Drains the entire table based on your black devotion to stabilize your life total and close the game."
+        }
+      ]
+    },
+    {
+      "name": "K'rrik, Son of Yawgmoth",
+      "role": "Cost Reduction / Cheat",
+      "isGenericStaple": false,
+      "decks": [
+        {
+          "name": "Precon Swerve Part 5 · C14 Showdown: Ob Nixilis of the Black Oath",
+          "slug": "precon-swerve-part-5-ob-nixilis-sworn-to-darkness",
+          "commander": "Ob Nixilis of the Black Oath",
+          "format": "Commander · C14 · 2014 · PRECON STOCK",
+          "why": "Lets you pay black mana costs with life, enabling explosive turns and rapid board development."
+        }
+      ]
+    },
+    {
+      "name": "Smallpox",
+      "role": "Sac/Trigger Enabler",
+      "isGenericStaple": false,
+      "decks": [
+        {
+          "name": "Precon Swerve Part 5 · C14 Showdown: Ob Nixilis of the Black Oath",
+          "slug": "precon-swerve-part-5-ob-nixilis-sworn-to-darkness",
+          "commander": "Ob Nixilis of the Black Oath",
+          "format": "Commander · C14 · 2014 · PRECON STOCK",
+          "why": "Strips resources from every player early while feeding your graveyard and sacrifice synergies."
+        }
+      ]
+    },
+    {
+      "name": "Sol Ring",
+      "role": "Utility Staple",
+      "isGenericStaple": true,
+      "decks": []
+    },
+    {
+      "name": "Arcane Signet",
+      "role": "Utility Staple",
+      "isGenericStaple": true,
+      "decks": []
+    },
+    {
+      "name": "Command Tower",
+      "role": "Utility Staple",
+      "isGenericStaple": true,
+      "decks": []
+    },
+    {
+      "name": "Burnished Hart",
+      "role": "Utility Staple",
+      "isGenericStaple": true,
+      "decks": []
+    }
+  ]
+}

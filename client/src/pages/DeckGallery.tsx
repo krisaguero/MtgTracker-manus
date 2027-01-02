@@ -13,9 +13,7 @@ import {
   type DeckGalleryEntry,
   type DeckGalleryPayload,
 } from "@/lib/deckGallery";
-import { SharedConceptShelfFeature } from "@/components/SharedConceptShelf";
-import { DeckGalleryFocusCardPreview } from "@/components/DeckGalleryFocusCardPreview";
-import { getDeckGalleryFocusCard } from "@/lib/deckGalleryFocusCard";
+import { DeckGalleryAttribution } from "@/components/DeckGalleryAttribution";
 
 type GalleryMode = "catalog" | "wip" | "robogles"; type EraFilter = "all" | "c13-c15" | "c16-c18" | "2020-2024" | "2025-2026"; const ERA_FILTERS: { id: EraFilter; label: string }[] = [{ id: "all", label: "All Eras" }, { id: "c13-c15", label: "C13–C15" }, { id: "c16-c18", label: "C16–C18" }, { id: "2020-2024", label: "2020–2024" }, { id: "2025-2026", label: "2025–2026" }]; type RecentDeckItem = { slug: string; title: string; commander?: string }; const RECENT_DECKS_STORAGE_KEY = "mtgtracker-recent-decks";
 type QuickFilter = "all" | "ready-to-play" | "precons-all" | "precon-swerve" | "featured" | "commander" | "brawlternative";
@@ -285,7 +283,7 @@ function PageIntro({
         <Stat value={robertCount} label="Robogles title-credit showcase" />
         <Stat
           value={oversizedCount}
-          label="Vintage-tagged lists shown as oversized Commander"
+          label="Oversized Commander"
         />
       </div>
       
@@ -356,14 +354,9 @@ function getDeckStatusSignal(entry: DeckGalleryEntry): "THEORYCRAFT" | "PRECON S
   onToggleCompare: () => void;
 }) {
   const meta = getDeckGalleryDisplayMeta(entry);
-  const focusCard = getDeckGalleryFocusCard(entry);
   const isRobert = isRobertEntry(entry);
   const compact = density === "compact"; const statusSignal = getDeckStatusSignal(entry);
-  const cardLayout = focusCard
-    ? compact
-      ? "grid grid-cols-[3.75rem_minmax(0,1fr)] gap-3 sm:gap-4"
-      : "grid grid-cols-[5rem_minmax(0,1fr)] gap-3 sm:gap-4"
-    : "";
+  const cardLayout = "";
   return (
     <article
       id={entry.id}
@@ -372,9 +365,6 @@ function getDeckStatusSignal(entry: DeckGalleryEntry): "THEORYCRAFT" | "PRECON S
       } ${compact ? "p-3" : "p-4 sm:p-5"}`}
     >
       <div className={cardLayout}>
-        {focusCard && (
-          <DeckGalleryFocusCardPreview focus={focusCard} density={density} />
-        )}
         <div className="min-w-0">
           <div className="flex flex-wrap items-start justify-between gap-3">
             <div className="min-w-0">
@@ -385,7 +375,7 @@ function getDeckStatusSignal(entry: DeckGalleryEntry): "THEORYCRAFT" | "PRECON S
               {isRobert ? "Guest title credit" : "DeckTune archive"}
             </span>
             <span className="border border-border bg-background px-2 py-1">
-              {meta.displayStatus}</span><span className={`border px-2 py-1 font-mono uppercase tracking-wider ${statusSignal === "THEORYCRAFT" ? "border-amber-500/60 bg-amber-500/10 text-amber-800 dark:text-amber-200" : statusSignal === "PRECON STOCK" ? "border-sky-500/60 bg-sky-500/10 text-sky-800 dark:text-sky-200" : "border-emerald-500/60 bg-emerald-500/10 text-emerald-800 dark:text-emerald-200"}`}>{statusSignal}
+              {meta.displayStatus}</span><span className={`border px-2 py-1 font-mono uppercase tracking-wider ${statusSignal === "THEORYCRAFT" ? "border-amber-500/60 bg-amber-500/10 text-amber-800 dark:text-amber-200" : statusSignal === "PRECON STOCK" ? "border-sky-500/60 bg-sky-500/10 text-sky-800 dark:text-sky-200" : "border-emerald-500/60 bg-emerald-500/10 text-emerald-800 dark:text-emerald-200"}`}>{statusSignal === "THEORYCRAFT" ? "Concept" : statusSignal === "PRECON STOCK" ? "Precon" : "Archive"}
             </span>
             <span className="border border-border bg-background px-2 py-1">
               {meta.formatLabel}
@@ -445,25 +435,10 @@ function getDeckStatusSignal(entry: DeckGalleryEntry): "THEORYCRAFT" | "PRECON S
           Sideboard: {entry.sideboardCopies} copies · {entry.sideboardRows} rows
         </span>
         {meta.contextualTarget !== null && (
-          <span>Contextual target: {meta.contextualTarget} main copies</span>
+          <span>Target: {meta.contextualTarget} cards</span>
         )}
       </div>
-      {!compact && meta.formatNote && (
-        <p className="mt-3 border-l-4 border-amber-500 bg-amber-50 px-3 py-2 text-xs leading-5 text-amber-950 dark:bg-amber-950/20 dark:text-amber-100">
-          {meta.formatNote}
-        </p>
-      )}
-      {!compact && entry.sourceSectionsOmitted && (
-        <p className="mt-3 border-l-4 border-amber-500 bg-amber-50 px-3 py-2 text-xs leading-5 text-amber-950 dark:bg-amber-950/20 dark:text-amber-100">
-          One or more source sections were unavailable in the export and are
-          omitted here. This is not the complete Deckbox record.
-        </p>
-      )}
-      {!compact && (
-        <p className="mt-3 text-xs leading-5 text-muted-foreground">
-          {entry.creditLine}
-        </p>
-      )}
+      {(meta.vintageOversizeOverride || entry.sourceSectionsOmitted) && <div className="mt-2 flex flex-wrap gap-2 text-[10px] font-bold"><span title={meta.formatNote || "Saved format differs from the display context; source rows are unchanged."} className="border border-amber-500/50 bg-amber-500/10 px-2 py-1">{meta.vintageOversizeOverride ? `Oversized EDH · ${entry.mainCopies}` : "Archive note"}</span>{entry.sourceSectionsOmitted && <span title="One or more source sections were unavailable in the export." className="border border-amber-500/50 bg-amber-500/10 px-2 py-1">Incomplete export</span>}</div>}
       <button
         type="button"
         onClick={onToggle}
@@ -906,7 +881,7 @@ function DeckGalleryPage({ mode }: { mode: GalleryMode }) {
     <main className="container min-h-[75vh] py-8 sm:py-12">
       <PageIntro mode={mode} payload={payload} />
       <RouteTabs mode={mode} />
-      {mode === "catalog" && <SharedConceptShelfFeature />}
+      {mode === "catalog" && <section className="mx-auto mt-6 flex max-w-7xl flex-wrap items-center justify-between gap-3 border-2 border-primary/30 bg-primary/5 p-4"><p className="text-sm font-semibold">Works in progress — kept separate from your main roster.</p><Link href="/deck-gallery/concepts" className="inline-flex min-h-10 items-center gap-2 border-2 border-primary bg-primary px-3 text-xs font-black text-primary-foreground hover:opacity-90">Open concept shelf <ArrowRight className="h-4 w-4" aria-hidden="true" /></Link></section>}
       {mode === "robogles" && <SpotlightCards payload={payload} />}
 
       <section
@@ -1161,22 +1136,18 @@ function DeckGalleryPage({ mode }: { mode: GalleryMode }) {
         />
       )}
 
-      <footer className="mx-auto mt-9 max-w-7xl border-t-2 border-border pt-4 text-xs leading-5 text-muted-foreground">
-        Counts and target labels are structural context only. A count-compatible
-        list is not confirmed complete; over-target labels are not legal or
-        format checks. Twenty Vintage-tagged lists with more than 100 main
-        copies are displayed as oversized Commander brews per Kris’s
-        clarification; their saved Vintage source label remains noted and no
-        rows were changed. Three exports omit unavailable source sections, which
-        are marked on their entries. No Deckbox record IDs, source archive,
-        collection ownership matches, or collection-derived recommendations are
-        included.
-      </footer>
+      <footer className="mx-auto mt-9 max-w-7xl border-t-2 border-border pt-4 text-xs leading-5 text-muted-foreground">Counts reflect the saved rows. See Methodology &amp; source notes for import and display context.</footer>
+      <DeckGalleryAttribution />
       <div className="mx-auto max-w-5xl">
         <details className="mt-8 border border-border bg-card p-4">
           <summary className="cursor-pointer font-mono text-xs font-bold uppercase tracking-wider text-muted-foreground">
-            Archive &amp; source notes
+            Methodology &amp; source notes
           </summary>
+          <div className="mt-3 space-y-3 text-sm leading-6 text-muted-foreground">
+            <p>Imported from Deckbox exports without a separate author field. Original card rows, quantities, order, and main/sideboard separation stay intact.</p>
+            <p>Vintage-tagged lists with more than 100 main copies are shown as oversized Commander builds; their saved format labels and card rows are unchanged. Three exports omit source sections that were unavailable.</p>
+            <p>Counts are not legality or completion checks. Ownership is not shown here, and the gallery does not include collection-derived suggestions.</p>
+          </div>
           <SourceBoundary mode={mode} />
         </details>
       </div>

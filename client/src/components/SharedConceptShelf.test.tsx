@@ -3,7 +3,9 @@ import { readFileSync } from "node:fs";
 import { resolve } from "node:path";
 import { renderToStaticMarkup } from "react-dom/server";
 import { Router } from "wouter";
-import { describe, expect, it } from "vitest";
+import { describe, expect, it, vi } from "vitest";
+const { useAuthMock } = vi.hoisted(() => ({ useAuthMock: vi.fn(() => ({ user: null, loading: false })) }));
+vi.mock("@/_core/hooks/useAuth", () => ({ useAuth: useAuthMock }));
 import DeckGalleryConcepts from "@/pages/DeckGalleryConcepts";
 import { SHARED_CONCEPT_ENTRIES, SHARED_CONCEPT_SHELF_DESCRIPTION } from "@/data/sharedConceptShelf";
 import type { DeckGalleryPayload } from "@/lib/deckGallery";
@@ -77,11 +79,19 @@ describe("shared Commander concept shelf", () => {
     expect(krang.map(x => x.href)).not.toContain("/deck-gallery/deck-moxfield-saheeli-krang-optimized");
   });
 
-  it("preserves the Shredder caveat and keeps concepts distinct from the archive", () => {
-    expect(concept("shredders-scrap-heap").statusNote).toContain("not been user-verified");
-    expect(pageMarkup).toContain("not a user-verified status");
+  it("keeps Shredder status owner-verifiable without exposing the inferred-default note", () => {
+    expect(concept("shredders-scrap-heap").statusNote).toBeUndefined();
+    expect(pageMarkup).not.toContain("inferred safe default");
+    expect(pageMarkup).not.toContain("Verify status");
+    useAuthMock.mockReturnValueOnce({ user: { id: "member-account", role: "user" }, loading: false } as never);
+    const memberMarkup = renderToStaticMarkup(<Router ssrPath="/deck-gallery/concepts"><DeckGalleryConcepts /></Router>);
+    expect(memberMarkup).not.toContain("Verify status");
+    useAuthMock.mockReturnValueOnce({ user: { id: "owner-account", role: "admin" }, loading: false } as never);
+    const ownerMarkup = renderToStaticMarkup(<Router ssrPath="/deck-gallery/concepts"><DeckGalleryConcepts /></Router>);
+    expect(ownerMarkup).toContain("Verify status");
+    expect(pageMarkup).toContain("Works in progress — kept separate from your main roster.");
     expect(archive.entries.some(entry => expectedTitles.includes(entry.title))).toBe(false);
     expect(SHARED_CONCEPT_ENTRIES.every(entry => !("main" in entry) && !("cards" in entry))).toBe(true);
-    expect(pageMarkup).toContain("not confirmed ownership");
+    expect(pageMarkup).toContain("do not confirm ownership");
   });
 });

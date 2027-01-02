@@ -1,11 +1,15 @@
 import { PRECON_SWERVE_DECK_GALLERY_ENTRIES } from "@/data/preconSwerveDecks";
 import { commanderDecklists, type RawCommanderDeck } from "@/data/commanderDecklists";
 import { mtgjsonPreconCatalog, type DiscoveredCommanderDeck } from "@/data/mtgjsonPreconCatalog";
+import preconColorIdentities from "@/data/preconColorIdentities.json";
 
 export type DeckGalleryCard = {
   name: string;
   quantity: number;
   printing?: string;
+  /** Authoritative card metadata when available; source rows remain unmodified. */
+  typeLine?: string;
+  cmc?: number;
 };
 
 export type DeckGallerySourceZones = {
@@ -144,10 +148,23 @@ function buildPreconGalleryEntry(
 
   const rawCards = Array.isArray(deck.cards) ? deck.cards : [];
   const main: DeckGalleryCard[] = rawCards.map((c) => {
-    const cardAny = c as { name: string; count?: number; quantity?: number };
+    const cardAny = c as {
+      name: string;
+      count?: number;
+      quantity?: number;
+      type_line?: string;
+      cmc?: number;
+      manaValue?: number;
+    };
     return {
       name: cardAny.name,
       quantity: Number(cardAny.count ?? cardAny.quantity ?? 1) || 1,
+      ...(cardAny.type_line ? { typeLine: cardAny.type_line } : {}),
+      ...(typeof cardAny.cmc === "number"
+        ? { cmc: cardAny.cmc }
+        : typeof cardAny.manaValue === "number"
+          ? { cmc: cardAny.manaValue }
+          : {}),
     };
   });
 
@@ -155,8 +172,23 @@ function buildPreconGalleryEntry(
   const mainNames = new Set(main.map((c) => c.name.toLowerCase()));
   for (const cmd of commanders) {
     if (cmd?.name && !mainNames.has(cmd.name.toLowerCase())) {
-      const cmdCount = Number((cmd as { count?: number }).count ?? 1) || 1;
-      main.unshift({ name: cmd.name, quantity: cmdCount });
+      const commanderCard = cmd as {
+        count?: number;
+        type_line?: string;
+        cmc?: number;
+        manaValue?: number;
+      };
+      const cmdCount = Number(commanderCard.count ?? 1) || 1;
+      main.unshift({
+        name: cmd.name,
+        quantity: cmdCount,
+        ...(commanderCard.type_line ? { typeLine: commanderCard.type_line } : {}),
+        ...(typeof commanderCard.cmc === "number"
+          ? { cmc: commanderCard.cmc }
+          : typeof commanderCard.manaValue === "number"
+            ? { cmc: commanderCard.manaValue }
+            : {}),
+      });
       mainNames.add(cmd.name.toLowerCase());
     }
   }
@@ -296,4 +328,192 @@ export function isDeckGalleryWip(entry: DeckGalleryEntry): boolean {
     status === "WIP / offbeat source list" ||
     status === "Empty source list"
   );
+}
+
+export type DeckGallerySimilarityMatch = {
+  candidate: DeckGalleryEntry;
+  candMeta: DeckGalleryDisplayMeta;
+  score: number;
+};
+
+const GALLERY_COLOR_ORDER = ["W", "U", "B", "R", "G"] as const;
+const GALLERY_COLOR_NAMES: Record<string, string> = {
+  WHITE: "W",
+  BLUE: "U",
+  BLACK: "B",
+  RED: "R",
+  GREEN: "G",
+};
+const GENERIC_SIMILARITY_TAGS = new Set([
+  "commander",
+  "deck",
+  "magic",
+  "mtg",
+  "constructed",
+]);
+
+function knownColors(value: unknown): Set<string> {
+  const values = Array.isArray(value) ? value : typeof value === "string" ? [value] : [];
+  const colors = new Set<string>();
+  for (const raw of values) {
+    if (typeof raw !== "string") continue;
+    const normalized = raw.trim().toUpperCase();
+    if (!normalized) continue;
+    if (/^[WUBRG]+$/.test(normalized)) {
+      for (const color of normalized) colors.add(color);
+      continue;
+    }
+    for (const token of normalized.split(/[^A-Z]+/).filter(Boolean)) {
+      const color = GALLERY_COLOR_ORDER.includes(token as (typeof GALLERY_COLOR_ORDER)[number])
+        ? token
+        : GALLERY_COLOR_NAMES[token];
+      if (color) colors.add(color);
+    }
+  }
+  return colors;
+}
+
+function relevantTags(value: unknown): Set<string> {
+  if (!Array.isArray(value)) return new Set();
+  return new Set(
+    value
+      .filter((tag): tag is string => typeof tag === "string")
+      .map((tag) => tag.trim().toLowerCase())
+      .filter((tag) => tag.length > 0 && !GENERIC_SIMILARITY_TAGS.has(tag))
+  );
+}
+
+type PreconColorIdentityRecord = {
+  deckName: string;
+  commanderNames: string[];
+  colorIdentity: string[];
+};
+
+function addNormalizedNames(names: Set<string>, value: string | undefined): void {
+  if (!value) return;
+  for (const name of value.split("//")) {
+    const normalized = normalizeTitle(name);
+    if (normalized) names.add(normalized);
+  }
+}
+
+const PRECON_COLORS_BY_NAME = new Map<string, Set<string>>();
+for (const record of Object.values(preconColorIdentities.records) as PreconColorIdentityRecord[]) {
+  const colors = knownColors(record.colorIdentity);
+  if (colors.size === 0) continue;
+  const names = new Set<string>();
+  addNormalizedNames(names, record.deckName);
+  for (const commanderName of record.commanderNames) addNormalizedNames(names, commanderName);
+  names.forEach((name) => PRECON_COLORS_BY_NAME.set(name, colors));
+}
+
+function resolvedColors(entry: DeckGalleryEntry): Set<string> {
+  const colors = knownColors(entry.colors);
+  if (colors.size > 0) return colors;
+
+  const names = new Set<string>();
+  addNormalizedNames(names, entry.title);
+  addNormalizedNames(names, entry.commander);
+  for (const commander of entry.helm.commanders) addNormalizedNames(names, commander.name);
+  let identity: Set<string> | undefined;
+  names.forEach((name) => {
+    if (!identity) identity = PRECON_COLORS_BY_NAME.get(name);
+  });
+  return identity ?? colors;
+}
+
+function hasExplicitColorMetadata(entry: DeckGalleryEntry): boolean {
+  return (entry as DeckGalleryEntry & { colors?: unknown }).colors != null;
+}
+
+function isPrecon(entry: DeckGalleryEntry): boolean {
+  return (
+    entry.category?.trim().toLowerCase() === "precon" ||
+    entry.source?.trim() === "commanderDecklists"
+  );
+}
+
+function releaseYear(entry: DeckGalleryEntry): number | null {
+  if (typeof entry.releaseYear === "number" && Number.isFinite(entry.releaseYear)) {
+    return entry.releaseYear;
+  }
+  const match = entry.releaseDate?.match(/^(\d{4})/);
+  return match ? Number(match[1]) : null;
+}
+
+function normalizedFormat(entry: DeckGalleryEntry): string {
+  const extended = entry as DeckGalleryEntry & { tags?: string[]; format?: string };
+  const format = String(
+    extended.format || entry.savedFormat || getDeckGalleryDisplayMeta(entry).formatLabel || ""
+  ).trim().toLowerCase();
+  return format === "format not specified" ? "" : format;
+}
+
+/**
+ * Rank decks by known color overlap or shared non-generic tags. Use a same-format
+ * precon fallback only when color metadata is absent and there are no relevant tags.
+ */
+export function getDeckGallerySimilarDecks(
+  entry: DeckGalleryEntry,
+  galleryEntries: DeckGalleryEntry[],
+  limit = 3
+): DeckGallerySimilarityMatch[] {
+  const base = entry as DeckGalleryEntry & { tags?: string[]; format?: string };
+  const baseColors = resolvedColors(base);
+  const baseTags = relevantTags(base.tags);
+  const candidates = galleryEntries.filter((candidate) => candidate.id !== entry.id);
+
+  const evidenceMatches = candidates
+    .map((candidate) => {
+      const extended = candidate as DeckGalleryEntry & { tags?: string[] };
+      const candidateColors = resolvedColors(candidate);
+      const candidateTags = relevantTags(extended.tags);
+      let score = 0;
+      if (baseColors.size > 0 && candidateColors.size > 0) {
+        baseColors.forEach((color) => {
+          if (candidateColors.has(color)) score += 3;
+        });
+      }
+      if (baseTags.size > 0 && candidateTags.size > 0) {
+        baseTags.forEach((tag) => {
+          if (candidateTags.has(tag)) score += 2;
+        });
+      }
+      return { candidate, candMeta: getDeckGalleryDisplayMeta(candidate), score };
+    })
+    .filter((item) => item.score > 0)
+    .sort((left, right) => right.score - left.score || left.candidate.title.localeCompare(right.candidate.title));
+
+  if (evidenceMatches.length > 0) return evidenceMatches.slice(0, Math.max(0, limit));
+
+  if (baseColors.size > 0 || baseTags.size > 0 || hasExplicitColorMetadata(entry)) return [];
+
+  const baseFormat = normalizedFormat(entry);
+  if (!baseFormat) return [];
+  const baseYear = releaseYear(entry);
+  return candidates
+    .filter((candidate) => isPrecon(candidate) && normalizedFormat(candidate) === baseFormat)
+    .map((candidate) => ({ candidate, candMeta: getDeckGalleryDisplayMeta(candidate), score: 1 }))
+    .sort((left, right) => {
+      const leftYear = releaseYear(left.candidate);
+      const rightYear = releaseYear(right.candidate);
+      if (baseYear !== null) {
+        if (leftYear !== null && rightYear !== null) {
+          const distance = Math.abs(leftYear - baseYear) - Math.abs(rightYear - baseYear);
+          if (distance !== 0) return distance;
+        } else if (leftYear !== null) {
+          return -1;
+        } else if (rightYear !== null) {
+          return 1;
+        }
+      } else if (leftYear !== null && rightYear !== null && leftYear !== rightYear) {
+        return rightYear - leftYear;
+      } else if (leftYear !== null) {
+        return -1;
+      } else if (rightYear !== null) {
+        return 1;
+      }
+      return left.candidate.title.localeCompare(right.candidate.title);
+    })
+    .slice(0, Math.max(0, limit));
 }

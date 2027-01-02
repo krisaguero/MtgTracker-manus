@@ -33,7 +33,7 @@ setLiveFailed(false);
 }, [name, imageUri]);
 
 useEffect(() => {
-if ((imageUri && !failed) || liveUri || liveFailed) return;
+if (imageUriForName || (imageUri && !failed) || liveUri || liveFailed) return;
 let cancelled = false;
 void getMarketCardImageUrls(name).then((urls) => {
 if (cancelled) return;
@@ -47,9 +47,11 @@ setLiveFailed(true);
 return () => {
 cancelled = true;
 };
-}, [name, imageUri, failed, liveUri, liveFailed]);
+}, [name, imageUri, imageUriForName, failed, liveUri, liveFailed]);
 
-const activeUri = !failed && imageUri ? imageUri : !liveFailed ? liveUri : undefined;
+const activeUri = imageUriForName
+  ? (!failed ? imageUri : undefined)
+  : !failed && imageUri ? imageUri : !liveFailed ? liveUri : undefined;
   return (
     <div
       className={`relative overflow-hidden bg-gradient-to-br from-primary/20 via-muted to-amber-500/20 ${className}`}
@@ -78,11 +80,11 @@ function sourceLocationText(card: DeckGalleryHelmCard) {
   if (card.sourceLocation === "not_in_source")
     return "Not present in source list";
   if (card.sourceLocation === "commander")
-    return "Present in the source commander zone · source row retained";
+    return "Present in the commander zone";
   const section = card.sourceLocation === "main" ? "Main" : "Sideboard";
   return card.proposedZoneMove
-    ? `Proposed zone move: ${section} → command zone · source row retained`
-    : `Present in ${section} · no source row changed`;
+    ? `Proposed zone move: ${section} → command zone`
+    : `Present in ${section}`;
 }
 
 function childLocationText(guess: DeckGalleryChildGuess) {
@@ -259,10 +261,6 @@ export function CommanderHelmPanel({
           imageUriForName={imageUriForName}
         />
       )}
-      <p className="mt-3 border-t border-border pt-2 text-[10px] leading-4 text-muted-foreground">
-        This helm panel is separate from the saved list; no source card row was
-        added, removed, or moved here.
-      </p>
     </section>
   );
 }

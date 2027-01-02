@@ -62,11 +62,6 @@ describe("individual public Deck Gallery pages", () => {
     "renders the helm status and exclusive category/remainder view for $id",
     deck => {
       const html = page(deck);
-      const helmArtCount =
-        deck.helm.commanders.length + (deck.helm.separateChildGuess ? 1 : 0);
-      const distinctSourceCards =
-        new Set(deck.main.map(card => card.name)).size +
-        new Set(deck.sideboard.map(card => card.name)).size;
       expect(html.match(/<h1\b/g)).toHaveLength(1);
       expect(html).toContain(escapeHtml(deck.title));
       expect(html).toContain(escapeHtml(deck.helm.label));
@@ -87,20 +82,17 @@ describe("individual public Deck Gallery pages", () => {
         expect(html).toContain('aria-label="Commander focus"');
         expect(html).toContain("Commander focus");
       }
-      expect(html).toContain('data-count-reconciliation="main"');
-      expect(html).toContain('data-count-reconciliation="sideboard"');
-      expect(html).not.toContain("uncategorized remainder");
-      expect(html).toContain(`${deck.mainCopies} saved main copies`);
-      expect(html).toContain(`${deck.sideboardCopies} saved sideboard copies`);
-      expect(html).toContain("balances with saved list");
+      expect(html).toContain(`Main deck · ${deck.mainCopies} copies`);
+      if (deck.sideboardCopies > 0) expect(html).toContain(`Sideboard · ${deck.sideboardCopies} copies`);
+      expect(html).not.toContain('data-count-reconciliation=');
+      expect(html).not.toContain("functional fallback");
+      expect(html).not.toContain("balances with saved list");
       if (deck.group === "robert_title_credit")
         expect(html).toContain(">Title credit</span>");
       expect(html).not.toContain("Exact saved-order list · Main deck");
-      expect(html.match(/<img\b/g) ?? []).toHaveLength(
-        distinctSourceCards + helmArtCount
-      );
+      expect(html.match(/<img\b/g) ?? []).toHaveLength(0);
       expect(html).not.toContain("api.scryfall.com/cards/named");
-      expect(html).toContain("https://cards.scryfall.io/normal/");
+      expect(html).toContain("Card art is shown only when Scryfall provides a verified artist byline");
       expect(html).toContain("not categories supplied by the source list’s author");
       expect(html).toContain('aria-label="Share this page on Facebook"');
       expect(html).toContain('aria-label="Share this page on X"');
@@ -111,9 +103,7 @@ describe("individual public Deck Gallery pages", () => {
         expect(html).toContain(escapeHtml(card.name));
       }
       if (deck.main.length) {
-        const imageUrl = getDeckGalleryCardImageUri(deck.main[0].name, "normal");
-        expect(imageUrl).toBeDefined();
-        if (imageUrl) expect(html).toContain(escapeHtml(imageUrl));
+        expect(getDeckGalleryCardImageUri(deck.main[0].name, "normal")).toBeDefined();
       }
       expect(html).toContain(
         `href="${deck.group === "robert_title_credit" ? "/deck-gallery/robogles" : deck.group.startsWith("owner_wip") ? "/deck-gallery/wip" : "/deck-gallery"}"`
@@ -211,8 +201,8 @@ describe("individual public Deck Gallery pages", () => {
         />
       </Router>
     );
-    expect(savedOrderHtml).toContain(`Main deck · ${deck.mainCopies} copies`);
-    expect(savedOrderHtml).toContain(`Sideboard · ${deck.sideboardCopies} copies`);
+      expect(savedOrderHtml).toContain(`Main deck · ${deck.mainCopies} copies`);
+      expect(savedOrderHtml).toContain(`Sideboard · ${deck.sideboardCopies} copies`);
     expect(savedOrderHtml).not.toContain("data-gallery-card-view=");
     for (const card of [
       ...deck.main,
@@ -229,6 +219,38 @@ describe("individual public Deck Gallery pages", () => {
         savedOrderHtml.indexOf(escapeHtml(deck.main[deck.main.length - 1].name))
       );
     }
+  });
+
+  it("uses only explicit card types for fallback grouping and keeps unknown types honest", () => {
+    const typedDeck = {
+      ...samples[0],
+      id: "type-fallback-test",
+      main: [
+        { name: "Known Creature", quantity: 1, type_line: "Creature — Human" },
+        { name: "Known Land", quantity: 1, type_line: "Basic Land — Island" },
+      ],
+      mainCopies: 2,
+      sideboard: [],
+      sideboardCopies: 0,
+    } as unknown as DeckGalleryPayload["entries"][number];
+    const typedHtml = renderToStaticMarkup(
+      <DeckGalleryCardPresentation entry={typedDeck} view="categories" />
+    );
+    expect(typedHtml).toContain("Creatures");
+    expect(typedHtml).toContain("Lands");
+
+    const unknownDeck = {
+      ...typedDeck,
+      id: "unknown-type-fallback-test",
+      main: [{ name: "Unknown Type", quantity: 1 }],
+      mainCopies: 1,
+    } as unknown as DeckGalleryPayload["entries"][number];
+    const unknownHtml = renderToStaticMarkup(
+      <DeckGalleryCardPresentation entry={unknownDeck} view="categories" />
+    );
+    expect(unknownHtml).toContain("Additional cards");
+    expect(unknownHtml).not.toContain("Creatures");
+    expect(unknownHtml).toContain("Card type is not available for these source rows");
   });
 
   it("links a separate tuned child from its read-only parent source page", () => {
@@ -278,9 +300,24 @@ describe("individual public Deck Gallery pages", () => {
     );
     expect(html).toContain("Assigned · partner pair");
     expect(html).toContain("Proposed zone move: Main → command zone");
+    const unchangedPartner = {
+      ...partner,
+      helm: {
+        ...partner.helm,
+        commanders: partner.helm.commanders.map(card => ({
+          ...card,
+          proposedZoneMove: false,
+        })),
+      },
+    };
+    const unchangedHtml = page(unchangedPartner);
+    expect(unchangedHtml).toContain("Present in Main");
+    expect(unchangedHtml).not.toContain("no source row changed");
+    expect(unchangedHtml).not.toContain("This helm panel is separate from the saved list");
+    expect(unchangedHtml).not.toContain("source row retained");
     const helmImage = getDeckGalleryCardImageUri("Akiri, Line-Slinger", "art_crop");
     expect(helmImage).toBeDefined();
-    if (helmImage) expect(html).toContain(escapeHtml(helmImage));
+    if (helmImage) expect(html).not.toContain(escapeHtml(helmImage));
     expect(html).not.toContain("api.scryfall.com/cards/named");
   });
 
@@ -411,8 +448,8 @@ describe("individual public Deck Gallery pages", () => {
     expect(optimizedHtml).toContain("duplicated commander risk");
     expect(optimizedHtml).toContain("both commander zone and mainboard");
     expect(optimizedHtml).toContain("Krang, Utrom Warlord");
-    expect(optimizedHtml).toContain("99 saved main copies");
-    expect(optimizedHtml).toContain("1 saved sideboard copies");
+    expect(optimizedHtml).toContain("Main deck · 99 copies");
+    expect(optimizedHtml).toContain("Sideboard · 1 copies");
   });
 
   it("uses a lower-density desktop card grid while retaining two columns on mobile", () => {
