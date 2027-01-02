@@ -32,3 +32,8 @@ Loaded automatically by Freebuff at chat start (takes precedence over CLAUDE.md)
 - Magic character thumbnails (e.g., Alesha): Scryfall art_crop with object-cover object-[50%_20%].
 - Full Magic card scans inside articles & drawers: aspect-[63/88] object-contain.
 - Page hero banners (16:9): zero baked-in text; keep artwork on the right and real HTML `<h1>` + subtitle on the open left half for SEO & WCAG contrast.
+
+## Skills
+
+- `.agents/skills/supabase-rls-and-migration-guard/SKILL.md` — Supabase RLS, migrations, pgTAP.
+- `.agents/skills/public-privacy-and-pii-gate/SKILL.md` — public privacy/PII gate.
