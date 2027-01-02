@@ -37,3 +37,7 @@ Loaded automatically by Freebuff at chat start (takes precedence over CLAUDE.md)
 
 - `.agents/skills/supabase-rls-and-migration-guard/SKILL.md` — Supabase RLS, migrations, pgTAP.
 - `.agents/skills/public-privacy-and-pii-gate/SKILL.md` — public privacy/PII gate.
+- `.agents/skills/draft-salvage-and-conflict-resolver/SKILL.md` — salvage stale/conflicting Drafts and PRs.
+- `.agents/skills/trade-ledger-and-escrow-logic/SKILL.md` — trade ledger and escrow logic.
+- `.agents/skills/wcag-theme-and-responsive-qa/SKILL.md` — WCAG theme and responsive QA.
+- `.agents/skills/session-handoff/SKILL.md` — session handoff summaries.
